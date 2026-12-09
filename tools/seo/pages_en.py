@@ -1,0 +1,423 @@
+# English page content. Voice: "we / Rouages IA". No invented numbers, clients or testimonials.
+
+PAGES = {}
+
+PAGES["recruitment-automation"] = dict(
+    title="Recruitment Agency Automation in Quebec | Rouages IA",
+    desc="Automated candidate follow-ups, pre-screening, interview reminders and job order tracking for independent recruitment and staffing agencies in Quebec and Canada. Recruitment Pro: $2,800.",
+    crumb="Recruitment automation",
+    eyebrow="Recruitment agencies",
+    h1="Automation for recruitment agencies",
+    lead="You run an agency of 5 to 50 people. Your recruiters spend a good part of every week following up, sorting, copy-pasting and scheduling. We build the automations that take care of that repetitive work, connected to the tools you already use.",
+    body="""
+<section class="block">
+  <h2>What we automate in an agency</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Receiving and sorting applications</h3><p>A résumé arrives by email or through a form: the candidate record is created, key details are extracted, and the application is filed under the right job order.</p></div>
+    <div class="card"><span class="num">02</span><h3>Pre-screening</h3><p>Candidates answer a few questions you define (availability, licences, salary expectations). The recruiter gets a clear summary. The decision stays theirs.</p></div>
+    <div class="card"><span class="num">03</span><h3>Automatic follow-ups</h3><p>A candidate hasn't replied in a few days? A client hasn't given feedback on a submittal? A polite follow-up goes out on its own, at the right time.</p></div>
+    <div class="card"><span class="num">04</span><h3>Interview scheduling</h3><p>Booking link, confirmation to the candidate and the client, reminder the day before. No more email back-and-forth to find a time slot.</p></div>
+    <div class="card"><span class="num">05</span><h3>Job order tracking</h3><p>When a stage changes (submittal, interview, offer), the team is notified in Slack, Teams or by email, with no manual update.</p></div>
+    <div class="card"><span class="num">06</span><h3>Weekly report</h3><p>Every Monday, a pipeline summary per job order is ready to send to your employer clients or your team.</p></div>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>With the tools you already have</h2>
+  <p>We don't ask you to switch systems. We start from your ATS or CRM, Outlook or Gmail, Google Sheets or Excel, your calendar and your team chat.</p>
+  <p>If a tool has an API or integrations (Zapier, Make, n8n), we can usually connect to it. If we can't, we tell you during the discovery call, before you pay anything.</p>
+</section>
+
+<section class="block prose">
+  <h2>People keep the decisions</h2>
+  <p>Our automations prepare the work; they don't replace your recruiters' judgment. By default, no candidate is rejected automatically: the system sorts, summarizes and follows up, then a person decides.</p>
+  <p>That's an ethical choice, and a prudent one. In Quebec, an organization that makes a decision based exclusively on automated processing must inform the person concerned.</p>
+</section>
+
+<section class="block prose">
+  <h2>Candidate data and Quebec's Law 25</h2>
+  <p>A recruitment agency handles a lot of personal information. When we build an automation, we take that into account:</p>
+  <ul>
+    <li>we collect only what the process needs;</li>
+    <li>we limit access to the people who need it;</li>
+    <li>we tell you where the data is hosted. If it leaves Quebec (for example in a US-based tool), Law 25 requires a privacy impact assessment before it is communicated;</li>
+    <li>we document what each automation does, so you can answer a candidate's questions.</li>
+  </ul>
+  <div class="notice"><strong>Please note:</strong> we are not lawyers. We configure tools carefully, but your privacy policy should be reviewed by a professional.</div>
+</section>
+
+<section class="block prose">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Discovery (20 minutes):</strong> you show us where your team loses time. We identify what is worth automating and what isn't.</li>
+    <li><strong>Design:</strong> a written plan with the chosen tools and what each automation will do.</li>
+    <li><strong>Build:</strong> usually 2 to 3 weeks, depending on integrations.</li>
+    <li><strong>Launch:</strong> testing with real cases, a short training session, then adjustments based on actual use.</li>
+  </ol>
+</section>
+
+<section class="block">
+  <h2>Pricing</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="for">Recruitment agencies</div>
+      <h3>Recruitment Pro</h3>
+      <div class="amount">$2,800</div><div class="sub">one-time payment, plus taxes</div>
+      <ul><li>Automated candidate tracking</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Real-time team notifications</li><li>Integration with your current tracking tools</li><li>Optional monthly maintenance: $250/month</li></ul>
+      <a class="btn-ghost" href="/en/recruitment-pro-package">See the package</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Broader needs</div>
+      <h3>Complete AI Suite</h3>
+      <div class="amount">$5,500 – $7,000</div><div class="sub">depending on project scope</div>
+      <ul><li>Several connected automations</li><li>Full CRM integration</li><li>Custom AI agent / chatbot</li><li>Team training</li><li>6 months of priority support</li></ul>
+      <a class="btn-ghost" href="/en/ai-suite-package">See the package</a>
+    </div>
+  </div>
+  <p class="prose" style="margin-top:22px;color:var(--muted);">Want to see what it looks like? Browse our <a class="inline-link" href="/en/use-cases">recruitment use cases</a> (DEMO / CONCEPT) or the <a class="inline-link" href="/en/ai-agent-recruiting">AI agent for recruiters</a> page.</p>
+</section>
+""",
+    cta_h="How many hours do your recruiters spend on follow-ups?",
+    cta_p="In 20 minutes, we look at your process and tell you honestly what is worth automating.",
+)
+
+PAGES["ai-agent-recruiting"] = dict(
+    title="AI Agent and Chatbot for Recruitment Agencies | Rouages IA",
+    desc="A bilingual AI agent that answers candidates and clients 24/7, pre-screens, books meetings and hands off to your team. Built in Quebec for recruitment and staffing agencies.",
+    crumb="AI agent for recruiting",
+    eyebrow="AI agents",
+    h1="An AI agent for your recruitment agency",
+    lead="A classic chatbot follows a script. An AI agent understands the question, looks for the answer in your own information and can take action: book a meeting, create a record or notify a recruiter. We build it to measure, in English and French.",
+    body="""
+<section class="block">
+  <h2>What an AI agent can do for you</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Answer candidates, evenings included</h3><p>Questions about a role, the hiring steps or the documents to provide: the agent answers from your information, not from the internet.</p></div>
+    <div class="card"><span class="num">02</span><h3>Pre-screen</h3><p>It asks the questions you chose and sends a summary to the recruiter in charge of the job order.</p></div>
+    <div class="card"><span class="num">03</span><h3>Book meetings</h3><p>It offers slots from your calendar and sends the confirmation.</p></div>
+    <div class="card"><span class="num">04</span><h3>Welcome employers</h3><p>A company looking for staff gets an immediate first answer, and your team receives its contact details and needs.</p></div>
+    <div class="card"><span class="num">05</span><h3>Hand off</h3><p>As soon as a question falls outside its role, the agent notifies someone on your team instead of improvising.</p></div>
+    <div class="card"><span class="num">06</span><h3>Bilingual</h3><p>It replies in the visitor's language, English or French.</p></div>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>What it doesn't do</h2>
+  <ul>
+    <li>It doesn't make hiring decisions or reject candidates.</li>
+    <li>It doesn't promise anything you haven't written yourself (salary, timelines, guarantees).</li>
+    <li>It doesn't pretend to be human: visitors know they're talking to an AI assistant.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>How we build it</h2>
+  <ol>
+    <li><strong>Knowledge base:</strong> your open roles, your process, your policies and your answers to common questions.</li>
+    <li><strong>Rules:</strong> what it can do on its own, what it must hand off and to whom.</li>
+    <li><strong>Tone:</strong> the way you speak, in English and French.</li>
+    <li><strong>Integrations:</strong> calendar, CRM or ATS, and notifications to your team.</li>
+    <li><strong>Testing:</strong> we try dozens of real, difficult questions before launch.</li>
+  </ol>
+</section>
+
+<section class="block prose">
+  <h2>What it costs</h2>
+  <p>A custom AI agent is part of the <a href="/en/ai-suite-package">Complete AI Suite</a> ($5,500 to $7,000 depending on scope). AI model usage fees are extra and depend on conversation volume. We estimate them with you during discovery, so there are no surprises.</p>
+  <p>If you'd rather start by automating follow-ups and tracking, without a conversational agent, the <a href="/en/recruitment-pro-package">Recruitment Pro package</a> ($2,800) is a better starting point.</p>
+</section>
+""",
+    cta_h="See whether an AI agent makes sense for your agency",
+    cta_p="Sometimes the answer is no, and a simple automation is enough. We'll tell you.",
+)
+
+PAGES["pricing"] = dict(
+    title="Pricing: Websites, Automations and AI Agents | Rouages IA",
+    desc="Clear one-time pricing: Website $1,500, Website + Automation $3,200, Recruitment Pro $2,800, Complete AI Suite $5,500 to $7,000. What's included and timelines.",
+    crumb="Pricing",
+    eyebrow="Packages and pricing",
+    h1="Published prices, no surprises",
+    lead="Four packages, each a one-time payment, paid securely through Stripe. Prices are in Canadian dollars, plus applicable taxes. Not sure which one you need? A 20-minute call is enough to find out.",
+    body="""
+<section class="block">
+  <h2>The four packages</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="for">Online presence</div><h3>Website</h3>
+      <div class="amount">$1,500</div><div class="sub">one-time payment</div>
+      <ul><li>Custom showcase site, up to 5 pages</li><li>Contact form with notification</li><li>Mobile, tablet and desktop</li><li>Launch included</li><li>Delivered in 5 to 10 business days</li><li>30 days of minor adjustments</li></ul>
+      <a class="btn-ghost" href="/en/website-package">Details</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Website and first automations</div><h3>Website + Automation</h3>
+      <div class="amount">$3,200</div><div class="sub">one-time payment</div>
+      <ul><li>Everything in Website</li><li>Automated online booking</li><li>Up to 3 automations</li><li>Calendar and email integration</li><li>1 month of priority support</li><li>Delivered in 2 to 3 weeks</li></ul>
+      <a class="btn-ghost" href="/en/website-automation-package">Details</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Recruitment agencies</div><h3>Recruitment Pro</h3>
+      <div class="amount">$2,800</div><div class="sub">one-time payment</div>
+      <ul><li>Automated candidate tracking</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Team notifications</li><li>Integration with your current tools</li><li>Optional maintenance: $250/month</li></ul>
+      <a class="btn-ghost" href="/en/recruitment-pro-package">Details</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Custom projects</div><h3>Complete AI Suite</h3>
+      <div class="amount">$5,500 – $7,000</div><div class="sub">depending on scope</div>
+      <ul><li>Several connected automations</li><li>Full CRM integration</li><li>Custom AI agent / chatbot</li><li>Team training</li><li>6 months of priority support</li></ul>
+      <a class="btn-ghost" href="/en/ai-suite-package">Details</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Compare at a glance</h2>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Website</th><th>Website + Auto</th><th>Recruitment Pro</th><th>AI Suite</th></tr>
+    <tr><td>Website</td><td>Yes</td><td>Yes</td><td>No</td><td>Depends on scope</td></tr>
+    <tr><td>Automations</td><td>Form notification</td><td>Up to 3</td><td>Tracking, follow-ups, qualification</td><td>Several, connected</td></tr>
+    <tr><td>AI agent</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Included support</td><td>30 days of adjustments</td><td>1 month</td><td>Optional maintenance</td><td>6 months</td></tr>
+    <tr><td>Typical timeline</td><td>5 to 10 business days</td><td>2 to 3 weeks</td><td>Set during discovery</td><td>Set during discovery</td></tr>
+  </table></div>
+</section>
+
+<section class="block prose">
+  <h2>After delivery</h2>
+  <p>You own your website and automations once the project is paid in full and delivered. If you'd like us to stay involved (adjustments, new automations, priority support), monthly maintenance is available from $150/month, depending on your needs.</p>
+  <p>Some third-party tools (CRM hosting, a Zapier or Make subscription, AI model usage fees) have their own costs. We list them with you before we start.</p>
+  <p>Questions about payment, timelines or ownership? See the <a href="/en/faq">FAQ</a> and our <a href="/en/terms">terms</a>.</p>
+</section>
+""",
+    cta_h="Not sure which package fits?",
+    cta_p="Describe your situation in 20 minutes. We'll recommend the smallest package that solves your problem.",
+)
+
+PAGES["use-cases"] = dict(
+    title="Recruitment Automation Use Cases (DEMO / CONCEPT) | Rouages IA",
+    desc="Four automation concepts for recruitment agencies: candidate follow-ups, pre-screening, interview reminders and job order reports. Demonstrations, not tied to a real client.",
+    crumb="Use cases",
+    eyebrow="Demos · Concepts",
+    h1="Recruitment use cases",
+    lead="Here is how we would approach four common pain points in a recruitment agency. Each example describes the problem, how the automation works and what stays in your team's hands.",
+    body="""
+<div class="notice"><strong>DEMO / CONCEPT.</strong> These examples are demonstration concepts. They do not describe a real client and contain no measured results.</div>
+
+<section class="block prose">
+  <span class="tag-demo">Demo · Concept</span>
+  <h2>1. Following up with silent candidates</h2>
+  <p><strong>The problem:</strong> a promising candidate stops replying. The recruiter forgets to follow up, or does it too late.</p>
+  <p><strong>How it works:</strong></p>
+  <ol>
+    <li>Every message sent to a candidate is logged in the ATS or a tracking sheet.</li>
+    <li>With no reply after a delay you choose, a short, personalized first follow-up goes out automatically.</li>
+    <li>Still nothing? The recruiter gets an alert to call, or the file moves to "inactive".</li>
+  </ol>
+  <p><strong>What stays human:</strong> the tone of the messages, which you approve in advance, and the decision to close a file.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Demo · Concept</span>
+  <h2>2. Pre-screening a wave of applications</h2>
+  <p><strong>The problem:</strong> a popular posting gets many résumés, several of which don't meet the basic requirements.</p>
+  <p><strong>How it works:</strong></p>
+  <ol>
+    <li>Each candidate receives a short questionnaire: required licence, availability, region, expectations.</li>
+    <li>The answers and résumé are summarized in a standard profile.</li>
+    <li>Profiles are sorted into three piles: "call", "review" and "missing a mandatory requirement".</li>
+  </ol>
+  <p><strong>What stays human:</strong> a recruiter goes through each pile. No application is rejected without a person having seen it.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Demo · Concept</span>
+  <h2>3. Confirming interviews and reducing no-shows</h2>
+  <p><strong>The problem:</strong> finding a common slot between the candidate and the client takes several emails, and a missed interview wastes everyone's time.</p>
+  <p><strong>How it works:</strong></p>
+  <ol>
+    <li>The candidate picks a slot from those the client has opened.</li>
+    <li>An invitation goes to both parties, with the details and the video call link.</li>
+    <li>A reminder is sent the day before. If the candidate cancels, the recruiter is notified right away.</li>
+  </ol>
+  <p><strong>What stays human:</strong> preparing the candidate and debriefing after the interview.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Demo · Concept</span>
+  <h2>4. Weekly job order report</h2>
+  <p><strong>The problem:</strong> employer clients want to know where their search stands, and preparing these updates takes time every week.</p>
+  <p><strong>How it works:</strong></p>
+  <ol>
+    <li>Every Monday, pipeline data is pulled per job order: candidates submitted, interviews scheduled, next steps.</li>
+    <li>A draft email is prepared for each client.</li>
+    <li>The recruiter reviews it, adds a personal note and sends it.</li>
+  </ol>
+  <p><strong>What stays human:</strong> sending. The system prepares the draft; it doesn't write to your clients on your behalf.</p>
+</section>
+
+<section class="block prose">
+  <h2>What about your agency?</h2>
+  <p>These concepts match our <a href="/en/recruitment-pro-package">Recruitment Pro package</a>. For an assistant that answers candidates, see the <a href="/en/ai-agent-recruiting">AI agent for recruiters</a> page. The overview is on the <a href="/en/recruitment-automation">recruitment agency automation</a> page.</p>
+</section>
+""",
+    cta_h="Which of these pain points costs you the most?",
+    cta_p="Let's start there. A 20-minute call, no commitment.",
+)
+
+FAQ_EN = [
+    ("Will automation replace my recruiters?",
+     "No. It removes repetitive tasks: follow-ups, sorting, scheduling, reporting. Your recruiters keep the human contact and the decisions, which is what your candidates and clients expect from them."),
+    ("Does it work with my ATS or CRM?",
+     "Often, yes. If your tool has an API or integrates with Zapier, Make or n8n, we can connect to it. If not, we tell you during discovery, before you pay anything."),
+    ("How do you handle candidates' personal information (Quebec Law 25)?",
+     "We collect only what the process needs, limit access, and tell you where the data is hosted. If it leaves Quebec, Law 25 requires a privacy impact assessment. We are not lawyers: have your policy reviewed by a professional."),
+    ("How long does a project take?",
+     "A simple showcase website takes 5 to 10 business days. With automations, allow 2 to 3 weeks depending on how complex the integrations are. Timing also depends on how quickly you send us content and feedback."),
+    ("What's included in the Website + Automation package?",
+     "The full website, an integrated booking system, up to 3 automations (follow-ups, notifications, qualification), calendar and email integration, and one month of priority support after launch."),
+    ("Do I own what you build?",
+     "Yes. Once the project is paid in full and delivered, the website and automations are yours, with full access. We can also show you the basics so you can make small changes yourself."),
+    ("Are there recurring fees?",
+     "Our packages are one-time payments. Some third-party tools have their own subscriptions (CRM, Zapier or Make, AI model usage fees). We list them with you before we start. Monthly maintenance is optional, from $150/month."),
+    ("Which payment methods do you accept?",
+     "Credit or debit card, through Stripe, in a single payment. No banking information passes through us."),
+    ("Do you work in English and outside Quebec?",
+     "Yes. We work remotely, in English and French, and our AI agents can reply in both languages."),
+    ("What exactly is an AI agent?",
+     "A program that carries out tasks on its own on your behalf: answering a candidate, sorting emails, filling in a record, following up with someone. It follows rules you set and hands off to a person when needed."),
+    ("Do you have clients I can contact?",
+     "We are a young agency. We don't publish fake testimonials, and our examples are clearly labelled as demos. We'd rather show you how we work during a call and let you judge."),
+]
+
+PAGES["faq"] = dict(
+    title="FAQ: Automation and AI for Recruitment Agencies | Rouages IA",
+    desc="Straight answers about recruitment automation: ATS compatibility, Quebec Law 25, timelines, pricing, ownership, recurring fees and AI agents.",
+    crumb="FAQ",
+    eyebrow="Frequently asked questions",
+    h1="Frequently asked questions",
+    lead="The questions we hear most often, with direct answers. Don't see yours? Email us at contact@rouagesia.com.",
+    faq=FAQ_EN,
+    body="",
+    cta_h="Another question?",
+    cta_p="Ask it directly during a 20-minute call.",
+)
+
+PAGES["about"] = dict(
+    title="About Rouages IA, an AI Automation Agency in Quebec",
+    desc="Rouages IA is an AI automation agency based in Quebec, focused on independent recruitment agencies. Our approach, our tools and our commitments.",
+    crumb="About",
+    eyebrow="About",
+    h1="Rouages IA, in a few words",
+    lead="We are a small AI automation agency based in Quebec. We build websites, automations and AI agents for small businesses, with a focus on independent recruitment agencies.",
+    body="""
+<section class="block prose">
+  <h2>Why recruitment</h2>
+  <p>A recruitment agency runs on human relationships, yet much of the day goes into tasks that aren't: following up, sorting, scheduling, updating a spreadsheet. Those are exactly the tasks that can be automated reliably.</p>
+  <p>Large firms have IT teams for this. Agencies of 5 to 50 people rarely do. That's where we want to be useful.</p>
+</section>
+
+<section class="block prose">
+  <h2>Our commitments</h2>
+  <ul>
+    <li><strong>Published prices.</strong> Our <a href="/en/pricing">packages</a> are public, as one-time payments.</li>
+    <li><strong>No invented numbers.</strong> We won't promise you a percentage gain before we've seen your process.</li>
+    <li><strong>Demos labelled as demos.</strong> Our <a href="/en/use-cases">use cases</a> are concepts, and they say so.</li>
+    <li><strong>You own it.</strong> What we deliver belongs to you, with full access.</li>
+    <li><strong>People decide.</strong> Our automations prepare the work; they don't replace your team's judgment.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>Our method</h2>
+  <ol>
+    <li><strong>Discovery:</strong> identify the tasks that cost you time and the concrete automation opportunities.</li>
+    <li><strong>Design:</strong> a plan, the choice of tools and priorities based on your budget.</li>
+    <li><strong>Build:</strong> fast development, supported by AI tools like Claude Code.</li>
+    <li><strong>Launch:</strong> deployment, a short training session and adjustments based on actual use.</li>
+  </ol>
+</section>
+
+<section class="block prose">
+  <h2>Our tools</h2>
+  <p>We pick the tool for your situation, not the other way around. We work with Netlify for hosting, Stripe for payments, Cal.com for bookings, Zapier, Make or n8n to connect applications, and AI models like Claude for agents.</p>
+</section>
+""",
+    cta_h="Let's get acquainted",
+    cta_p="A 20-minute call to understand your agency and see whether we're the right partner.",
+)
+
+PAGES["terms"] = dict(
+    title="Terms and Conditions | Rouages IA",
+    desc="Rouages IA terms and conditions: services, ordering and payment, delivery timelines, revisions, cancellation, ownership and governing law.",
+    crumb="Terms",
+    eyebrow="Legal",
+    h1="Terms and conditions",
+    lead="Last updated: August 2026. This is an English translation of our French terms; in case of discrepancy, the French version prevails.",
+    body="""
+<div class="notice">This document is a basic template to be reviewed by a legal professional before official use, particularly the liability and refund clauses.</div>
+<section class="block prose">
+  <h2>1. Services</h2>
+  <p>Rouages IA designs websites and sets up custom automations and AI agents for its clients, according to the packages described on this site or agreed upon in a separate agreement.</p>
+  <h2>2. Ordering and payment</h2>
+  <p>Payment for the chosen package confirms your order and starts the project.</p>
+  <p>Payments are processed securely by Stripe. No banking information is stored by Rouages IA.</p>
+  <p>Displayed prices are in Canadian dollars and do not include applicable taxes, unless otherwise stated.</p>
+  <h2>3. Delivery timelines</h2>
+  <p>The stated timelines (5 to 10 days for a simple website, 2 to 3 weeks with automations) are estimates that depend on how quickly the client provides the content and feedback needed to move the project forward.</p>
+  <h2>4. Revisions and changes</h2>
+  <p>Each package includes a reasonable number of revisions during development. Major change requests after delivery, or outside the initial project scope, may be subject to additional fees agreed upon in advance.</p>
+  <h2>5. Cancellation and refunds</h2>
+  <p>Any cancellation request must be made in writing. A partial refund may be granted if the project has not yet started. Once work has begun, amounts already committed for work completed are non-refundable.</p>
+  <h2>6. Ownership</h2>
+  <p>Once the project is paid in full and delivered, the client becomes the owner of the website and delivered items. Rouages IA reserves the right to present the project in its portfolio, unless otherwise agreed.</p>
+  <h2>7. Limitation of liability</h2>
+  <p>Rouages IA takes reasonable measures to ensure the quality and proper operation of deliverables, without guaranteeing a complete absence of interruptions or errors. Rouages IA cannot be held liable for indirect losses related to the use of the delivered website or automations.</p>
+  <h2>8. Governing law</h2>
+  <p>These terms are governed by the laws of the Province of Quebec and of Canada.</p>
+  <h2>9. Contact</h2>
+  <p>For any question, email us at <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>.</p>
+</section>
+""",
+    cta_h=None,
+)
+
+PAGES["privacy"] = dict(
+    title="Privacy Policy | Rouages IA",
+    desc="How Rouages IA collects, uses, shares and retains personal information, and how to exercise your rights.",
+    crumb="Privacy",
+    eyebrow="Legal",
+    h1="Privacy policy",
+    lead="Last updated: August 2026. This is an English translation of our French policy; in case of discrepancy, the French version prevails.",
+    body="""
+<div class="notice">This document is a basic template to be reviewed by a legal professional before official use, particularly to ensure compliance with Quebec's Law 25 on the protection of personal information.</div>
+<section class="block prose">
+  <h2>1. What we collect</h2>
+  <p>When you use our site or services, we may collect:</p>
+  <ul>
+    <li>Your name, email address and phone number, when you provide them through a contact form or an appointment booking.</li>
+    <li>Payment information, processed entirely by our payment processor Stripe. We never have access to your full banking details.</li>
+    <li>Basic technical data (browser type, pages visited) to improve the site.</li>
+  </ul>
+  <h2>2. How we use this information</h2>
+  <ul>
+    <li>To respond to your requests and follow up on our exchanges.</li>
+    <li>To process your payments and deliver the agreed services.</li>
+    <li>To contact you about an ongoing project or a booking.</li>
+  </ul>
+  <p>We do not sell or rent your personal information to third parties.</p>
+  <h2>3. Sharing with third parties</h2>
+  <p>Some information may be shared with the service providers we use to operate:</p>
+  <ul>
+    <li><strong>Stripe</strong>: payment processing.</li>
+    <li><strong>Cal.com</strong>: appointment booking.</li>
+  </ul>
+  <p>These providers have their own privacy policies and are responsible for protecting the data they process.</p>
+  <h2>4. Data retention</h2>
+  <p>We keep your information as long as necessary to provide our services and meet our legal and tax obligations.</p>
+  <h2>5. Your rights</h2>
+  <p>You may at any time request to access, correct or delete the personal information we hold about you by contacting us at the address below.</p>
+  <h2>6. Contact</h2>
+  <p>For any question about this policy, email us at <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>.</p>
+</section>
+""",
+    cta_h=None,
+)

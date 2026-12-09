@@ -1,0 +1,513 @@
+#!/usr/bin/env python3
+"""Génère les pages SEO bilingues de rouagesia.com.
+
+Usage : python3 -I tools/seo/build.py   (depuis la racine du dépôt)
+
+Ce que fait le script (idempotent, on peut le relancer après chaque modif) :
+  1. Ajoute dans les pages FR existantes (index, forfaits, légal) un bloc <head> SEO
+     (title, description, canonical, hreflang, Open Graph, JSON-LD) entre
+     <!-- seo:start --> et <!-- seo:end -->, remplace le bouton FR/EN par de vrais
+     liens et retire la détection automatique de langue.
+  2. Génère la version anglaise de l'accueil et des 4 pages forfait sous /en/,
+     à partir des attributs data-en déjà présents.
+  3. Génère les nouvelles pages de contenu FR et EN (tools/seo/pages_fr.py, pages_en.py).
+  4. Écrit sitemap.xml (avec hreflang) et robots.txt.
+
+Prérequis : beautifulsoup4.
+"""
+import html
+import json
+import os
+import re
+import sys
+
+from bs4 import BeautifulSoup, NavigableString, Comment
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import pages_fr  # noqa: E402
+import pages_en  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
+BASE = "https://rouagesia.com"
+OG_IMAGE = BASE + "/og-image.png"
+EMAIL = "contact@rouagesia.com"
+CAL_SLUG = "momenauto-ia-xogetm"
+GA_ID = "G-9M5EVNJFSD"
+
+# key: (url FR, url EN, fichier FR, fichier EN, type)
+#   type "existing" = page FR existante, EN générée par traduction data-en
+#   type "content"  = page générée à partir de pages_fr / pages_en
+#   type "legal"    = FR existante, EN générée depuis pages_en
+ROUTES = {
+    "home":       ("/", "/en/", "index.html", "en/index.html", "existing"),
+    "recruit":    ("/automatisation-recrutement", "/en/recruitment-automation", "automatisation-recrutement.html", "en/recruitment-automation.html", "content"),
+    "agent":      ("/agent-ia-recrutement", "/en/ai-agent-recruiting", "agent-ia-recrutement.html", "en/ai-agent-recruiting.html", "content"),
+    "pricing":    ("/forfaits", "/en/pricing", "forfaits.html", "en/pricing.html", "content"),
+    "usecases":   ("/cas-usage", "/en/use-cases", "cas-usage.html", "en/use-cases.html", "content"),
+    "faq":        ("/faq", "/en/faq", "faq.html", "en/faq.html", "content"),
+    "about":      ("/a-propos", "/en/about", "a-propos.html", "en/about.html", "content"),
+    "p-site":     ("/forfait-site", "/en/website-package", "forfait-site.html", "en/website-package.html", "existing"),
+    "p-siteauto": ("/forfait-site-automatisation", "/en/website-automation-package", "forfait-site-automatisation.html", "en/website-automation-package.html", "existing"),
+    "p-recruit":  ("/forfait-recrutement-pro", "/en/recruitment-pro-package", "forfait-recrutement-pro.html", "en/recruitment-pro-package.html", "existing"),
+    "p-suite":    ("/forfait-suite-ia", "/en/ai-suite-package", "forfait-suite-ia.html", "en/ai-suite-package.html", "existing"),
+    "terms":      ("/conditions", "/en/terms", "conditions.html", "en/terms.html", "legal"),
+    "privacy":    ("/confidentialite", "/en/privacy", "confidentialite.html", "en/privacy.html", "legal"),
+}
+CONTENT_KEYS = {"recruit": ("automatisation-recrutement", "recruitment-automation"),
+                "agent": ("agent-ia-recrutement", "ai-agent-recruiting"),
+                "pricing": ("forfaits", "pricing"),
+                "usecases": ("cas-usage", "use-cases"),
+                "faq": ("faq", "faq"),
+                "about": ("a-propos", "about")}
+LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
+
+# Titres et descriptions des pages existantes
+EXISTING_META = {
+    "home": dict(
+        fr=("Rouages IA | Automatisation IA pour cabinets de recrutement et PME au Québec",
+            "Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. Forfaits à prix affichés dès 1 500 $. Appel découverte de 20 minutes."),
+        en=("Rouages IA | AI Automation for Recruitment Agencies and SMBs in Quebec",
+            "Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. Published pricing from $1,500. 20-minute discovery call.")),
+    "p-site": dict(
+        fr=("Forfait Site web sur mesure à 1 500 $ | Rouages IA",
+            "Site vitrine sur mesure jusqu'à 5 pages, formulaire avec notification, mise en ligne incluse. Livré en 5 à 10 jours ouvrables. 1 500 $, paiement unique."),
+        en=("Custom Website Package, $1,500 | Rouages IA",
+            "Custom showcase website up to 5 pages, contact form with notification, launch included. Delivered in 5 to 10 business days. $1,500, one-time payment.")),
+    "p-siteauto": dict(
+        fr=("Forfait Site + Automatisation à 3 200 $ | Rouages IA",
+            "Site sur mesure, réservation en ligne automatisée et jusqu'à 3 automatisations (relances, notifications, qualification). Livré en 2 à 3 semaines. 3 200 $."),
+        en=("Website + Automation Package, $3,200 | Rouages IA",
+            "Custom website, automated online booking and up to 3 automations (follow-ups, notifications, qualification). Delivered in 2 to 3 weeks. $3,200.")),
+    "p-recruit": dict(
+        fr=("Forfait Recrutement Pro à 2 800 $ : automatisation pour cabinets | Rouages IA",
+            "Suivi des candidats, relances automatiques, qualification des demandes et notifications d'équipe pour cabinets de recrutement. 2 800 $, paiement unique."),
+        en=("Recruitment Pro Package, $2,800: Agency Automation | Rouages IA",
+            "Candidate tracking, automatic follow-ups, request qualification and team notifications for recruitment agencies. $2,800, one-time payment.")),
+    "p-suite": dict(
+        fr=("Suite IA Complète de 5 500 $ à 7 000 $ | Rouages IA",
+            "Automatisations connectées, intégration CRM complète, agent IA sur mesure, formation et 6 mois de support. Portée établie avec vous. 5 500 $ à 7 000 $."),
+        en=("Complete AI Suite, $5,500 to $7,000 | Rouages IA",
+            "Connected automations, full CRM integration, custom AI agent, training and 6 months of support. Scope set with you. $5,500 to $7,000.")),
+    "terms": dict(fr=("Conditions générales | Rouages IA",
+                      "Conditions générales de Rouages IA : services, commande et paiement, délais, révisions, annulation, propriété et droit applicable."), en=None),
+    "privacy": dict(fr=("Politique de confidentialité | Rouages IA",
+                        "Comment Rouages IA recueille, utilise, partage et conserve les renseignements personnels, et comment exercer vos droits."), en=None),
+}
+
+BREAD = {"fr": "Accueil", "en": "Home"}
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23B8823D' d='M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z'/%3E%3Ccircle cx='32' cy='32' r='9.5' fill='%231B1D1F'/%3E%3C/svg%3E"
+GEAR_SVG = '<svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#B8823D" d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z"/><circle cx="32" cy="32" r="9.5" fill="#1B1D1F"/></svg>'
+
+
+def url(path):
+    return BASE + path
+
+
+def org_jsonld():
+    return {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": BASE + "/#organisation",
+        "name": "Rouages IA",
+        "url": BASE + "/",
+        "email": EMAIL,
+        "logo": BASE + "/logo.svg",
+        "image": OG_IMAGE,
+        "description": "Agence d'automatisation IA au Québec : sites web, automatisations et agents IA pour cabinets de recrutement et PME.",
+        "areaServed": [{"@type": "AdministrativeArea", "name": "Québec"}, {"@type": "Country", "name": "Canada"}],
+        "knowsLanguage": ["fr-CA", "en-CA"],
+        "priceRange": "1500 $ – 7000 $ CAD",
+    }
+
+
+def breadcrumb_jsonld(lang, key, name):
+    fr, en = ROUTES["home"][0], ROUTES["home"][1]
+    home = fr if lang == "fr" else en
+    path = ROUTES[key][0 if lang == "fr" else 1]
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": BREAD[lang], "item": url(home)},
+            {"@type": "ListItem", "position": 2, "name": name, "item": url(path)},
+        ],
+    }
+
+
+def faq_jsonld(items):
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items],
+    }
+
+
+def seo_block(key, lang, title, desc, jsonld=()):
+    fr_path, en_path = ROUTES[key][0], ROUTES[key][1]
+    canonical = url(fr_path if lang == "fr" else en_path)
+    e = html.escape
+    lines = [
+        "<!-- seo:start (généré par tools/seo/build.py) -->",
+        f"<title>{e(title, quote=False)}</title>",
+        f'<meta name="description" content="{e(desc)}">',
+        f'<link rel="canonical" href="{canonical}">',
+        f'<link rel="alternate" hreflang="fr-CA" href="{url(fr_path)}">',
+        f'<link rel="alternate" hreflang="en-CA" href="{url(en_path)}">',
+        f'<link rel="alternate" hreflang="x-default" href="{url(fr_path)}">',
+        f'<meta property="og:type" content="website">',
+        f'<meta property="og:site_name" content="Rouages IA">',
+        f'<meta property="og:title" content="{e(title)}">',
+        f'<meta property="og:description" content="{e(desc)}">',
+        f'<meta property="og:url" content="{canonical}">',
+        f'<meta property="og:image" content="{OG_IMAGE}">',
+        f'<meta property="og:image:width" content="1200">',
+        f'<meta property="og:image:height" content="630">',
+        f'<meta property="og:locale" content="{"fr_CA" if lang == "fr" else "en_CA"}">',
+        f'<meta property="og:locale:alternate" content="{"en_CA" if lang == "fr" else "fr_CA"}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:title" content="{e(title)}">',
+        f'<meta name="twitter:description" content="{e(desc)}">',
+        f'<meta name="twitter:image" content="{OG_IMAGE}">',
+    ]
+    for obj in jsonld:
+        lines.append('<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>")
+    lines.append('<script src="/assets/lang-banner.js" defer></script>')
+    lines.append("<!-- seo:end -->")
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# 1. Pages FR existantes
+# ---------------------------------------------------------------------------
+HEAD_STRIP = re.compile(
+    r'^[ \t]*(<title>.*?</title>|<meta name="description"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>)[ \t]*\n',
+    re.M)
+SEO_RE = re.compile(r"<!-- seo:start.*?<!-- seo:end -->\n?", re.S)
+
+LANG_BUTTONS = re.compile(
+    r'<button class="lang-btn" data-lang="fr" onclick="setLang\(\'fr\'\)">FR</button>\s*'
+    r'<span class="lang-sep">/</span>\s*'
+    r'<button class="lang-btn" data-lang="en" onclick="setLang\(\'en\'\)">EN</button>')
+
+
+def lang_links(key, active):
+    fr, en = ROUTES[key][0], ROUTES[key][1]
+    a_fr = ' active' if active == 'fr' else ''
+    a_en = ' active' if active == 'en' else ''
+    return (f'<a class="lang-btn{a_fr}" data-lang="fr" href="{fr}" hreflang="fr" lang="fr">FR</a>\n'
+            f'    <span class="lang-sep">/</span>\n'
+            f'    <a class="lang-btn{a_en}" data-lang="en" href="{en}" hreflang="en" lang="en">EN</a>')
+
+
+INDEX_EDITS = [
+    # Accroche orientée recrutement
+    ('data-fr="Sites web, automatisations et agents IA sur mesure. On s\'occupe de la mécanique, vous vous occupez de votre métier." data-en="Custom websites, automations and AI agents. We handle the mechanics, you handle your business.">Sites web, automatisations et agents IA sur mesure. On s\'occupe de la mécanique, vous vous occupez de votre métier.</p>',
+     'data-fr="Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s\'occupe de la mécanique, vous vous occupez de votre métier." data-en="Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. We handle the mechanics, you handle your business.">Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s\'occupe de la mécanique, vous vous occupez de votre métier.</p>'),
+]
+# Prix visibles sur les cartes de l'accueil
+PRICE_LINES = [
+    ('<div class="price-tag" data-fr="Site" data-en="Website">Site</div>', "1 500 $", "$1,500", "paiement unique", "one-time payment"),
+    ('<div class="price-tag" data-fr="Site + Automatisation" data-en="Website + Automation">Site + Automatisation</div>', "3 200 $", "$3,200", "paiement unique", "one-time payment"),
+    ('<div class="price-tag" data-fr="Recrutement Pro" data-en="Recruitment Pro">Recrutement Pro</div>', "2 800 $", "$2,800", "paiement unique", "one-time payment"),
+    ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "5 500 $ – 7 000 $", "$5,500 – $7,000", "selon la portée", "depending on scope"),
+]
+PRICE_STYLE = 'style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
+PRICE_SUB_STYLE = 'style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;"'
+
+FOOTER_LINKS_MARK = "<!-- seo:footer-links -->"
+
+
+def footer_links_html():
+    items = [("/automatisation-recrutement", "Automatisation recrutement", "Recruitment automation"),
+             ("/agent-ia-recrutement", "Agent IA recrutement", "AI agent for recruiting"),
+             ("/cas-usage", "Cas d'usage", "Use cases"),
+             ("/forfaits", "Forfaits et prix", "Pricing"),
+             ("/faq", "FAQ", "FAQ"),
+             ("/a-propos", "À propos", "About")]
+    links = " · ".join(
+        f'<a href="{h}" style="color:rgba(237,234,225,0.55);" data-fr="{html.escape(fr)}" data-en="{html.escape(en)}">{html.escape(fr, quote=False)}</a>'
+        for h, fr, en in items)
+    return f'{FOOTER_LINKS_MARK}\n  <p class="footer-links" style="font-size:13px;">{links}</p>\n  '
+
+
+def patch_fr_existing(key):
+    path = os.path.join(SITE, ROUTES[key][2])
+    src = open(path, encoding="utf-8").read()
+    orig = src
+    title, desc = EXISTING_META[key]["fr"]
+    jsonld = [org_jsonld()] if key == "home" else [breadcrumb_jsonld("fr", key, title.split(" | ")[0])]
+    src = SEO_RE.sub("", src)
+    head_end = src.index("</head>")
+    head, rest = src[:head_end], src[head_end:]
+    head = HEAD_STRIP.sub("", head)
+    vp = re.search(r'<meta name="viewport"[^>]*>\n', head)
+    head = head[:vp.end()] + seo_block(key, "fr", title, desc, jsonld) + "\n" + head[vp.end():]
+    src = head + rest
+    src = LANG_BUTTONS.sub(lang_links(key, "fr"), src)
+    src = src.replace("setLang(detectLang());", "setLang(document.documentElement.lang === 'en' ? 'en' : 'fr');")
+    src = src.replace("if (TITLES[lang]) document.title = TITLES[lang];", "/* titre géré dans <head> (SEO) */")
+    if key == "home":
+        for old, new in INDEX_EDITS:
+            src = src.replace(old, new)
+        for tag, pfr, pen, sfr, sen in PRICE_LINES:
+            if tag in src and tag + "\n      <div class=\"price-amount\"" not in src:
+                src = src.replace(tag, tag +
+                    f'\n      <div class="price-amount" {PRICE_STYLE} data-fr="{pfr}" data-en="{pen}">{pfr}</div>'
+                    f'\n      <div class="price-sub" {PRICE_SUB_STYLE} data-fr="{sfr}" data-en="{sen}">{sfr}</div>')
+        for f in ("forfait-site", "forfait-site-automatisation", "forfait-recrutement-pro", "forfait-suite-ia"):
+            src = src.replace(f'href="{f}.html"', f'href="/{f}"')
+        if FOOTER_LINKS_MARK not in src:
+            src = src.replace("<p>© 2026 Rouages IA", footer_links_html() + "<p>© 2026 Rouages IA", 1)
+    if typ_is_legal(key):
+        back = '<a href="index.html" class="back">← Retour au site</a>'
+        en_link = f' <a href="{ROUTES[key][1]}" class="back" hreflang="en" lang="en" style="margin-left:14px;">English</a>'
+        if back in src and back + en_link not in src:
+            src = src.replace(back, back + en_link, 1)
+    if src != orig:
+        open(path, "w", encoding="utf-8").write(src)
+    return src
+
+
+def typ_is_legal(key):
+    return ROUTES[key][4] == "legal"
+
+
+# ---------------------------------------------------------------------------
+# 2. Traduction EN des pages existantes (accueil + forfaits)
+# ---------------------------------------------------------------------------
+def build_link_map():
+    m = {}
+    for key, (fr, en, ffile, _efile, _t) in ROUTES.items():
+        m[fr] = en
+        m[ffile] = en
+        m["/" + ffile] = en
+        if fr != "/":
+            m[fr.lstrip("/")] = en
+    m["index.html"] = "/en/"
+    m[""] = ""
+    return m
+
+
+LINK_MAP = build_link_map()
+
+
+def map_href(href):
+    if href.startswith(("http", "mailto:", "tel:", "data:", "javascript:")) or href == "#" or href.startswith("#"):
+        return href
+    path, frag = (href.split("#", 1) + [""])[:2]
+    if path in LINK_MAP:
+        new = LINK_MAP[path] or ""
+        return new + ("#" + frag if frag else "")
+    return href
+
+
+PRICE_RE = re.compile(r"(\d{1,3})[   ](\d{3})[   ]?\$")
+
+
+def fix_prices(text):
+    return PRICE_RE.sub(lambda m: f"${m.group(1)},{m.group(2)}", text)
+
+
+def translate_existing(key, fr_src):
+    title, desc = EXISTING_META[key]["en"]
+    jsonld = [org_jsonld()] if key == "home" else [breadcrumb_jsonld("en", key, title.split(" | ")[0])]
+    src = SEO_RE.sub(seo_block(key, "en", title, desc, jsonld) + "\n", fr_src)
+    src = src.replace('<html lang="fr">', '<html lang="en">', 1)
+    soup = BeautifulSoup(src, "html.parser")
+    for el in soup.select("[data-en]"):
+        el.clear()
+        el.append(el["data-en"])
+    for el in soup.select("[data-en-html]"):
+        el.clear()
+        el.append(BeautifulSoup(el["data-en-html"], "html.parser"))
+    for a in soup.find_all("a", href=True):
+        a["href"] = map_href(a["href"])
+    for a in soup.select(".lang-switch a"):
+        cls = [c for c in a.get("class", []) if c != "active"]
+        if a.get("data-lang") == "en":
+            cls.append("active")
+        a["class"] = cls
+    for s in soup.find_all(string=True):
+        if isinstance(s, Comment) or s.parent.name in ("script", "style"):
+            continue
+        new = fix_prices(str(s))
+        if new != str(s):
+            s.replace_with(new)
+    out = str(soup)
+    dest = os.path.join(SITE, ROUTES[key][3])
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "w", encoding="utf-8").write(out)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 3. Nouvelles pages de contenu
+# ---------------------------------------------------------------------------
+NAV = {
+    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("usecases", "Cas d'usage"),
+           ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos")],
+    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("usecases", "Use cases"),
+           ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About")],
+}
+UI = {
+    "fr": dict(cta="Discutons", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
+               write="ou écrire à", foot_tag="Automatisation IA pour cabinets de recrutement et PME, au Québec.",
+               services="Services", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité",
+               home_contact="Contact", skip="Aller au contenu"),
+    "en": dict(cta="Let's talk", book="Book a 20-min call", see_pricing="See pricing",
+               write="or email", foot_tag="AI automation for recruitment agencies and small businesses, in Quebec.",
+               services="Services", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy",
+               home_contact="Contact", skip="Skip to content"),
+}
+
+
+def r(key, lang):
+    return ROUTES[key][0 if lang == "fr" else 1]
+
+
+def header(lang, key):
+    nav = "".join(
+        f'<li><a href="{r(k, lang)}"{" aria-current=\"page\"" if k == key else ""}>{html.escape(label, quote=False)}</a></li>'
+        for k, label in NAV[lang])
+    return f"""<header class="site-header">
+  <a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a>
+  <nav class="site-nav" aria-label="{'Navigation principale' if lang == 'fr' else 'Main navigation'}"><ul>{nav}</ul></nav>
+  <div class="lang-switch">
+    <a class="{'active' if lang == 'fr' else ''}" href="{r(key, 'fr')}" hreflang="fr" lang="fr">FR</a><span class="lang-sep">/</span><a class="{'active' if lang == 'en' else ''}" href="{r(key, 'en')}" hreflang="en" lang="en">EN</a>
+  </div>
+  <a class="nav-cta" href="#" data-cal-link="{CAL_SLUG}" data-cal-config='{{"layout":"month_view"}}'>{UI[lang]['cta']}</a>
+</header>"""
+
+
+def footer(lang):
+    u = UI[lang]
+    serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][:4])
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][4:])
+    comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
+    legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
+    return f"""<footer class="site-footer">
+  <div class="footer-cols">
+    <div><a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+    <div><h4>{u['services']}</h4><ul>{serv}</ul></div>
+    <div><h4>{u['company']}</h4><ul>{comp}</ul></div>
+    <div><h4>{u['legal']}</h4><ul>{legal}</ul></div>
+  </div>
+  <div class="footer-bottom">© 2026 Rouages IA</div>
+</footer>"""
+
+
+def head_common(lang):
+    return f"""<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="{FAVICON}">
+<meta name="theme-color" content="#1B1D1F">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
+Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
+
+
+def faq_html(items, lang):
+    out = ['<section class="block faq">']
+    for q, a in items:
+        out.append(f"<details><summary>{html.escape(q, quote=False)}</summary><p>{html.escape(a, quote=False)}</p></details>")
+    out.append("</section>")
+    return "\n".join(out)
+
+
+def cta_html(p, lang):
+    if not p.get("cta_h"):
+        return ""
+    u = UI[lang]
+    return f"""<section class="cta-band">
+  <h2>{html.escape(p['cta_h'], quote=False)}</h2>
+  <p>{html.escape(p['cta_p'], quote=False)}</p>
+  <div class="actions">
+    <a class="btn-primary" href="#" data-cal-link="{CAL_SLUG}" data-cal-config='{{"layout":"month_view"}}'>{u['book']}</a>
+    <a class="btn-ghost" href="mailto:{EMAIL}">{u['write']} {EMAIL}</a>
+  </div>
+</section>"""
+
+
+def render_page(key, lang, p):
+    jsonld = [breadcrumb_jsonld(lang, key, p["crumb"])]
+    if p.get("faq"):
+        jsonld.append(faq_jsonld(p["faq"]))
+    if key == "about":
+        jsonld.append(org_jsonld())
+    body = p["body"]
+    if p.get("faq"):
+        body = faq_html(p["faq"], lang) + body
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+{head_common(lang)}
+{seo_block(key, lang, p['title'], p['desc'], jsonld)}
+</head>
+<body>
+{header(lang, key)}
+<main id="contenu">
+<div class="page-hero">
+  <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}"><a href="{r('home', lang)}">{BREAD[lang]}</a> / <span>{html.escape(p['crumb'], quote=False)}</span></nav>
+  <div class="eyebrow">{html.escape(p['eyebrow'], quote=False)}</div>
+  <h1>{html.escape(p['h1'], quote=False)}</h1>
+  <p class="lead">{html.escape(p['lead'], quote=False)}</p>
+</div>
+{body}
+{cta_html(p, lang)}
+</main>
+{footer(lang)}
+</body>
+</html>
+"""
+
+
+def write(rel, content):
+    dest = os.path.join(SITE, rel)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "w", encoding="utf-8").write(content)
+
+
+# ---------------------------------------------------------------------------
+# 4. Sitemap et robots
+# ---------------------------------------------------------------------------
+def sitemap():
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for key, (fr, en, *_rest) in ROUTES.items():
+        for loc in (fr, en):
+            out.append("  <url>")
+            out.append(f"    <loc>{url(loc)}</loc>")
+            out.append(f'    <xhtml:link rel="alternate" hreflang="fr-CA" href="{url(fr)}"/>')
+            out.append(f'    <xhtml:link rel="alternate" hreflang="en-CA" href="{url(en)}"/>')
+            out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url(fr)}"/>')
+            out.append("  </url>")
+    out.append("</urlset>")
+    write("sitemap.xml", "\n".join(out) + "\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+
+
+def main():
+    for key, (_fr, _en, _ff, _ef, typ) in ROUTES.items():
+        if typ == "existing":
+            fr_src = patch_fr_existing(key)
+            translate_existing(key, fr_src)
+        elif typ == "legal":
+            patch_fr_existing(key)
+            write(ROUTES[key][3], render_page(key, "en", pages_en.PAGES[LEGAL_KEYS[key]]))
+        elif typ == "content":
+            fr_slug, en_slug = CONTENT_KEYS[key]
+            write(ROUTES[key][2], render_page(key, "fr", pages_fr.PAGES[fr_slug]))
+            write(ROUTES[key][3], render_page(key, "en", pages_en.PAGES[en_slug]))
+    sitemap()
+    print("OK :", len(ROUTES) * 2, "URL dans le sitemap")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,347 @@
+# Contenu des pages FR. Voix « nous / Rouages IA ». Aucun chiffre, client ou témoignage inventé.
+CAL = 'href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config=\'{"layout":"month_view"}\''
+
+PAGES = {}
+
+PAGES["automatisation-recrutement"] = dict(
+    title="Automatisation pour cabinets de recrutement au Québec | Rouages IA",
+    desc="Relances de candidats, préqualification, rappels d'entrevue et suivi des mandats automatisés pour les cabinets de recrutement indépendants au Québec. Forfait Recrutement Pro : 2 800 $.",
+    crumb="Automatisation recrutement",
+    eyebrow="Cabinets de recrutement",
+    h1="Automatisation pour cabinets de recrutement",
+    lead="Vous dirigez un cabinet de 5 à 50 personnes. Vos recruteurs passent une bonne partie de la semaine à relancer, trier, copier-coller et planifier. Nous construisons les automatisations qui s'occupent de ce travail répétitif, branchées sur les outils que vous utilisez déjà.",
+    body=f"""
+<section class="block">
+  <h2>Ce que nous automatisons dans un cabinet</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Réception et tri des candidatures</h3><p>Un CV arrive par courriel ou par formulaire : la fiche candidat est créée, les informations clés sont extraites et la candidature est classée sous le bon mandat.</p></div>
+    <div class="card"><span class="num">02</span><h3>Préqualification</h3><p>Le candidat répond à quelques questions que vous définissez (disponibilité, permis, attentes salariales). Le recruteur reçoit un résumé clair. La décision reste la sienne.</p></div>
+    <div class="card"><span class="num">03</span><h3>Relances automatiques</h3><p>Un candidat ne répond pas depuis quelques jours? Un client n'a pas donné de rétroaction sur une présentation? Une relance polie part toute seule, au bon moment.</p></div>
+    <div class="card"><span class="num">04</span><h3>Planification d'entrevues</h3><p>Lien de réservation, confirmation au candidat et au client, rappel la veille. Fini les allers-retours de courriels pour trouver une plage horaire.</p></div>
+    <div class="card"><span class="num">05</span><h3>Suivi des mandats</h3><p>Quand une étape change (présentation, entrevue, offre), l'équipe est avisée dans Slack, Teams ou par courriel, sans mise à jour manuelle.</p></div>
+    <div class="card"><span class="num">06</span><h3>Rapport hebdomadaire</h3><p>Chaque lundi, un résumé du pipeline par mandat est prêt à envoyer à vos clients employeurs ou à votre équipe.</p></div>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>Avec les outils que vous avez déjà</h2>
+  <p>Nous ne vous demandons pas de changer de système. Nous partons de votre ATS ou CRM, d'Outlook ou de Gmail, de Google Sheets ou d'Excel, de votre calendrier et de votre messagerie d'équipe.</p>
+  <p>Si un outil offre une API ou des intégrations (Zapier, Make, n8n), nous pouvons généralement nous y brancher. Si ce n'est pas possible, nous vous le disons dès l'appel de diagnostic, avant que vous payiez quoi que ce soit.</p>
+</section>
+
+<section class="block prose">
+  <h2>L'humain garde les décisions</h2>
+  <p>Nos automatisations préparent le travail, elles ne remplacent pas le jugement de vos recruteurs. Par défaut, aucun candidat n'est rejeté automatiquement : le système trie, résume et relance, puis une personne décide.</p>
+  <p>C'est un choix d'éthique, mais aussi de prudence. Au Québec, une organisation qui prend une décision fondée exclusivement sur un traitement automatisé doit en informer la personne concernée.</p>
+</section>
+
+<section class="block prose">
+  <h2>Données des candidats et Loi 25</h2>
+  <p>Un cabinet de recrutement manipule beaucoup de renseignements personnels. Quand nous montons une automatisation, nous en tenons compte :</p>
+  <ul>
+    <li>nous collectons seulement ce dont le processus a besoin;</li>
+    <li>nous limitons les accès aux personnes qui en ont besoin;</li>
+    <li>nous vous indiquons où les données sont hébergées. Si elles sortent du Québec (par exemple dans un outil américain), la Loi 25 exige une évaluation des facteurs relatifs à la vie privée avant de les communiquer;</li>
+    <li>nous documentons ce que fait chaque automatisation, pour que vous puissiez répondre aux questions d'un candidat.</li>
+  </ul>
+  <div class="notice"><strong>À noter :</strong> nous ne sommes pas des avocats. Nous configurons les outils de façon prudente, mais votre politique de confidentialité devrait être validée par un professionnel.</div>
+</section>
+
+<section class="block prose">
+  <h2>Comment ça se passe</h2>
+  <ol>
+    <li><strong>Diagnostic (20 minutes) :</strong> vous nous montrez où votre équipe perd du temps. Nous repérons ce qui vaut la peine d'être automatisé et ce qui ne l'est pas.</li>
+    <li><strong>Conception :</strong> un plan écrit, avec les outils choisis et ce que chaque automatisation fera.</li>
+    <li><strong>Construction :</strong> comptez généralement 2 à 3 semaines, selon les intégrations.</li>
+    <li><strong>Mise en marche :</strong> tests avec de vrais cas, courte formation, puis ajustements selon l'usage réel.</li>
+  </ol>
+</section>
+
+<section class="block">
+  <h2>Prix</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="for">Cabinets de recrutement</div>
+      <h3>Recrutement Pro</h3>
+      <div class="amount">2 800 $</div><div class="sub">paiement unique, taxes en sus</div>
+      <ul><li>Suivi automatisé des candidats</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe en temps réel</li><li>Intégration à vos outils de suivi actuels</li><li>Entretien mensuel optionnel : 250 $/mois</li></ul>
+      <a class="btn-ghost" href="/forfait-recrutement-pro">Voir le forfait</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Besoins plus larges</div>
+      <h3>Suite IA Complète</h3>
+      <div class="amount">5 500 $ – 7 000 $</div><div class="sub">selon la portée du projet</div>
+      <ul><li>Plusieurs automatisations connectées</li><li>Intégration CRM complète</li><li>Agent IA / chatbot sur mesure</li><li>Formation d'équipe</li><li>6 mois de support prioritaire</li></ul>
+      <a class="btn-ghost" href="/forfait-suite-ia">Voir le forfait</a>
+    </div>
+  </div>
+  <p class="prose" style="margin-top:22px;color:var(--muted);">Vous voulez voir à quoi ça ressemble? Consultez nos <a class="inline-link" href="/cas-usage">cas d'usage en recrutement</a> (DÉMO / CONCEPT) ou la page <a class="inline-link" href="/agent-ia-recrutement">agent IA pour recruteurs</a>.</p>
+</section>
+""",
+    cta_h="Combien d'heures vos recruteurs passent-ils à relancer?",
+    cta_p="En 20 minutes, nous regardons votre processus et vous disons honnêtement ce qui vaut la peine d'être automatisé.",
+)
+
+PAGES["agent-ia-recrutement"] = dict(
+    title="Agent IA et chatbot pour cabinets de recrutement | Rouages IA",
+    desc="Un agent IA bilingue qui répond aux candidats et aux clients 24/7, préqualifie, prend des rendez-vous et passe la main à votre équipe. Conçu au Québec pour les cabinets de recrutement.",
+    crumb="Agent IA recrutement",
+    eyebrow="Agents IA",
+    h1="Un agent IA pour votre cabinet de recrutement",
+    lead="Un chatbot classique suit un script. Un agent IA comprend la question, cherche la réponse dans vos informations et peut agir : prendre un rendez-vous, créer une fiche ou aviser un recruteur. Nous le construisons sur mesure, en français et en anglais.",
+    body="""
+<section class="block">
+  <h2>Ce qu'un agent IA peut faire pour vous</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Répondre aux candidats, le soir aussi</h3><p>Questions sur un poste, les étapes du processus ou les documents à fournir : l'agent répond à partir de vos informations, pas d'Internet.</p></div>
+    <div class="card"><span class="num">02</span><h3>Préqualifier</h3><p>Il pose les questions que vous avez choisies et transmet un résumé au recruteur responsable du mandat.</p></div>
+    <div class="card"><span class="num">03</span><h3>Prendre des rendez-vous</h3><p>Il propose des plages dans votre calendrier et envoie la confirmation.</p></div>
+    <div class="card"><span class="num">04</span><h3>Accueillir les employeurs</h3><p>Une entreprise qui cherche du personnel obtient une première réponse tout de suite, et votre équipe reçoit ses coordonnées et son besoin.</p></div>
+    <div class="card"><span class="num">05</span><h3>Passer la main</h3><p>Dès qu'une question sort de son rôle, l'agent avise une personne de votre équipe au lieu d'improviser.</p></div>
+    <div class="card"><span class="num">06</span><h3>Bilingue</h3><p>Il répond dans la langue du visiteur, en français ou en anglais.</p></div>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>Ce qu'il ne fait pas</h2>
+  <ul>
+    <li>Il ne prend pas de décision d'embauche et ne rejette pas de candidat.</li>
+    <li>Il ne promet rien que vous n'avez pas écrit vous-même (salaire, délai, garantie).</li>
+    <li>Il ne se fait pas passer pour un humain : le visiteur sait qu'il parle à un assistant IA.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>Comment nous le construisons</h2>
+  <ol>
+    <li><strong>Base de connaissances :</strong> vos postes ouverts, votre processus, vos politiques et vos réponses aux questions fréquentes.</li>
+    <li><strong>Règles :</strong> ce qu'il peut faire seul, ce qu'il doit transférer et à qui.</li>
+    <li><strong>Ton :</strong> votre façon de parler, en français et en anglais.</li>
+    <li><strong>Intégrations :</strong> calendrier, CRM ou ATS, et notifications à votre équipe.</li>
+    <li><strong>Tests :</strong> nous essayons des dizaines de questions réelles et difficiles avant la mise en ligne.</li>
+  </ol>
+</section>
+
+<section class="block prose">
+  <h2>Combien ça coûte</h2>
+  <p>Un agent IA sur mesure fait partie de la <a href="/forfait-suite-ia">Suite IA Complète</a> (5 500 $ à 7 000 $ selon la portée). Les frais d'utilisation du modèle d'IA s'ajoutent et dépendent du volume de conversations. Nous les estimons avec vous au diagnostic, pour éviter les surprises.</p>
+  <p>Si vous voulez d'abord automatiser vos relances et votre suivi, sans agent conversationnel, le <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a> (2 800 $) est un meilleur point de départ.</p>
+</section>
+""",
+    cta_h="Voyez si un agent IA a du sens pour votre cabinet",
+    cta_p="Parfois la réponse est non, et une simple automatisation suffit. On vous le dira.",
+)
+
+PAGES["forfaits"] = dict(
+    title="Forfaits et prix : sites, automatisations et agents IA | Rouages IA",
+    desc="Prix clairs, en paiement unique : Site 1 500 $, Site + Automatisation 3 200 $, Recrutement Pro 2 800 $, Suite IA Complète 5 500 $ à 7 000 $. Ce qui est inclus et les délais.",
+    crumb="Forfaits",
+    eyebrow="Forfaits et prix",
+    h1="Des prix affichés, sans surprise",
+    lead="Quatre forfaits en paiement unique, payables de façon sécurisée par Stripe. Les prix sont en dollars canadiens, taxes en sus. Pas sûr de celui qu'il vous faut? Un appel de 20 minutes suffit pour le déterminer.",
+    body="""
+<section class="block">
+  <h2>Les quatre forfaits</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="for">Présence en ligne</div><h3>Site</h3>
+      <div class="amount">1 500 $</div><div class="sub">paiement unique</div>
+      <ul><li>Site vitrine sur mesure, jusqu'à 5 pages</li><li>Formulaire de contact avec notification</li><li>Mobile, tablette et ordinateur</li><li>Mise en ligne incluse</li><li>Livraison en 5 à 10 jours ouvrables</li><li>30 jours d'ajustements mineurs</li></ul>
+      <a class="btn-ghost" href="/forfait-site">Détails</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Site et premières automatisations</div><h3>Site + Automatisation</h3>
+      <div class="amount">3 200 $</div><div class="sub">paiement unique</div>
+      <ul><li>Tout le forfait Site</li><li>Réservation en ligne automatisée</li><li>Jusqu'à 3 automatisations</li><li>Intégration calendrier et courriel</li><li>1 mois de support prioritaire</li><li>Livraison en 2 à 3 semaines</li></ul>
+      <a class="btn-ghost" href="/forfait-site-automatisation">Détails</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Cabinets de recrutement</div><h3>Recrutement Pro</h3>
+      <div class="amount">2 800 $</div><div class="sub">paiement unique</div>
+      <ul><li>Suivi automatisé des candidats</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe</li><li>Intégration à vos outils actuels</li><li>Entretien optionnel : 250 $/mois</li></ul>
+      <a class="btn-ghost" href="/forfait-recrutement-pro">Détails</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Projets sur mesure</div><h3>Suite IA Complète</h3>
+      <div class="amount">5 500 $ – 7 000 $</div><div class="sub">selon la portée</div>
+      <ul><li>Plusieurs automatisations connectées</li><li>Intégration CRM complète</li><li>Agent IA / chatbot sur mesure</li><li>Formation d'équipe</li><li>6 mois de support prioritaire</li></ul>
+      <a class="btn-ghost" href="/forfait-suite-ia">Détails</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Comparer en un coup d'œil</h2>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Site</th><th>Site + Auto</th><th>Recrutement Pro</th><th>Suite IA</th></tr>
+    <tr><td>Site web</td><td>Oui</td><td>Oui</td><td>Non</td><td>Selon la portée</td></tr>
+    <tr><td>Automatisations</td><td>Notification de formulaire</td><td>Jusqu'à 3</td><td>Suivi, relances, qualification</td><td>Plusieurs, connectées</td></tr>
+    <tr><td>Agent IA</td><td>Non</td><td>Non</td><td>Non</td><td>Oui</td></tr>
+    <tr><td>Support inclus</td><td>30 jours d'ajustements</td><td>1 mois</td><td>Entretien optionnel</td><td>6 mois</td></tr>
+    <tr><td>Délai typique</td><td>5 à 10 jours ouvrables</td><td>2 à 3 semaines</td><td>Établi au diagnostic</td><td>Établi au diagnostic</td></tr>
+  </table></div>
+</section>
+
+<section class="block prose">
+  <h2>Après la livraison</h2>
+  <p>Vous êtes propriétaire de votre site et de vos automatisations une fois le projet payé et livré. Si vous voulez qu'on reste dans le portrait (ajustements, nouvelles automatisations, support prioritaire), l'entretien mensuel est offert à partir de 150 $/mois, selon vos besoins.</p>
+  <p>Certains outils tiers (hébergement d'un CRM, abonnement Zapier ou Make, frais d'utilisation d'un modèle d'IA) ont leurs propres frais. Nous les listons avec vous avant de commencer.</p>
+  <p>Questions sur le paiement, les délais ou la propriété? Voir la <a href="/faq">FAQ</a> et nos <a href="/conditions">conditions</a>.</p>
+</section>
+""",
+    cta_h="Pas certain du bon forfait?",
+    cta_p="Décrivez-nous votre situation en 20 minutes. Nous vous recommanderons le plus petit forfait qui règle votre problème.",
+)
+
+PAGES["cas-usage"] = dict(
+    title="Cas d'usage : automatisation en recrutement (DÉMO / CONCEPT) | Rouages IA",
+    desc="Quatre concepts d'automatisation pour cabinets de recrutement : relances de candidats, préqualification, rappels d'entrevue et rapport de mandats. Démonstrations, non liées à un client réel.",
+    crumb="Cas d'usage",
+    eyebrow="Démos · Concepts",
+    h1="Cas d'usage en recrutement",
+    lead="Voici comment nous aborderions quatre irritants fréquents dans un cabinet de recrutement. Chaque exemple décrit le problème, le fonctionnement de l'automatisation et ce qui reste entre les mains de votre équipe.",
+    body="""
+<div class="notice"><strong>DÉMO / CONCEPT.</strong> Ces exemples sont des concepts de démonstration. Ils ne décrivent pas un client réel et ne contiennent aucun résultat mesuré.</div>
+
+<section class="block prose">
+  <span class="tag-demo">Démo · Concept</span>
+  <h2>1. Relancer les candidats silencieux</h2>
+  <p><strong>Le problème :</strong> un candidat intéressant ne répond plus. Le recruteur oublie de le relancer, ou le fait trop tard.</p>
+  <p><strong>Le fonctionnement :</strong></p>
+  <ol>
+    <li>Chaque message envoyé à un candidat est noté dans l'ATS ou dans une feuille de suivi.</li>
+    <li>Sans réponse après un délai que vous choisissez, une première relance courte et personnalisée part automatiquement.</li>
+    <li>Toujours rien? Le recruteur reçoit une alerte pour appeler, ou le dossier passe en « inactif ».</li>
+  </ol>
+  <p><strong>Ce qui reste humain :</strong> le ton des messages, que vous approuvez d'avance, et la décision de fermer un dossier.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Démo · Concept</span>
+  <h2>2. Préqualifier un afflux de candidatures</h2>
+  <p><strong>Le problème :</strong> une offre populaire reçoit beaucoup de CV, dont plusieurs ne remplissent pas les exigences de base.</p>
+  <p><strong>Le fonctionnement :</strong></p>
+  <ol>
+    <li>Chaque candidat reçoit un court questionnaire : permis requis, disponibilité, région, attentes.</li>
+    <li>Les réponses et le CV sont résumés dans une fiche standard.</li>
+    <li>Les fiches sont classées en trois piles : « à appeler », « à vérifier » et « ne remplit pas un critère obligatoire ».</li>
+  </ol>
+  <p><strong>Ce qui reste humain :</strong> un recruteur parcourt chaque pile. Aucune candidature n'est rejetée sans qu'une personne l'ait vue.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Démo · Concept</span>
+  <h2>3. Confirmer les entrevues et réduire les oublis</h2>
+  <p><strong>Le problème :</strong> trouver une plage commune entre le candidat et le client prend plusieurs courriels, et une entrevue oubliée gaspille le temps de tout le monde.</p>
+  <p><strong>Le fonctionnement :</strong></p>
+  <ol>
+    <li>Le candidat choisit une plage parmi celles que le client a ouvertes.</li>
+    <li>Une invitation part aux deux parties, avec les détails et le lien de visioconférence.</li>
+    <li>Un rappel est envoyé la veille. Si le candidat annule, le recruteur est avisé aussitôt.</li>
+  </ol>
+  <p><strong>Ce qui reste humain :</strong> la préparation du candidat et le compte rendu après l'entrevue.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Démo · Concept</span>
+  <h2>4. Rapport hebdomadaire des mandats</h2>
+  <p><strong>Le problème :</strong> les clients employeurs veulent savoir où en est leur mandat, et préparer ces mises à jour prend du temps chaque semaine.</p>
+  <p><strong>Le fonctionnement :</strong></p>
+  <ol>
+    <li>Chaque lundi, les données du pipeline sont extraites par mandat : candidats présentés, entrevues prévues, prochaines étapes.</li>
+    <li>Un brouillon de courriel est préparé pour chaque client.</li>
+    <li>Le recruteur relit, ajoute une note personnelle et envoie.</li>
+  </ol>
+  <p><strong>Ce qui reste humain :</strong> l'envoi. Le système prépare le brouillon, il n'écrit pas à vos clients à votre place.</p>
+</section>
+
+<section class="block prose">
+  <h2>Et chez vous?</h2>
+  <p>Ces concepts correspondent à notre <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a>. Pour un assistant qui répond aux candidats, voyez la page <a href="/agent-ia-recrutement">agent IA pour recruteurs</a>. La vue d'ensemble se trouve sur la page <a href="/automatisation-recrutement">automatisation pour cabinets de recrutement</a>.</p>
+</section>
+""",
+    cta_h="Lequel de ces irritants vous coûte le plus cher?",
+    cta_p="Commençons par celui-là. Un appel de 20 minutes, sans engagement.",
+)
+
+FAQ_FR = [
+    ("Est-ce que l'automatisation va remplacer mes recruteurs?",
+     "Non. Elle enlève les tâches répétitives : relances, tri, planification, rapports. Vos recruteurs gardent le contact humain et les décisions. C'est d'ailleurs ce que vos candidats et vos clients attendent d'eux."),
+    ("Est-ce compatible avec mon ATS ou mon CRM?",
+     "Souvent, oui. Si votre outil offre une API ou des intégrations avec Zapier, Make ou n8n, nous pouvons nous y brancher. Sinon, nous vous le disons au diagnostic, avant que vous payiez quoi que ce soit."),
+    ("Comment gérez-vous les renseignements personnels des candidats (Loi 25)?",
+     "Nous collectons seulement ce dont le processus a besoin, nous limitons les accès et nous vous indiquons où les données sont hébergées. Si elles sortent du Québec, la Loi 25 exige une évaluation des facteurs relatifs à la vie privée. Nous ne sommes pas des avocats : faites valider votre politique par un professionnel."),
+    ("Combien de temps pour livrer un projet?",
+     "Un site vitrine simple prend 5 à 10 jours ouvrables. Avec des automatisations, comptez 2 à 3 semaines selon la complexité des intégrations. Le délai dépend aussi de la vitesse à laquelle vous nous fournissez le contenu et vos retours."),
+    ("Qu'est-ce qui est inclus dans le forfait Site + Automatisation?",
+     "Le site complet, un système de réservation intégré, jusqu'à 3 automatisations (relances, notifications, qualification), l'intégration à votre calendrier et à votre courriel, et un mois de support prioritaire après la mise en ligne."),
+    ("Est-ce que je suis propriétaire de ce que vous construisez?",
+     "Oui. Une fois le projet payé et livré, le site et les automatisations vous appartiennent, avec tous les accès. Nous pouvons aussi vous montrer les bases pour faire de petites modifications vous-même."),
+    ("Y a-t-il des frais récurrents?",
+     "Nos forfaits sont en paiement unique. Certains outils tiers ont leurs propres abonnements (CRM, Zapier ou Make, frais d'utilisation d'un modèle d'IA). Nous les listons avec vous avant de commencer. L'entretien mensuel est optionnel, à partir de 150 $/mois."),
+    ("Quels moyens de paiement acceptez-vous?",
+     "La carte de crédit ou de débit, par Stripe, en un seul paiement. Aucune information bancaire ne transite par nous."),
+    ("Travaillez-vous en anglais et en dehors du Québec?",
+     "Oui. Nous travaillons à distance, en français et en anglais, et nos agents IA peuvent répondre dans les deux langues."),
+    ("C'est quoi, concrètement, un agent IA?",
+     "Un programme qui accomplit des tâches de façon autonome à votre place : répondre à un candidat, trier des courriels, remplir une fiche, relancer quelqu'un. Il suit des règles que vous fixez et passe la main à une personne quand c'est nécessaire."),
+    ("Avez-vous des clients que je peux contacter?",
+     "Nous sommes une jeune agence. Nous ne publions pas de faux témoignages, et nos exemples sont clairement identifiés comme des démos. Nous préférons vous montrer notre façon de travailler pendant un appel, puis vous laisser juger."),
+]
+
+PAGES["faq"] = dict(
+    title="FAQ : automatisation et IA pour cabinets de recrutement | Rouages IA",
+    desc="Réponses claires sur l'automatisation en recrutement : compatibilité ATS, Loi 25, délais, prix, propriété, frais récurrents et agents IA.",
+    crumb="FAQ",
+    eyebrow="Questions fréquentes",
+    h1="Questions fréquentes",
+    lead="Les questions qu'on nous pose le plus souvent, avec des réponses directes. Vous n'y trouvez pas la vôtre? Écrivez-nous à contact@rouagesia.com.",
+    faq=FAQ_FR,
+    body="",
+    cta_h="Une autre question?",
+    cta_p="Posez-la directement pendant un appel de 20 minutes.",
+)
+
+PAGES["a-propos"] = dict(
+    title="À propos de Rouages IA, agence d'automatisation IA au Québec",
+    desc="Rouages IA est une agence d'automatisation IA basée au Québec, spécialisée dans les cabinets de recrutement indépendants. Notre approche, nos outils et nos engagements.",
+    crumb="À propos",
+    eyebrow="À propos",
+    h1="Rouages IA, en quelques mots",
+    lead="Nous sommes une petite agence d'automatisation IA basée au Québec. Nous construisons des sites, des automatisations et des agents IA pour les petites entreprises, et nous nous concentrons sur les cabinets de recrutement indépendants.",
+    body="""
+<section class="block prose">
+  <h2>Pourquoi le recrutement</h2>
+  <p>Un cabinet de recrutement vit de relations humaines, mais une grande partie de la journée passe dans des tâches qui n'en sont pas : relancer, trier, planifier, mettre à jour un tableau. Ce sont exactement les tâches qu'on peut automatiser de façon fiable.</p>
+  <p>Les grandes firmes ont des équipes TI pour ça. Les cabinets de 5 à 50 personnes, rarement. C'est là que nous voulons être utiles.</p>
+</section>
+
+<section class="block prose">
+  <h2>Nos engagements</h2>
+  <ul>
+    <li><strong>Des prix affichés.</strong> Nos <a href="/forfaits">forfaits</a> sont publics, en paiement unique.</li>
+    <li><strong>Pas de promesses chiffrées inventées.</strong> Nous ne vous promettrons pas un pourcentage de gain avant d'avoir vu votre processus.</li>
+    <li><strong>Des démos identifiées comme telles.</strong> Nos <a href="/cas-usage">cas d'usage</a> sont des concepts, et c'est écrit dessus.</li>
+    <li><strong>Vous êtes propriétaire.</strong> Ce que nous livrons vous appartient, avec tous les accès.</li>
+    <li><strong>L'humain décide.</strong> Nos automatisations préparent le travail, elles ne remplacent pas le jugement de votre équipe.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>Notre méthode</h2>
+  <ol>
+    <li><strong>Diagnostic :</strong> repérer les tâches qui vous coûtent du temps et les occasions concrètes d'automatisation.</li>
+    <li><strong>Conception :</strong> un plan, le choix des outils et les priorités selon votre budget.</li>
+    <li><strong>Construction :</strong> un développement rapide, appuyé par des outils d'IA comme Claude Code.</li>
+    <li><strong>Mise en marche :</strong> déploiement, courte formation et ajustements selon l'usage réel.</li>
+  </ol>
+</section>
+
+<section class="block prose">
+  <h2>Nos outils</h2>
+  <p>Nous choisissons l'outil selon votre situation, pas l'inverse. Nous travaillons notamment avec Netlify pour l'hébergement, Stripe pour les paiements, Cal.com pour les réservations, Zapier, Make ou n8n pour relier les applications, et des modèles d'IA comme Claude pour les agents.</p>
+</section>
+""",
+    cta_h="Faisons connaissance",
+    cta_p="Un appel de 20 minutes pour comprendre votre cabinet et voir si nous sommes le bon partenaire.",
+)
