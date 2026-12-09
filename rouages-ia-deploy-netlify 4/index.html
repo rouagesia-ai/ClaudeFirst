@@ -289,6 +289,32 @@
     .case-study{grid-template-columns:1fr;}
     #glow{display:none;}
   }
+
+  /* Menu mobile */
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:2px;width:40px;height:38px;cursor:pointer;position:relative;flex-shrink:0;}
+  .menu-toggle .bar{position:absolute;left:10px;right:10px;height:1.5px;background:var(--paper);transition:transform .25s, opacity .25s;}
+  .menu-toggle .bar:nth-child(1){top:12px;}
+  .menu-toggle .bar:nth-child(2){top:18px;}
+  .menu-toggle .bar:nth-child(3){top:24px;}
+  header.menu-open .menu-toggle .bar:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  header.menu-open .menu-toggle .bar:nth-child(2){opacity:0;}
+  header.menu-open .menu-toggle .bar:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:860px){
+    header{gap:10px;}
+    .brand{margin-right:auto;}
+    .menu-toggle{display:block;}
+    header.menu-open{background:var(--ink);}
+    header.menu-open nav ul{
+      display:flex;flex-direction:column;gap:0;
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--ink);border-bottom:1px solid var(--line);
+      padding:8px 6vw 20px;font-size:16px;
+      max-height:calc(100vh - 90px);overflow-y:auto;
+    }
+    header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
+  }
+  @media(max-width:420px){.nav-cta{display:none;}}
 </style>
 </head>
 <body>
@@ -303,7 +329,7 @@
     </svg>
     Rouages IA
   </div>
-  <nav><ul>
+  <nav id="siteNav"><ul>
     <li><a href="#services" data-fr="Services" data-en="Services">Services</a></li>
     <li><a href="#apropos" data-fr="À propos" data-en="About">À propos</a></li>
     <li><a href="#calculateur" data-fr="Calculateur" data-en="Calculator">Calculateur</a></li>
@@ -319,6 +345,7 @@
     <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
   </div>
   <a href="#" class="nav-cta" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}' data-fr="Discutons" data-en="Let's talk">Discutons</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="sr-only" data-fr="Ouvrir le menu" data-en="Open menu">Ouvrir le menu</span></button>
 </header>
 
 <section class="hero">
@@ -434,7 +461,7 @@
       <a href="forfait-site.html" class="btn-ghost price-cta" data-fr="Voir les détails" data-en="See details">Voir les détails</a>
     </div>
     <div class="price-card featured">
-      <div class="price-badge" data-fr="Le plus populaire" data-en="Most popular">Le plus populaire</div>
+      <div class="price-badge" data-fr="Recommandé" data-en="Recommended">Recommandé</div>
       <div class="price-tag" data-fr="Site + Automatisation" data-en="Website + Automation">Site + Automatisation</div>
       <p style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;" data-fr="Site professionnel combiné à de vraies automatisations pour gagner du temps dès le départ." data-en="Professional website combined with real automations to save time from the start.">Site professionnel combiné à de vraies automatisations pour gagner du temps dès le départ.</p>
       <a href="forfait-site-automatisation.html" class="btn-primary price-cta"><span data-fr="Voir les détails" data-en="See details">Voir les détails</span></a>
@@ -627,7 +654,7 @@
     <h2 data-fr="Prêt à mettre votre entreprise en mouvement ?" data-en="Ready to get your business moving?">Prêt à mettre votre entreprise en mouvement ?</h2>
     <p data-fr="Un appel de 20 minutes suffit pour identifier ce qui peut être automatisé chez vous dès aujourd'hui." data-en="A 20-minute call is enough to identify what can be automated in your business today.">Un appel de 20 minutes suffit pour identifier ce qui peut être automatisé chez vous dès aujourd'hui.</p>
     <a href="#" class="btn-primary" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'><span data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</span></a>
-    <p style="margin-top:16px;font-size:13px;"><a href="mailto:rouages.ia@gmail.com" style="color:rgba(237,234,225,0.6);"><span data-fr="ou écrire à" data-en="or email">ou écrire à</span> rouages.ia@gmail.com</a></p>
+    <p style="margin-top:16px;font-size:13px;"><a href="mailto:contact@rouagesia.com" style="color:rgba(237,234,225,0.6);"><span data-fr="ou écrire à" data-en="or email">ou écrire à</span> contact@rouagesia.com</a></p>
   </div>
 
   <div class="contact-form-wrap reveal-up">
@@ -869,5 +896,21 @@
   })();
 </script>
 
+<script>
+  /* Menu mobile */
+  (function(){
+    const header = document.getElementById('siteHeader');
+    const btn = header && header.querySelector('.menu-toggle');
+    if (!btn) return;
+    function setOpen(open){
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 860) setOpen(false); });
+  })();
+</script>
 </body>
 </html>
