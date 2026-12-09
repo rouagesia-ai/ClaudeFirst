@@ -303,6 +303,32 @@
   .detail-sidebar .btn-primary, .detail-sidebar .btn-ghost{width:100%;text-align:center;display:block;margin-bottom:12px;}
   .detail-sidebar .note{font-size:12px;color:rgba(237,234,225,0.45);margin-top:16px;line-height:1.5;}
   @media(max-width:860px){.detail-body{grid-template-columns:1fr;}.detail-sidebar{position:static;}}
+
+  /* Menu mobile */
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:2px;width:40px;height:38px;cursor:pointer;position:relative;flex-shrink:0;}
+  .menu-toggle .bar{position:absolute;left:10px;right:10px;height:1.5px;background:var(--paper);transition:transform .25s, opacity .25s;}
+  .menu-toggle .bar:nth-child(1){top:12px;}
+  .menu-toggle .bar:nth-child(2){top:18px;}
+  .menu-toggle .bar:nth-child(3){top:24px;}
+  header.menu-open .menu-toggle .bar:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  header.menu-open .menu-toggle .bar:nth-child(2){opacity:0;}
+  header.menu-open .menu-toggle .bar:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media(max-width:860px){
+    header{gap:10px;}
+    .brand{margin-right:auto;}
+    .menu-toggle{display:block;}
+    header.menu-open{background:var(--ink);}
+    header.menu-open nav ul{
+      display:flex;flex-direction:column;gap:0;
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--ink);border-bottom:1px solid var(--line);
+      padding:8px 6vw 20px;font-size:16px;
+      max-height:calc(100vh - 90px);overflow-y:auto;
+    }
+    header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
+  }
+  @media(max-width:420px){.nav-cta{display:none;}}
 </style>
 </head>
 <body>
@@ -315,7 +341,7 @@
 </svg>
     Rouages IA
   </div>
-<nav><ul>
+<nav id="siteNav"><ul>
 <li><a data-en="Services" data-fr="Services" href="/en/#services">Services</a></li>
 <li><a data-en="About" data-fr="À propos" href="/en/#apropos">About</a></li>
 <li><a data-en="Pricing" data-fr="Forfaits" href="/en/#forfaits">Pricing</a></li>
@@ -329,6 +355,7 @@
 <a class="lang-btn active" data-lang="en" href="/en/recruitment-pro-package" hreflang="en" lang="en">EN</a>
 </div>
 <a class="nav-cta" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" data-en="Let's talk" data-fr="Discutons" href="#">Let's talk</a>
+<button aria-controls="siteNav" aria-expanded="false" class="menu-toggle" type="button"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="sr-only" data-en="Open menu" data-fr="Ouvrir le menu">Open menu</span></button>
 </header>
 <section class="detail-hero">
 <a class="back" href="/en/#forfaits">← <span data-en="Back to pricing" data-fr="Retour aux forfaits">Back to pricing</span></a>
@@ -405,6 +432,22 @@
   window.addEventListener('mousemove', (e) => {
     glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
   });
+</script>
+<script>
+  /* Menu mobile */
+  (function(){
+    const header = document.getElementById('siteHeader');
+    const btn = header && header.querySelector('.menu-toggle');
+    if (!btn) return;
+    function setOpen(open){
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    header.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 860) setOpen(false); });
+  })();
 </script>
 </body>
 </html>
