@@ -1,0 +1,6 @@
+# Netlify ne détecte pas toujours les changements dans le dossier publié
+# (son nom contient une espace) et annule alors les aperçus de PR avec
+# « Canceled build due to no content change ». On force donc chaque build.
+# Le dossier publié reste celui défini dans l'interface Netlify.
+[build]
+  ignore = "exit 1"
