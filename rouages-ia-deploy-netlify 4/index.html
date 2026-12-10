@@ -326,6 +326,25 @@
     header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
   }
   @media(max-width:420px){.nav-cta{display:none;}}
+  /* Menu : une seule ligne; menu hamburger jusqu'à 1080px (8 liens) */
+  nav a,.brand{white-space:nowrap;}
+  @media(max-width:1280px){nav ul{gap:22px;}}
+  @media(max-width:1080px){
+    nav ul{display:none;}
+    header{gap:10px;}
+    .brand{margin-right:auto;}
+    header .menu-toggle{display:block;}
+    .lang-switch{margin-right:10px;}
+    header.menu-open{background:var(--ink);}
+    header.menu-open nav ul{
+      display:flex;flex-direction:column;gap:0;
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--ink);border-bottom:1px solid var(--line);
+      padding:8px 6vw 20px;font-size:16px;
+      max-height:calc(100vh - 90px);overflow-y:auto;
+    }
+    header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
+  }
   .section-more{margin-top:40px;text-align:center;}
   .section-more a{display:inline-block;}
   .card-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--brass-hi);text-decoration:none;}
