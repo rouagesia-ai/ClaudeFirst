@@ -354,11 +354,11 @@ NAV = {
 UI = {
     "fr": dict(cta="Discutons", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
                write="ou écrire à", foot_tag="Automatisation IA pour cabinets de recrutement et PME, au Québec.",
-               services="Services", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité",
+               services="Services", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité", cookies="Préférences cookies",
                home_contact="Contact", skip="Aller au contenu"),
     "en": dict(cta="Let's talk", book="Book a 20-min call", see_pricing="See pricing",
                write="or email", foot_tag="AI automation for recruitment agencies and small businesses, in Quebec.",
-               services="Services", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy",
+               services="Services", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy", cookies="Cookie preferences",
                home_contact="Contact", skip="Skip to content"),
 }
 
@@ -387,6 +387,7 @@ def footer(lang):
     comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][4:])
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
+    legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
     return f"""<footer class="site-footer">
   <div class="footer-cols">
     <div><a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
@@ -403,8 +404,9 @@ def head_common(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="{FAVICON}">
 <meta name="theme-color" content="#1B1D1F">
-<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
+<!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
+<script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

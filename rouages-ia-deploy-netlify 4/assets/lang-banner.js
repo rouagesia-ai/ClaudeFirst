@@ -38,6 +38,10 @@
     };
     bar.appendChild(span); bar.appendChild(a); bar.appendChild(btn);
     var show = function () { document.body.appendChild(bar); };
-    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+    var consentPending = false;
+    try { consentPending = !localStorage.getItem('rouages_consent') && !!document.querySelector('script[src*="consent.js"]'); } catch (e) {}
+    var start = function () { if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); };
+    // Ne pas empiler avec le bandeau de consentement : on attend que le visiteur ait choisi.
+    if (consentPending) document.addEventListener('rouages:consent', start, { once: true }); else start();
   } catch (e) {}
 })();
