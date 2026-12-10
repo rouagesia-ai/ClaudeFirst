@@ -29,14 +29,9 @@
 <!-- seo:end -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23B8823D' d='M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z'/%3E%3Ccircle cx='32' cy='32' r='9.5' fill='%231B1D1F'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1B1D1F">
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9M5EVNJFSD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9M5EVNJFSD');
-</script>
+<!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+<script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -282,6 +277,11 @@
     .case-study{grid-template-columns:1fr;}
     #glow{display:none;}
   }
+  .section-more{margin-top:40px;text-align:center;}
+  .section-more a{display:inline-block;}
+  .card-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--brass-hi);text-decoration:none;}
+  .card-more:hover{text-decoration:underline;}
+  #siteNav a[aria-current="page"]{color:var(--brass-hi);}
 </style>
 
 
@@ -345,12 +345,14 @@
     Rouages IA
   </div>
   <nav id="siteNav"><ul>
-    <li><a href="index.html#services" data-fr="Services" data-en="Services">Services</a></li>
-    <li><a href="index.html#apropos" data-fr="À propos" data-en="About">À propos</a></li>
-    <li><a href="index.html#forfaits" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
-    <li><a href="index.html#process" data-fr="Méthode" data-en="Process">Méthode</a></li>
-    <li><a href="index.html#faq" data-fr="FAQ" data-en="FAQ">FAQ</a></li>
-    <li><a href="index.html#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+    <li><a href="/automatisation-recrutement" data-fr="Recrutement" data-en="Recruitment">Recrutement</a></li>
+    <li><a href="/agent-ia-recrutement" data-fr="Agent IA" data-en="AI agent">Agent IA</a></li>
+    <li><a href="/cas-usage" data-fr="Cas d'usage" data-en="Use cases">Cas d'usage</a></li>
+    <li><a href="/forfaits" aria-current="page" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
+    <li><a href="/faq" data-fr="FAQ" data-en="FAQ">FAQ</a></li>
+    <li><a href="/a-propos" data-fr="À propos" data-en="About">À propos</a></li>
+    <li><a href="/blog/" data-fr="Blog" data-en="Blog">Blog</a></li>
+    <li><a href="/#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
   </ul></nav>
   <div class="lang-switch">
     <a class="lang-btn active" data-lang="fr" href="/forfait-suite-ia" hreflang="fr" lang="fr">FR</a>
@@ -401,7 +403,7 @@
     </div>
     <p data-fr="Automatisation intelligente pour PME et organismes." data-en="Intelligent automation for small businesses and organizations.">Automatisation intelligente pour PME et organismes.</p>
   </div>
-  <p>© 2026 Rouages IA · <a href="confidentialite.html" style="color:rgba(237,234,225,0.4);" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a> · <a href="conditions.html" style="color:rgba(237,234,225,0.4);" data-fr="Conditions" data-en="Terms">Conditions</a></p>
+  <p>© 2026 Rouages IA · <a href="confidentialite.html" style="color:rgba(237,234,225,0.4);" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a> · <a href="conditions.html" style="color:rgba(237,234,225,0.4);" data-fr="Conditions" data-en="Terms">Conditions</a> · <a href="#preferences-cookies" data-consent-open style="color:rgba(237,234,225,0.4);" data-fr="Préférences cookies" data-en="Cookie preferences">Préférences cookies</a></p>
 </footer>
 
 

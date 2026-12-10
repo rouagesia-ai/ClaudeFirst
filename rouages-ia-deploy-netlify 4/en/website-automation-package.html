@@ -30,14 +30,9 @@
 <!-- seo:end -->
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23B8823D' d='M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z'/%3E%3Ccircle cx='32' cy='32' r='9.5' fill='%231B1D1F'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
 <meta content="#1B1D1F" name="theme-color"/>
-<!-- Google Analytics -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9M5EVNJFSD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9M5EVNJFSD');
-</script>
+<!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+<script data-ga="G-9M5EVNJFSD" defer="" src="/assets/consent.js"></script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
@@ -282,6 +277,11 @@
     .case-study{grid-template-columns:1fr;}
     #glow{display:none;}
   }
+  .section-more{margin-top:40px;text-align:center;}
+  .section-more a{display:inline-block;}
+  .card-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--brass-hi);text-decoration:none;}
+  .card-more:hover{text-decoration:underline;}
+  #siteNav a[aria-current="page"]{color:var(--brass-hi);}
 </style>
 <style>
   .detail-hero{padding:160px 6vw 60px;max-width:900px;}
@@ -342,15 +342,17 @@
     Rouages IA
   </div>
 <nav id="siteNav"><ul>
-<li><a data-en="Services" data-fr="Services" href="/en/#services">Services</a></li>
-<li><a data-en="About" data-fr="À propos" href="/en/#apropos">About</a></li>
-<li><a data-en="Pricing" data-fr="Forfaits" href="/en/#forfaits">Pricing</a></li>
-<li><a data-en="Process" data-fr="Méthode" href="/en/#process">Process</a></li>
-<li><a data-en="FAQ" data-fr="FAQ" href="/en/#faq">FAQ</a></li>
+<li><a data-en="Recruitment" data-fr="Recrutement" href="/en/recruitment-automation">Recruitment</a></li>
+<li><a data-en="AI agent" data-fr="Agent IA" href="/en/ai-agent-recruiting">AI agent</a></li>
+<li><a data-en="Use cases" data-fr="Cas d'usage" href="/en/use-cases">Use cases</a></li>
+<li><a aria-current="page" data-en="Pricing" data-fr="Forfaits" href="/en/pricing">Pricing</a></li>
+<li><a data-en="FAQ" data-fr="FAQ" href="/en/faq">FAQ</a></li>
+<li><a data-en="About" data-fr="À propos" href="/en/about">About</a></li>
+<li><a data-en="Blog" data-fr="Blog" href="/en/blog/">Blog</a></li>
 <li><a data-en="Contact" data-fr="Contact" href="/en/#contact">Contact</a></li>
 </ul></nav>
 <div class="lang-switch">
-<a class="lang-btn" data-lang="fr" href="/en/website-automation-package" hreflang="fr" lang="fr">FR</a>
+<a class="lang-btn" data-lang="fr" href="/forfait-site-automatisation" hreflang="fr" lang="fr">FR</a>
 <span class="lang-sep">/</span>
 <a class="lang-btn active" data-lang="en" href="/en/website-automation-package" hreflang="en" lang="en">EN</a>
 </div>
@@ -394,7 +396,7 @@
     </div>
 <p data-en="Intelligent automation for small businesses and organizations." data-fr="Automatisation intelligente pour PME et organismes.">Intelligent automation for small businesses and organizations.</p>
 </div>
-<p>© 2026 Rouages IA · <a data-en="Privacy" data-fr="Confidentialité" href="/en/privacy" style="color:rgba(237,234,225,0.4);">Privacy</a> · <a data-en="Terms" data-fr="Conditions" href="/en/terms" style="color:rgba(237,234,225,0.4);">Terms</a></p>
+<p>© 2026 Rouages IA · <a data-en="Privacy" data-fr="Confidentialité" href="/en/privacy" style="color:rgba(237,234,225,0.4);">Privacy</a> · <a data-en="Terms" data-fr="Conditions" href="/en/terms" style="color:rgba(237,234,225,0.4);">Terms</a> · <a data-consent-open="" data-en="Cookie preferences" data-fr="Préférences cookies" href="#preferences-cookies" style="color:rgba(237,234,225,0.4);">Cookie preferences</a></p>
 </footer>
 <script>
   const TITLES = { fr: "Forfait Site + Automatisation — Rouages IA", en: "Website + Automation Plan — Rouages IA" };

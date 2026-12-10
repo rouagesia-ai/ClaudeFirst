@@ -184,6 +184,7 @@ PAGES["pricing"] = dict(
 <section class="block prose">
   <h2>After delivery</h2>
   <p>You own your website and automations once the project is paid in full and delivered. If you'd like us to stay involved (adjustments, new automations, priority support), monthly maintenance is available from $150/month, depending on your needs.</p>
+  <p>Add-on service: optimizing your website to be cited by AI tools (ChatGPT, Perplexity, Google AI Overviews). Let's discuss it on the call.</p>
   <p>Some third-party tools (CRM hosting, a Zapier or Make subscription, AI model usage fees) have their own costs. We list them with you before we start.</p>
   <p>Questions about payment, timelines or ownership? See the <a href="/en/faq">FAQ</a> and our <a href="/en/terms">terms</a>.</p>
 </section>
@@ -386,37 +387,55 @@ PAGES["privacy"] = dict(
     crumb="Privacy",
     eyebrow="Legal",
     h1="Privacy policy",
-    lead="Last updated: August 2026. This is an English translation of our French policy; in case of discrepancy, the French version prevails.",
+    lead="Last updated: December 2026. This is an English translation of our French policy; in case of discrepancy, the French version prevails.",
     body="""
 <div class="notice">This document is a basic template to be reviewed by a legal professional before official use, particularly to ensure compliance with Quebec's Law 25 on the protection of personal information.</div>
 <section class="block prose">
-  <h2>1. What we collect</h2>
-  <p>When you use our site or services, we may collect:</p>
+  <h2>1. Person in charge of the protection of personal information</h2>
+  <p>The person in charge of the protection of personal information at Rouages IA is its founder. For any question, access or correction request, or complaint: <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>.</p>
+  <h2>2. What we collect</h2>
   <ul>
-    <li>Your name, email address and phone number, when you provide them through a contact form or an appointment booking.</li>
-    <li>Payment information, processed entirely by our payment processor Stripe. We never have access to your full banking details.</li>
-    <li>Basic technical data (browser type, pages visited) to improve the site.</li>
+    <li><strong>What you give us:</strong> your name, email, message and, if needed, your phone number, when you fill out the contact form, book a call or email us.</li>
+    <li><strong>Payments:</strong> processed entirely by Stripe. We never have access to your full banking details.</li>
+    <li><strong>Visit statistics (only if you accept):</strong> pages viewed, visit length, device and browser type, approximate region and traffic source, collected by Google Analytics.</li>
+    <li><strong>Technical logs:</strong> our host, Netlify, processes the IP address and technical data of each request to serve and protect the site.</li>
   </ul>
-  <h2>2. How we use this information</h2>
+  <h2>3. Cookies and similar technologies</h2>
+  <p>Google Analytics is <strong>off by default</strong>. It only loads if you click “Accept” in the banner. If you decline, no audience measurement cookie is set.</p>
+  <ul>
+    <li><strong>Google Analytics</strong> (<code>_ga</code>, <code>_ga_*</code>): audience measurement, with your consent only. These cookies expire after 2 years at most. We do not use Google Analytics for advertising or to profile you.</li>
+    <li><strong>Site preferences</strong> (browser local storage): your consent choice (kept 12 months), your language and whether you closed the language suggestion. They stay on your device and are not sent to us.</li>
+    <li><strong>Embedded services</strong>: the Cal.com booking widget may use its own cookies when you open it to book a call. Fonts are loaded from Google Fonts, which receives your IP address to deliver them.</li>
+  </ul>
+  <p>You can change your choice at any time with the <a href="#preferences-cookies" data-consent-open>Cookie preferences</a> link, also at the bottom of every page. If you withdraw consent, Google Analytics stops collecting data and its cookies are deleted from our domain.</p>
+  <h2>4. How we use this information</h2>
   <ul>
     <li>To respond to your requests and follow up on our exchanges.</li>
+    <li>To prepare and hold a discovery call you booked.</li>
     <li>To process your payments and deliver the agreed services.</li>
-    <li>To contact you about an ongoing project or a booking.</li>
+    <li>With your consent, to understand which pages are useful so we can improve the site.</li>
   </ul>
-  <p>We do not sell or rent your personal information to third parties.</p>
-  <h2>3. Sharing with third parties</h2>
-  <p>Some information may be shared with the service providers we use to operate:</p>
+  <p>We do not sell or rent your personal information.</p>
+  <h2>5. Service providers and transfers outside Quebec</h2>
+  <p>We use these providers. Some host or process data outside Quebec, including in the United States:</p>
   <ul>
-    <li><strong>Stripe</strong>: payment processing.</li>
-    <li><strong>Cal.com</strong>: appointment booking.</li>
+    <li><strong>Netlify</strong>: website hosting and receipt of contact form messages.</li>
+    <li><strong>Google</strong>: Google Analytics (with consent) and Google Fonts.</li>
+    <li><strong>Cal.com</strong>: call booking.</li>
+    <li><strong>Stripe</strong>: payments.</li>
+    <li><strong>Email provider</strong>: receiving and sending our emails.</li>
   </ul>
-  <p>These providers have their own privacy policies and are responsible for protecting the data they process.</p>
-  <h2>4. Data retention</h2>
-  <p>We keep your information as long as necessary to provide our services and meet our legal and tax obligations.</p>
-  <h2>5. Your rights</h2>
-  <p>You may at any time request to access, correct or delete the personal information we hold about you by contacting us at the address below.</p>
-  <h2>6. Contact</h2>
-  <p>For any question about this policy, email us at <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>.</p>
+  <p>These providers have their own privacy policies. We only share what is needed for the service provided.</p>
+  <h2>6. Retention</h2>
+  <ul>
+    <li>Messages and exchanges: as long as needed to handle your request and follow the project, then according to our legal and tax obligations.</li>
+    <li>Google Analytics statistics: according to our account's retention setting, 14 months at most.</li>
+  </ul>
+  <p>After that, the information is destroyed or anonymized.</p>
+  <h2>7. Your rights</h2>
+  <p>You may request access to your information, its correction or deletion, a copy in a structured, commonly used technological format, or withdraw your consent. Email <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. We respond within 30 days. If you are not satisfied with our response, you may contact Quebec's <a href="https://www.cai.gouv.qc.ca/" rel="noopener">Commission d'accès à l'information</a>.</p>
+  <h2>8. Changes</h2>
+  <p>We will update this policy as needed. The date at the top of the page shows the latest version.</p>
 </section>
 """,
     cta_h=None,

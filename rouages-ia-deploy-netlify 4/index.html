@@ -29,14 +29,9 @@
 <!-- seo:end -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23B8823D' d='M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z'/%3E%3Ccircle cx='32' cy='32' r='9.5' fill='%231B1D1F'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1B1D1F">
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9M5EVNJFSD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9M5EVNJFSD');
-</script>
+<!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+<script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -331,6 +326,11 @@
     header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
   }
   @media(max-width:420px){.nav-cta{display:none;}}
+  .section-more{margin-top:40px;text-align:center;}
+  .section-more a{display:inline-block;}
+  .card-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--brass-hi);text-decoration:none;}
+  .card-more:hover{text-decoration:underline;}
+  #siteNav a[aria-current="page"]{color:var(--brass-hi);}
 </style>
 </head>
 <body>
@@ -346,14 +346,14 @@
     Rouages IA
   </div>
   <nav id="siteNav"><ul>
-    <li><a href="#services" data-fr="Services" data-en="Services">Services</a></li>
-    <li><a href="#apropos" data-fr="À propos" data-en="About">À propos</a></li>
-    <li><a href="#calculateur" data-fr="Calculateur" data-en="Calculator">Calculateur</a></li>
-    <li><a href="#forfaits" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
-    <li><a href="#process" data-fr="Méthode" data-en="Process">Méthode</a></li>
-    <li><a href="#demos" data-fr="Démos" data-en="Demos">Démos</a></li>
-    <li><a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a></li>
-    <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+    <li><a href="/automatisation-recrutement" data-fr="Recrutement" data-en="Recruitment">Recrutement</a></li>
+    <li><a href="/agent-ia-recrutement" data-fr="Agent IA" data-en="AI agent">Agent IA</a></li>
+    <li><a href="/cas-usage" data-fr="Cas d'usage" data-en="Use cases">Cas d'usage</a></li>
+    <li><a href="/forfaits" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
+    <li><a href="/faq" data-fr="FAQ" data-en="FAQ">FAQ</a></li>
+    <li><a href="/a-propos" data-fr="À propos" data-en="About">À propos</a></li>
+    <li><a href="/blog/" data-fr="Blog" data-en="Blog">Blog</a></li>
+    <li><a href="/#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
   </ul></nav>
   <div class="lang-switch">
     <a class="lang-btn active" data-lang="fr" href="/" hreflang="fr" lang="fr">FR</a>
@@ -372,7 +372,7 @@
     <p data-fr="Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s'occupe de la mécanique, vous vous occupez de votre métier." data-en="Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. We handle the mechanics, you handle your business.">Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s'occupe de la mécanique, vous vous occupez de votre métier.</p>
     <div class="hero-actions">
       <a href="#" class="btn-primary" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'><span data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</span></a>
-      <a href="#forfaits" class="btn-ghost" data-fr="Voir les forfaits" data-en="See pricing">Voir les forfaits</a>
+      <a href="/forfaits" class="btn-ghost" data-fr="Voir les forfaits" data-en="See pricing">Voir les forfaits</a>
     </div>
   </div>
   <div class="scroll-cue"><div class="line"></div><span data-fr="Défiler" data-en="Scroll">Défiler</span></div>
@@ -388,16 +388,19 @@
       <span class="num">01</span>
       <h3 data-fr="Sites web" data-en="Websites">Sites web</h3>
       <p data-fr="Sites vitrines et applications sur mesure, conçus pour convertir et faciliter la gestion au quotidien." data-en="Custom showcase sites and applications, designed to convert and simplify day-to-day management.">Sites vitrines et applications sur mesure, conçus pour convertir et faciliter la gestion au quotidien.</p>
+      <a href="/forfait-site" class="card-more" data-fr="Voir plus →" data-en="Learn more →">Voir plus →</a>
     </div>
     <div class="service" data-tilt>
       <span class="num">02</span>
       <h3 data-fr="Automatisations" data-en="Automations">Automatisations</h3>
       <p data-fr="Formulaires, notifications, relances, intégrations CRM — on élimine les tâches répétitives." data-en="Forms, notifications, follow-ups, CRM integrations — we eliminate repetitive tasks.">Formulaires, notifications, relances, intégrations CRM — on élimine les tâches répétitives.</p>
+      <a href="/automatisation-recrutement" class="card-more" data-fr="Voir plus →" data-en="Learn more →">Voir plus →</a>
     </div>
     <div class="service" data-tilt>
       <span class="num">03</span>
       <h3 data-fr="Agents IA" data-en="AI Agents">Agents IA</h3>
       <p data-fr="Chatbots, assistants et agents autonomes qui répondent, traitent et exécutent en continu." data-en="Chatbots, assistants and autonomous agents that respond, process and execute continuously.">Chatbots, assistants et agents autonomes qui répondent, traitent et exécutent en continu.</p>
+      <a href="/agent-ia-recrutement" class="card-more" data-fr="Voir plus →" data-en="Learn more →">Voir plus →</a>
     </div>
   </div>
 </section>
@@ -501,8 +504,7 @@
       <a href="/forfait-suite-ia" class="btn-ghost price-cta" data-fr="Voir les détails" data-en="See details">Voir les détails</a>
     </div>
   </div>
-  <p class="price-note"><span data-fr="Besoin d'un entretien mensuel après livraison (ajustements, nouvelles automatisations, support prioritaire) ?" data-en="Need ongoing monthly maintenance after delivery (adjustments, new automations, priority support)?">Besoin d'un entretien mensuel après livraison (ajustements, nouvelles automatisations, support prioritaire) ?</span> <span data-fr="Disponible dès 150 $/mois, à discuter selon vos besoins." data-en="Available from $150/month, discussed based on your needs.">Disponible dès 150 $/mois, à discuter selon vos besoins.</span></p>
-  <p class="price-note"><span data-fr="Service complémentaire : optimisation pour être cité par les IA (ChatGPT, Perplexity, Google AI Overview) — un atout encore rare au Québec." data-en="Complementary service: optimization to be cited by AI tools (ChatGPT, Perplexity, Google AI Overview) — still rare in Quebec.">Service complémentaire : optimisation pour être cité par les IA (ChatGPT, Perplexity, Google AI Overview) — un atout encore rare au Québec.</span> <a href="#" data-cal-link="momenauto-ia-xogetm" style="color:var(--brass-hi);" data-fr="Réservons un appel" data-en="Let's book a call">Réservons un appel</a> <span data-fr="pour en discuter." data-en="to discuss it.">pour en discuter.</span></p>
+  <div class="section-more reveal-up"><a href="/forfaits" class="btn-ghost" data-fr="Comparer les forfaits en détail" data-en="Compare packages in detail">Comparer les forfaits en détail</a></div>
 </section>
 
 <section id="apropos">
@@ -510,7 +512,8 @@
     <div>
       <div class="eyebrow" data-fr="À propos" data-en="About">À propos</div>
       <h2 style="font-size:clamp(28px,3.6vw,40px);margin-bottom:20px;" data-fr="Une agence pensée pour l'exécution" data-en="An agency built for execution">Une agence pensée pour l'exécution</h2>
-      <p style="font-size:15px;line-height:1.75;color:rgba(237,234,225,0.7);max-width:480px;" data-fr="Rouages IA combine développement web sur mesure et automatisation intelligente pour donner aux petites entreprises et organismes des outils normalement réservés aux grandes structures. Notre approche : construire vite, construire bien, et livrer des systèmes qui continuent de tourner sans surveillance constante." data-en="Rouages IA combines custom web development with intelligent automation to give small businesses and organizations tools normally reserved for large companies. Our approach: build fast, build well, and deliver systems that keep running without constant supervision.">Rouages IA combine développement web sur mesure et automatisation intelligente pour donner aux petites entreprises et organismes des outils normalement réservés aux grandes structures. Notre approche : construire vite, construire bien, et livrer des systèmes qui continuent de tourner sans surveillance constante.</p>
+      <p style="font-size:15px;line-height:1.75;color:rgba(237,234,225,0.7);max-width:480px;" data-fr="Une petite agence québécoise qui construit des sites, des automatisations et des agents IA, avec un focus sur les cabinets de recrutement. On construit vite, on construit bien, et ce qu'on livre vous appartient." data-en="A small Quebec agency building websites, automations and AI agents, with a focus on recruitment agencies. We build fast, we build well, and what we deliver is yours.">Une petite agence québécoise qui construit des sites, des automatisations et des agents IA, avec un focus sur les cabinets de recrutement. On construit vite, on construit bien, et ce qu'on livre vous appartient.</p>
+      <a href="/a-propos" class="btn-ghost" style="display:inline-block;margin-top:28px;" data-fr="Voir plus" data-en="Learn more">Voir plus</a>
     </div>
     <ul class="about-list">
       <li data-fr="Sites web sur mesure, animés et responsives" data-en="Custom, animated, responsive websites">Sites web sur mesure, animés et responsives</li>
@@ -620,6 +623,7 @@
     </div>
 
   </div>
+  <div class="section-more reveal-up"><a href="/cas-usage" class="btn-ghost" data-fr="Voir les cas d'usage" data-en="See use cases">Voir les cas d'usage</a></div>
 </section>
 
 <section id="faq">
@@ -637,31 +641,10 @@
     </div>
     <div class="faq-item">
       <button class="faq-q">
-        <span data-fr="Qu'est-ce qui est inclus dans le forfait Site + Automatisation ?" data-en="What's included in the Website + Automation plan?">Qu'est-ce qui est inclus dans le forfait Site + Automatisation ?</span>
-        <span class="faq-icon">+</span>
-      </button>
-      <div class="faq-a"><p data-fr="Le site complet, un système de réservation intégré, l'automatisation de vos formulaires et notifications, et un mois de support une fois le site en ligne pour ajuster ce qui doit l'être." data-en="The complete website, an integrated booking system, automation of your forms and notifications, and one month of support once the site is live to adjust whatever needs it.">Le site complet, un système de réservation intégré, l'automatisation de vos formulaires et notifications, et un mois de support une fois le site en ligne pour ajuster ce qui doit l'être.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q">
         <span data-fr="Est-ce que je peux modifier le site moi-même après la livraison ?" data-en="Can I update the site myself after delivery?">Est-ce que je peux modifier le site moi-même après la livraison ?</span>
         <span class="faq-icon">+</span>
       </button>
       <div class="faq-a"><p data-fr="Oui. On vous remet un site que vous possédez entièrement, avec les accès nécessaires. On peut aussi vous montrer les bases pour faire de petites modifications vous-même." data-en="Yes. We hand over a website you fully own, with all the necessary access. We can also show you the basics so you can make small changes yourself.">Oui. On vous remet un site que vous possédez entièrement, avec les accès nécessaires. On peut aussi vous montrer les bases pour faire de petites modifications vous-même.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q">
-        <span data-fr="Quels moyens de paiement acceptez-vous ?" data-en="What payment methods do you accept?">Quels moyens de paiement acceptez-vous ?</span>
-        <span class="faq-icon">+</span>
-      </button>
-      <div class="faq-a"><p data-fr="Carte de crédit ou de débit, directement et de façon sécurisée via Stripe, en un seul paiement. Aucune information bancaire ne transite par nous." data-en="Credit or debit card, directly and securely through Stripe, in a single payment. No banking information ever passes through us.">Carte de crédit ou de débit, directement et de façon sécurisée via Stripe, en un seul paiement. Aucune information bancaire ne transite par nous.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q">
-        <span data-fr="Travaillez-vous avec des entreprises en dehors du Québec ?" data-en="Do you work with businesses outside Quebec?">Travaillez-vous avec des entreprises en dehors du Québec ?</span>
-        <span class="faq-icon">+</span>
-      </button>
-      <div class="faq-a"><p data-fr="Oui, on travaille à distance avec des clients partout, peu importe où vous êtes situé." data-en="Yes, we work remotely with clients anywhere, no matter where you're located.">Oui, on travaille à distance avec des clients partout, peu importe où vous êtes situé.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q">
@@ -671,6 +654,7 @@
       <div class="faq-a"><p data-fr="Un programme qui accomplit des tâches de façon autonome à votre place — répondre à des clients, trier des courriels, remplir un formulaire, relancer un paiement en retard — sans que vous ayez à intervenir à chaque étape." data-en="A program that carries out tasks autonomously on your behalf — replying to customers, sorting emails, filling out a form, following up on a late payment — without you needing to step in at every stage.">Un programme qui accomplit des tâches de façon autonome à votre place — répondre à des clients, trier des courriels, remplir un formulaire, relancer un paiement en retard — sans que vous ayez à intervenir à chaque étape.</p></div>
     </div>
   </div>
+  <div class="section-more reveal-up"><a href="/faq" class="btn-ghost" data-fr="Voir toutes les questions" data-en="See all questions">Voir toutes les questions</a></div>
 </section>
 
 <section id="contact">
@@ -721,7 +705,7 @@
   </div>
   <!-- seo:footer-links -->
   <p class="footer-links" style="font-size:13px;"><a href="/automatisation-recrutement" style="color:rgba(237,234,225,0.55);" data-fr="Automatisation recrutement" data-en="Recruitment automation">Automatisation recrutement</a> · <a href="/agent-ia-recrutement" style="color:rgba(237,234,225,0.55);" data-fr="Agent IA recrutement" data-en="AI agent for recruiting">Agent IA recrutement</a> · <a href="/cas-usage" style="color:rgba(237,234,225,0.55);" data-fr="Cas d&#x27;usage" data-en="Use cases">Cas d'usage</a> · <a href="/forfaits" style="color:rgba(237,234,225,0.55);" data-fr="Forfaits et prix" data-en="Pricing">Forfaits et prix</a> · <a href="/faq" style="color:rgba(237,234,225,0.55);" data-fr="FAQ" data-en="FAQ">FAQ</a> · <a href="/a-propos" style="color:rgba(237,234,225,0.55);" data-fr="À propos" data-en="About">À propos</a></p>
-  <p>© 2026 Rouages IA · <a href="confidentialite.html" style="color:rgba(237,234,225,0.4);" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a> · <a href="conditions.html" style="color:rgba(237,234,225,0.4);" data-fr="Conditions" data-en="Terms">Conditions</a></p>
+  <p>© 2026 Rouages IA · <a href="confidentialite.html" style="color:rgba(237,234,225,0.4);" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a> · <a href="conditions.html" style="color:rgba(237,234,225,0.4);" data-fr="Conditions" data-en="Terms">Conditions</a> · <a href="#preferences-cookies" data-consent-open style="color:rgba(237,234,225,0.4);" data-fr="Préférences cookies" data-en="Cookie preferences">Préférences cookies</a></p>
 </footer>
 
 <script>
