@@ -329,6 +329,8 @@ def translate_existing(key, fr_src):
         if a.get("data-lang") == "en":
             cls.append("active")
         a["class"] = cls
+        # le lien FR doit pointer vers la page FR (map_href l'aurait traduit en EN)
+        a["href"] = ROUTES[key][0] if a.get("data-lang") == "fr" else ROUTES[key][1]
     for s in soup.find_all(string=True):
         if isinstance(s, Comment) or s.parent.name in ("script", "style"):
             continue

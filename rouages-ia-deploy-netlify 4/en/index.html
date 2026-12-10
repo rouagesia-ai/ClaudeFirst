@@ -332,6 +332,11 @@
     header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
   }
   @media(max-width:420px){.nav-cta{display:none;}}
+  .section-more{margin-top:40px;text-align:center;}
+  .section-more a{display:inline-block;}
+  .card-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--brass-hi);text-decoration:none;}
+  .card-more:hover{text-decoration:underline;}
+  #siteNav a[aria-current="page"]{color:var(--brass-hi);}
 </style>
 </head>
 <body>
@@ -345,17 +350,16 @@
     Rouages IA
   </div>
 <nav id="siteNav"><ul>
-<li><a data-en="Services" data-fr="Services" href="#services">Services</a></li>
-<li><a data-en="About" data-fr="À propos" href="#apropos">About</a></li>
-<li><a data-en="Calculator" data-fr="Calculateur" href="#calculateur">Calculator</a></li>
-<li><a data-en="Pricing" data-fr="Forfaits" href="#forfaits">Pricing</a></li>
-<li><a data-en="Process" data-fr="Méthode" href="#process">Process</a></li>
-<li><a data-en="Demos" data-fr="Démos" href="#demos">Demos</a></li>
-<li><a data-en="FAQ" data-fr="FAQ" href="#faq">FAQ</a></li>
-<li><a data-en="Contact" data-fr="Contact" href="#contact">Contact</a></li>
+<li><a data-en="Recruitment" data-fr="Recrutement" href="/en/recruitment-automation">Recruitment</a></li>
+<li><a data-en="AI agent" data-fr="Agent IA" href="/en/ai-agent-recruiting">AI agent</a></li>
+<li><a data-en="Use cases" data-fr="Cas d'usage" href="/en/use-cases">Use cases</a></li>
+<li><a data-en="Pricing" data-fr="Forfaits" href="/en/pricing">Pricing</a></li>
+<li><a data-en="FAQ" data-fr="FAQ" href="/en/faq">FAQ</a></li>
+<li><a data-en="About" data-fr="À propos" href="/en/about">About</a></li>
+<li><a data-en="Contact" data-fr="Contact" href="/en/#contact">Contact</a></li>
 </ul></nav>
 <div class="lang-switch">
-<a class="lang-btn" data-lang="fr" href="/en/" hreflang="fr" lang="fr">FR</a>
+<a class="lang-btn" data-lang="fr" href="/" hreflang="fr" lang="fr">FR</a>
 <span class="lang-sep">/</span>
 <a class="lang-btn active" data-lang="en" href="/en/" hreflang="en" lang="en">EN</a>
 </div>
@@ -370,7 +374,7 @@
 <p data-en="Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. We handle the mechanics, you handle your business." data-fr="Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s'occupe de la mécanique, vous vous occupez de votre métier.">Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. We handle the mechanics, you handle your business.</p>
 <div class="hero-actions">
 <a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#"><span data-en="Book a call" data-fr="Réserver un appel">Book a call</span></a>
-<a class="btn-ghost" data-en="See pricing" data-fr="Voir les forfaits" href="#forfaits">See pricing</a>
+<a class="btn-ghost" data-en="See pricing" data-fr="Voir les forfaits" href="/en/pricing">See pricing</a>
 </div>
 </div>
 <div class="scroll-cue"><div class="line"></div><span data-en="Scroll" data-fr="Défiler">Scroll</span></div>
@@ -385,16 +389,19 @@
 <span class="num">01</span>
 <h3 data-en="Websites" data-fr="Sites web">Websites</h3>
 <p data-en="Custom showcase sites and applications, designed to convert and simplify day-to-day management." data-fr="Sites vitrines et applications sur mesure, conçus pour convertir et faciliter la gestion au quotidien.">Custom showcase sites and applications, designed to convert and simplify day-to-day management.</p>
+<a class="card-more" data-en="Learn more →" data-fr="Voir plus →" href="/en/website-package">Learn more →</a>
 </div>
 <div class="service" data-tilt="">
 <span class="num">02</span>
 <h3 data-en="Automations" data-fr="Automatisations">Automations</h3>
 <p data-en="Forms, notifications, follow-ups, CRM integrations — we eliminate repetitive tasks." data-fr="Formulaires, notifications, relances, intégrations CRM — on élimine les tâches répétitives.">Forms, notifications, follow-ups, CRM integrations — we eliminate repetitive tasks.</p>
+<a class="card-more" data-en="Learn more →" data-fr="Voir plus →" href="/en/recruitment-automation">Learn more →</a>
 </div>
 <div class="service" data-tilt="">
 <span class="num">03</span>
 <h3 data-en="AI Agents" data-fr="Agents IA">AI Agents</h3>
 <p data-en="Chatbots, assistants and autonomous agents that respond, process and execute continuously." data-fr="Chatbots, assistants et agents autonomes qui répondent, traitent et exécutent en continu.">Chatbots, assistants and autonomous agents that respond, process and execute continuously.</p>
+<a class="card-more" data-en="Learn more →" data-fr="Voir plus →" href="/en/ai-agent-recruiting">Learn more →</a>
 </div>
 </div>
 </section>
@@ -495,15 +502,15 @@
 <a class="btn-ghost price-cta" data-en="See details" data-fr="Voir les détails" href="/en/ai-suite-package">See details</a>
 </div>
 </div>
-<p class="price-note"><span data-en="Need ongoing monthly maintenance after delivery (adjustments, new automations, priority support)?" data-fr="Besoin d'un entretien mensuel après livraison (ajustements, nouvelles automatisations, support prioritaire) ?">Need ongoing monthly maintenance after delivery (adjustments, new automations, priority support)?</span> <span data-en="Available from $150/month, discussed based on your needs." data-fr="Disponible dès 150 $/mois, à discuter selon vos besoins.">Available from $150/month, discussed based on your needs.</span></p>
-<p class="price-note"><span data-en="Complementary service: optimization to be cited by AI tools (ChatGPT, Perplexity, Google AI Overview) — still rare in Quebec." data-fr="Service complémentaire : optimisation pour être cité par les IA (ChatGPT, Perplexity, Google AI Overview) — un atout encore rare au Québec.">Complementary service: optimization to be cited by AI tools (ChatGPT, Perplexity, Google AI Overview) — still rare in Quebec.</span> <a data-cal-link="momenauto-ia-xogetm" data-en="Let's book a call" data-fr="Réservons un appel" href="#" style="color:var(--brass-hi);">Let's book a call</a> <span data-en="to discuss it." data-fr="pour en discuter.">to discuss it.</span></p>
+<div class="section-more reveal-up"><a class="btn-ghost" data-en="Compare packages in detail" data-fr="Comparer les forfaits en détail" href="/en/pricing">Compare packages in detail</a></div>
 </section>
 <section id="apropos">
 <div class="about-grid reveal-up">
 <div>
 <div class="eyebrow" data-en="About" data-fr="À propos">About</div>
 <h2 data-en="An agency built for execution" data-fr="Une agence pensée pour l'exécution" style="font-size:clamp(28px,3.6vw,40px);margin-bottom:20px;">An agency built for execution</h2>
-<p data-en="Rouages IA combines custom web development with intelligent automation to give small businesses and organizations tools normally reserved for large companies. Our approach: build fast, build well, and deliver systems that keep running without constant supervision." data-fr="Rouages IA combine développement web sur mesure et automatisation intelligente pour donner aux petites entreprises et organismes des outils normalement réservés aux grandes structures. Notre approche : construire vite, construire bien, et livrer des systèmes qui continuent de tourner sans surveillance constante." style="font-size:15px;line-height:1.75;color:rgba(237,234,225,0.7);max-width:480px;">Rouages IA combines custom web development with intelligent automation to give small businesses and organizations tools normally reserved for large companies. Our approach: build fast, build well, and deliver systems that keep running without constant supervision.</p>
+<p data-en="A small Quebec agency building websites, automations and AI agents, with a focus on recruitment agencies. We build fast, we build well, and what we deliver is yours." data-fr="Une petite agence québécoise qui construit des sites, des automatisations et des agents IA, avec un focus sur les cabinets de recrutement. On construit vite, on construit bien, et ce qu'on livre vous appartient." style="font-size:15px;line-height:1.75;color:rgba(237,234,225,0.7);max-width:480px;">A small Quebec agency building websites, automations and AI agents, with a focus on recruitment agencies. We build fast, we build well, and what we deliver is yours.</p>
+<a class="btn-ghost" data-en="Learn more" data-fr="Voir plus" href="/en/about" style="display:inline-block;margin-top:28px;">Learn more</a>
 </div>
 <ul class="about-list">
 <li data-en="Custom, animated, responsive websites" data-fr="Sites web sur mesure, animés et responsives">Custom, animated, responsive websites</li>
@@ -607,6 +614,7 @@
 </div>
 </div>
 </div>
+<div class="section-more reveal-up"><a class="btn-ghost" data-en="See use cases" data-fr="Voir les cas d'usage" href="/en/use-cases">See use cases</a></div>
 </section>
 <section id="faq">
 <div class="section-head reveal-up">
@@ -623,31 +631,10 @@
 </div>
 <div class="faq-item">
 <button class="faq-q">
-<span data-en="What's included in the Website + Automation plan?" data-fr="Qu'est-ce qui est inclus dans le forfait Site + Automatisation ?">What's included in the Website + Automation plan?</span>
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-a"><p data-en="The complete website, an integrated booking system, automation of your forms and notifications, and one month of support once the site is live to adjust whatever needs it." data-fr="Le site complet, un système de réservation intégré, l'automatisation de vos formulaires et notifications, et un mois de support une fois le site en ligne pour ajuster ce qui doit l'être.">The complete website, an integrated booking system, automation of your forms and notifications, and one month of support once the site is live to adjust whatever needs it.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q">
 <span data-en="Can I update the site myself after delivery?" data-fr="Est-ce que je peux modifier le site moi-même après la livraison ?">Can I update the site myself after delivery?</span>
 <span class="faq-icon">+</span>
 </button>
 <div class="faq-a"><p data-en="Yes. We hand over a website you fully own, with all the necessary access. We can also show you the basics so you can make small changes yourself." data-fr="Oui. On vous remet un site que vous possédez entièrement, avec les accès nécessaires. On peut aussi vous montrer les bases pour faire de petites modifications vous-même.">Yes. We hand over a website you fully own, with all the necessary access. We can also show you the basics so you can make small changes yourself.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q">
-<span data-en="What payment methods do you accept?" data-fr="Quels moyens de paiement acceptez-vous ?">What payment methods do you accept?</span>
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-a"><p data-en="Credit or debit card, directly and securely through Stripe, in a single payment. No banking information ever passes through us." data-fr="Carte de crédit ou de débit, directement et de façon sécurisée via Stripe, en un seul paiement. Aucune information bancaire ne transite par nous.">Credit or debit card, directly and securely through Stripe, in a single payment. No banking information ever passes through us.</p></div>
-</div>
-<div class="faq-item">
-<button class="faq-q">
-<span data-en="Do you work with businesses outside Quebec?" data-fr="Travaillez-vous avec des entreprises en dehors du Québec ?">Do you work with businesses outside Quebec?</span>
-<span class="faq-icon">+</span>
-</button>
-<div class="faq-a"><p data-en="Yes, we work remotely with clients anywhere, no matter where you're located." data-fr="Oui, on travaille à distance avec des clients partout, peu importe où vous êtes situé.">Yes, we work remotely with clients anywhere, no matter where you're located.</p></div>
 </div>
 <div class="faq-item">
 <button class="faq-q">
@@ -657,6 +644,7 @@
 <div class="faq-a"><p data-en="A program that carries out tasks autonomously on your behalf — replying to customers, sorting emails, filling out a form, following up on a late payment — without you needing to step in at every stage." data-fr="Un programme qui accomplit des tâches de façon autonome à votre place — répondre à des clients, trier des courriels, remplir un formulaire, relancer un paiement en retard — sans que vous ayez à intervenir à chaque étape.">A program that carries out tasks autonomously on your behalf — replying to customers, sorting emails, filling out a form, following up on a late payment — without you needing to step in at every stage.</p></div>
 </div>
 </div>
+<div class="section-more reveal-up"><a class="btn-ghost" data-en="See all questions" data-fr="Voir toutes les questions" href="/en/faq">See all questions</a></div>
 </section>
 <section id="contact">
 <div class="contact-cta reveal-up">

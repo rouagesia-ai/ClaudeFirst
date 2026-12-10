@@ -185,6 +185,7 @@ PAGES["forfaits"] = dict(
 <section class="block prose">
   <h2>Après la livraison</h2>
   <p>Vous êtes propriétaire de votre site et de vos automatisations une fois le projet payé et livré. Si vous voulez qu'on reste dans le portrait (ajustements, nouvelles automatisations, support prioritaire), l'entretien mensuel est offert à partir de 150 $/mois, selon vos besoins.</p>
+  <p>Service complémentaire : l'optimisation de votre site pour être cité par les outils d'IA (ChatGPT, Perplexity, aperçus IA de Google). Parlons-en pendant l'appel.</p>
   <p>Certains outils tiers (hébergement d'un CRM, abonnement Zapier ou Make, frais d'utilisation d'un modèle d'IA) ont leurs propres frais. Nous les listons avec vous avant de commencer.</p>
   <p>Questions sur le paiement, les délais ou la propriété? Voir la <a href="/faq">FAQ</a> et nos <a href="/conditions">conditions</a>.</p>
 </section>

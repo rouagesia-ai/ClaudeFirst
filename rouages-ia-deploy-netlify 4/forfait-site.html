@@ -282,6 +282,11 @@
     .case-study{grid-template-columns:1fr;}
     #glow{display:none;}
   }
+  .section-more{margin-top:40px;text-align:center;}
+  .section-more a{display:inline-block;}
+  .card-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--brass-hi);text-decoration:none;}
+  .card-more:hover{text-decoration:underline;}
+  #siteNav a[aria-current="page"]{color:var(--brass-hi);}
 </style>
 
 
@@ -345,12 +350,13 @@
     Rouages IA
   </div>
   <nav id="siteNav"><ul>
-    <li><a href="index.html#services" data-fr="Services" data-en="Services">Services</a></li>
-    <li><a href="index.html#apropos" data-fr="À propos" data-en="About">À propos</a></li>
-    <li><a href="index.html#forfaits" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
-    <li><a href="index.html#process" data-fr="Méthode" data-en="Process">Méthode</a></li>
-    <li><a href="index.html#faq" data-fr="FAQ" data-en="FAQ">FAQ</a></li>
-    <li><a href="index.html#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+    <li><a href="/automatisation-recrutement" data-fr="Recrutement" data-en="Recruitment">Recrutement</a></li>
+    <li><a href="/agent-ia-recrutement" data-fr="Agent IA" data-en="AI agent">Agent IA</a></li>
+    <li><a href="/cas-usage" data-fr="Cas d'usage" data-en="Use cases">Cas d'usage</a></li>
+    <li><a href="/forfaits" aria-current="page" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
+    <li><a href="/faq" data-fr="FAQ" data-en="FAQ">FAQ</a></li>
+    <li><a href="/a-propos" data-fr="À propos" data-en="About">À propos</a></li>
+    <li><a href="/#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
   </ul></nav>
   <div class="lang-switch">
     <a class="lang-btn active" data-lang="fr" href="/forfait-site" hreflang="fr" lang="fr">FR</a>
