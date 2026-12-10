@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import pages_fr  # noqa: E402
 import pages_en  # noqa: E402
+import blog  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
@@ -54,7 +55,12 @@ ROUTES = {
     "p-suite":    ("/forfait-suite-ia", "/en/ai-suite-package", "forfait-suite-ia.html", "en/ai-suite-package.html", "existing"),
     "terms":      ("/conditions", "/en/terms", "conditions.html", "en/terms.html", "legal"),
     "privacy":    ("/confidentialite", "/en/privacy", "confidentialite.html", "en/privacy.html", "legal"),
+    "blog":       ("/blog/", "/en/blog/", "blog/index.html", "en/blog/index.html", "blog"),
 }
+# Articles du blog (tools/seo/blog.py)
+for _p in blog.POSTS:
+    ROUTES[_p["key"]] = ("/blog/" + _p["fr"]["slug"], "/en/blog/" + _p["en"]["slug"],
+                         "blog/" + _p["fr"]["slug"] + ".html", "en/blog/" + _p["en"]["slug"] + ".html", "post")
 CONTENT_KEYS = {"recruit": ("automatisation-recrutement", "recruitment-automation"),
                 "agent": ("agent-ia-recrutement", "ai-agent-recruiting"),
                 "pricing": ("forfaits", "pricing"),
@@ -349,9 +355,9 @@ def translate_existing(key, fr_src):
 # ---------------------------------------------------------------------------
 NAV = {
     "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("usecases", "Cas d'usage"),
-           ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos")],
+           ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
     "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("usecases", "Use cases"),
-           ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About")],
+           ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
     "fr": dict(cta="Discutons", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
@@ -369,9 +375,10 @@ def r(key, lang):
     return ROUTES[key][0 if lang == "fr" else 1]
 
 
-def header(lang, key):
+def header(lang, key, current=None):
+    current = current or key
     nav = "".join(
-        f'<li><a href="{r(k, lang)}"{" aria-current=\"page\"" if k == key else ""}>{html.escape(label, quote=False)}</a></li>'
+        f'<li><a href="{r(k, lang)}"{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
         for k, label in NAV[lang])
     return f"""<header class="site-header">
   <a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a>
@@ -472,6 +479,95 @@ def render_page(key, lang, p):
 """
 
 
+# ---------------------------------------------------------------------------
+# Blog
+# ---------------------------------------------------------------------------
+def fmt_date(d, lang):
+    y, m, day = d.split("-")
+    mois_fr = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    months_en = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    if lang == "fr":
+        return f"{int(day)} {mois_fr[int(m) - 1]} {y}"
+    return f"{months_en[int(m) - 1]} {int(day)}, {y}"
+
+
+def page_shell(lang, key, current, title, desc, jsonld, crumbs, eyebrow, h1, lead, body, cta=None, og_type="website"):
+    e = lambda t: html.escape(t, quote=False)
+    crumb_html = " / ".join(f'<a href="{h}">{e(n)}</a>' if h else f"<span>{e(n)}</span>" for n, h in crumbs)
+    seo = seo_block(key, lang, title, desc, jsonld)
+    if og_type != "website":
+        seo = seo.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="{og_type}">')
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+{head_common(lang)}
+{seo}
+</head>
+<body>
+{header(lang, key, current)}
+<main id="contenu">
+<div class="page-hero">
+  <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}">{crumb_html}</nav>
+  <div class="eyebrow">{e(eyebrow)}</div>
+  <h1>{e(h1)}</h1>
+  <p class="lead">{e(lead)}</p>
+</div>
+{body}
+{cta_html(cta, lang) if cta else ""}
+</main>
+{footer(lang)}
+</body>
+</html>
+"""
+
+
+def render_blog_index(lang):
+    u = blog.BLOG_UI[lang]
+    posts = sorted(blog.POSTS, key=lambda p: p["date"], reverse=True)
+    cards = []
+    for p in posts:
+        c = p[lang]
+        cards.append(f"""<article class="post-card">
+  <p class="post-meta"><time datetime="{p['date']}">{fmt_date(p['date'], lang)}</time></p>
+  <h2><a href="{r(p['key'], lang)}">{html.escape(c['h1'], quote=False)}</a></h2>
+  <p>{html.escape(c['card'], quote=False)}</p>
+  <a class="post-more" href="{r(p['key'], lang)}">{u['read']}</a>
+</article>""")
+    body = '<section class="block post-list">\n' + "\n".join(cards) + "\n</section>"
+    jsonld = [breadcrumb_jsonld(lang, "blog", u["crumb"]),
+              {"@context": "https://schema.org", "@type": "Blog", "name": u["h1"], "url": url(r("blog", lang)),
+               "inLanguage": "fr-CA" if lang == "fr" else "en-CA",
+               "publisher": {"@id": BASE + "/#organisation"}}]
+    crumbs = [(BREAD[lang], r("home", lang)), (u["crumb"], None)]
+    return page_shell(lang, "blog", "blog", u["index_title"], u["index_desc"], jsonld, crumbs,
+                      u["eyebrow"], u["h1"], u["lead"], body, dict(cta_h=u["cta_h"], cta_p=u["cta_p"]))
+
+
+def render_post(p, lang):
+    u = blog.BLOG_UI[lang]
+    c = p[lang]
+    key = p["key"]
+    jsonld = [
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": BREAD[lang], "item": url(r("home", lang))},
+            {"@type": "ListItem", "position": 2, "name": u["crumb"], "item": url(r("blog", lang))},
+            {"@type": "ListItem", "position": 3, "name": c["h1"], "item": url(r(key, lang))}]},
+        {"@context": "https://schema.org", "@type": "BlogPosting", "headline": c["h1"], "description": c["desc"],
+         "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
+         "inLanguage": "fr-CA" if lang == "fr" else "en-CA", "mainEntityOfPage": url(r(key, lang)),
+         "image": OG_IMAGE, "author": {"@type": "Organization", "name": "Rouages IA", "url": BASE + "/"},
+         "publisher": {"@id": BASE + "/#organisation"}},
+    ]
+    meta = f'<p class="post-meta"><time datetime="{p["date"]}">{u["published"]} {fmt_date(p["date"], lang)}</time></p>'
+    src = "".join(f'<li><a href="{h}" rel="noopener">{html.escape(t, quote=False)}</a></li>' for t, h in c.get("sources", []))
+    sources = f'<section class="block prose"><h2>{u["sources"]}</h2><ul>{src}</ul></section>' if src else ""
+    legal = f'<div class="notice">{html.escape(u["legal"], quote=False)}</div>' if c.get("sources") else ""
+    body = f'<div class="block">{meta}{legal}</div>\n<div class="post-body">{c["body"]}</div>\n{sources}'
+    crumbs = [(BREAD[lang], r("home", lang)), (u["crumb"], r("blog", lang)), (c["h1"], None)]
+    return page_shell(lang, key, "blog", c["title"], c["desc"], jsonld, crumbs, u["eyebrow"], c["h1"], c["lead"],
+                      body, dict(cta_h=u["cta_h"], cta_p=u["cta_p"]), og_type="article")
+
+
 def write(rel, content):
     dest = os.path.join(SITE, rel)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -505,10 +601,16 @@ def main():
         elif typ == "legal":
             patch_fr_existing(key)
             write(ROUTES[key][3], render_page(key, "en", pages_en.PAGES[LEGAL_KEYS[key]]))
+        elif typ in ("blog", "post"):
+            continue  # générés plus bas
         elif typ == "content":
             fr_slug, en_slug = CONTENT_KEYS[key]
             write(ROUTES[key][2], render_page(key, "fr", pages_fr.PAGES[fr_slug]))
             write(ROUTES[key][3], render_page(key, "en", pages_en.PAGES[en_slug]))
+    for lang in ("fr", "en"):
+        write(ROUTES["blog"][2 if lang == "fr" else 3], render_blog_index(lang))
+        for p in blog.POSTS:
+            write(ROUTES[p["key"]][2 if lang == "fr" else 3], render_post(p, lang))
     sitemap()
     print("OK :", len(ROUTES) * 2, "URL dans le sitemap")
 
