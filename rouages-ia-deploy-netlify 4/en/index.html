@@ -36,9 +36,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="text/javascript">
-  /* Intégration Cal.com — remplace CAL_USERNAME et CAL_EVENT ci-dessous par les tiens */
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", {origin:"https://cal.com"});
   Cal("ui", {styles:{branding:{brandColor:"#B8823D"}}, hideEventTypeDetails:false, layout:"month_view"});
@@ -61,13 +59,6 @@
   .mono{font-family:'JetBrains Mono',monospace;}
   a{color:inherit;text-decoration:none;}
 
-  /* cursor glow */
-  #glow{
-    position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;
-    background:radial-gradient(circle, rgba(184,130,61,0.10) 0%, rgba(184,130,61,0) 70%);
-    pointer-events:none;z-index:5;transform:translate(-50%,-50%);
-    transition:opacity .3s;will-change:transform;
-  }
 
   header{
     position:fixed;top:0;left:0;right:0;z-index:100;
@@ -77,15 +68,11 @@
   }
   header.scrolled{background:rgba(27,29,31,0.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
   .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-size:19px;font-weight:700;}
-  .brand .dot{width:8px;height:8px;background:var(--brass);border-radius:50%;animation:pulse 2.4s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.7);}}
   nav ul{list-style:none;display:flex;gap:34px;font-size:14px;color:rgba(237,234,225,0.7);}
   nav a{position:relative;}
-  nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--brass-hi);transition:width .25s;}
-  nav a:hover::after{width:100%;}
   nav a:hover{color:var(--brass-hi);}
   .nav-cta{border:1px solid var(--brass);color:var(--brass-hi);padding:9px 20px;font-size:13px;font-weight:500;border-radius:2px;transition:.25s;}
-  .nav-cta:hover{background:var(--brass);color:var(--ink);transform:translateY(-1px);}
+  .nav-cta:hover{background:var(--brass);color:var(--ink);}
 
   .lang-switch{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;margin-right:20px;}
   .lang-sep{color:rgba(237,234,225,0.25);}
@@ -95,105 +82,52 @@
   @media (max-width:860px){.lang-switch{margin-right:10px;}}
 
   .hero{
-    min-height:100vh;display:flex;flex-direction:column;justify-content:center;
-    padding:0 6vw;position:relative;
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;
+    padding:150px 6vw 90px;position:relative;
   }
-  #hero-canvas{position:absolute;top:0;right:0;width:56vw;height:100vh;z-index:1;pointer-events:none;}
-  .hero-content{position:relative;z-index:2;}
-  .hero-eyebrow{
-    font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brass-hi);
-    margin-bottom:22px;opacity:0;animation:fade .7s ease forwards .2s;
-    display:flex;align-items:center;gap:10px;
-  }
-  .hero-eyebrow .bar{width:28px;height:1px;background:var(--brass-hi);}
-  .hero h1{
-    font-size:clamp(42px,6.2vw,88px);font-weight:700;max-width:900px;
-    opacity:0;transform:translateY(20px);animation:fade .8s ease forwards .35s;
-  }
-  .hero h1 span{color:var(--brass-hi);position:relative;}
-  .hero p{
-    max-width:520px;font-size:17px;line-height:1.65;color:rgba(237,234,225,0.68);margin-top:26px;
-    opacity:0;transform:translateY(16px);animation:fade .8s ease forwards .5s;
-  }
-  .hero-actions{margin-top:38px;display:flex;gap:16px;opacity:0;transform:translateY(16px);animation:fade .8s ease forwards .65s;}
-  .btn-primary{background:var(--brass);color:var(--ink);font-weight:600;font-size:14px;padding:16px 32px;border-radius:2px;transition:.25s;display:inline-block;position:relative;overflow:hidden;}
-  .btn-primary span{position:relative;z-index:1;}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,130,61,0.35);}
-  .btn-ghost{border:1px solid rgba(237,234,225,0.3);font-size:14px;padding:16px 32px;border-radius:2px;transition:.25s;}
-  .btn-ghost:hover{border-color:var(--paper);transform:translateY(-2px);}
-  @keyframes fade{to{opacity:1;transform:translateY(0);}}
+  .hero-kicker{font-size:12px;color:rgba(237,234,225,0.55);margin-bottom:20px;}
+  .hero h1{font-size:clamp(34px,4.6vw,60px);font-weight:700;max-width:760px;line-height:1.08;}
+  .hero h1 span{color:var(--brass-hi);}
+  .hero p{max-width:560px;font-size:17px;line-height:1.65;color:rgba(237,234,225,0.75);margin-top:24px;}
+  .hero-actions{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-example{background:var(--paper);color:var(--ink);border-radius:4px;padding:26px 26px 22px;font-size:14px;line-height:1.6;max-width:440px;justify-self:end;}
+  .hero-example .ex-tag{font-size:11px;letter-spacing:0.06em;color:var(--steel);margin-bottom:14px;}
+  .hero-example .ex-meta{font-weight:600;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(27,29,31,0.15);}
+  .hero-example p{color:var(--ink);font-size:14px;margin:0;max-width:none;}
+  .hero-example figcaption{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(27,29,31,0.25);font-size:13px;color:rgba(27,29,31,0.7);}
+  @media(max-width:960px){.hero{grid-template-columns:1fr;padding-top:130px;}.hero-example{justify-self:start;}}
+  .btn-primary{background:var(--brass);color:var(--ink);font-weight:600;font-size:14px;padding:15px 28px;border-radius:2px;transition:background .2s;display:inline-block;}
+  .btn-primary:hover{background:var(--brass-hi);}
+  .btn-ghost{border:1px solid rgba(237,234,225,0.3);font-size:14px;padding:15px 28px;border-radius:2px;transition:border-color .2s;}
+  .btn-ghost:hover{border-color:var(--paper);}
 
-  .scroll-cue{position:absolute;bottom:40px;left:6vw;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(237,234,225,0.4);opacity:0;animation:fade .8s ease forwards 1.1s;}
-  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--brass-hi), transparent);animation:scrolldown 1.8s ease-in-out infinite;}
-  @keyframes scrolldown{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
 
-  section{padding:130px 6vw;position:relative;border-top:1px solid var(--line);}
+  section{padding:96px 6vw;position:relative;border-top:1px solid var(--line);}
   .eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brass-hi);margin-bottom:16px;}
-  .section-head{max-width:600px;margin-bottom:64px;}
-  .section-head h2{font-size:clamp(32px,4.2vw,52px);font-weight:700;}
-  .reveal-up{opacity:0;transform:translateY(40px) rotateX(4deg);transition:opacity .9s cubic-bezier(.16,.8,.3,1), transform .9s cubic-bezier(.16,.8,.3,1);transform-origin:top;}
-  .reveal-up.in{opacity:1;transform:translateY(0) rotateX(0);}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-lead{font-size:15px;line-height:1.65;color:rgba(237,234,225,0.65);margin-top:14px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;}
 
-  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);perspective:1200px;}
-  .service{
-    background:var(--ink);padding:38px 30px;transition:transform .15s ease, background .3s;
-    position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;
-  }
-  .service::before{
-    content:'';position:absolute;width:200px;height:200px;border-radius:50%;
-    background:radial-gradient(circle, rgba(184,130,61,0.12), transparent 70%);
-    top:var(--my,50%);left:var(--mx,50%);transform:translate(-50%,-50%);
-    opacity:0;transition:opacity .3s;pointer-events:none;
-  }
-  .service:hover::before{opacity:1;}
-  .service:hover{background:var(--ink-2);}
-  .service .num{font-family:'JetBrains Mono';font-size:13px;color:var(--brass-hi);margin-bottom:24px;display:block;}
-  .service h3{font-size:24px;margin-bottom:12px;}
-  .service p{font-size:14px;color:rgba(237,234,225,0.6);line-height:1.55;}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:60px;align-items:start;}
+  .task-list{list-style:none;}
+  .task-list li{padding:26px 0;border-top:1px solid var(--line);}
+  .task-list li:last-child{border-bottom:1px solid var(--line);}
+  .task-list h3{font-size:21px;margin-bottom:8px;}
+  .task-list p{font-size:15px;line-height:1.6;color:rgba(237,234,225,0.7);max-width:560px;}
+  .steps{max-width:720px;padding-left:22px;}
+  .steps li{padding:10px 0 10px 8px;font-size:16px;line-height:1.65;color:rgba(237,234,225,0.75);}
+  .steps li::marker{color:var(--brass-hi);font-family:'JetBrains Mono',monospace;}
+  .steps strong{color:var(--paper);}
+  .founder{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start;max-width:960px;}
+  .founder img{width:240px;height:240px;object-fit:cover;border-radius:4px;filter:grayscale(15%);}
+  .founder h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px;}
+  .founder p{font-size:16px;line-height:1.7;color:rgba(237,234,225,0.75);margin-bottom:14px;max-width:600px;}
+  .calc-note{font-size:14px;line-height:1.6;color:rgba(237,234,225,0.7);}
+  @media(max-width:860px){.split,.founder{grid-template-columns:1fr;gap:28px;}.founder img{width:160px;height:160px;}}
 
-  .process{display:flex;flex-direction:column;gap:0;position:relative;}
-  .process::before{
-    content:'';position:absolute;left:39px;top:0;bottom:0;width:1px;
-    background:repeating-linear-gradient(to bottom, var(--brass-hi) 0, var(--brass-hi) 6px, transparent 6px, transparent 14px);
-    animation:conveyor 1.2s linear infinite;
-  }
-  @keyframes conveyor{to{background-position:0 -20px;}}
-  .process-step{display:grid;grid-template-columns:80px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);position:relative;}
-  .process-step:first-child{border-top:1px solid var(--line);}
-  .process-step .step-num{font-family:'JetBrains Mono';font-size:14px;color:var(--brass-hi);position:relative;z-index:2;}
-  .process-step .step-num::before{
-    content:'';position:absolute;left:-6px;top:-6px;width:24px;height:24px;border-radius:50%;
-    background:var(--ink);border:1px solid var(--line);z-index:-1;
-  }
-  .process-step h3{font-size:22px;margin-bottom:8px;}
-  .process-step p{font-size:14px;color:rgba(237,234,225,0.6);max-width:520px;}
-
-  .case-study{
-    background:var(--ink-2);border:1px solid var(--line);border-radius:6px;
-    padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
-    transition:border-color .3s;
-  }
-  .case-study:hover{border-color:rgba(184,130,61,0.4);}
-  .case-study .tag{font-family:'JetBrains Mono';font-size:12px;color:var(--steel);text-transform:uppercase;letter-spacing:0.08em;}
-  .case-study h3{font-size:30px;margin:14px 0 14px;}
-  .case-study p{font-size:15px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:22px;}
-  .case-study .stats{display:flex;gap:34px;}
-  .case-study .stats .s{font-family:'Space Grotesk';font-size:30px;font-weight:700;color:var(--brass-hi);}
-  .case-study .stats .l{font-size:12px;color:rgba(237,234,225,0.5);text-transform:uppercase;letter-spacing:0.05em;}
-  .case-visual{
-    aspect-ratio:16/11;border-radius:4px;background:linear-gradient(135deg, #14211d, #1c2f28);
-    display:flex;align-items:center;justify-content:center;border:1px solid var(--line);
-    position:relative;overflow:hidden;
-  }
-  .case-visual::after{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(120deg, transparent 40%, rgba(184,130,61,0.08) 50%, transparent 60%);
-    background-size:200% 100%;animation:sheen 4s ease-in-out infinite;
-  }
-  @keyframes sheen{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
 
   .contact-cta{
-    background:linear-gradient(120deg, var(--steel), #2a5049);
+    background:var(--steel);
     border-radius:6px;padding:70px 6vw;text-align:center;position:relative;overflow:hidden;
   }
   .contact-cta h2{font-size:clamp(30px,4vw,48px);color:var(--paper);margin-bottom:18px;}
@@ -209,8 +143,8 @@
     background:var(--ink-2);border:1px solid var(--line);border-radius:6px;
     padding:40px 34px;position:relative;transition:border-color .3s, transform .25s;
   }
-  .price-card:hover{transform:translateY(-4px);}
-  .price-card.featured{border:1px solid var(--brass);background:linear-gradient(160deg, var(--ink-2), #2b241a);}
+  
+  .price-card.featured{border:1px solid var(--brass);}
   .price-badge{
     position:absolute;top:-13px;left:34px;background:var(--brass);color:var(--ink);
     font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:0.04em;
@@ -221,7 +155,7 @@
   .price-features{list-style:none;margin-bottom:32px;}
   .price-features li{font-size:14px;color:rgba(237,234,225,0.75);padding:9px 0;border-top:1px solid var(--line);padding-left:22px;position:relative;}
   .price-features li:first-child{border-top:none;}
-  .price-features li::before{content:'—';position:absolute;left:0;color:var(--brass-hi);}
+  .price-features li::before{content:'·';position:absolute;left:0;color:var(--brass-hi);}
   .price-cta{width:100%;text-align:center;display:block;}
   .price-note{margin-top:36px;font-size:14px;color:rgba(237,234,225,0.55);text-align:center;}
 
@@ -241,7 +175,7 @@
 
   .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;}
   .demo-card{background:var(--ink-2);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .3s, transform .25s;}
-  .demo-card:hover{transform:translateY(-4px);border-color:rgba(184,130,61,0.35);}
+  .demo-card:hover{border-color:rgba(184,130,61,0.35);}
   .demo-visual{aspect-ratio:16/10;background:var(--ink);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
   .demo-visual svg{width:100%;height:100%;}
   .demo-info{padding:26px 28px 30px;}
@@ -291,15 +225,12 @@
     border-top:1px solid var(--line);position:relative;
   }
   .about-list li:last-child{border-bottom:1px solid var(--line);}
-  .about-list li::before{content:'—';position:absolute;left:0;color:var(--brass-hi);}
+  .about-list li::before{content:'·';position:absolute;left:0;color:var(--brass-hi);}
 
   @media(max-width:860px){
     .about-grid{grid-template-columns:1fr;}
     .form-row{grid-template-columns:1fr;}
     nav ul{display:none;}
-    #hero-canvas{width:100vw;opacity:0.35;}
-    .case-study{grid-template-columns:1fr;}
-    #glow{display:none;}
   }
 
   /* Menu mobile */
@@ -354,7 +285,6 @@
 </style>
 </head>
 <body>
-<div id="glow"></div>
 <header id="siteHeader">
 <div class="brand">
 <svg height="26" style="flex-shrink:0;" viewbox="0 0 64 64" width="26">
@@ -382,74 +312,66 @@
 <button aria-controls="siteNav" aria-expanded="false" class="menu-toggle" type="button"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="sr-only" data-en="Open menu" data-fr="Ouvrir le menu">Open menu</span></button>
 </header>
 <section class="hero">
-<canvas id="hero-canvas"></canvas>
 <div class="hero-content">
-<div class="hero-eyebrow"><span class="bar"></span><span data-en="AI Automation Agency" data-fr="Agence d'automatisation IA">AI Automation Agency</span></div>
-<h1 data-en-html="We build the &lt;span&gt;engine&lt;/span&gt;&lt;br&gt;that drives your business" data-fr-html="On construit le &lt;span&gt;moteur&lt;/span&gt;&lt;br&gt;qui fait tourner votre entreprise">We build the <span>engine</span><br/>that drives your business</h1>
-<p data-en="Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. We handle the mechanics, you handle your business." data-fr="Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s'occupe de la mécanique, vous vous occupez de votre métier.">Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. We handle the mechanics, you handle your business.</p>
+<p class="hero-kicker mono" data-en="Rouages IA · Quebec" data-fr="Rouages IA · Québec">Rouages IA · Quebec</p>
+<h1 data-en-html="Less manual follow-up for &lt;span&gt;recruitment agencies&lt;/span&gt;." data-fr-html="Moins de suivi à la main pour les &lt;span&gt;cabinets de recrutement&lt;/span&gt;.">Less manual follow-up for <span>recruitment agencies</span>.</h1>
+<p data-en="Following up with a candidate who went quiet, confirming an interview, copying a resume into your spreadsheet. We set up simple tools that handle those tasks for you, so your team spends its time talking to people instead of chasing emails." data-fr="Relancer un candidat qui ne répond pas, confirmer une entrevue, rentrer un CV dans votre tableau. On monte des outils simples qui font ces tâches-là pour vous. Votre équipe passe son temps à parler aux gens, pas à courir après les courriels.">Following up with a candidate who went quiet, confirming an interview, copying a resume into your spreadsheet. We set up simple tools that handle those tasks for you, so your team spends its time talking to people instead of chasing emails.</p>
 <div class="hero-actions">
-<a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#"><span data-en="Book a call" data-fr="Réserver un appel">Book a call</span></a>
-<a class="btn-ghost" data-en="See pricing" data-fr="Voir les forfaits" href="/en/pricing">See pricing</a>
+<a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#"><span data-en="Book a 20-min call" data-fr="Réserver un appel de 20 min">Book a 20-min call</span></a>
+<a class="btn-ghost" data-en="See pricing" data-fr="Voir les prix" href="/en/pricing">See pricing</a>
 </div>
 </div>
-<div class="scroll-cue"><div class="line"></div><span data-en="Scroll" data-fr="Défiler">Scroll</span></div>
+<figure aria-label="Exemple de relance automatique" class="hero-example">
+<div class="ex-tag mono" data-en="Example · DEMO / CONCEPT" data-fr="Exemple · DÉMO / CONCEPT">Example · DEMO / CONCEPT</div>
+<div class="ex-meta"><span data-en="Subject: The administrative assistant role, still interested?" data-fr="Objet : Le poste d'adjointe administrative, toujours intéressée?">Subject: The administrative assistant role, still interested?</span></div>
+<p data-en="Hi Julie, following up on the role we discussed Tuesday. If you're still interested, you can pick a time for a short call with this link. If not, no problem, just reply “no thanks” and I'll close your file." data-fr="Bonjour Julie, je reviens vers vous pour le poste dont on a parlé mardi. Si c'est encore d'actualité, vous pouvez choisir un moment pour un court appel avec ce lien. Sinon, aucun problème, répondez simplement « non merci » et je ferme votre dossier.">Hi Julie, following up on the role we discussed Tuesday. If you're still interested, you can pick a time for a short call with this link. If not, no problem, just reply “no thanks” and I'll close your file.</p>
+<figcaption data-en="Sent automatically 3 days after the first email went unanswered. If she still doesn't reply, your recruiter gets a heads-up." data-fr="Envoyé tout seul 3 jours après le premier courriel resté sans réponse. Si elle ne répond toujours pas, votre recruteur reçoit un avis.">Sent automatically 3 days after the first email went unanswered. If she still doesn't reply, your recruiter gets a heads-up.</figcaption>
+</figure>
 </section>
 <section id="services">
-<div class="section-head reveal-up">
-<div class="eyebrow" data-en="What we do" data-fr="Ce qu'on fait">What we do</div>
-<h2 data-en="Three levers, one partner" data-fr="Trois leviers, un seul partenaire">Three levers, one partner</h2>
+<div class="split">
+<div class="section-head">
+<h2 data-en="What we automate, in practice" data-fr="Ce qu'on automatise, concrètement">What we automate, in practice</h2>
+<p class="section-lead" data-en="No need to change your tools. We connect what's needed to what you already use: email, calendar, spreadsheet or ATS." data-fr="Pas besoin de changer vos outils. On branche ce qu'il faut sur ce que vous utilisez déjà : courriel, calendrier, tableau ou ATS.">No need to change your tools. We connect what's needed to what you already use: email, calendar, spreadsheet or ATS.</p>
 </div>
-<div class="services-grid reveal-up">
-<div class="service" data-tilt="">
-<span class="num">01</span>
-<h3 data-en="Websites" data-fr="Sites web">Websites</h3>
-<p data-en="Custom showcase sites and applications, designed to convert and simplify day-to-day management." data-fr="Sites vitrines et applications sur mesure, conçus pour convertir et faciliter la gestion au quotidien.">Custom showcase sites and applications, designed to convert and simplify day-to-day management.</p>
-<a class="card-more" data-en="Learn more →" data-fr="Voir plus →" href="/en/website-package">Learn more →</a>
-</div>
-<div class="service" data-tilt="">
-<span class="num">02</span>
-<h3 data-en="Automations" data-fr="Automatisations">Automations</h3>
-<p data-en="Forms, notifications, follow-ups, CRM integrations — we eliminate repetitive tasks." data-fr="Formulaires, notifications, relances, intégrations CRM — on élimine les tâches répétitives.">Forms, notifications, follow-ups, CRM integrations — we eliminate repetitive tasks.</p>
-<a class="card-more" data-en="Learn more →" data-fr="Voir plus →" href="/en/recruitment-automation">Learn more →</a>
-</div>
-<div class="service" data-tilt="">
-<span class="num">03</span>
-<h3 data-en="AI Agents" data-fr="Agents IA">AI Agents</h3>
-<p data-en="Chatbots, assistants and autonomous agents that respond, process and execute continuously." data-fr="Chatbots, assistants et agents autonomes qui répondent, traitent et exécutent en continu.">Chatbots, assistants and autonomous agents that respond, process and execute continuously.</p>
-<a class="card-more" data-en="Learn more →" data-fr="Voir plus →" href="/en/ai-agent-recruiting">Learn more →</a>
-</div>
+<ul class="task-list">
+<li>
+<h3 data-en="Candidate follow-ups" data-fr="Les relances de candidats">Candidate follow-ups</h3>
+<p data-en="No answer after a few days? The candidate gets a polite reminder. If they still don't reply, your team is notified." data-fr="Pas de réponse après quelques jours? Le candidat reçoit un rappel poli. S'il ne répond toujours pas, votre équipe est avertie.">No answer after a few days? The candidate gets a polite reminder. If they still don't reply, your team is notified.</p>
+<a class="card-more" data-en="How it works" data-fr="Comment ça marche" href="/en/recruitment-automation">How it works</a>
+</li>
+<li>
+<h3 data-en="Interview scheduling" data-fr="La prise de rendez-vous">Interview scheduling</h3>
+<p data-en="Candidates pick their own interview time in your calendar. They get a confirmation, then a reminder the day before." data-fr="Le candidat choisit lui-même son heure d'entrevue dans votre calendrier. Il reçoit la confirmation, puis un rappel la veille.">Candidates pick their own interview time in your calendar. They get a confirmation, then a reminder the day before.</p>
+</li>
+<li>
+<h3 data-en="Sorting applications" data-fr="Le classement des candidatures">Sorting applications</h3>
+<p data-en="Resumes received by email or form land in your spreadsheet or ATS with the basic info already filled in. You decide who gets an interview." data-fr="Les CV reçus par courriel ou par formulaire arrivent dans votre tableau ou votre ATS, avec les infos de base déjà remplies. C'est vous qui décidez qui passe en entrevue.">Resumes received by email or form land in your spreadsheet or ATS with the basic info already filled in. You decide who gets an interview.</p>
+<a class="card-more" data-en="Where AI helps, and where it doesn't belong" data-fr="Où l'IA aide, et où elle n'a pas sa place" href="/en/ai-agent-recruiting">Where AI helps, and where it doesn't belong</a>
+</li>
+<li>
+<h3 data-en="Your website" data-fr="Votre site web">Your website</h3>
+<p data-en="If yours is outdated or missing, we build a simple, fast one under your name. You own it outright." data-fr="Si le vôtre date ou n'existe pas, on en fait un simple et rapide, à votre nom. Il vous appartient au complet.">If yours is outdated or missing, we build a simple, fast one under your name. You own it outright.</p>
+<a class="card-more" data-en="The Website package" data-fr="Le forfait Site" href="/en/website-package">The Website package</a>
+</li>
+</ul>
 </div>
 </section>
 <section id="process">
-<div class="section-head reveal-up">
-<div class="eyebrow" data-en="Our process" data-fr="Notre méthode">Our process</div>
-<h2 data-en="From need to running system" data-fr="Du besoin au système en marche">From need to running system</h2>
+<div class="section-head">
+<h2 data-en="How it works" data-fr="Comment ça se passe">How it works</h2>
 </div>
-<div class="process reveal-up">
-<div class="process-step">
-<span class="step-num mono">01</span>
-<div><h3 data-en="Diagnosis" data-fr="Diagnostic">Diagnosis</h3><p data-en="We identify the tasks costing you time and the concrete automation opportunities." data-fr="On identifie les tâches qui vous coûtent du temps et les opportunités concrètes d'automatisation.">We identify the tasks costing you time and the concrete automation opportunities.</p></div>
-</div>
-<div class="process-step">
-<span class="step-num mono">02</span>
-<div><h3 data-en="Design" data-fr="Conception">Design</h3><p data-en="Site or system plan, tool selection, prioritized around your budget and timeline." data-fr="Plan du site ou du système, choix des outils, priorisation selon votre budget et vos délais.">Site or system plan, tool selection, prioritized around your budget and timeline.</p></div>
-</div>
-<div class="process-step">
-<span class="step-num mono">03</span>
-<div><h3 data-en="Build" data-fr="Construction">Build</h3><p data-en="Rapid development with Claude Code — site, forms, integrations, AI agents." data-fr="Développement rapide avec Claude Code — site, formulaires, intégrations, agents IA.">Rapid development with Claude Code — site, forms, integrations, AI agents.</p></div>
-</div>
-<div class="process-step">
-<span class="step-num mono">04</span>
-<div><h3 data-en="Launch" data-fr="Mise en marche">Launch</h3><p data-en="Deployment, quick training, and adjustments based on real usage." data-fr="Déploiement, formation rapide, et ajustements selon l'usage réel.">Deployment, quick training, and adjustments based on real usage.</p></div>
-</div>
-</div>
+<ol class="steps">
+<li><p data-en-html="&lt;strong&gt;We talk for 20 minutes.&lt;/strong&gt; You walk us through how things work today and what eats up your time." data-fr-html="&lt;strong&gt;On se parle 20 minutes.&lt;/strong&gt; Vous nous expliquez comment ça fonctionne chez vous aujourd'hui et ce qui vous fait perdre du temps."><strong>We talk for 20 minutes.</strong> You walk us through how things work today and what eats up your time.</p></li>
+<li><p data-en-html="&lt;strong&gt;We send you a written proposal.&lt;/strong&gt; What we'd automate first, with which tools, and the price." data-fr-html="&lt;strong&gt;On vous envoie une proposition écrite.&lt;/strong&gt; Ce qu'on automatiserait en premier, avec quels outils, et le prix."><strong>We send you a written proposal.</strong> What we'd automate first, with which tools, and the price.</p></li>
+<li><p data-en-html="&lt;strong&gt;We build it and test it with you.&lt;/strong&gt; On real files, then we adjust over the first few weeks based on what gets stuck." data-fr-html="&lt;strong&gt;On le monte et on le teste avec vous.&lt;/strong&gt; Sur de vrais dossiers, puis on ajuste dans les premières semaines selon ce qui accroche."><strong>We build it and test it with you.</strong> On real files, then we adjust over the first few weeks based on what gets stuck.</p></li>
+</ol>
 </section>
 <section id="calculateur">
-<div class="section-head reveal-up">
-<div class="eyebrow" data-en="Calculator" data-fr="Calculateur">Calculator</div>
-<h2 data-en="What your manual tasks really cost you" data-fr="Combien vos tâches manuelles vous coûtent réellement">What your manual tasks really cost you</h2>
+<div class="section-head">
+<h2 data-en="What repetitive tasks cost you" data-fr="Ce que vous coûtent les tâches répétitives">What repetitive tasks cost you</h2>
 </div>
-<div class="calc-wrap reveal-up">
+<div class="calc-wrap">
 <div class="calc-grid">
 <div>
 <div class="calc-field">
@@ -473,25 +395,23 @@
 <div class="amount" id="calcMonthlyCost">$1,083</div>
 <div class="sub" data-en="in time spent on repetitive tasks" data-fr="en temps consacré à des tâches répétitives">in time spent on repetitive tasks</div>
 <div class="divider"></div>
-<div class="label" data-en="Potential savings with automation" data-fr="Économie potentielle avec l'automatisation">Potential savings with automation</div>
-<div class="savings" id="calcSavings">~ 650 $ / mois</div>
-<div class="sub" data-en="estimate based on 60% reduction in manual time" data-fr="estimation basée sur 60% de réduction du temps manuel">estimate based on 60% reduction in manual time</div>
-<a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#" style="width:100%;margin-top:24px;"><span data-en="See how to automate this" data-fr="Voir comment automatiser ça">See how to automate this</span></a>
+<p class="calc-note" data-en="We won't promise you a savings percentage before seeing how you work. But if this number surprises you, it's worth a call." data-fr="On ne vous promettra pas un pourcentage d'économie avant d'avoir vu comment vous travaillez. Mais si ce montant vous surprend, ça vaut un appel.">We won't promise you a savings percentage before seeing how you work. But if this number surprises you, it's worth a call.</p>
+<a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#" style="width:100%;margin-top:24px;"><span data-en="Talk it over for 20 minutes" data-fr="En parler 20 minutes">Talk it over for 20 minutes</span></a>
 </div>
 </div>
 </div>
 </section>
 <section id="forfaits">
-<div class="section-head reveal-up">
-<div class="eyebrow" data-en="Pricing" data-fr="Forfaits">Pricing</div>
-<h2 data-en="Four ways to get started" data-fr="Quatre façons de démarrer">Four ways to get started</h2>
+<div class="section-head">
+<h2 data-en="Pricing" data-fr="Les prix">Pricing</h2>
+<p class="section-lead" data-en="Paid once. What's included is listed on each package page." data-fr="Payés une seule fois. Le détail de ce qui est inclus est sur la page de chaque forfait.">Paid once. What's included is listed on each package page.</p>
 </div>
-<div class="pricing-grid reveal-up">
+<div class="pricing-grid">
 <div class="price-card">
 <div class="price-tag" data-en="Website" data-fr="Site">Website</div>
 <div class="price-amount" data-en="$1,500" data-fr="1 500 $" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;">$1,500</div>
 <div class="price-sub" data-en="one-time payment" data-fr="paiement unique" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;">one-time payment</div>
-<p data-en="A professional, custom showcase website to start your online presence." data-fr="Un site vitrine professionnel, sur mesure, pour démarrer votre présence en ligne." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">A professional, custom showcase website to start your online presence.</p>
+<p data-en="A simple, clean website for your agency. You own it outright." data-fr="Un site simple et propre pour votre cabinet. Il vous appartient au complet." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">A simple, clean website for your agency. You own it outright.</p>
 <a class="btn-ghost price-cta" data-en="See details" data-fr="Voir les détails" href="/en/website-package">See details</a>
 </div>
 <div class="price-card featured">
@@ -499,49 +419,44 @@
 <div class="price-tag" data-en="Website + Automation" data-fr="Site + Automatisation">Website + Automation</div>
 <div class="price-amount" data-en="$3,200" data-fr="3 200 $" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;">$3,200</div>
 <div class="price-sub" data-en="one-time payment" data-fr="paiement unique" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;">one-time payment</div>
-<p data-en="Professional website combined with real automations to save time from the start." data-fr="Site professionnel combiné à de vraies automatisations pour gagner du temps dès le départ." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">Professional website combined with real automations to save time from the start.</p>
+<p data-en="The website, plus up to 3 automations: online booking, follow-ups, notifications." data-fr="Le site, plus jusqu'à 3 automatisations : réservation en ligne, relances, avis." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">The website, plus up to 3 automations: online booking, follow-ups, notifications.</p>
 <a class="btn-primary price-cta" href="/en/website-automation-package"><span data-en="See details" data-fr="Voir les détails">See details</span></a>
 </div>
 <div class="price-card">
 <div class="price-tag" data-en="Recruitment Pro" data-fr="Recrutement Pro">Recruitment Pro</div>
 <div class="price-amount" data-en="$2,800" data-fr="2 800 $" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;">$2,800</div>
 <div class="price-sub" data-en="one-time payment" data-fr="paiement unique" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;">one-time payment</div>
-<p data-en="Designed specifically for recruitment firms: tracking, follow-ups, qualification." data-fr="Conçu spécifiquement pour les cabinets de recrutement : suivi, relances, qualification." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">Designed specifically for recruitment firms: tracking, follow-ups, qualification.</p>
+<p data-en="For agencies: candidate tracking, follow-ups after a few days of silence, team notifications." data-fr="Pour les cabinets : suivi des candidats, relances après quelques jours sans réponse, avis à l'équipe." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">For agencies: candidate tracking, follow-ups after a few days of silence, team notifications.</p>
 <a class="btn-ghost price-cta" data-en="See details" data-fr="Voir les détails" href="/en/recruitment-pro-package">See details</a>
 </div>
 <div class="price-card">
 <div class="price-tag" data-en="Complete AI Suite" data-fr="Suite IA Complète">Complete AI Suite</div>
 <div class="price-amount" data-en="$5,500 – $7,000" data-fr="5 500 $ – 7 000 $" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;">$5,500 – $7,000</div>
 <div class="price-sub" data-en="depending on scope" data-fr="selon la portée" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;">depending on scope</div>
-<p data-en="For larger needs: multiple automations, CRM, custom AI agent." data-fr="Pour les besoins plus larges : automatisations multiples, CRM, agent IA sur mesure." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">For larger needs: multiple automations, CRM, custom AI agent.</p>
+<p data-en="When there's more to connect: several automations, your CRM, a custom AI agent." data-fr="Quand il y a plus à brancher : plusieurs automatisations, votre CRM, un agent IA sur mesure." style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;">When there's more to connect: several automations, your CRM, a custom AI agent.</p>
 <a class="btn-ghost price-cta" data-en="See details" data-fr="Voir les détails" href="/en/ai-suite-package">See details</a>
 </div>
 </div>
-<div class="section-more reveal-up"><a class="btn-ghost" data-en="Compare packages in detail" data-fr="Comparer les forfaits en détail" href="/en/pricing">Compare packages in detail</a></div>
+<div class="section-more"><a class="btn-ghost" data-en="Compare packages in detail" data-fr="Comparer les forfaits en détail" href="/en/pricing">Compare packages in detail</a></div>
 </section>
 <section id="apropos">
-<div class="about-grid reveal-up">
+<div class="founder">
+<img alt="Yassine Marouazi, fondateur de Rouages IA" height="240" loading="lazy" src="/yassine-marouazi.jpg" width="240"/>
 <div>
-<div class="eyebrow" data-en="About" data-fr="À propos">About</div>
-<h2 data-en="An agency built for execution" data-fr="Une agence pensée pour l'exécution" style="font-size:clamp(28px,3.6vw,40px);margin-bottom:20px;">An agency built for execution</h2>
-<p data-en="A small Quebec agency building websites, automations and AI agents, with a focus on recruitment agencies. We build fast, we build well, and what we deliver is yours." data-fr="Une petite agence québécoise qui construit des sites, des automatisations et des agents IA, avec un focus sur les cabinets de recrutement. On construit vite, on construit bien, et ce qu'on livre vous appartient." style="font-size:15px;line-height:1.75;color:rgba(237,234,225,0.7);max-width:480px;">A small Quebec agency building websites, automations and AI agents, with a focus on recruitment agencies. We build fast, we build well, and what we deliver is yours.</p>
-<a class="btn-ghost" data-en="Learn more" data-fr="Voir plus" href="/en/about" style="display:inline-block;margin-top:28px;">Learn more</a>
+<h2 data-en="Who's behind Rouages IA" data-fr="Qui est derrière Rouages IA">Who's behind Rouages IA</h2>
+<p data-en="Me, Yassine Marouazi. I build every website and every automation myself, so you deal with me from the first call to delivery." data-fr="Moi, Yassine Marouazi. Je monte moi-même chaque site et chaque automatisation, alors c'est à moi que vous parlez, du premier appel jusqu'à la livraison.">Me, Yassine Marouazi. I build every website and every automation myself, so you deal with me from the first call to delivery.</p>
+<!-- PARCOURS : 1-2 phrases vraies à ajouter par Yassine -->
+<p data-en="I chose recruitment agencies because it's a people business, yet a big part of the day still goes into follow-ups and spreadsheets. That's exactly the kind of work a tool can do for you." data-fr="J'ai choisi les cabinets de recrutement parce que c'est un métier de relations, mais qu'une bonne partie de la journée passe quand même dans les relances et les tableaux. C'est exactement le genre de travail qu'un outil peut faire à votre place.">I chose recruitment agencies because it's a people business, yet a big part of the day still goes into follow-ups and spreadsheets. That's exactly the kind of work a tool can do for you.</p>
+<a class="card-more" data-en="More on how we work" data-fr="Plus sur notre façon de travailler" href="/en/about">More on how we work</a>
 </div>
-<ul class="about-list">
-<li data-en="Custom, animated, responsive websites" data-fr="Sites web sur mesure, animés et responsives">Custom, animated, responsive websites</li>
-<li data-en="Process and form automation" data-fr="Automatisation des processus et formulaires">Process and form automation</li>
-<li data-en="Autonomous AI agents for repetitive tasks" data-fr="Agents IA autonomes pour tâches répétitives">Autonomous AI agents for repetitive tasks</li>
-<li data-en="Payment, calendar and CRM integrations" data-fr="Intégrations paiement, calendrier et CRM">Payment, calendar and CRM integrations</li>
-</ul>
 </div>
 </section>
 <section id="demos">
-<div class="section-head reveal-up">
-<div class="eyebrow" data-en="Demos" data-fr="Démos">Demos</div>
-<h2 data-en="Automation concepts" data-fr="Concepts d'automatisation">Automation concepts</h2>
-<p data-en="Example workflows designed to illustrate our approach — demonstration concepts, not affiliated with a real client." data-fr="Exemples de workflows conçus pour illustrer notre approche — concepts de démonstration, non affiliés à un client réel." style="font-size:14px;color:rgba(237,234,225,0.5);margin-top:14px;max-width:560px;">Example workflows designed to illustrate our approach — demonstration concepts, not affiliated with a real client.</p>
+<div class="section-head">
+<h2 data-en="Three examples, as DEMOS" data-fr="Trois exemples, en DÉMO">Three examples, as DEMOS</h2>
+<p data-en="Examples to show how we work. These are concepts, not client projects." data-fr="Des exemples pour montrer comment on travaille. Ce sont des concepts, pas des projets de clients." style="font-size:14px;color:rgba(237,234,225,0.5);margin-top:14px;max-width:560px;">Examples to show how we work. These are concepts, not client projects.</p>
 </div>
-<div class="demo-grid reveal-up">
+<div class="demo-grid">
 <div class="demo-card">
 <div class="demo-visual">
 <svg viewbox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
@@ -629,49 +544,47 @@
 </div>
 </div>
 </div>
-<div class="section-more reveal-up"><a class="btn-ghost" data-en="See use cases" data-fr="Voir les cas d'usage" href="/en/use-cases">See use cases</a></div>
+<div class="section-more"><a class="btn-ghost" data-en="See use cases" data-fr="Voir les cas d'usage" href="/en/use-cases">See use cases</a></div>
 </section>
 <section id="faq">
-<div class="section-head reveal-up">
-<div class="eyebrow" data-en="Frequently asked questions" data-fr="Questions fréquentes">Frequently asked questions</div>
-<h2 data-en="Before you get started" data-fr="Avant de vous lancer">Before you get started</h2>
+<div class="section-head">
+<h2 data-en="Questions we get" data-fr="Questions qu'on nous pose">Questions we get</h2>
 </div>
-<div class="faq-list reveal-up">
+<div class="faq-list">
 <div class="faq-item">
 <button class="faq-q">
-<span data-en="How long does it take to deliver a website?" data-fr="Combien de temps pour livrer un site ?">How long does it take to deliver a website?</span>
+<span data-en="How long does it take to deliver a website?" data-fr="Combien de temps pour livrer un site?">How long does it take to deliver a website?</span>
 <span class="faq-icon">+</span>
 </button>
 <div class="faq-a"><p data-en="A simple showcase website is delivered in 5 to 10 business days. With automations, expect 2 to 3 weeks depending on the complexity of the integrations requested." data-fr="Un site vitrine simple est livré en 5 à 10 jours ouvrables. Avec automatisations, comptez 2 à 3 semaines selon la complexité des intégrations demandées.">A simple showcase website is delivered in 5 to 10 business days. With automations, expect 2 to 3 weeks depending on the complexity of the integrations requested.</p></div>
 </div>
 <div class="faq-item">
 <button class="faq-q">
-<span data-en="Can I update the site myself after delivery?" data-fr="Est-ce que je peux modifier le site moi-même après la livraison ?">Can I update the site myself after delivery?</span>
+<span data-en="Can I update the site myself afterwards?" data-fr="Est-ce que je peux modifier le site moi-même après?">Can I update the site myself afterwards?</span>
 <span class="faq-icon">+</span>
 </button>
 <div class="faq-a"><p data-en="Yes. We hand over a website you fully own, with all the necessary access. We can also show you the basics so you can make small changes yourself." data-fr="Oui. On vous remet un site que vous possédez entièrement, avec les accès nécessaires. On peut aussi vous montrer les bases pour faire de petites modifications vous-même.">Yes. We hand over a website you fully own, with all the necessary access. We can also show you the basics so you can make small changes yourself.</p></div>
 </div>
 <div class="faq-item">
 <button class="faq-q">
-<span data-en="What exactly is an AI agent?" data-fr="C'est quoi, concrètement, un agent IA ?">What exactly is an AI agent?</span>
+<span data-en="What is an AI agent?" data-fr="C'est quoi, un agent IA?">What is an AI agent?</span>
 <span class="faq-icon">+</span>
 </button>
-<div class="faq-a"><p data-en="A program that carries out tasks autonomously on your behalf — replying to customers, sorting emails, filling out a form, following up on a late payment — without you needing to step in at every stage." data-fr="Un programme qui accomplit des tâches de façon autonome à votre place — répondre à des clients, trier des courriels, remplir un formulaire, relancer un paiement en retard — sans que vous ayez à intervenir à chaque étape.">A program that carries out tasks autonomously on your behalf — replying to customers, sorting emails, filling out a form, following up on a late payment — without you needing to step in at every stage.</p></div>
+<div class="faq-a"><p data-en="A program that handles a specific task for you, like answering a candidate's basic questions or sorting emails. It follows rules you've approved and hands things back to you as soon as something is unclear." data-fr="Un programme qui fait une tâche précise à votre place, comme répondre aux questions de base d'un candidat ou trier des courriels. Il suit des règles que vous avez validées et vous passe la main dès que ce n'est pas clair.">A program that handles a specific task for you, like answering a candidate's basic questions or sorting emails. It follows rules you've approved and hands things back to you as soon as something is unclear.</p></div>
 </div>
 </div>
-<div class="section-more reveal-up"><a class="btn-ghost" data-en="See all questions" data-fr="Voir toutes les questions" href="/en/faq">See all questions</a></div>
+<div class="section-more"><a class="btn-ghost" data-en="See all questions" data-fr="Voir toutes les questions" href="/en/faq">See all questions</a></div>
 </section>
 <section id="contact">
-<div class="contact-cta reveal-up">
-<h2 data-en="Ready to get your business moving?" data-fr="Prêt à mettre votre entreprise en mouvement ?">Ready to get your business moving?</h2>
-<p data-en="A 20-minute call is enough to identify what can be automated in your business today." data-fr="Un appel de 20 minutes suffit pour identifier ce qui peut être automatisé chez vous dès aujourd'hui.">A 20-minute call is enough to identify what can be automated in your business today.</p>
+<div class="contact-cta">
+<h2 data-en="Want to talk?" data-fr="On en parle?">Want to talk?</h2>
+<p data-en="20 minutes to see what could be automated at your agency. If it's not a fit, we'll tell you." data-fr="20 minutes pour voir ce qui pourrait être automatisé dans votre cabinet. Si ce n'est pas pour vous, on vous le dira.">20 minutes to see what could be automated at your agency. If it's not a fit, we'll tell you.</p>
 <a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#"><span data-en="Book a call" data-fr="Réserver un appel">Book a call</span></a>
 <p style="margin-top:16px;font-size:13px;"><a href="mailto:contact@rouagesia.com" style="color:rgba(237,234,225,0.6);"><span data-en="or email" data-fr="ou écrire à">or email</span> contact@rouagesia.com</a></p>
 </div>
-<div class="contact-form-wrap reveal-up">
+<div class="contact-form-wrap">
 <div class="section-head" style="margin-bottom:34px;">
-<div class="eyebrow" data-en="Or simply" data-fr="Ou simplement">Or simply</div>
-<h2 data-en="Write to us" data-fr="Écrivez-nous" style="font-size:32px;">Write to us</h2>
+<h2 data-en="Or write to us" data-fr="Ou écrivez-nous" style="font-size:32px;">Or write to us</h2>
 </div>
 <form class="contact-form" data-netlify="true" method="POST" name="contact" netlify-honeypot="bot-field">
 <input name="form-name" type="hidden" value="contact"/>
@@ -703,7 +616,7 @@
 </svg>
       Rouages IA
     </div>
-<p data-en="Intelligent automation for small businesses and organizations." data-fr="Automatisation intelligente pour PME et organismes.">Intelligent automation for small businesses and organizations.</p>
+<p data-en="Automation for recruitment agencies, in Quebec." data-fr="Automatisation pour cabinets de recrutement, au Québec.">Automation for recruitment agencies, in Quebec.</p>
 </div>
 <!-- seo:footer-links -->
 <p class="footer-links" style="font-size:13px;"><a data-en="Recruitment automation" data-fr="Automatisation recrutement" href="/en/recruitment-automation" style="color:rgba(237,234,225,0.55);">Recruitment automation</a> · <a data-en="AI agent for recruiting" data-fr="Agent IA recrutement" href="/en/ai-agent-recruiting" style="color:rgba(237,234,225,0.55);">AI agent for recruiting</a> · <a data-en="Use cases" data-fr="Cas d'usage" href="/en/use-cases" style="color:rgba(237,234,225,0.55);">Use cases</a> · <a data-en="Pricing" data-fr="Forfaits et prix" href="/en/pricing" style="color:rgba(237,234,225,0.55);">Pricing</a> · <a data-en="FAQ" data-fr="FAQ" href="/en/faq" style="color:rgba(237,234,225,0.55);">FAQ</a> · <a data-en="About" data-fr="À propos" href="/en/about" style="color:rgba(237,234,225,0.55);">About</a></p>
@@ -712,8 +625,8 @@
 <script>
   /* ===== Système bilingue FR/EN ===== */
   const TITLES = {
-    fr: "Rouages IA — Automatisation intelligente pour votre entreprise",
-    en: "Rouages IA — Intelligent automation for your business"
+    fr: "Rouages IA | Automatisation pour cabinets de recrutement",
+    en: "Rouages IA | Automation for recruitment agencies"
   };
   function setLang(lang){
     document.documentElement.lang = lang;
@@ -742,7 +655,7 @@
   }
   setLang(document.documentElement.lang === 'en' ? 'en' : 'fr');
 
-  /* Calculateur de leads */
+  /* Calculateur : coût actuel seulement, aucun % d'économie promis */
   function updateCalc(){
     const hours = parseInt(document.getElementById('calcHours').value);
     const employees = parseInt(document.getElementById('calcEmployees').value);
@@ -754,7 +667,6 @@
 
     const weeksPerMonth = 4.33;
     const monthlyCost = hours * employees * rate * weeksPerMonth;
-    const savings = monthlyCost * 0.6;
 
     const lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
     const fmt = (n) => lang === 'en'
@@ -762,7 +674,6 @@
       : Math.round(n).toLocaleString('fr-CA') + ' $';
 
     document.getElementById('calcMonthlyCost').textContent = fmt(monthlyCost);
-    document.getElementById('calcSavings').textContent = '~ ' + fmt(savings) + (lang === 'en' ? ' / month' : ' / mois');
   }
 
   /* FAQ accordion */
@@ -793,118 +704,6 @@
   window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 40);
   });
-
-  /* cursor glow */
-  const glow = document.getElementById('glow');
-  window.addEventListener('mousemove', (e) => {
-    glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
-  });
-
-  /* scroll reveal */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-  }, {threshold:0.15});
-  document.querySelectorAll('.reveal-up').forEach(el => io.observe(el));
-
-  /* tilt + local glow on service cards */
-  document.querySelectorAll('[data-tilt]').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
-      const rx = ((y / r.height) - 0.5) * -10;
-      const ry = ((x / r.width) - 0.5) * 10;
-      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      card.style.setProperty('--mx', x + 'px');
-      card.style.setProperty('--my', y + 'px');
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(700px) rotateX(0) rotateY(0)'; });
-  });
-
-  /* THREE.JS — mechanical gear cluster */
-  (function(){
-    const canvas = document.getElementById('hero-canvas');
-    const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, canvas.clientWidth/canvas.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 17);
-
-    function resize(){
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      renderer.setSize(w, h, false);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      camera.aspect = w/h;
-      camera.updateProjectionMatrix();
-    }
-    window.addEventListener('resize', resize);
-
-    const key = new THREE.DirectionalLight(0xffffff, 1.4);
-    key.position.set(6, 8, 10);
-    scene.add(key);
-    const fill = new THREE.DirectionalLight(0x3e6e64, 0.6);
-    fill.position.set(-8, -4, 6);
-    scene.add(fill);
-    scene.add(new THREE.AmbientLight(0x404040, 0.9));
-
-    function gearShape(radius, teeth, toothH, holeR){
-      const shape = new THREE.Shape();
-      const step = (Math.PI*2)/teeth;
-      for(let i=0;i<teeth;i++){
-        const a0 = i*step, a1 = a0+step*0.32, a2=a0+step*0.5, a3=a0+step*0.82;
-        const rO = radius+toothH, rI = radius;
-        if(i===0) shape.moveTo(Math.cos(a0)*rI, Math.sin(a0)*rI);
-        shape.lineTo(Math.cos(a0)*rI, Math.sin(a0)*rI);
-        shape.lineTo(Math.cos(a1)*rO, Math.sin(a1)*rO);
-        shape.lineTo(Math.cos(a2)*rO, Math.sin(a2)*rO);
-        shape.lineTo(Math.cos(a3)*rI, Math.sin(a3)*rI);
-      }
-      shape.closePath();
-      const hole = new THREE.Path();
-      hole.absarc(0,0,holeR,0,Math.PI*2,true);
-      shape.holes.push(hole);
-      return shape;
-    }
-    function makeGear(radius, teeth, color, depth){
-      const shape = gearShape(radius, teeth, radius*0.14, radius*0.32);
-      const geo = new THREE.ExtrudeGeometry(shape, {depth:depth, bevelEnabled:true, bevelThickness:0.06, bevelSize:0.06, bevelSegments:2, curveSegments:8});
-      const mat = new THREE.MeshStandardMaterial({color:color, metalness:0.72, roughness:0.32});
-      return new THREE.Mesh(geo, mat);
-    }
-
-    const g1 = makeGear(3.1, 14, 0xB8823D, 0.55);
-    g1.position.set(2.6, 1.6, 0);
-    scene.add(g1);
-
-    const g2 = makeGear(1.9, 10, 0x3E6E64, 0.55);
-    g2.position.set(-1.35, -0.55, 0.3);
-    scene.add(g2);
-
-    const g3 = makeGear(1.15, 8, 0xB8823D, 0.5);
-    g3.position.set(3.0, -2.7, -0.4);
-    scene.add(g3);
-
-    const group = new THREE.Group();
-    group.add(g1, g2, g3);
-    group.rotation.x = 0.15;
-    scene.add(group);
-
-    let mx = 0, my = 0;
-    window.addEventListener('mousemove', (e) => {
-      mx = (e.clientX / window.innerWidth - 0.5);
-      my = (e.clientY / window.innerHeight - 0.5);
-    });
-
-    resize();
-    function animate(){
-      requestAnimationFrame(animate);
-      g1.rotation.z += 0.0032;
-      g2.rotation.z -= 0.0032 * (14/10);
-      g3.rotation.z += 0.0032 * (14/8);
-      group.rotation.y += (mx*0.4 - group.rotation.y)*0.03;
-      group.rotation.x += (0.15 + my*0.2 - group.rotation.x)*0.03;
-      renderer.render(scene, camera);
-    }
-    animate();
-  })();
 </script>
 <script>
   /* Menu mobile */

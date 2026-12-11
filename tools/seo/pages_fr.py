@@ -137,7 +137,7 @@ PAGES["forfaits"] = dict(
     desc="Prix clairs, en paiement unique : Site 1 500 $, Site + Automatisation 3 200 $, Recrutement Pro 2 800 $, Suite IA Complète 5 500 $ à 7 000 $. Ce qui est inclus et les délais.",
     crumb="Forfaits",
     eyebrow="Forfaits et prix",
-    h1="Des prix affichés, sans surprise",
+    h1="Nos prix",
     lead="Quatre forfaits en paiement unique, payables de façon sécurisée par Stripe. Les prix sont en dollars canadiens, taxes en sus. Pas sûr de celui qu'il vous faut? Un appel de 20 minutes suffit pour le déterminer.",
     body="""
 <section class="block">
@@ -308,9 +308,19 @@ PAGES["a-propos"] = dict(
     desc="Rouages IA est une agence d'automatisation IA basée au Québec, spécialisée dans les cabinets de recrutement indépendants. Notre approche, nos outils et nos engagements.",
     crumb="À propos",
     eyebrow="À propos",
-    h1="Rouages IA, en quelques mots",
-    lead="Nous sommes une petite agence d'automatisation IA basée au Québec. Nous construisons des sites, des automatisations et des agents IA pour les petites entreprises, et nous nous concentrons sur les cabinets de recrutement indépendants.",
+    h1="À propos de Rouages IA",
+    lead="Rouages IA est une petite agence d'automatisation basée au Québec. Nous montons des sites, des automatisations et des agents IA pour les cabinets de recrutement indépendants.",
     body="""
+<section class="block founder">
+  <img src="/yassine-marouazi.jpg" alt="Yassine Marouazi, fondateur de Rouages IA" width="200" height="200" loading="lazy">
+  <div class="prose">
+    <h2>Qui est derrière</h2>
+    <p>Je m'appelle Yassine Marouazi et j'ai fondé Rouages IA. Je monte moi-même chaque site et chaque automatisation, alors c'est à moi que vous parlez, du premier appel jusqu'à la livraison.</p>
+    <!-- PARCOURS : 1-2 phrases vraies à ajouter par Yassine -->
+    <p>Si vous voulez me poser une question avant de réserver un appel, écrivez-moi à <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. C'est moi qui réponds.</p>
+  </div>
+</section>
+
 <section class="block prose">
   <h2>Pourquoi le recrutement</h2>
   <p>Un cabinet de recrutement vit de relations humaines, mais une grande partie de la journée passe dans des tâches qui n'en sont pas : relancer, trier, planifier, mettre à jour un tableau. Ce sont exactement les tâches qu'on peut automatiser de façon fiable.</p>
