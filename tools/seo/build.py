@@ -207,11 +207,7 @@ def lang_links(key, active):
             f'    <a class="lang-btn{a_en}" data-lang="en" href="{en}" hreflang="en" lang="en">EN</a>')
 
 
-INDEX_EDITS = [
-    # Accroche orientée recrutement
-    ('data-fr="Sites web, automatisations et agents IA sur mesure. On s\'occupe de la mécanique, vous vous occupez de votre métier." data-en="Custom websites, automations and AI agents. We handle the mechanics, you handle your business.">Sites web, automatisations et agents IA sur mesure. On s\'occupe de la mécanique, vous vous occupez de votre métier.</p>',
-     'data-fr="Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s\'occupe de la mécanique, vous vous occupez de votre métier." data-en="Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. We handle the mechanics, you handle your business.">Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. On s\'occupe de la mécanique, vous vous occupez de votre métier.</p>'),
-]
+INDEX_EDITS = []  # accueil réécrit à la main (PR humaniser)
 # Prix visibles sur les cartes de l'accueil
 PRICE_LINES = [
     ('<div class="price-tag" data-fr="Site" data-en="Website">Site</div>', "1 500 $", "$1,500", "paiement unique", "one-time payment"),

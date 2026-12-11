@@ -136,7 +136,7 @@ PAGES["pricing"] = dict(
     desc="Clear one-time pricing: Website $1,500, Website + Automation $3,200, Recruitment Pro $2,800, Complete AI Suite $5,500 to $7,000. What's included and timelines.",
     crumb="Pricing",
     eyebrow="Packages and pricing",
-    h1="Published prices, no surprises",
+    h1="Our pricing",
     lead="Four packages, each a one-time payment, paid securely through Stripe. Prices are in Canadian dollars, plus applicable taxes. Not sure which one you need? A 20-minute call is enough to find out.",
     body="""
 <section class="block">
@@ -307,9 +307,19 @@ PAGES["about"] = dict(
     desc="Rouages IA is an AI automation agency based in Quebec, focused on independent recruitment agencies. Our approach, our tools and our commitments.",
     crumb="About",
     eyebrow="About",
-    h1="Rouages IA, in a few words",
-    lead="We are a small AI automation agency based in Quebec. We build websites, automations and AI agents for small businesses, with a focus on independent recruitment agencies.",
+    h1="About Rouages IA",
+    lead="Rouages IA is a small automation agency based in Quebec. We build websites, automations and AI agents for independent recruitment agencies.",
     body="""
+<section class="block founder">
+  <img src="/yassine-marouazi.jpg" alt="Yassine Marouazi, founder of Rouages IA" width="200" height="200" loading="lazy">
+  <div class="prose">
+    <h2>Who's behind it</h2>
+    <p>I'm Yassine Marouazi, and I founded Rouages IA. I build every website and every automation myself, so you deal with me from the first call to delivery.</p>
+    <!-- BACKGROUND: 1-2 true sentences to be added by Yassine -->
+    <p>If you'd like to ask a question before booking a call, email me at <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. I'm the one who answers.</p>
+  </div>
+</section>
+
 <section class="block prose">
   <h2>Why recruitment</h2>
   <p>A recruitment agency runs on human relationships, yet much of the day goes into tasks that aren't: following up, sorting, scheduling, updating a spreadsheet. Those are exactly the tasks that can be automated reliably.</p>
