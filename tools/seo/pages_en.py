@@ -408,6 +408,7 @@ PAGES["privacy"] = dict(
     <li><strong>What you give us:</strong> your name, email, message and, if needed, your phone number, when you fill out the contact form, book a call or email us.</li>
     <li><strong>Payments:</strong> processed entirely by Stripe. We never have access to your full banking details.</li>
     <li><strong>Visit statistics (only if you accept):</strong> pages viewed, visit length, device and browser type, approximate region and traffic source, collected by Google Analytics.</li>
+    <li><strong>Website assistant (chatbot):</strong> if you use it, the text of your questions and the current conversation are sent to our AI provider, Anthropic, only to generate the answer. We do not keep these conversations, we do not link them to your identity, and the assistant does not ask for any personal information. Please do not enter any (yours or a candidate\'s).</li>
     <li><strong>Technical logs:</strong> our host, Netlify, processes the IP address and technical data of each request to serve and protect the site.</li>
   </ul>
   <h2>3. Cookies and similar technologies</h2>
@@ -432,6 +433,7 @@ PAGES["privacy"] = dict(
     <li><strong>Netlify</strong>: website hosting and receipt of contact form messages.</li>
     <li><strong>Google</strong>: Google Analytics (with consent) and Google Fonts.</li>
     <li><strong>Cal.com</strong>: call booking.</li>
+    <li><strong>Anthropic</strong>: AI model (Claude) that generates the website assistant\'s answers.</li>
     <li><strong>Stripe</strong>: payments.</li>
     <li><strong>Email provider</strong>: receiving and sending our emails.</li>
   </ul>
@@ -439,6 +441,7 @@ PAGES["privacy"] = dict(
   <h2>6. Retention</h2>
   <ul>
     <li>Messages and exchanges: as long as needed to handle your request and follow the project, then according to our legal and tax obligations.</li>
+    <li>Conversations with the website assistant: not kept on our side. The conversation stays in your browser tab and disappears when you close it. Anthropic automatically deletes requests received by its API within 30 days, except as provided in its policy (for example, use that breaks its rules).</li>
     <li>Google Analytics statistics: according to our account's retention setting, 14 months at most.</li>
   </ul>
   <p>After that, the information is destroyed or anonymized.</p>

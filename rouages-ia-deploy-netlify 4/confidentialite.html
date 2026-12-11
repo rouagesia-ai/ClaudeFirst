@@ -65,6 +65,7 @@
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
+<script src="/assets/chat.js" defer></script>
 </head>
 <body>
 
@@ -91,6 +92,7 @@
     <li><strong>Ce que vous nous donnez :</strong> votre nom, votre courriel, votre message et, au besoin, votre numéro de téléphone, quand vous remplissez le formulaire de contact, réservez un appel ou nous écrivez.</li>
     <li><strong>Paiements :</strong> traités entièrement par Stripe. Nous n'avons jamais accès à vos coordonnées bancaires complètes.</li>
     <li><strong>Statistiques de visite (seulement si vous acceptez) :</strong> pages vues, durée de visite, type d'appareil et de navigateur, région approximative et provenance de la visite, recueillies par Google Analytics.</li>
+    <li><strong>Assistant du site (chatbot) :</strong> si vous l'utilisez, le texte de vos questions et la conversation en cours sont transmis à notre fournisseur d'IA, Anthropic, seulement pour générer la réponse. Nous ne conservons pas ces conversations, nous ne les associons pas à votre identité et l'assistant ne vous demande aucun renseignement personnel. Merci de ne pas en écrire (les vôtres ou ceux d'un candidat).</li>
     <li><strong>Journaux techniques :</strong> notre hébergeur, Netlify, traite l'adresse IP et des données techniques de chaque requête pour afficher le site et le protéger.</li>
   </ul>
 
@@ -118,6 +120,7 @@
     <li><strong>Netlify</strong> : hébergement du site et réception des messages du formulaire de contact.</li>
     <li><strong>Google</strong> : Google Analytics (avec consentement) et Google Fonts.</li>
     <li><strong>Cal.com</strong> : réservation des appels.</li>
+    <li><strong>Anthropic</strong> : modèle d'IA (Claude) qui génère les réponses de l'assistant du site.</li>
     <li><strong>Stripe</strong> : paiements.</li>
     <li><strong>Fournisseur de courriel</strong> : réception et envoi de nos courriels.</li>
   </ul>
@@ -126,6 +129,7 @@
   <h2>6. Conservation</h2>
   <ul>
     <li>Messages et échanges : le temps de traiter votre demande et de suivre le projet, puis selon nos obligations légales et fiscales.</li>
+    <li>Conversations avec l'assistant du site : aucune conservation de notre côté. La conversation reste dans votre onglet et disparaît quand vous le fermez. Anthropic supprime automatiquement les requêtes reçues par son API dans un délai de 30 jours, sauf exceptions prévues à sa politique (par exemple un usage contraire à ses règles).</li>
     <li>Statistiques Google Analytics : selon le réglage de conservation de notre compte, au plus 14 mois.</li>
   </ul>
   <p>Ensuite, les renseignements sont détruits ou anonymisés.</p>

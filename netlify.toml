@@ -4,3 +4,8 @@
 # Le dossier publié reste celui défini dans l'interface Netlify.
 [build]
   ignore = "exit 1"
+
+# Fonctions serveur (chatbot) : dossier netlify/functions à la racine du dépôt.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
