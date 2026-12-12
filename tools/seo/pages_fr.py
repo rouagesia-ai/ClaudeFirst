@@ -76,6 +76,7 @@ PAGES["automatisation-recrutement"] = dict(
     </div>
   </div>
   <p class="prose" style="margin-top:22px;color:var(--muted);">Vous voulez voir à quoi ça ressemble? Essayez notre <a class="inline-link" href="/demo-tri-cv">démo interactive de tri de CV</a>, consultez nos <a class="inline-link" href="/cas-usage">cas d'usage en recrutement</a> (DÉMO / CONCEPT) ou la page <a class="inline-link" href="/agent-ia-recrutement">agent IA pour recruteurs</a>.</p>
+  <p class="prose" style="color:var(--muted);">Le détail par tâche : <a class="inline-link" href="/planification-entrevues-recrutement">planification d'entrevues</a>, <a class="inline-link" href="/relances-candidats-automatiques">relances automatiques</a>, <a class="inline-link" href="/rapports-clients-recrutement">rapports aux clients employeurs</a> et <a class="inline-link" href="/loi-25-cabinets-recrutement">Loi 25 au quotidien</a>.</p>
 </section>
 """,
     cta_h="Combien d'heures vos recruteurs passent-ils à relancer?",

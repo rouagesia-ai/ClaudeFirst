@@ -193,6 +193,126 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/liste-attente"/>
   </url>
   <url>
+    <loc>https://rouagesia.com/planification-entrevues-recrutement</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/planification-entrevues-recrutement"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/interview-scheduling-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/planification-entrevues-recrutement"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/interview-scheduling-automation</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/planification-entrevues-recrutement"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/interview-scheduling-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/planification-entrevues-recrutement"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/relances-candidats-automatiques</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/relances-candidats-automatiques"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/automated-candidate-follow-ups"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/relances-candidats-automatiques"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/automated-candidate-follow-ups</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/relances-candidats-automatiques"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/automated-candidate-follow-ups"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/relances-candidats-automatiques"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/loi-25-cabinets-recrutement</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/loi-25-cabinets-recrutement"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/law-25-recruitment-agencies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/loi-25-cabinets-recrutement"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/law-25-recruitment-agencies</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/loi-25-cabinets-recrutement"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/law-25-recruitment-agencies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/loi-25-cabinets-recrutement"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/rapports-clients-recrutement</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/rapports-clients-recrutement"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/client-reporting-recruitment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/rapports-clients-recrutement"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/client-reporting-recruitment</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/rapports-clients-recrutement"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/client-reporting-recruitment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/rapports-clients-recrutement"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/secteurs/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/industries/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/secteurs/cliniques</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/cliniques"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/clinics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/cliniques"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/industries/clinics</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/cliniques"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/clinics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/cliniques"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/secteurs/cabinets-comptables</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/cabinets-comptables"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/accounting-firms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/cabinets-comptables"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/industries/accounting-firms</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/cabinets-comptables"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/accounting-firms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/cabinets-comptables"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/secteurs/courtiers-immobiliers</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/courtiers-immobiliers"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/real-estate-brokers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/courtiers-immobiliers"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/industries/real-estate-brokers</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/courtiers-immobiliers"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/real-estate-brokers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/courtiers-immobiliers"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/secteurs/entrepreneurs-construction</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/entrepreneurs-construction"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/construction-contractors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/entrepreneurs-construction"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/industries/construction-contractors</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/entrepreneurs-construction"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/construction-contractors"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/entrepreneurs-construction"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/secteurs/commerces</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/commerces"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/retail-shops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/commerces"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/industries/retail-shops</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/secteurs/commerces"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/industries/retail-shops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/secteurs/commerces"/>
+  </url>
+  <url>
     <loc>https://rouagesia.com/blog/loi-25-cv-candidats</loc>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/loi-25-cv-candidats"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/law-25-candidate-resumes"/>
@@ -227,5 +347,41 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/relancer-candidats-automatisation"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/candidate-follow-up-automation"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/blog/relancer-candidats-automatisation"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/blog/loi-25-site-web-pme</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/loi-25-site-web-pme"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/law-25-small-business-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/blog/loi-25-site-web-pme"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/blog/law-25-small-business-website</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/loi-25-site-web-pme"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/law-25-small-business-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/blog/loi-25-site-web-pme"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/blog/loi-anti-pourriel-relances-rappels</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/loi-anti-pourriel-relances-rappels"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/anti-spam-law-follow-ups-reminders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/blog/loi-anti-pourriel-relances-rappels"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/blog/anti-spam-law-follow-ups-reminders</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/loi-anti-pourriel-relances-rappels"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/anti-spam-law-follow-ups-reminders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/blog/loi-anti-pourriel-relances-rappels"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/blog/quoi-automatiser-en-premier-pme</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/quoi-automatiser-en-premier-pme"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/what-to-automate-first-small-business"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/blog/quoi-automatiser-en-premier-pme"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/blog/what-to-automate-first-small-business</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/quoi-automatiser-en-premier-pme"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/blog/what-to-automate-first-small-business"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/blog/quoi-automatiser-en-premier-pme"/>
   </url>
 </urlset>

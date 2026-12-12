@@ -75,6 +75,7 @@ PAGES["recruitment-automation"] = dict(
     </div>
   </div>
   <p class="prose" style="margin-top:22px;color:var(--muted);">Want to see what it looks like? Try our <a class="inline-link" href="/en/demo-resume-screening">interactive resume screening demo</a>, browse our <a class="inline-link" href="/en/use-cases">recruitment use cases</a> (DEMO / CONCEPT) or the <a class="inline-link" href="/en/ai-agent-recruiting">AI agent for recruiters</a> page.</p>
+  <p class="prose" style="color:var(--muted);">Details by task: <a class="inline-link" href="/en/interview-scheduling-automation">interview scheduling</a>, <a class="inline-link" href="/en/automated-candidate-follow-ups">automated follow-ups</a>, <a class="inline-link" href="/en/client-reporting-recruitment">reports to employer clients</a> and <a class="inline-link" href="/en/law-25-recruitment-agencies">Law 25 day to day</a>.</p>
 </section>
 """,
     cta_h="How many hours do your recruiters spend on follow-ups?",
