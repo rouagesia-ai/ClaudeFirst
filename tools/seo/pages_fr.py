@@ -138,7 +138,7 @@ PAGES["forfaits"] = dict(
     crumb="Forfaits",
     eyebrow="Forfaits et prix",
     h1="Nos prix",
-    lead="Quatre forfaits en paiement unique, payables de façon sécurisée par Stripe. Les prix sont en dollars canadiens, taxes en sus. Pas sûr de celui qu'il vous faut? Un appel de 20 minutes suffit pour le déterminer.",
+    lead="Quatre forfaits en paiement unique. Pour l'instant, on ne prend aucun paiement en ligne : on commence par un appel. Les prix sont en dollars canadiens, taxes en sus. Pas sûr de celui qu'il vous faut? Un appel de 20 minutes suffit pour le déterminer.",
     body="""
 <section class="block">
   <h2>Les quatre forfaits</h2>
@@ -281,7 +281,7 @@ FAQ_FR = [
     ("Y a-t-il des frais récurrents?",
      "Nos forfaits sont en paiement unique. Certains outils tiers ont leurs propres abonnements (CRM, Zapier ou Make, frais d'utilisation d'un modèle d'IA). Nous les listons avec vous avant de commencer. L'entretien mensuel est optionnel, à partir de 150 $/mois."),
     ("Quels moyens de paiement acceptez-vous?",
-     "La carte de crédit ou de débit, par Stripe, en un seul paiement. Aucune information bancaire ne transite par nous."),
+     "Pour l'instant, on ne prend aucun paiement en ligne. Tout commence par un appel, et les modalités de paiement sont indiquées dans la proposition écrite."),
     ("Travaillez-vous en anglais et en dehors du Québec?",
      "Oui. Nous travaillons à distance, en français et en anglais, et nos agents IA peuvent répondre dans les deux langues."),
     ("C'est quoi, concrètement, un agent IA?",
