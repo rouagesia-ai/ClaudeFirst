@@ -217,7 +217,7 @@ PRICE_LINES = [
     ('<div class="price-tag" data-fr="Recrutement Pro" data-en="Recruitment Pro">Recrutement Pro</div>', "2 800 $", "$2,800", "paiement unique", "one-time payment"),
     ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "5 500 $ – 7 000 $", "$5,500 – $7,000", "selon la portée", "depending on scope"),
 ]
-PRICE_STYLE = 'style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
+PRICE_STYLE = 'style="font-family:\'Fraunces\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
 PRICE_SUB_STYLE = 'style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;"'
 
 FOOTER_LINKS_MARK = "<!-- seo:footer-links -->"
@@ -420,7 +420,7 @@ def head_common(lang):
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""

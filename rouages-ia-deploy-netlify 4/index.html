@@ -34,7 +34,7 @@
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", {origin:"https://cal.com"});
@@ -53,9 +53,9 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
-  body{background:var(--ink);color:var(--paper);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:default;}
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;}
-  .mono{font-family:'JetBrains Mono',monospace;}
+  body{background:var(--ink);color:var(--paper);font-family:'Public Sans',sans-serif;overflow-x:hidden;cursor:default;}
+  h1,h2,h3{font-family:'Fraunces',sans-serif;line-height:1.05;}
+  .mono{font-family:'Public Sans',monospace;}
   a{color:inherit;text-decoration:none;}
 
 
@@ -66,7 +66,7 @@
     transition:background .3s, backdrop-filter .3s;
   }
   header.scrolled{background:rgba(27,29,31,0.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-size:19px;font-weight:700;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces';font-size:19px;font-weight:700;}
   nav ul{list-style:none;display:flex;gap:34px;font-size:14px;color:rgba(237,234,225,0.7);}
   nav a{position:relative;}
   nav a:hover{color:var(--brass-hi);}
@@ -74,7 +74,7 @@
   .nav-cta{border:1px solid var(--brass);color:var(--brass-hi);padding:9px 20px;font-size:13px;font-weight:500;border-radius:2px;transition:.25s;}
   .nav-cta:hover{background:var(--brass);color:var(--ink);}
 
-  .lang-switch{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:12px;margin-right:20px;}
+  .lang-switch{display:flex;align-items:center;gap:6px;font-family:'Public Sans',monospace;font-size:12px;margin-right:20px;}
   .lang-sep{color:rgba(237,234,225,0.25);}
   .lang-btn{background:none;border:none;color:rgba(237,234,225,0.4);cursor:pointer;font-family:inherit;font-size:inherit;padding:2px 4px;transition:color .2s;}
   .lang-btn:hover{color:var(--paper);}
@@ -123,7 +123,7 @@
   .steps{max-width:720px;list-style:none;counter-reset:st;position:relative;}
   .steps::before{content:'';position:absolute;left:15px;top:18px;bottom:18px;width:1px;background:rgba(184,130,61,0.45);transform-origin:top;}
   .steps li{counter-increment:st;position:relative;padding:12px 0 12px 52px;font-size:16px;line-height:1.65;color:rgba(237,234,225,0.75);}
-  .steps li::before{content:counter(st);position:absolute;left:0;top:12px;width:31px;height:31px;border-radius:50%;border:1px solid var(--brass);background:var(--ink);color:var(--brass-hi);font-family:'JetBrains Mono',monospace;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  .steps li::before{content:counter(st);position:absolute;left:0;top:12px;width:31px;height:31px;border-radius:50%;border:1px solid var(--brass);background:var(--ink);color:var(--brass-hi);font-family:'Public Sans',monospace;font-size:13px;display:flex;align-items:center;justify-content:center;}
   .steps strong{color:var(--paper);}
   .founder{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start;max-width:960px;}
   .founder img{width:240px;height:240px;object-fit:cover;border-radius:4px;}
@@ -156,9 +156,9 @@
     position:absolute;top:-13px;left:34px;background:var(--brass);color:var(--ink);
     font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:0.04em;
   }
-  .price-tag{font-family:'JetBrains Mono';font-size:13px;color:var(--brass-hi);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:18px;}
-  .price-amount{font-family:'Space Grotesk';font-size:42px;font-weight:700;margin-bottom:26px;}
-  .price-amount span{display:block;font-family:'Inter';font-size:13px;font-weight:400;color:rgba(237,234,225,0.5);margin-top:4px;}
+  .price-tag{font-family:'Public Sans';font-size:13px;color:var(--brass-hi);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:18px;}
+  .price-amount{font-family:'Fraunces';font-size:42px;font-weight:700;margin-bottom:26px;}
+  .price-amount span{display:block;font-family:'Public Sans';font-size:13px;font-weight:400;color:rgba(237,234,225,0.5);margin-top:4px;}
   .price-features{list-style:none;margin-bottom:32px;}
   .price-features li{font-size:14px;color:rgba(237,234,225,0.75);padding:9px 0;border-top:1px solid var(--line);padding-left:22px;position:relative;}
   .price-features li:first-child{border-top:none;}
@@ -170,14 +170,14 @@
   .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;max-width:1000px;margin:0 auto;}
   .calc-field{margin-bottom:24px;}
   .calc-field label{display:block;font-size:13px;color:rgba(237,234,225,0.6);margin-bottom:10px;}
-  .calc-field .val{color:var(--brass-hi);font-family:'JetBrains Mono';font-weight:600;}
+  .calc-field .val{color:var(--brass-hi);font-family:'Public Sans';font-weight:600;}
   .calc-field input[type="range"]{width:100%;accent-color:var(--brass);height:5px;cursor:pointer;}
   .calc-result{background:var(--ink);border:1px solid rgba(184,130,61,0.3);border-radius:6px;padding:34px;text-align:center;}
   .calc-result .label{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(237,234,225,0.5);margin-bottom:10px;}
-  .calc-result .amount{font-family:'Space Grotesk';font-size:44px;font-weight:700;color:var(--brass-hi);margin-bottom:6px;line-height:1;}
+  .calc-result .amount{font-family:'Fraunces';font-size:44px;font-weight:700;color:var(--brass-hi);margin-bottom:6px;line-height:1;}
   .calc-result .sub{font-size:13px;color:rgba(237,234,225,0.55);margin-bottom:24px;}
   .calc-result .divider{height:1px;background:var(--line);margin:22px 0;}
-  .calc-result .savings{font-family:'Space Grotesk';font-size:30px;font-weight:700;color:var(--steel-light,#5fa393);margin-bottom:4px;}
+  .calc-result .savings{font-family:'Fraunces';font-size:30px;font-weight:700;color:var(--steel-light,#5fa393);margin-bottom:4px;}
   @media(max-width:860px){.calc-grid{grid-template-columns:1fr;gap:30px;}}
 
   .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;}
@@ -186,7 +186,7 @@
   .demo-visual{aspect-ratio:16/10;background:var(--ink);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
   .demo-visual svg{width:100%;height:100%;}
   .demo-info{padding:26px 28px 30px;}
-  .demo-badge{display:inline-block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--steel);background:rgba(62,110,100,0.15);border:1px solid rgba(62,110,100,0.4);padding:4px 10px;border-radius:20px;margin-bottom:14px;}
+  .demo-badge{display:inline-block;font-family:'Public Sans';font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--steel);background:rgba(62,110,100,0.15);border:1px solid rgba(62,110,100,0.4);padding:4px 10px;border-radius:20px;margin-bottom:14px;}
   .demo-info h3{font-size:19px;margin-bottom:10px;}
   .demo-info p{font-size:14px;color:rgba(237,234,225,0.6);line-height:1.55;}
 
@@ -196,12 +196,12 @@
   .faq-q{
     width:100%;background:none;border:none;color:var(--paper);cursor:pointer;
     display:flex;justify-content:space-between;align-items:center;gap:20px;
-    padding:26px 4px;text-align:left;font-family:'Space Grotesk';font-size:18px;font-weight:500;
+    padding:26px 4px;text-align:left;font-family:'Fraunces';font-size:18px;font-weight:500;
     transition:color .2s;
   }
   .faq-q:hover{color:var(--brass-hi);}
   .faq-icon{
-    font-family:'JetBrains Mono';font-size:20px;color:var(--brass-hi);flex-shrink:0;
+    font-family:'Public Sans';font-size:20px;color:var(--brass-hi);flex-shrink:0;
     transition:transform .3s ease;
   }
   .faq-item.open .faq-icon{transform:rotate(45deg);}
@@ -219,7 +219,7 @@
   .form-field label{font-size:13px;color:rgba(237,234,225,0.6);}
   .form-field input, .form-field textarea{
     background:var(--ink-2);border:1px solid var(--line);border-radius:4px;
-    padding:13px 14px;color:var(--paper);font-family:'Inter';font-size:14px;
+    padding:13px 14px;color:var(--paper);font-family:'Public Sans';font-size:14px;
     transition:border-color .2s;resize:vertical;
   }
   .form-field input:focus, .form-field textarea:focus{outline:none;border-color:var(--brass);}
@@ -308,7 +308,7 @@
   .wont-list{list-style:none;max-width:760px;}
   .wont-list li{padding:16px 0 16px 30px;border-top:1px solid var(--line);position:relative;font-size:15.5px;line-height:1.6;color:rgba(237,234,225,0.7);}
   .wont-list li:last-child{border-bottom:1px solid var(--line);}
-  .wont-list li::before{content:'×';position:absolute;left:4px;top:14px;color:var(--brass-hi);font-family:'JetBrains Mono',monospace;}
+  .wont-list li::before{content:'×';position:absolute;left:4px;top:14px;color:var(--brass-hi);font-family:'Public Sans',monospace;}
   .wont-list strong{color:var(--paper);font-weight:600;}
   .contact-who{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:rgba(237,234,225,0.9);}
   .contact-who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(237,234,225,0.5);}
@@ -511,7 +511,7 @@
   <div class="pricing-grid">
     <div class="price-card">
       <div class="price-tag" data-fr="Site" data-en="Website">Site</div>
-      <div class="price-amount" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="1 500 $" data-en="$1,500">1 500 $</div>
+      <div class="price-amount" style="font-family:'Fraunces',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="1 500 $" data-en="$1,500">1 500 $</div>
       <div class="price-sub" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;" data-fr="paiement unique" data-en="one-time payment">paiement unique</div>
       <p style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;" data-fr="Un site simple et propre pour votre cabinet. Il vous appartient au complet." data-en="A simple, clean website for your agency. You own it outright.">Un site simple et propre pour votre cabinet. Il vous appartient au complet.</p>
       <a href="/forfait-site" class="btn-ghost price-cta" data-fr="Voir les détails" data-en="See details">Voir les détails</a>
@@ -519,21 +519,21 @@
     <div class="price-card featured">
       <div class="price-badge" data-fr="Recommandé" data-en="Recommended">Recommandé</div>
       <div class="price-tag" data-fr="Site + Automatisation" data-en="Website + Automation">Site + Automatisation</div>
-      <div class="price-amount" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="3 200 $" data-en="$3,200">3 200 $</div>
+      <div class="price-amount" style="font-family:'Fraunces',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="3 200 $" data-en="$3,200">3 200 $</div>
       <div class="price-sub" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;" data-fr="paiement unique" data-en="one-time payment">paiement unique</div>
       <p style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;" data-fr="Le site, plus jusqu'à 3 automatisations : réservation en ligne, relances, avis." data-en="The website, plus up to 3 automations: online booking, follow-ups, notifications.">Le site, plus jusqu'à 3 automatisations : réservation en ligne, relances, avis.</p>
       <a href="/forfait-site-automatisation" class="btn-primary price-cta"><span data-fr="Voir les détails" data-en="See details">Voir les détails</span></a>
     </div>
     <div class="price-card">
       <div class="price-tag" data-fr="Recrutement Pro" data-en="Recruitment Pro">Recrutement Pro</div>
-      <div class="price-amount" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="2 800 $" data-en="$2,800">2 800 $</div>
+      <div class="price-amount" style="font-family:'Fraunces',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="2 800 $" data-en="$2,800">2 800 $</div>
       <div class="price-sub" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;" data-fr="paiement unique" data-en="one-time payment">paiement unique</div>
       <p style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;" data-fr="Pour les cabinets : suivi des candidats, relances après quelques jours sans réponse, avis à l'équipe." data-en="For agencies: candidate tracking, follow-ups after a few days of silence, team notifications.">Pour les cabinets : suivi des candidats, relances après quelques jours sans réponse, avis à l'équipe.</p>
       <a href="/forfait-recrutement-pro" class="btn-ghost price-cta" data-fr="Voir les détails" data-en="See details">Voir les détails</a>
     </div>
     <div class="price-card">
       <div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>
-      <div class="price-amount" style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="5 500 $ – 7 000 $" data-en="$5,500 – $7,000">5 500 $ – 7 000 $</div>
+      <div class="price-amount" style="font-family:'Fraunces',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;" data-fr="5 500 $ – 7 000 $" data-en="$5,500 – $7,000">5 500 $ – 7 000 $</div>
       <div class="price-sub" style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;" data-fr="selon la portée" data-en="depending on scope">selon la portée</div>
       <p style="font-size:14px;color:rgba(237,234,225,0.65);line-height:1.6;margin-bottom:26px;" data-fr="Quand il y a plus à brancher : plusieurs automatisations, votre CRM, un agent IA sur mesure." data-en="When there's more to connect: several automations, your CRM, a custom AI agent.">Quand il y a plus à brancher : plusieurs automatisations, votre CRM, un agent IA sur mesure.</p>
       <a href="/forfait-suite-ia" class="btn-ghost price-cta" data-fr="Voir les détails" data-en="See details">Voir les détails</a>
@@ -579,9 +579,9 @@
           <path d="M 240 125 L 248 133 L 262 117" stroke="#1B1D1F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="340" cy="125" r="18" fill="#26282B" stroke="#D9A85C" stroke-width="1.5"/>
           <path d="M 332 125 L 348 125 M 342 119 L 348 125 L 342 131" stroke="#D9A85C" stroke-width="1.5" fill="none"/>
-          <text x="70" y="165" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">CANDIDATS</text>
-          <text x="250" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">QUALIFICATION</text>
-          <text x="340" y="160" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">RELANCE</text>
+          <text x="70" y="165" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">CANDIDATS</text>
+          <text x="250" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">QUALIFICATION</text>
+          <text x="340" y="160" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">RELANCE</text>
         </svg>
       </div>
       <div class="demo-info">
@@ -608,11 +608,11 @@
           <circle cx="320" cy="70" r="13" fill="#26282B" stroke="#D9A85C" stroke-width="1.5"/>
           <circle cx="320" cy="125" r="13" fill="#26282B" stroke="#D9A85C" stroke-width="1.5"/>
           <circle cx="320" cy="180" r="13" fill="#26282B" stroke="#D9A85C" stroke-width="1.5"/>
-          <text x="80" y="122" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">VISITEUR</text>
-          <text x="200" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">CHATBOT IA</text>
-          <text x="355" y="74" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family="JetBrains Mono" font-size="9">FAQ</text>
-          <text x="358" y="129" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family="JetBrains Mono" font-size="9">RDV</text>
-          <text x="365" y="184" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family="JetBrains Mono" font-size="9">HUMAIN</text>
+          <text x="80" y="122" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">VISITEUR</text>
+          <text x="200" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">CHATBOT IA</text>
+          <text x="355" y="74" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family='Public Sans' font-size="9">FAQ</text>
+          <text x="358" y="129" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family='Public Sans' font-size="9">RDV</text>
+          <text x="365" y="184" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family='Public Sans' font-size="9">HUMAIN</text>
         </svg>
       </div>
       <div class="demo-info">
@@ -638,11 +638,11 @@
           <path d="M250 113 v12 l9 5" stroke="#1B1D1F" stroke-width="3" fill="none" stroke-linecap="round"/>
           <circle cx="340" cy="80" r="14" fill="#26282B" stroke="#D9A85C" stroke-width="1.5"/>
           <circle cx="340" cy="170" r="14" fill="#26282B" stroke="#D9A85C" stroke-width="1.5"/>
-          <text x="65" y="162" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">VISITEUR</text>
-          <text x="160" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">FORMULAIRE</text>
-          <text x="250" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family="JetBrains Mono" font-size="10">CALENDRIER</text>
-          <text x="373" y="84" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family="JetBrains Mono" font-size="9">CONFIRM.</text>
-          <text x="368" y="174" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family="JetBrains Mono" font-size="9">RAPPEL</text>
+          <text x="65" y="162" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">VISITEUR</text>
+          <text x="160" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">FORMULAIRE</text>
+          <text x="250" y="168" text-anchor="middle" fill="rgba(237,234,225,0.45)" font-family='Public Sans' font-size="10">CALENDRIER</text>
+          <text x="373" y="84" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family='Public Sans' font-size="9">CONFIRM.</text>
+          <text x="368" y="174" text-anchor="middle" fill="rgba(237,234,225,0.4)" font-family='Public Sans' font-size="9">RAPPEL</text>
         </svg>
       </div>
       <div class="demo-info">
