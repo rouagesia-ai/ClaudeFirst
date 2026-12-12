@@ -217,7 +217,7 @@ PRICE_LINES = [
     ('<div class="price-tag" data-fr="Recrutement Pro" data-en="Recruitment Pro">Recrutement Pro</div>', "2 800 $", "$2,800", "paiement unique", "one-time payment"),
     ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "5 500 $ – 7 000 $", "$5,500 – $7,000", "selon la portée", "depending on scope"),
 ]
-PRICE_STYLE = 'style="font-family:\'Space Grotesk\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
+PRICE_STYLE = 'style="font-family:\'Archivo\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
 PRICE_SUB_STYLE = 'style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;"'
 
 FOOTER_LINKS_MARK = "<!-- seo:footer-links -->"
@@ -228,6 +228,7 @@ def footer_links_html():
              ("/agent-ia-recrutement", "Agent IA recrutement", "AI agent for recruiting"),
              ("/cas-usage", "Cas d'usage", "Use cases"),
              ("/forfaits", "Forfaits et prix", "Pricing"),
+             ("/demo-tri-cv", "Démo tri de CV", "Resume screening demo"),
              ("/faq", "FAQ", "FAQ"),
              ("/a-propos", "À propos", "About")]
     links = " · ".join(
@@ -352,9 +353,9 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("usecases", "Cas d'usage"),
+    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("usecases", "Use cases"),
+    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
@@ -376,7 +377,7 @@ def r(key, lang):
 def header(lang, key, current=None):
     current = current or key
     nav = "".join(
-        f'<li><a href="{r(k, lang)}"{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
+        f'<li><a href="{r(k, lang)}"{" class=\"nav-demo\"" if k == "demo" else ""}{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
         for k, label in NAV[lang])
     return f"""<header class="site-header">
   <a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a>
@@ -390,9 +391,11 @@ def header(lang, key, current=None):
 
 def footer(lang):
     u = UI[lang]
-    serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][:4])
+    SERV_KEYS = ("recruit", "agent", "usecases", "pricing")
+    labels = dict(NAV[lang])
+    serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
     serv += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][4:])
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo",))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
@@ -417,7 +420,7 @@ def head_common(lang):
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""

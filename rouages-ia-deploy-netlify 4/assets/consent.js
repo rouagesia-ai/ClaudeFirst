@@ -80,7 +80,7 @@
       var css = document.createElement('style');
       css.id = 'consent-css';
       css.textContent = '.consent-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:300;max-width:560px;margin-left:auto;background:#26282B;color:#EDEAE1;border:1px solid #B8823D;border-radius:4px;padding:18px 20px;font:14px/1.55 Inter,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.45)}'
-        + '.consent-banner h2{font:600 15px "Space Grotesk",sans-serif;margin:0 0 6px;color:#EDEAE1}'
+        + '.consent-banner h2{font:600 15px 'Archivo',sans-serif;margin:0 0 6px;color:#EDEAE1}'
         + '.consent-banner p{margin:0 0 14px;color:rgba(237,234,225,.78)}'
         + '.consent-banner a{color:#D9A85C}'
         + '.consent-actions{display:flex;gap:10px;flex-wrap:wrap}'
