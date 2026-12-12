@@ -202,7 +202,7 @@ PAGES["use-cases"] = dict(
     lead="Here is how we would approach four common pain points in a recruitment agency. Each example describes the problem, how the automation works and what stays in your team's hands.",
     body="""
 <div class="notice"><strong>DEMO / CONCEPT.</strong> These examples are demonstration concepts. They do not describe a real client and contain no measured results.</div>
-<p class="prose" style="margin-top:18px;"><strong>New:</strong> <a class="inline-link" href="/en/demo-resume-screening">try the interactive resume screening demo</a> (fictional data, nothing is sent).</p>
+<a class="demo-card" href="/en/demo-resume-screening"><span class="tag-demo">Interactive demo · Try it</span><span class="demo-card-h">Screen 4 fictional resumes yourself</span><span class="demo-card-p">Set your criteria, run the screening and see each application's score, summary and interview questions. Nothing is sent.</span><span class="btn-primary">Try the demo ›</span></a>
 
 <section class="block prose">
   <span class="tag-demo">Demo · Concept</span>

@@ -71,6 +71,7 @@
   nav ul{list-style:none;display:flex;gap:34px;font-size:14px;color:rgba(237,234,225,0.7);}
   nav a{position:relative;}
   nav a:hover{color:var(--brass-hi);}
+  nav a.nav-demo{color:var(--brass-hi);}
   .nav-cta{border:1px solid var(--brass);color:var(--brass-hi);padding:9px 20px;font-size:13px;font-weight:500;border-radius:2px;transition:.25s;}
   .nav-cta:hover{background:var(--brass);color:var(--ink);}
 
@@ -100,6 +101,12 @@
   .btn-primary:hover{background:var(--brass-hi);}
   .btn-ghost{border:1px solid rgba(237,234,225,0.3);font-size:14px;padding:15px 28px;border-radius:2px;transition:border-color .2s;}
   .btn-ghost:hover{border-color:var(--paper);}
+  .btn-demo{border:1px solid var(--brass);color:var(--brass-hi);font-weight:600;font-size:14px;padding:15px 28px;border-radius:2px;transition:background .2s,color .2s;display:inline-block;}
+  .btn-demo:hover{background:var(--brass);color:var(--ink);}
+  .demo-callout{display:flex;flex-direction:column;gap:6px;margin-top:26px;max-width:560px;padding:14px 18px;border-left:3px solid var(--brass);background:rgba(184,130,61,0.08);text-decoration:none;transition:background .2s;}
+  .demo-callout:hover{background:rgba(184,130,61,0.16);}
+  .demo-callout-tag{font-size:11px;letter-spacing:0.08em;color:var(--brass-hi);}
+  .demo-callout-text{font-size:14.5px;color:var(--paper);}
 
 
   section{padding:96px 6vw;position:relative;border-top:1px solid var(--line);}
@@ -297,6 +304,7 @@
 <li><a data-en="Recruitment" data-fr="Recrutement" href="/en/recruitment-automation">Recruitment</a></li>
 <li><a data-en="AI agent" data-fr="Agent IA" href="/en/ai-agent-recruiting">AI agent</a></li>
 <li><a data-en="Use cases" data-fr="Cas d'usage" href="/en/use-cases">Use cases</a></li>
+<li><a class="nav-demo" data-en="Demo" data-fr="Démo" href="/en/demo-resume-screening">Demo</a></li>
 <li><a data-en="Pricing" data-fr="Forfaits" href="/en/pricing">Pricing</a></li>
 <li><a data-en="FAQ" data-fr="FAQ" href="/en/faq">FAQ</a></li>
 <li><a data-en="About" data-fr="À propos" href="/en/about">About</a></li>
@@ -318,8 +326,10 @@
 <p data-en="Following up with a candidate who went quiet, confirming an interview, copying a resume into your spreadsheet. We set up simple tools that handle those tasks for you, so your team spends its time talking to people instead of chasing emails." data-fr="Relancer un candidat qui ne répond pas, confirmer une entrevue, rentrer un CV dans votre tableau. On monte des outils simples qui font ces tâches-là pour vous. Votre équipe passe son temps à parler aux gens, pas à courir après les courriels.">Following up with a candidate who went quiet, confirming an interview, copying a resume into your spreadsheet. We set up simple tools that handle those tasks for you, so your team spends its time talking to people instead of chasing emails.</p>
 <div class="hero-actions">
 <a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#"><span data-en="Book a 20-min call" data-fr="Réserver un appel de 20 min">Book a 20-min call</span></a>
+<a class="btn-demo" data-en="Try the demo ›" data-fr="Essayer la démo ›" href="/en/demo-resume-screening">Try the demo ›</a>
 <a class="btn-ghost" data-en="See pricing" data-fr="Voir les prix" href="/en/pricing">See pricing</a>
 </div>
+<a class="demo-callout" href="/en/demo-resume-screening"><span class="demo-callout-tag mono" data-en="DEMO / CONCEPT · try it" data-fr="DÉMO / CONCEPT · à essayer">DEMO / CONCEPT · try it</span><span class="demo-callout-text" data-en="Screen 4 fictional resumes in one click: score, summary and interview questions, right in your browser." data-fr="Triez 4 CV fictifs en un clic : score, résumé et questions d'entrevue, directement dans votre navigateur.">Screen 4 fictional resumes in one click: score, summary and interview questions, right in your browser.</span></a>
 </div>
 <figure aria-label="Exemple de relance automatique" class="hero-example">
 <div class="ex-tag mono" data-en="Example · DEMO / CONCEPT" data-fr="Exemple · DÉMO / CONCEPT">Example · DEMO / CONCEPT</div>

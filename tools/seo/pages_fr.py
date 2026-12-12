@@ -203,7 +203,7 @@ PAGES["cas-usage"] = dict(
     lead="Voici comment nous aborderions quatre irritants fréquents dans un cabinet de recrutement. Chaque exemple décrit le problème, le fonctionnement de l'automatisation et ce qui reste entre les mains de votre équipe.",
     body="""
 <div class="notice"><strong>DÉMO / CONCEPT.</strong> Ces exemples sont des concepts de démonstration. Ils ne décrivent pas un client réel et ne contiennent aucun résultat mesuré.</div>
-<p class="prose" style="margin-top:18px;"><strong>Nouveau :</strong> <a class="inline-link" href="/demo-tri-cv">essayez la démo interactive de tri de CV</a> (données fictives, rien n'est envoyé).</p>
+<a class="demo-card" href="/demo-tri-cv"><span class="tag-demo">Démo interactive · À essayer</span><span class="demo-card-h">Triez 4 CV fictifs vous-même</span><span class="demo-card-p">Réglez vos critères, lancez le tri et voyez le score, le résumé et les questions d'entrevue de chaque candidature. Rien n'est envoyé.</span><span class="btn-primary">Essayer la démo ›</span></a>
 
 <section class="block prose">
   <span class="tag-demo">Démo · Concept</span>

@@ -228,6 +228,7 @@ def footer_links_html():
              ("/agent-ia-recrutement", "Agent IA recrutement", "AI agent for recruiting"),
              ("/cas-usage", "Cas d'usage", "Use cases"),
              ("/forfaits", "Forfaits et prix", "Pricing"),
+             ("/demo-tri-cv", "Démo tri de CV", "Resume screening demo"),
              ("/faq", "FAQ", "FAQ"),
              ("/a-propos", "À propos", "About")]
     links = " · ".join(
@@ -352,9 +353,9 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("usecases", "Cas d'usage"),
+    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("usecases", "Use cases"),
+    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
@@ -376,7 +377,7 @@ def r(key, lang):
 def header(lang, key, current=None):
     current = current or key
     nav = "".join(
-        f'<li><a href="{r(k, lang)}"{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
+        f'<li><a href="{r(k, lang)}"{" class=\"nav-demo\"" if k == "demo" else ""}{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
         for k, label in NAV[lang])
     return f"""<header class="site-header">
   <a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a>
@@ -390,9 +391,11 @@ def header(lang, key, current=None):
 
 def footer(lang):
     u = UI[lang]
-    serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][:4])
+    SERV_KEYS = ("recruit", "agent", "usecases", "pricing")
+    labels = dict(NAV[lang])
+    serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
     serv += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][4:])
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo",))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
