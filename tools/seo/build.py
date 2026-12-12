@@ -28,6 +28,13 @@ sys.path.insert(0, HERE)
 import pages_fr  # noqa: E402
 import pages_en  # noqa: E402
 import blog  # noqa: E402
+import blog_plus  # noqa: E402
+import pages_plus_fr  # noqa: E402
+import pages_plus_en  # noqa: E402
+
+blog.POSTS.extend(blog_plus.POSTS_PLUS)
+pages_fr.PAGES.update(pages_plus_fr.PAGES)
+pages_en.PAGES.update(pages_plus_en.PAGES)
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
@@ -57,7 +64,35 @@ ROUTES = {
     "terms":      ("/conditions", "/en/terms", "conditions.html", "en/terms.html", "legal"),
     "privacy":    ("/confidentialite", "/en/privacy", "confidentialite.html", "en/privacy.html", "legal"),
     "blog":       ("/blog/", "/en/blog/", "blog/index.html", "en/blog/index.html", "blog"),
+    "waitlist":   ("/liste-attente", "/en/waitlist", "liste-attente.html", "en/waitlist.html", "content"),
+    "waitlist-ok": ("/liste-attente-merci", "/en/waitlist-thanks", "liste-attente-merci.html", "en/waitlist-thanks.html", "content"),
 }
+# Pages ajoutées en décembre 2026 : recrutement par tâche + « Autres secteurs »
+# key: (url FR, url EN, fichier FR, fichier EN, slug pages_plus_fr, slug pages_plus_en)
+PLUS_PAGES = {
+    "r-entrevues": ("/planification-entrevues-recrutement", "/en/interview-scheduling-automation", "planification-entrevues-recrutement", "interview-scheduling-automation"),
+    "r-relances":  ("/relances-candidats-automatiques", "/en/automated-candidate-follow-ups", "relances-candidats-automatiques", "automated-candidate-follow-ups"),
+    "r-loi25":     ("/loi-25-cabinets-recrutement", "/en/law-25-recruitment-agencies", "loi-25-cabinets-recrutement", "law-25-recruitment-agencies"),
+    "r-rapports":  ("/rapports-clients-recrutement", "/en/client-reporting-recruitment", "rapports-clients-recrutement", "client-reporting-recruitment"),
+    "sectors":     ("/secteurs/", "/en/industries/", "secteurs", "industries"),
+    "s-cliniques": ("/secteurs/cliniques", "/en/industries/clinics", "cliniques", "clinics"),
+    "s-comptables": ("/secteurs/cabinets-comptables", "/en/industries/accounting-firms", "cabinets-comptables", "accounting-firms"),
+    "s-immobilier": ("/secteurs/courtiers-immobiliers", "/en/industries/real-estate-brokers", "courtiers-immobiliers", "real-estate-brokers"),
+    "s-construction": ("/secteurs/entrepreneurs-construction", "/en/industries/construction-contractors", "entrepreneurs-construction", "construction-contractors"),
+    "s-commerces": ("/secteurs/commerces", "/en/industries/retail-shops", "commerces", "retail-shops"),
+}
+
+
+def _file(path):
+    return path.lstrip("/") + ("index.html" if path.endswith("/") else ".html")
+
+
+for _k, (_fr, _en, _sfr, _sen) in PLUS_PAGES.items():
+    ROUTES[_k] = (_fr, _en, _file(_fr), _file(_en), "content")
+RECRUIT_TASK_KEYS = ("r-entrevues", "r-relances", "r-loi25", "r-rapports")
+SECTOR_KEYS = ("s-cliniques", "s-comptables", "s-immobilier", "s-construction", "s-commerces")
+# Pages exclues du sitemap et marquées noindex (confirmation de formulaire)
+NOINDEX = {"waitlist-ok"}
 # Articles du blog (tools/seo/blog.py)
 for _p in blog.POSTS:
     ROUTES[_p["key"]] = ("/blog/" + _p["fr"]["slug"], "/en/blog/" + _p["en"]["slug"],
@@ -68,7 +103,10 @@ CONTENT_KEYS = {"recruit": ("automatisation-recrutement", "recruitment-automatio
                 "usecases": ("cas-usage", "use-cases"),
                 "faq": ("faq", "faq"),
                 "about": ("a-propos", "about"),
-                "demo": ("demo-tri-cv", "demo-resume-screening")}
+                "demo": ("demo-tri-cv", "demo-resume-screening"),
+                "waitlist": ("liste-attente", "waitlist"),
+                "waitlist-ok": ("liste-attente-merci", "waitlist-thanks")}
+CONTENT_KEYS.update({k: (v[2], v[3]) for k, v in PLUS_PAGES.items()})
 LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
 
 # Titres et descriptions des pages existantes
@@ -161,6 +199,7 @@ def seo_block(key, lang, title, desc, jsonld=()):
         f"<title>{e(title, quote=False)}</title>",
         f'<meta name="description" content="{e(desc)}">',
         f'<link rel="canonical" href="{canonical}">',
+    ] + (['<meta name="robots" content="noindex">'] if key in NOINDEX else []) + [
         f'<link rel="alternate" hreflang="fr-CA" href="{url(fr_path)}">',
         f'<link rel="alternate" hreflang="en-CA" href="{url(en_path)}">',
         f'<link rel="alternate" hreflang="x-default" href="{url(fr_path)}">',
@@ -229,6 +268,7 @@ def footer_links_html():
              ("/cas-usage", "Cas d'usage", "Use cases"),
              ("/forfaits", "Forfaits et prix", "Pricing"),
              ("/demo-tri-cv", "Démo tri de CV", "Resume screening demo"),
+             ("/secteurs/", "Autres secteurs", "Other industries"),
              ("/faq", "FAQ", "FAQ"),
              ("/a-propos", "À propos", "About")]
     links = " · ".join(
@@ -263,7 +303,9 @@ def patch_fr_existing(key):
                     f'\n      <div class="price-sub" {PRICE_SUB_STYLE} data-fr="{sfr}" data-en="{sen}">{sfr}</div>')
         for f in ("forfait-site", "forfait-site-automatisation", "forfait-recrutement-pro", "forfait-suite-ia"):
             src = src.replace(f'href="{f}.html"', f'href="/{f}"')
-        if FOOTER_LINKS_MARK not in src:
+        if FOOTER_LINKS_MARK in src:
+            src = re.sub(re.escape(FOOTER_LINKS_MARK) + r"\n\s*<p class=\"footer-links\".*?</p>\n\s*", lambda m: footer_links_html(), src, count=1, flags=re.S)
+        else:
             src = src.replace("<p>© 2026 Rouages IA", footer_links_html() + "<p>© 2026 Rouages IA", 1)
     if typ_is_legal(key):
         back = '<a href="index.html" class="back">← Retour au site</a>'
@@ -302,9 +344,10 @@ def map_href(href):
     if href.startswith(("http", "mailto:", "tel:", "data:", "javascript:")) or href == "#" or href.startswith("#"):
         return href
     path, frag = (href.split("#", 1) + [""])[:2]
+    path, query = (path.split("?", 1) + [""])[:2]
     if path in LINK_MAP:
         new = LINK_MAP[path] or ""
-        return new + ("#" + frag if frag else "")
+        return new + ("?" + query if query else "") + ("#" + frag if frag else "")
     return href
 
 
@@ -353,20 +396,32 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
+    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("usecases", "Use cases"), ("demo", "Demo"),
+    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
     "fr": dict(cta="Discutons", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
                write="ou écrire à", foot_tag="Automatisation IA pour cabinets de recrutement et PME, au Québec.",
-               services="Services", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité", cookies="Préférences cookies",
+               services="Services", sectors="Autres secteurs", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité", cookies="Préférences cookies",
                home_contact="Contact", skip="Aller au contenu"),
     "en": dict(cta="Let's talk", book="Book a 20-min call", see_pricing="See pricing",
                write="or email", foot_tag="AI automation for recruitment agencies and small businesses, in Quebec.",
-               services="Services", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy", cookies="Cookie preferences",
+               services="Services", sectors="Other industries", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy", cookies="Cookie preferences",
                home_contact="Contact", skip="Skip to content"),
+}
+
+
+FOOT_LABELS = {
+    "fr": {"r-entrevues": "Planification d'entrevues", "r-relances": "Relances automatiques", "r-loi25": "Loi 25 et recrutement",
+           "r-rapports": "Rapports aux clients", "sectors": "Tous les secteurs", "s-cliniques": "Cliniques",
+           "s-comptables": "Cabinets comptables", "s-immobilier": "Courtiers immobiliers",
+           "s-construction": "Entrepreneurs en construction", "s-commerces": "Commerces"},
+    "en": {"r-entrevues": "Interview scheduling", "r-relances": "Automated follow-ups", "r-loi25": "Law 25 and recruiting",
+           "r-rapports": "Client reports", "sectors": "All industries", "s-cliniques": "Clinics",
+           "s-comptables": "Accounting firms", "s-immobilier": "Real estate brokers",
+           "s-construction": "Construction contractors", "s-commerces": "Retail shops"},
 }
 
 
@@ -395,7 +450,9 @@ def footer(lang):
     labels = dict(NAV[lang])
     serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
     serv += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo",))
+    serv += "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in RECRUIT_TASK_KEYS)
+    sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS)
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors"))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
@@ -403,6 +460,7 @@ def footer(lang):
   <div class="footer-cols">
     <div><a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
     <div><h4>{u['services']}</h4><ul>{serv}</ul></div>
+    <div><h4>{u['sectors']}</h4><ul>{sect}</ul></div>
     <div><h4>{u['company']}</h4><ul>{comp}</ul></div>
     <div><h4>{u['legal']}</h4><ul>{legal}</ul></div>
   </div>
@@ -455,8 +513,13 @@ def render_page(key, lang, p):
     if key == "about":
         jsonld.append(org_jsonld())
     body = p["body"]
-    if p.get("faq"):
+    if p.get("faq") and key in PLUS_PAGES:
+        faq_h = "Questions fréquentes" if lang == "fr" else "Frequently asked questions"
+        body = body + faq_html(p["faq"], lang).replace('<section class="block faq">', f'<section class="block faq">\n<h2>{faq_h}</h2>', 1)
+    elif p.get("faq"):
         body = faq_html(p["faq"], lang) + body
+    in_sector = key in SECTOR_KEYS
+    hub = (f'<a href="{r("sectors", lang)}">{"Autres secteurs" if lang == "fr" else "Other industries"}</a> / ') if in_sector else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -464,10 +527,10 @@ def render_page(key, lang, p):
 {seo_block(key, lang, p['title'], p['desc'], jsonld)}
 </head>
 <body>
-{header(lang, key)}
+{header(lang, key, "sectors" if in_sector else key)}
 <main id="contenu">
 <div class="page-hero">
-  <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}"><a href="{r('home', lang)}">{BREAD[lang]}</a> / <span>{html.escape(p['crumb'], quote=False)}</span></nav>
+  <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}"><a href="{r('home', lang)}">{BREAD[lang]}</a> / {hub}<span>{html.escape(p['crumb'], quote=False)}</span></nav>
   <div class="eyebrow">{html.escape(p['eyebrow'], quote=False)}</div>
   <h1>{html.escape(p['h1'], quote=False)}</h1>
   <p class="lead">{html.escape(p['lead'], quote=False)}</p>
@@ -563,7 +626,7 @@ def render_post(p, lang):
     meta = f'<p class="post-meta"><time datetime="{p["date"]}">{u["published"]} {fmt_date(p["date"], lang)}</time></p>'
     src = "".join(f'<li><a href="{h}" rel="noopener">{html.escape(t, quote=False)}</a></li>' for t, h in c.get("sources", []))
     sources = f'<section class="block prose"><h2>{u["sources"]}</h2><ul>{src}</ul></section>' if src else ""
-    legal = f'<div class="notice">{html.escape(u["legal"], quote=False)}</div>' if c.get("sources") else ""
+    legal = f'<div class="notice">{html.escape(c.get("legal", u["legal"]), quote=False)}</div>' if c.get("sources") else ""
     body = f'<div class="block">{meta}{legal}</div>\n<div class="post-body">{c["body"]}</div>\n{sources}'
     crumbs = [(BREAD[lang], r("home", lang)), (u["crumb"], r("blog", lang)), (c["h1"], None)]
     return page_shell(lang, key, "blog", c["title"], c["desc"], jsonld, crumbs, u["eyebrow"], c["h1"], c["lead"],
@@ -583,6 +646,8 @@ def sitemap():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for key, (fr, en, *_rest) in ROUTES.items():
+        if key in NOINDEX:
+            continue
         for loc in (fr, en):
             out.append("  <url>")
             out.append(f"    <loc>{url(loc)}</loc>")
