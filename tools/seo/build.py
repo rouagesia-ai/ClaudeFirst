@@ -57,7 +57,11 @@ ROUTES = {
     "terms":      ("/conditions", "/en/terms", "conditions.html", "en/terms.html", "legal"),
     "privacy":    ("/confidentialite", "/en/privacy", "confidentialite.html", "en/privacy.html", "legal"),
     "blog":       ("/blog/", "/en/blog/", "blog/index.html", "en/blog/index.html", "blog"),
+    "waitlist":   ("/liste-attente", "/en/waitlist", "liste-attente.html", "en/waitlist.html", "content"),
+    "waitlist-ok": ("/liste-attente-merci", "/en/waitlist-thanks", "liste-attente-merci.html", "en/waitlist-thanks.html", "content"),
 }
+# Pages exclues du sitemap et marquées noindex (confirmation de formulaire)
+NOINDEX = {"waitlist-ok"}
 # Articles du blog (tools/seo/blog.py)
 for _p in blog.POSTS:
     ROUTES[_p["key"]] = ("/blog/" + _p["fr"]["slug"], "/en/blog/" + _p["en"]["slug"],
@@ -68,7 +72,9 @@ CONTENT_KEYS = {"recruit": ("automatisation-recrutement", "recruitment-automatio
                 "usecases": ("cas-usage", "use-cases"),
                 "faq": ("faq", "faq"),
                 "about": ("a-propos", "about"),
-                "demo": ("demo-tri-cv", "demo-resume-screening")}
+                "demo": ("demo-tri-cv", "demo-resume-screening"),
+                "waitlist": ("liste-attente", "waitlist"),
+                "waitlist-ok": ("liste-attente-merci", "waitlist-thanks")}
 LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
 
 # Titres et descriptions des pages existantes
@@ -161,6 +167,7 @@ def seo_block(key, lang, title, desc, jsonld=()):
         f"<title>{e(title, quote=False)}</title>",
         f'<meta name="description" content="{e(desc)}">',
         f'<link rel="canonical" href="{canonical}">',
+    ] + (['<meta name="robots" content="noindex">'] if key in NOINDEX else []) + [
         f'<link rel="alternate" hreflang="fr-CA" href="{url(fr_path)}">',
         f'<link rel="alternate" hreflang="en-CA" href="{url(en_path)}">',
         f'<link rel="alternate" hreflang="x-default" href="{url(fr_path)}">',
@@ -302,9 +309,10 @@ def map_href(href):
     if href.startswith(("http", "mailto:", "tel:", "data:", "javascript:")) or href == "#" or href.startswith("#"):
         return href
     path, frag = (href.split("#", 1) + [""])[:2]
+    path, query = (path.split("?", 1) + [""])[:2]
     if path in LINK_MAP:
         new = LINK_MAP[path] or ""
-        return new + ("#" + frag if frag else "")
+        return new + ("?" + query if query else "") + ("#" + frag if frag else "")
     return href
 
 
@@ -583,6 +591,8 @@ def sitemap():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for key, (fr, en, *_rest) in ROUTES.items():
+        if key in NOINDEX:
+            continue
         for loc in (fr, en):
             out.append("  <url>")
             out.append(f"    <loc>{url(loc)}</loc>")
