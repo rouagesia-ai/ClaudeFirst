@@ -76,6 +76,7 @@ PAGES["automatisation-recrutement"] = dict(
     </div>
   </div>
   <p class="prose" style="margin-top:22px;color:var(--muted);">Vous voulez voir à quoi ça ressemble? Essayez notre <a class="inline-link" href="/demo-tri-cv">démo interactive de tri de CV</a>, consultez nos <a class="inline-link" href="/cas-usage">cas d'usage en recrutement</a> (DÉMO / CONCEPT) ou la page <a class="inline-link" href="/agent-ia-recrutement">agent IA pour recruteurs</a>.</p>
+  <p class="prose" style="color:var(--muted);">Le détail par tâche : <a class="inline-link" href="/planification-entrevues-recrutement">planification d'entrevues</a>, <a class="inline-link" href="/relances-candidats-automatiques">relances automatiques</a>, <a class="inline-link" href="/rapports-clients-recrutement">rapports aux clients employeurs</a> et <a class="inline-link" href="/loi-25-cabinets-recrutement">Loi 25 au quotidien</a>.</p>
 </section>
 """,
     cta_h="Combien d'heures vos recruteurs passent-ils à relancer?",
@@ -407,4 +408,83 @@ PAGES["demo-tri-cv"] = dict(
 """,
     cta_h="Vous voulez la voir avec vos propres critères?",
     cta_p="En 20 minutes, on regarde un de vos mandats types et on vous dit franchement si ce tri vous ferait gagner du temps.",
+)
+
+# Liste d'attente (Netlify Forms). Le nom du formulaire et les noms des champs
+# doivent rester identiques en FR et en EN (une seule liste dans Netlify).
+PAGES["liste-attente"] = dict(
+    title="Liste d'attente | Rouages IA",
+    desc="Inscrivez votre cabinet sur la liste d'attente de Rouages IA. On vous écrit dès qu'on ouvre les premiers mandats. Aucun paiement, aucun engagement.",
+    crumb="Liste d'attente",
+    eyebrow="Liste d'attente",
+    h1="Rejoindre la liste d'attente",
+    lead="On ne prend pas encore de mandats. Laissez vos coordonnées et on vous écrit quand on ouvre les premières places. Aucun paiement, aucun engagement, et vous pouvez vous retirer quand vous voulez.",
+    body="""
+<section class="block">
+  <form class="wl-form" name="liste-attente" method="POST" action="/liste-attente-merci" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="liste-attente">
+    <input type="hidden" name="langue" value="fr">
+    <p class="wl-hp"><label>Ne pas remplir ce champ : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="wl-row">
+      <div class="wl-field">
+        <label for="wl-nom">Nom</label>
+        <input id="wl-nom" type="text" name="nom" autocomplete="name" required maxlength="120">
+      </div>
+      <div class="wl-field">
+        <label for="wl-courriel">Courriel</label>
+        <input id="wl-courriel" type="email" name="courriel" autocomplete="email" required maxlength="160">
+      </div>
+    </div>
+    <div class="wl-field">
+      <label for="wl-cabinet">Cabinet ou entreprise</label>
+      <input id="wl-cabinet" type="text" name="cabinet" autocomplete="organization" required maxlength="160">
+    </div>
+    <div class="wl-field">
+      <label for="wl-forfait">Forfait qui vous intéresse <span class="wl-opt">(facultatif)</span></label>
+      <select id="wl-forfait" name="forfait">
+        <option value="">Pas encore sûr</option>
+        <option value="Site">Site (1 500 $)</option>
+        <option value="Site + Automatisation">Site + Automatisation (3 200 $)</option>
+        <option value="Recrutement Pro">Recrutement Pro (2 800 $)</option>
+        <option value="Suite IA Complète">Suite IA Complète (5 500 $ à 7 000 $)</option>
+      </select>
+    </div>
+    <label class="wl-consent">
+      <input type="checkbox" name="consentement" value="oui" required>
+      <span>J'accepte que Rouages IA conserve mon nom, mon courriel et le nom de mon cabinet pour me contacter au sujet de la liste d'attente. Je peux me retirer en tout temps en écrivant à <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. Détails dans la <a href="/confidentialite">politique de confidentialité</a>.</span>
+    </label>
+    <button type="submit" class="btn-primary">M'inscrire à la liste d'attente</button>
+  </form>
+</section>
+<script src="/assets/waitlist.js" defer></script>
+
+<section class="block prose">
+  <h2>Ce qui se passe ensuite</h2>
+  <ul>
+    <li>Vous recevez un seul courriel quand on ouvre les places, pas une infolettre.</li>
+    <li>Vos renseignements servent seulement à ça. On ne les vend pas et on ne les partage pas pour de la publicité.</li>
+    <li>Pressé? Vous pouvez aussi réserver un appel de 20 minutes, même avant l'ouverture.</li>
+  </ul>
+</section>
+""",
+    cta_h="Vous préférez en parler?",
+    cta_p="Un appel de 20 minutes pour voir si on peut vous aider, sans engagement.",
+)
+
+PAGES["liste-attente-merci"] = dict(
+    title="Inscription reçue | Rouages IA",
+    desc="Votre inscription à la liste d'attente de Rouages IA est bien reçue.",
+    crumb="Inscription reçue",
+    eyebrow="Liste d'attente",
+    h1="Merci, c'est noté!",
+    lead="Votre inscription à la liste d'attente est bien reçue. On vous écrit dès qu'on ouvre les premières places. Pour vous retirer, écrivez simplement à contact@rouagesia.com.",
+    body="""
+<section class="block">
+  <div class="actions" style="margin-top:0;">
+    <a class="btn-primary" href="/demo-tri-cv">Essayer la démo de tri de CV</a>
+    <a class="btn-ghost" href="/">Retour à l'accueil</a>
+  </div>
+</section>
+""",
+    cta_h=None,
 )

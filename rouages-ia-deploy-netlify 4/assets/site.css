@@ -188,3 +188,19 @@ td{color:var(--muted);}
 .demo-card-h{font-family:'Archivo',sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.2;}
 .demo-card-p{color:var(--muted);font-size:15px;}
 .demo-card .btn-primary{margin-top:6px;}
+
+/* Liste d'attente (formulaire Netlify) */
+.wl-form{max-width:640px;display:flex;flex-direction:column;gap:20px;background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:36px 34px;}
+.wl-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.wl-field{display:flex;flex-direction:column;gap:8px;}
+.wl-field label{font-size:13px;color:var(--muted);}
+.wl-opt{color:rgba(237,234,225,0.45);}
+.wl-field input,.wl-field select{background:var(--ink);border:1px solid var(--line);border-radius:4px;padding:13px 14px;color:var(--paper);font-family:'Karla',sans-serif;font-size:15px;width:100%;}
+.wl-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--brass-hi) 50%),linear-gradient(135deg,var(--brass-hi) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px;}
+.wl-field input:focus,.wl-field select:focus{outline:none;border-color:var(--brass);}
+.wl-consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.55;}
+.wl-consent input{margin-top:3px;width:18px;height:18px;flex-shrink:0;accent-color:var(--brass);}
+.wl-consent a{color:var(--brass-hi);}
+.wl-form button{align-self:flex-start;font-family:inherit;}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+@media (max-width:600px){.wl-row{grid-template-columns:1fr;}.wl-form{padding:26px 20px;}}
