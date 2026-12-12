@@ -137,7 +137,7 @@ PAGES["pricing"] = dict(
     crumb="Pricing",
     eyebrow="Packages and pricing",
     h1="Our pricing",
-    lead="Four packages, each a one-time payment, paid securely through Stripe. Prices are in Canadian dollars, plus applicable taxes. Not sure which one you need? A 20-minute call is enough to find out.",
+    lead="Four packages, each a one-time payment. For now, we don't take online payments: we start with a call. Prices are in Canadian dollars, plus applicable taxes. Not sure which one you need? A 20-minute call is enough to find out.",
     body="""
 <section class="block">
   <h2>The four packages</h2>
@@ -280,7 +280,7 @@ FAQ_EN = [
     ("Are there recurring fees?",
      "Our packages are one-time payments. Some third-party tools have their own subscriptions (CRM, Zapier or Make, AI model usage fees). We list them with you before we start. Monthly maintenance is optional, from $150/month."),
     ("Which payment methods do you accept?",
-     "Credit or debit card, through Stripe, in a single payment. No banking information passes through us."),
+     "For now, we don't take online payments. Everything starts with a call, and payment terms are set out in the written proposal."),
     ("Do you work in English and outside Quebec?",
      "Yes. We work remotely, in English and French, and our AI agents can reply in both languages."),
     ("What exactly is an AI agent?",
