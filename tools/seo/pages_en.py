@@ -407,6 +407,7 @@ PAGES["privacy"] = dict(
   <h2>2. What we collect</h2>
   <ul>
     <li><strong>What you give us:</strong> your name, email, message and, if needed, your phone number, when you fill out the contact form, book a call or email us.</li>
+    <li><strong>Waitlist:</strong> your name, email, agency or company name and, if you specify it, the package you're interested in, when you sign up with the waitlist form. We only collect this information if you check the consent box.</li>
     <li><strong>Payments:</strong> processed entirely by Stripe. We never have access to your full banking details.</li>
     <li><strong>Visit statistics (only if you accept):</strong> pages viewed, visit length, device and browser type, approximate region and traffic source, collected by Google Analytics.</li>
     <li><strong>Technical logs:</strong> our host, Netlify, processes the IP address and technical data of each request to serve and protect the site.</li>
@@ -423,6 +424,7 @@ PAGES["privacy"] = dict(
   <ul>
     <li>To respond to your requests and follow up on our exchanges.</li>
     <li>To prepare and hold a discovery call you booked.</li>
+    <li>To email you when we open spots, if you joined the waitlist. That is the only use of this information: no newsletter, no advertising.</li>
     <li>To process your payments and deliver the agreed services.</li>
     <li>With your consent, to understand which pages are useful so we can improve the site.</li>
   </ul>
@@ -430,7 +432,7 @@ PAGES["privacy"] = dict(
   <h2>5. Service providers and transfers outside Quebec</h2>
   <p>We use these providers. Some host or process data outside Quebec, including in the United States:</p>
   <ul>
-    <li><strong>Netlify</strong>: website hosting and receipt of contact form messages.</li>
+    <li><strong>Netlify</strong>: website hosting, receipt of contact form messages and storage of waitlist signups (Netlify Forms). Each signup is also forwarded to us by email.</li>
     <li><strong>Google</strong>: Google Analytics (with consent) and Google Fonts.</li>
     <li><strong>Cal.com</strong>: call booking.</li>
     <li><strong>Stripe</strong>: payments.</li>
@@ -440,11 +442,12 @@ PAGES["privacy"] = dict(
   <h2>6. Retention</h2>
   <ul>
     <li>Messages and exchanges: as long as needed to handle your request and follow the project, then according to our legal and tax obligations.</li>
+    <li>Waitlist signups: until you opt out, or at most 24 months after you sign up. They are then deleted from Netlify and from our mailbox.</li>
     <li>Google Analytics statistics: according to our account's retention setting, 14 months at most.</li>
   </ul>
   <p>After that, the information is destroyed or anonymized.</p>
   <h2>7. Your rights</h2>
-  <p>You may request access to your information, its correction or deletion, a copy in a structured, commonly used technological format, or withdraw your consent. Email <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. We respond within 30 days. If you are not satisfied with our response, you may contact Quebec's <a href="https://www.cai.gouv.qc.ca/" rel="noopener">Commission d'accès à l'information</a>.</p>
+  <p>You may request access to your information, its correction or deletion, a copy in a structured, commonly used technological format, or withdraw your consent. To leave the waitlist, just email “Opt out” to the same address and we will delete your signup. Email <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. We respond within 30 days. If you are not satisfied with our response, you may contact Quebec's <a href="https://www.cai.gouv.qc.ca/" rel="noopener">Commission d'accès à l'information</a>.</p>
   <h2>8. Changes</h2>
   <p>We will update this policy as needed. The date at the top of the page shows the latest version.</p>
 </section>
@@ -501,4 +504,83 @@ PAGES["demo-resume-screening"] = dict(
 """,
     cta_h="Want to see it with your own criteria?",
     cta_p="In 20 minutes, we look at one of your typical job orders and tell you honestly whether this screening would save you time.",
+)
+
+# Waitlist (Netlify Forms). Form name and field names must match the FR page
+# (one single list in Netlify).
+PAGES["waitlist"] = dict(
+    title="Waitlist | Rouages IA",
+    desc="Put your agency on the Rouages IA waitlist. We'll email you as soon as we open our first spots. No payment, no commitment.",
+    crumb="Waitlist",
+    eyebrow="Waitlist",
+    h1="Join the waitlist",
+    lead="We're not taking on projects yet. Leave your details and we'll email you when we open the first spots. No payment, no commitment, and you can opt out anytime.",
+    body="""
+<section class="block">
+  <form class="wl-form" name="liste-attente" method="POST" action="/en/waitlist-thanks" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="liste-attente">
+    <input type="hidden" name="langue" value="en">
+    <p class="wl-hp"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="wl-row">
+      <div class="wl-field">
+        <label for="wl-nom">Name</label>
+        <input id="wl-nom" type="text" name="nom" autocomplete="name" required maxlength="120">
+      </div>
+      <div class="wl-field">
+        <label for="wl-courriel">Email</label>
+        <input id="wl-courriel" type="email" name="courriel" autocomplete="email" required maxlength="160">
+      </div>
+    </div>
+    <div class="wl-field">
+      <label for="wl-cabinet">Agency or company</label>
+      <input id="wl-cabinet" type="text" name="cabinet" autocomplete="organization" required maxlength="160">
+    </div>
+    <div class="wl-field">
+      <label for="wl-forfait">Package you're interested in <span class="wl-opt">(optional)</span></label>
+      <select id="wl-forfait" name="forfait">
+        <option value="">Not sure yet</option>
+        <option value="Site">Website ($1,500)</option>
+        <option value="Site + Automatisation">Website + Automation ($3,200)</option>
+        <option value="Recrutement Pro">Recruitment Pro ($2,800)</option>
+        <option value="Suite IA Complète">Complete AI Suite ($5,500 to $7,000)</option>
+      </select>
+    </div>
+    <label class="wl-consent">
+      <input type="checkbox" name="consentement" value="oui" required>
+      <span>I agree that Rouages IA keeps my name, email and company name to contact me about the waitlist. I can opt out anytime by emailing <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. Details in the <a href="/en/privacy">privacy policy</a>.</span>
+    </label>
+    <button type="submit" class="btn-primary">Join the waitlist</button>
+  </form>
+</section>
+<script src="/assets/waitlist.js" defer></script>
+
+<section class="block prose">
+  <h2>What happens next</h2>
+  <ul>
+    <li>You get a single email when we open spots, not a newsletter.</li>
+    <li>Your information is used for that only. We don't sell it or share it for advertising.</li>
+    <li>In a hurry? You can also book a 20-minute call, even before we open.</li>
+  </ul>
+</section>
+""",
+    cta_h="Rather talk it through?",
+    cta_p="A 20-minute call to see if we can help, with no commitment.",
+)
+
+PAGES["waitlist-thanks"] = dict(
+    title="You're on the list | Rouages IA",
+    desc="Your Rouages IA waitlist signup was received.",
+    crumb="Signup received",
+    eyebrow="Waitlist",
+    h1="Thanks, you're on the list!",
+    lead="Your waitlist signup was received. We'll email you as soon as we open the first spots. To opt out, just email contact@rouagesia.com.",
+    body="""
+<section class="block">
+  <div class="actions" style="margin-top:0;">
+    <a class="btn-primary" href="/en/demo-resume-screening">Try the resume screening demo</a>
+    <a class="btn-ghost" href="/en/">Back to home</a>
+  </div>
+</section>
+""",
+    cta_h=None,
 )
