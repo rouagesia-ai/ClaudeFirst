@@ -74,7 +74,7 @@ PAGES["recruitment-automation"] = dict(
       <a class="btn-ghost" href="/en/ai-suite-package">See the package</a>
     </div>
   </div>
-  <p class="prose" style="margin-top:22px;color:var(--muted);">Want to see what it looks like? Browse our <a class="inline-link" href="/en/use-cases">recruitment use cases</a> (DEMO / CONCEPT) or the <a class="inline-link" href="/en/ai-agent-recruiting">AI agent for recruiters</a> page.</p>
+  <p class="prose" style="margin-top:22px;color:var(--muted);">Want to see what it looks like? Try our <a class="inline-link" href="/en/demo-resume-screening">interactive resume screening demo</a>, browse our <a class="inline-link" href="/en/use-cases">recruitment use cases</a> (DEMO / CONCEPT) or the <a class="inline-link" href="/en/ai-agent-recruiting">AI agent for recruiters</a> page.</p>
 </section>
 """,
     cta_h="How many hours do your recruiters spend on follow-ups?",
@@ -202,6 +202,7 @@ PAGES["use-cases"] = dict(
     lead="Here is how we would approach four common pain points in a recruitment agency. Each example describes the problem, how the automation works and what stays in your team's hands.",
     body="""
 <div class="notice"><strong>DEMO / CONCEPT.</strong> These examples are demonstration concepts. They do not describe a real client and contain no measured results.</div>
+<p class="prose" style="margin-top:18px;"><strong>New:</strong> <a class="inline-link" href="/en/demo-resume-screening">try the interactive resume screening demo</a> (fictional data, nothing is sent).</p>
 
 <section class="block prose">
   <span class="tag-demo">Demo · Concept</span>
@@ -449,4 +450,55 @@ PAGES["privacy"] = dict(
 </section>
 """,
     cta_h=None,
+)
+
+PAGES["demo-resume-screening"] = dict(
+    title="Demo: resume screening with score and summary (DEMO / CONCEPT) | Rouages IA",
+    desc="Try a resume screening demo for recruitment agencies: weighted criteria, score, summary, interview questions and a client shortlist. Fictional data, nothing is sent.",
+    crumb="Resume screening demo",
+    eyebrow="Demo · Concept · Try it",
+    h1="Demo: resume screening, for real",
+    lead="One fictional position, four fictional applications. You set how much each criterion matters, run the screening, and see what the recruiter would get: a score, a summary, what is missing and what to ask in the interview. The decision stays in your hands.",
+    body="""
+<div class="notice"><strong>DEMO / CONCEPT.</strong> The position and applications are fictional. No data is sent: everything runs in your browser. This demo uses simple rules (keyword matching), not an AI model. It shows how it works, it does not measure a result.</div>
+
+<section class="block" aria-label="Interactive demo">
+  <span class="tag-demo">Demo · Fictional data</span>
+  <div id="demo-tri"><noscript><p class="lead">This demo needs JavaScript to run.</p></noscript></div>
+</section>
+<script src="/assets/demo-tri-cv.js" defer></script>
+
+<section class="block prose">
+  <h2>What the demo actually does</h2>
+  <ul>
+    <li>It finds each criterion in the resume text and shows you the sentence that proves it. No score out of thin air.</li>
+    <li>It computes the score from <strong>your</strong> weights. Move a slider, the ranking changes.</li>
+    <li>When a must-have is missing, it flags it and suggests an interview question. It rejects no one.</li>
+    <li>It drafts the client shortlist text from your decisions.</li>
+  </ul>
+  <p>Edit an application's text (for example, add "French: fluent" to application C) and watch the score change.</p>
+</section>
+
+<section class="block prose">
+  <h2>What a version for your agency would add</h2>
+  <ul>
+    <li><strong>Real resumes, in any format:</strong> PDF or Word received by email, form or in your ATS. An AI model reads the resume like a person, instead of looking for exact words.</li>
+    <li><strong>Your own criteria:</strong> defined with your team for each job order.</li>
+    <li><strong>Results where you work:</strong> a record in the ATS, a summary by email, or a row in a tracking sheet.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>Quebec's Law 25: how we would handle real resumes</h2>
+  <ul>
+    <li><strong>A person decides.</strong> The system ranks and summarizes. In Quebec, a decision based exclusively on automated processing must be disclosed to the person concerned; we design so a recruiter makes the call.</li>
+    <li><strong>Minimum data:</strong> only what the screening needs, with a defined retention period.</li>
+    <li><strong>Known hosting:</strong> if a resume is processed outside Quebec (for example by a US AI service), a privacy impact assessment is required before sharing it. We prepare it with you.</li>
+    <li><strong>Transparency:</strong> the summary always shows where each finding comes from, so you can explain it to a candidate who asks.</li>
+  </ul>
+  <div class="notice"><strong>Note:</strong> we are not lawyers. Your privacy policy should be reviewed by a professional.</div>
+</section>
+""",
+    cta_h="Want to see it with your own criteria?",
+    cta_p="In 20 minutes, we look at one of your typical job orders and tell you honestly whether this screening would save you time.",
 )

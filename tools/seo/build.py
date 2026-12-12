@@ -48,6 +48,7 @@ ROUTES = {
     "pricing":    ("/forfaits", "/en/pricing", "forfaits.html", "en/pricing.html", "content"),
     "usecases":   ("/cas-usage", "/en/use-cases", "cas-usage.html", "en/use-cases.html", "content"),
     "faq":        ("/faq", "/en/faq", "faq.html", "en/faq.html", "content"),
+    "demo":       ("/demo-tri-cv", "/en/demo-resume-screening", "demo-tri-cv.html", "en/demo-resume-screening.html", "content"),
     "about":      ("/a-propos", "/en/about", "a-propos.html", "en/about.html", "content"),
     "p-site":     ("/forfait-site", "/en/website-package", "forfait-site.html", "en/website-package.html", "existing"),
     "p-siteauto": ("/forfait-site-automatisation", "/en/website-automation-package", "forfait-site-automatisation.html", "en/website-automation-package.html", "existing"),
@@ -66,7 +67,8 @@ CONTENT_KEYS = {"recruit": ("automatisation-recrutement", "recruitment-automatio
                 "pricing": ("forfaits", "pricing"),
                 "usecases": ("cas-usage", "use-cases"),
                 "faq": ("faq", "faq"),
-                "about": ("a-propos", "about")}
+                "about": ("a-propos", "about"),
+                "demo": ("demo-tri-cv", "demo-resume-screening")}
 LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
 
 # Titres et descriptions des pages existantes
@@ -389,6 +391,7 @@ def header(lang, key, current=None):
 def footer(lang):
     u = UI[lang]
     serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][:4])
+    serv += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
     comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang][4:])
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'

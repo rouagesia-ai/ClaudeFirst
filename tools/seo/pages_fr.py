@@ -75,7 +75,7 @@ PAGES["automatisation-recrutement"] = dict(
       <a class="btn-ghost" href="/forfait-suite-ia">Voir le forfait</a>
     </div>
   </div>
-  <p class="prose" style="margin-top:22px;color:var(--muted);">Vous voulez voir à quoi ça ressemble? Consultez nos <a class="inline-link" href="/cas-usage">cas d'usage en recrutement</a> (DÉMO / CONCEPT) ou la page <a class="inline-link" href="/agent-ia-recrutement">agent IA pour recruteurs</a>.</p>
+  <p class="prose" style="margin-top:22px;color:var(--muted);">Vous voulez voir à quoi ça ressemble? Essayez notre <a class="inline-link" href="/demo-tri-cv">démo interactive de tri de CV</a>, consultez nos <a class="inline-link" href="/cas-usage">cas d'usage en recrutement</a> (DÉMO / CONCEPT) ou la page <a class="inline-link" href="/agent-ia-recrutement">agent IA pour recruteurs</a>.</p>
 </section>
 """,
     cta_h="Combien d'heures vos recruteurs passent-ils à relancer?",
@@ -203,6 +203,7 @@ PAGES["cas-usage"] = dict(
     lead="Voici comment nous aborderions quatre irritants fréquents dans un cabinet de recrutement. Chaque exemple décrit le problème, le fonctionnement de l'automatisation et ce qui reste entre les mains de votre équipe.",
     body="""
 <div class="notice"><strong>DÉMO / CONCEPT.</strong> Ces exemples sont des concepts de démonstration. Ils ne décrivent pas un client réel et ne contiennent aucun résultat mesuré.</div>
+<p class="prose" style="margin-top:18px;"><strong>Nouveau :</strong> <a class="inline-link" href="/demo-tri-cv">essayez la démo interactive de tri de CV</a> (données fictives, rien n'est envoyé).</p>
 
 <section class="block prose">
   <span class="tag-demo">Démo · Concept</span>
@@ -355,4 +356,55 @@ PAGES["a-propos"] = dict(
 """,
     cta_h="Faisons connaissance",
     cta_p="Un appel de 20 minutes pour comprendre votre cabinet et voir si nous sommes le bon partenaire.",
+)
+
+PAGES["demo-tri-cv"] = dict(
+    title="Démo : tri de CV avec score et résumé (DÉMO / CONCEPT) | Rouages IA",
+    desc="Essayez une démo de tri de candidatures pour cabinets de recrutement : critères pondérés, score, résumé, questions d'entrevue et liste courte pour le client. Données fictives, rien n'est envoyé.",
+    crumb="Démo tri de CV",
+    eyebrow="Démo · Concept · À essayer",
+    h1="Démo : le tri de CV, en vrai",
+    lead="Un poste fictif, quatre candidatures fictives. Vous réglez l'importance de chaque critère, vous lancez le tri, et vous voyez ce que le recruteur recevrait : un score, un résumé, ce qui manque et quoi demander en entrevue. La décision reste entre vos mains.",
+    body="""
+<div class="notice"><strong>DÉMO / CONCEPT.</strong> Le poste et les candidatures sont fictifs. Aucune donnée n'est envoyée : tout roule dans votre navigateur. Cette démo utilise des règles simples (repérage de mots-clés), pas un modèle d'IA. Elle sert à montrer le fonctionnement, pas à mesurer un résultat.</div>
+
+<section class="block" aria-label="Démo interactive">
+  <span class="tag-demo">Démo · Données fictives</span>
+  <div id="demo-tri"><noscript><p class="lead">Cette démo a besoin de JavaScript pour fonctionner.</p></noscript></div>
+</section>
+<script src="/assets/demo-tri-cv.js" defer></script>
+
+<section class="block prose">
+  <h2>Ce que la démo fait vraiment</h2>
+  <ul>
+    <li>Elle repère chaque critère dans le texte du CV et vous montre la phrase qui le prouve. Pas de note sortie de nulle part.</li>
+    <li>Elle calcule le score selon <strong>vos</strong> pondérations. Changez un curseur, le classement bouge.</li>
+    <li>Quand un critère obligatoire manque, elle le signale et propose une question d'entrevue. Elle ne rejette personne.</li>
+    <li>Elle prépare le texte de la liste courte pour le client à partir de vos décisions.</li>
+  </ul>
+  <p>Modifiez le texte d'une candidature (par exemple, ajoutez « anglais : courant » à la candidature C) et regardez le score changer.</p>
+</section>
+
+<section class="block prose">
+  <h2>Ce qu'une version pour votre cabinet ajouterait</h2>
+  <ul>
+    <li><strong>De vrais CV, dans tous les formats :</strong> PDF ou Word reçus par courriel, par formulaire ou dans votre ATS. Un modèle d'IA lit le CV comme un humain, au lieu de chercher des mots exacts.</li>
+    <li><strong>Vos critères à vous :</strong> définis avec votre équipe pour chaque mandat.</li>
+    <li><strong>Le résultat là où vous travaillez :</strong> fiche dans l'ATS, résumé par courriel, ou ligne dans une feuille de suivi.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>Loi 25 : comment on traiterait de vrais CV</h2>
+  <ul>
+    <li><strong>Une personne décide.</strong> Le système classe et résume. Au Québec, une décision fondée exclusivement sur un traitement automatisé doit être divulguée à la personne concernée; nous concevons pour qu'un recruteur tranche.</li>
+    <li><strong>Le minimum de données :</strong> seulement ce qui sert au tri, avec une durée de conservation définie.</li>
+    <li><strong>Hébergement connu :</strong> si un CV est traité hors Québec (par exemple par un service d'IA américain), une évaluation des facteurs relatifs à la vie privée est requise avant de le communiquer. Nous la préparons avec vous.</li>
+    <li><strong>Transparence :</strong> le résumé montre toujours d'où vient chaque constat, pour pouvoir l'expliquer à un candidat qui pose la question.</li>
+  </ul>
+  <div class="notice"><strong>À noter :</strong> nous ne sommes pas des avocats. Votre politique de confidentialité devrait être validée par un professionnel.</div>
+</section>
+""",
+    cta_h="Vous voulez la voir avec vos propres critères?",
+    cta_p="En 20 minutes, on regarde un de vos mandats types et on vous dit franchement si ce tri vous ferait gagner du temps.",
 )
