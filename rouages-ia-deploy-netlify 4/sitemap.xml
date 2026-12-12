@@ -73,6 +73,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/faq"/>
   </url>
   <url>
+    <loc>https://rouagesia.com/demo-tri-cv</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/demo-tri-cv"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/demo-resume-screening"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/demo-tri-cv"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/demo-resume-screening</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/demo-tri-cv"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/demo-resume-screening"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/demo-tri-cv"/>
+  </url>
+  <url>
     <loc>https://rouagesia.com/a-propos</loc>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/a-propos"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/about"/>
