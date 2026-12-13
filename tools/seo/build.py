@@ -32,10 +32,17 @@ import blog_plus  # noqa: E402
 import pages_plus_fr  # noqa: E402
 import pages_plus_en  # noqa: E402
 from meta_overrides import META as META_OVERRIDES  # noqa: E402
+import aeo_leads  # noqa: E402
 
 blog.POSTS.extend(blog_plus.POSTS_PLUS)
 pages_fr.PAGES.update(pages_plus_fr.PAGES)
 pages_en.PAGES.update(pages_plus_en.PAGES)
+# Chapeaux « réponse d'abord » (tools/seo/aeo_leads.py) appliqués aux articles
+for _p in blog.POSTS:
+    if _p["key"] in aeo_leads.LEADS:
+        for _l in ("fr", "en"):
+            _p[_l]["lead"] = aeo_leads.LEADS[_p["key"]][_l]
+        _p["updated"] = aeo_leads.UPDATED
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
@@ -553,6 +560,11 @@ def cta_html(p, lang):
 
 
 def render_page(key, lang, p):
+    updated_html = ""
+    if key in aeo_leads.LEADS:
+        p = dict(p, lead=aeo_leads.LEADS[key][lang])
+        label = "Mis à jour le" if lang == "fr" else "Updated"
+        updated_html = f'\n  <p class="post-meta" style="margin-top:14px;"><time datetime="{aeo_leads.UPDATED}">{label} {fmt_date(aeo_leads.UPDATED, lang)}</time></p>'
     jsonld = [breadcrumb_jsonld(lang, key, p["crumb"])]
     if p.get("faq"):
         jsonld.append(faq_jsonld(p["faq"]))
@@ -579,7 +591,7 @@ def render_page(key, lang, p):
   <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}"><a href="{r('home', lang)}">{BREAD[lang]}</a> / {hub}<span>{html.escape(p['crumb'], quote=False)}</span></nav>
   <div class="eyebrow">{html.escape(p['eyebrow'], quote=False)}</div>
   <h1>{html.escape(p['h1'], quote=False)}</h1>
-  <p class="lead">{html.escape(p['lead'], quote=False)}</p>
+  <p class="lead">{html.escape(p['lead'], quote=False)}</p>{updated_html}
 </div>
 {body}
 {cta_html(p, lang)}
@@ -671,7 +683,11 @@ def render_post(p, lang):
     ]
     by = "Par" if lang == "fr" else "By"
     about = r("about", lang)
-    meta = (f'<p class="post-meta"><time datetime="{p["date"]}">{u["published"]} {fmt_date(p["date"], lang)}</time>'
+    upd = ""
+    if p.get("updated") and p["updated"] != p["date"]:
+        upd_label = "Mis à jour le" if lang == "fr" else "Updated"
+        upd = f' · {upd_label} <time datetime="{p["updated"]}">{fmt_date(p["updated"], lang)}</time>'
+    meta = (f'<p class="post-meta"><time datetime="{p["date"]}">{u["published"]} {fmt_date(p["date"], lang)}</time>{upd}'
             f' · {by} <a href="{about}" rel="author">Yassine Marouazi</a></p>')
     src = "".join(f'<li><a href="{h}" rel="noopener">{html.escape(t, quote=False)}</a></li>' for t, h in c.get("sources", []))
     sources = f'<section class="block prose"><h2>{u["sources"]}</h2><ul>{src}</ul></section>' if src else ""
@@ -726,6 +742,7 @@ def write(rel, content):
 # ---------------------------------------------------------------------------
 # Dates réelles des articles (lastmod seulement là où on la connaît)
 POST_DATES = {p["key"]: p.get("updated", p["date"]) for p in blog.POSTS}
+POST_DATES.update({k: aeo_leads.UPDATED for k in aeo_leads.LEADS if k in ROUTES and k not in POST_DATES})
 
 
 def sitemap():
