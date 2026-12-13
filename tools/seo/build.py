@@ -252,6 +252,9 @@ def seo_block(key, lang, title, desc, jsonld=()):
         f'<meta name="twitter:description" content="{e(desc)}">',
         f'<meta name="twitter:image" content="{OG_IMAGE}">',
     ]
+    if key == "home":
+        # Vérification Bing Webmaster Tools
+        lines.append('<meta name="msvalidate.01" content="C8A927CEA4EF57EC533EA4B30E0741A3">')
     for obj in jsonld:
         lines.append('<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + "</script>")
     lines.append('<script src="/assets/lang-banner.js" defer></script>')
