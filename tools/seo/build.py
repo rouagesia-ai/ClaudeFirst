@@ -52,7 +52,9 @@ EMAIL = "contact@rouagesia.com"
 CAL_SLUG = "momenauto-ia-xogetm"
 GA_ID = "G-9M5EVNJFSD"
 # Profils publics réels de Rouages IA (ajouter LinkedIn quand la page existera)
-SAME_AS = ["https://www.instagram.com/rouages.ia/"]
+LINKEDIN = "https://www.linkedin.com/company/rouagesia/"
+INSTAGRAM = "https://www.instagram.com/rouages.ia/"
+SAME_AS = [LINKEDIN, INSTAGRAM]
 FOUNDER = {
     "@type": "Person",
     "@id": "https://rouagesia.com/#yassine",
@@ -318,6 +320,9 @@ def footer_links_html():
     links = " · ".join(
         f'<a href="{h}" style="color:rgba(237,234,225,0.55);" data-fr="{html.escape(fr)}" data-en="{html.escape(en)}">{html.escape(fr, quote=False)}</a>'
         for h, fr, en in items)
+    links += "".join(
+        f' · <a href="{h}" rel="me noopener" target="_blank" style="color:rgba(237,234,225,0.55);">{n}</a>'
+        for h, n in ((LINKEDIN, "LinkedIn"), (INSTAGRAM, "Instagram")))
     return f'{FOOTER_LINKS_MARK}\n  <p class="footer-links" style="font-size:13px;">{links}</p>\n  '
 
 
@@ -358,6 +363,12 @@ def patch_fr_existing(key):
         en_link = f' <a href="{ROUTES[key][1]}" class="back" hreflang="en" lang="en" style="margin-left:14px;">English</a>'
         if back in src and back + en_link not in src:
             src = src.replace(back, back + en_link, 1)
+    # Profils sociaux dans le pied de page des forfaits et pages légales
+    social = (f' · <a href="{LINKEDIN}" rel="me noopener" target="_blank" style="color:rgba(237,234,225,0.4);">LinkedIn</a>'
+              f' · <a href="{INSTAGRAM}" rel="me noopener" target="_blank" style="color:rgba(237,234,225,0.4);">Instagram</a>')
+    cookies_end = 'data-en="Cookie preferences">Préférences cookies</a>'
+    if key != "home" and LINKEDIN not in src and src.count(cookies_end) == 1:
+        src = src.replace(cookies_end, cookies_end + social)
     # Liens internes sans .html (une seule adresse par page)
     for old, new in (('href="index.html"', 'href="/"'), ('href="conditions.html"', 'href="/conditions"'),
                      ('href="confidentialite.html"', 'href="/confidentialite"')):
@@ -511,7 +522,7 @@ def footer(lang):
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
     return f"""<footer class="site-footer">
   <div class="footer-cols">
-    <div><a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+    <div><a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> · <a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
     <div><h4>{u['services']}</h4><ul>{serv}</ul></div>
     <div><h4>{u['sectors']}</h4><ul>{sect}</ul></div>
     <div><h4>{u['recruiting']}</h4><ul>{recr}</ul></div>
