@@ -4,9 +4,9 @@ PAGES = {}
 
 PAGES["recruitment-automation"] = dict(
     title="Recruitment Agency Automation in Quebec | Rouages IA",
-    desc="Automated candidate follow-ups, pre-screening, interview reminders and job order tracking for independent recruitment and staffing agencies in Quebec and Canada. Recruitment Pro: $2,800.",
+    desc="Automated candidate follow-ups, pre-screening, interview reminders and job order tracking for independent recruitment and staffing agencies in Quebec and Canada. Automation Pro: $2,800.",
     crumb="Recruitment automation",
-    eyebrow="Recruitment agencies",
+    eyebrow="Industries · Recruitment",
     h1="Automation for recruitment agencies",
     lead="You run an agency of 5 to 50 people. Your recruiters spend a good part of every week following up, sorting, copy-pasting and scheduling. We build the automations that take care of that repetitive work, connected to the tools you already use.",
     body="""
@@ -61,10 +61,10 @@ PAGES["recruitment-automation"] = dict(
   <div class="price-grid">
     <div class="price-card">
       <div class="for">Recruitment agencies</div>
-      <h3>Recruitment Pro</h3>
+      <h3>Automation Pro</h3>
       <div class="amount">$2,800</div><div class="sub">one-time payment, plus taxes</div>
       <ul><li>Automated candidate tracking</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Real-time team notifications</li><li>Integration with your current tracking tools</li><li>Optional monthly maintenance: $250/month</li></ul>
-      <a class="btn-ghost" href="/en/recruitment-pro-package">See the package</a>
+      <a class="btn-ghost" href="/en/automation-pro-package">See the package</a>
     </div>
     <div class="price-card">
       <div class="for">Broader needs</div>
@@ -125,7 +125,7 @@ PAGES["ai-agent-recruiting"] = dict(
 <section class="block prose">
   <h2>What it costs</h2>
   <p>A custom AI agent is part of the <a href="/en/ai-suite-package">Complete AI Suite</a> ($5,500 to $7,000 depending on scope). AI model usage fees are extra and depend on conversation volume. We estimate them with you during discovery, so there are no surprises.</p>
-  <p>If you'd rather start by automating follow-ups and tracking, without a conversational agent, the <a href="/en/recruitment-pro-package">Recruitment Pro package</a> ($2,800) is a better starting point.</p>
+  <p>If you'd rather start by automating follow-ups and tracking, without a conversational agent, the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800) is a better starting point.</p>
 </section>
 """,
     cta_h="See whether an AI agent makes sense for your agency",
@@ -134,11 +134,11 @@ PAGES["ai-agent-recruiting"] = dict(
 
 PAGES["pricing"] = dict(
     title="Pricing: Websites, Automations and AI Agents | Rouages IA",
-    desc="Clear one-time pricing: Website $1,500, Website + Automation $3,200, Recruitment Pro $2,800, Complete AI Suite $5,500 to $7,000. What's included and timelines.",
+    desc="Clear one-time pricing: Website $1,500, Website + Automation $3,200, Automation Pro $2,800, Complete AI Suite $5,500 to $7,000. What's included and timelines.",
     crumb="Pricing",
     eyebrow="Packages and pricing",
     h1="Our pricing",
-    lead="Four packages, each a one-time payment. For now, we don't take online payments: we start with a call. Prices are in Canadian dollars, plus applicable taxes. Not sure which one you need? A 20-minute call is enough to find out.",
+    lead="Four packages, each a one-time payment, for small businesses in any industry. For now, we don't take online payments: we start with a call. Prices are in Canadian dollars, plus applicable taxes. Not sure which one you need? A 20-minute call is enough to find out.",
     body="""
 <section class="block">
   <h2>The four packages</h2>
@@ -156,10 +156,10 @@ PAGES["pricing"] = dict(
       <a class="btn-ghost" href="/en/website-automation-package">Details</a>
     </div>
     <div class="price-card">
-      <div class="for">Recruitment agencies</div><h3>Recruitment Pro</h3>
+      <div class="for">You already have a website</div><h3>Automation Pro</h3>
       <div class="amount">$2,800</div><div class="sub">one-time payment</div>
-      <ul><li>Automated candidate tracking</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Team notifications</li><li>Integration with your current tools</li><li>Optional maintenance: $250/month</li></ul>
-      <a class="btn-ghost" href="/en/recruitment-pro-package">Details</a>
+      <ul><li>Automated tracking of your clients or files</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Team notifications</li><li>Connected to your current tools</li><li>Optional maintenance: $250/month</li></ul>
+      <a class="btn-ghost" href="/en/automation-pro-package">Details</a>
     </div>
     <div class="price-card">
       <div class="for">Custom projects</div><h3>Complete AI Suite</h3>
@@ -173,7 +173,7 @@ PAGES["pricing"] = dict(
 <section class="block">
   <h2>Compare at a glance</h2>
   <div class="table-wrap"><table>
-    <tr><th></th><th>Website</th><th>Website + Auto</th><th>Recruitment Pro</th><th>AI Suite</th></tr>
+    <tr><th></th><th>Website</th><th>Website + Auto</th><th>Automation Pro</th><th>AI Suite</th></tr>
     <tr><td>Website</td><td>Yes</td><td>Yes</td><td>No</td><td>Depends on scope</td></tr>
     <tr><td>Automations</td><td>Form notification</td><td>Up to 3</td><td>Tracking, follow-ups, qualification</td><td>Several, connected</td></tr>
     <tr><td>AI agent</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
@@ -195,19 +195,63 @@ PAGES["pricing"] = dict(
 )
 
 PAGES["use-cases"] = dict(
-    title="Recruitment Automation Use Cases (DEMO / CONCEPT) | Rouages IA",
-    desc="Four automation concepts for recruitment agencies: candidate follow-ups, pre-screening, interview reminders and job order reports. Demonstrations, not tied to a real client.",
+    title="Small Business Automation Use Cases (DEMO / CONCEPT) | Rouages IA",
+    desc="Seven automation concepts for Quebec small businesses: quote requests, appointments, missing documents, plus four recruiting examples. Demonstrations, not tied to a real client.",
     crumb="Use cases",
     eyebrow="Demos · Concepts",
-    h1="Recruitment use cases",
-    lead="Here is how we would approach four common pain points in a recruitment agency. Each example describes the problem, how the automation works and what stays in your team's hands.",
+    h1="Use cases",
+    lead="Here is how we would approach common pain points in a small business, first in any industry, then in a recruitment agency. Each example describes the problem, how the automation works and what stays in your team's hands.",
     body="""
 <div class="notice"><strong>DEMO / CONCEPT.</strong> These examples are demonstration concepts. They do not describe a real client and contain no measured results.</div>
 <a class="demo-card" href="/en/demo-resume-screening"><span class="tag-demo">Interactive demo · Try it</span><span class="demo-card-h">Screen 4 fictional resumes yourself</span><span class="demo-card-p">Set your criteria, run the screening and see each application's score, summary and interview questions. Nothing is sent.</span><span class="btn-primary">Try the demo ›</span></a>
 
 <section class="block prose">
   <span class="tag-demo">Demo · Concept</span>
-  <h2>1. Following up with silent candidates</h2>
+  <h2>1. Answering quote requests quickly</h2>
+  <p><strong>The problem:</strong> a request comes in through your website while you're on a job site or with a client. It waits, incomplete, and the customer calls someone else.</p>
+  <p><strong>How it works:</strong></p>
+  <ol>
+    <li>The form asks for what you need up front: address, photos, deadline, rough budget.</li>
+    <li>The customer gets an instant acknowledgment explaining next steps.</li>
+    <li>The request is summarized and added to your spreadsheet, and you get a notification. If your quote goes unanswered for a few days, a polite follow-up goes out on its own.</li>
+  </ol>
+  <p><strong>What stays human:</strong> the price, the site visit and the decision to take the job.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Demo · Concept</span>
+  <h2>2. Fewer missed appointments</h2>
+  <p><strong>The problem:</strong> in a clinic or service business, a missed appointment is a lost slot, and calling every client by hand takes time.</p>
+  <p><strong>How it works:</strong></p>
+  <ol>
+    <li>Clients book online in the slots you open.</li>
+    <li>They get a confirmation, then a reminder the day before with a link to reschedule or cancel.</li>
+    <li>If someone cancels, the slot opens up and the first person on the waitlist is notified.</li>
+  </ol>
+  <p><strong>What stays human:</strong> special cases and welcoming the client.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Demo · Concept</span>
+  <h2>3. Collecting missing documents</h2>
+  <p><strong>The problem:</strong> at tax time or when a file opens, a document is always missing, and asking three times wears everyone out.</p>
+  <p><strong>How it works:</strong></p>
+  <ol>
+    <li>A list of expected documents is created for each client.</li>
+    <li>Files received by email or through an upload link are filed and checked off.</li>
+    <li>Whatever is missing triggers an automatic, spaced-out reminder that stops once everything is in.</li>
+  </ol>
+  <p><strong>What stays human:</strong> checking the documents and the actual work on the file.</p>
+</section>
+
+<section class="block prose">
+  <h2>Recruiting examples</h2>
+  <p>Recruitment agencies are a good example of a small business where follow-ups and scheduling take up a lot of room. You can even <a href="/en/demo-resume-screening">try our resume screening demo</a>.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Demo · Concept</span>
+  <h2>4. Following up with silent candidates</h2>
   <p><strong>The problem:</strong> a promising candidate stops replying. The recruiter forgets to follow up, or does it too late.</p>
   <p><strong>How it works:</strong></p>
   <ol>
@@ -220,7 +264,7 @@ PAGES["use-cases"] = dict(
 
 <section class="block prose">
   <span class="tag-demo">Demo · Concept</span>
-  <h2>2. Pre-screening a wave of applications</h2>
+  <h2>5. Pre-screening a wave of applications</h2>
   <p><strong>The problem:</strong> a popular posting gets many résumés, several of which don't meet the basic requirements.</p>
   <p><strong>How it works:</strong></p>
   <ol>
@@ -233,7 +277,7 @@ PAGES["use-cases"] = dict(
 
 <section class="block prose">
   <span class="tag-demo">Demo · Concept</span>
-  <h2>3. Confirming interviews and reducing no-shows</h2>
+  <h2>6. Confirming interviews and reducing no-shows</h2>
   <p><strong>The problem:</strong> finding a common slot between the candidate and the client takes several emails, and a missed interview wastes everyone's time.</p>
   <p><strong>How it works:</strong></p>
   <ol>
@@ -246,7 +290,7 @@ PAGES["use-cases"] = dict(
 
 <section class="block prose">
   <span class="tag-demo">Demo · Concept</span>
-  <h2>4. Weekly job order report</h2>
+  <h2>7. Weekly job order report</h2>
   <p><strong>The problem:</strong> employer clients want to know where their search stands, and preparing these updates takes time every week.</p>
   <p><strong>How it works:</strong></p>
   <ol>
@@ -258,8 +302,8 @@ PAGES["use-cases"] = dict(
 </section>
 
 <section class="block prose">
-  <h2>What about your agency?</h2>
-  <p>These concepts match our <a href="/en/recruitment-pro-package">Recruitment Pro package</a>. For an assistant that answers candidates, see the <a href="/en/ai-agent-recruiting">AI agent for recruiters</a> page. The overview is on the <a href="/en/recruitment-automation">recruitment agency automation</a> page.</p>
+  <h2>What about your business?</h2>
+  <p>For more examples by industry (clinics, accountants, construction, real estate, retail), see the <a href="/en/industries/">Industries</a> page. These concepts mostly match our <a href="/en/automation-pro-package">Automation Pro package</a>. For the recruiting examples, see also the <a href="/en/ai-agent-recruiting">AI agent for recruiters</a> page. The overview is on the <a href="/en/recruitment-automation">recruitment agency automation</a> page.</p>
 </section>
 """,
     cta_h="Which of these pain points costs you the most?",
@@ -267,11 +311,13 @@ PAGES["use-cases"] = dict(
 )
 
 FAQ_EN = [
-    ("Will automation replace my recruiters?",
-     "No. It removes repetitive tasks: follow-ups, sorting, scheduling, reporting. Your recruiters keep the human contact and the decisions, which is what your candidates and clients expect from them."),
-    ("Does it work with my ATS or CRM?",
-     "Often, yes. If your tool has an API or integrates with Zapier, Make or n8n, we can connect to it. If not, we tell you during discovery, before you pay anything."),
-    ("How do you handle candidates' personal information (Quebec Law 25)?",
+    ("Do you work with my industry?",
+     "Probably. We serve small businesses in every industry: clinics, accounting firms, construction and renovation, real estate, retail, recruitment agencies and more. What we automate (follow-ups, appointments, incoming requests, documents, reports) shows up almost everywhere. If your case isn't a good fit, we'll tell you."),
+    ("Will automation replace my employees?",
+     "No. It removes repetitive tasks: follow-ups, sorting, scheduling, reporting. Your team keeps the human contact and the decisions, which is what your customers expect from them."),
+    ("Does it work with my software (CRM, management software, ATS)?",
+     "Often, yes. If your tool has an API or integrates with n8n, Zapier or Make, we can connect to it. If not, we tell you during discovery, before you pay anything."),
+    ("How do you handle your customers' personal information (Quebec Law 25)?",
      "We collect only what the process needs, limit access, and tell you where the data is hosted. If it leaves Quebec, Law 25 requires a privacy impact assessment. We are not lawyers: have your policy reviewed by a professional."),
     ("How long does a project take?",
      "A simple showcase website takes 5 to 10 business days. With automations, allow 2 to 3 weeks depending on how complex the integrations are. Timing also depends on how quickly you send us content and feedback."),
@@ -286,14 +332,14 @@ FAQ_EN = [
     ("Do you work in English and outside Quebec?",
      "Yes. We work remotely, in English and French, and our AI agents can reply in both languages."),
     ("What exactly is an AI agent?",
-     "A program that carries out tasks on its own on your behalf: answering a candidate, sorting emails, filling in a record, following up with someone. It follows rules you set and hands off to a person when needed."),
+     "A program that carries out tasks on its own on your behalf: answering a customer, sorting emails, filling in a record, following up with someone. It follows rules you set and hands off to a person when needed."),
     ("Do you have clients I can contact?",
      "We are a young agency. We don't publish fake testimonials, and our examples are clearly labelled as demos. We'd rather show you how we work during a call and let you judge."),
 ]
 
 PAGES["faq"] = dict(
-    title="FAQ: Automation and AI for Recruitment Agencies | Rouages IA",
-    desc="Straight answers about recruitment automation: ATS compatibility, Quebec Law 25, timelines, pricing, ownership, recurring fees and AI agents.",
+    title="FAQ: Automation and AI for Quebec Small Businesses | Rouages IA",
+    desc="Straight answers about small business automation: industries, software compatibility, Quebec Law 25, timelines, pricing, ownership, recurring fees and AI agents.",
     crumb="FAQ",
     eyebrow="Frequently asked questions",
     h1="Frequently asked questions",
@@ -306,11 +352,11 @@ PAGES["faq"] = dict(
 
 PAGES["about"] = dict(
     title="About Rouages IA, an AI Automation Agency in Quebec",
-    desc="Rouages IA is an AI automation agency based in Quebec, focused on independent recruitment agencies. Our approach, our tools and our commitments.",
+    desc="Rouages IA is an AI automation agency based in Quebec, serving small businesses in every industry. Our approach, our tools and our commitments.",
     crumb="About",
     eyebrow="About",
     h1="About Rouages IA",
-    lead="Rouages IA is a small automation agency based in Quebec. We build websites, automations and AI agents for independent recruitment agencies.",
+    lead="Rouages IA is a small automation agency based in Quebec. We build automations, AI agents and websites for Quebec small businesses, whatever their industry.",
     body="""
 <section class="block founder">
   <img src="/yassine-marouazi.jpg" alt="Yassine Marouazi, founder of Rouages IA" width="200" height="200" loading="lazy">
@@ -323,9 +369,9 @@ PAGES["about"] = dict(
 </section>
 
 <section class="block prose">
-  <h2>Why recruitment</h2>
-  <p>A recruitment agency runs on human relationships, yet much of the day goes into tasks that aren't: following up, sorting, scheduling, updating a spreadsheet. Those are exactly the tasks that can be automated reliably.</p>
-  <p>Large firms have IT teams for this. Agencies of 5 to 50 people rarely do. That's where we want to be useful.</p>
+  <h2>Why small businesses</h2>
+  <p>A clinic, an accounting firm, a contractor, a shop or a recruitment agency all run on human relationships. Yet much of the day goes into tasks that aren't: following up, copying, scheduling, updating a spreadsheet. Those are exactly the tasks that can be automated reliably.</p>
+  <p>Large companies have IT teams for this. Small businesses rarely do. That's where we want to be useful. Our <a href="/en/demo-resume-screening">resume screening demo</a> shows a concrete example, in recruiting.</p>
 </section>
 
 <section class="block prose">
@@ -355,7 +401,7 @@ PAGES["about"] = dict(
 </section>
 """,
     cta_h="Let's get acquainted",
-    cta_p="A 20-minute call to understand your agency and see whether we're the right partner.",
+    cta_p="A 20-minute call to understand your business and see whether we're the right partner.",
 )
 
 PAGES["terms"] = dict(
@@ -511,7 +557,7 @@ PAGES["demo-resume-screening"] = dict(
 # (one single list in Netlify).
 PAGES["waitlist"] = dict(
     title="Waitlist | Rouages IA",
-    desc="Put your agency on the Rouages IA waitlist. We'll email you as soon as we open our first spots. No payment, no commitment.",
+    desc="Put your business on the Rouages IA waitlist. We'll email you as soon as we open our first spots. No payment, no commitment.",
     crumb="Waitlist",
     eyebrow="Waitlist",
     h1="Join the waitlist",
@@ -533,7 +579,7 @@ PAGES["waitlist"] = dict(
       </div>
     </div>
     <div class="wl-field">
-      <label for="wl-cabinet">Agency or company</label>
+      <label for="wl-cabinet">Company</label>
       <input id="wl-cabinet" type="text" name="cabinet" autocomplete="organization" required maxlength="160">
     </div>
     <div class="wl-field">
@@ -542,7 +588,7 @@ PAGES["waitlist"] = dict(
         <option value="">Not sure yet</option>
         <option value="Site">Website ($1,500)</option>
         <option value="Site + Automatisation">Website + Automation ($3,200)</option>
-        <option value="Recrutement Pro">Recruitment Pro ($2,800)</option>
+        <option value="Automatisation Pro">Automation Pro ($2,800)</option>
         <option value="Suite IA Complète">Complete AI Suite ($5,500 to $7,000)</option>
       </select>
     </div>
@@ -584,4 +630,60 @@ PAGES["waitlist-thanks"] = dict(
 </section>
 """,
     cta_h=None,
+)
+
+# General services page (small business repositioning, December 2026)
+PAGES["business-automation"] = dict(
+    title="Automation and AI for Quebec Small Businesses: n8n, AI agents, follow-ups | Rouages IA",
+    desc="We automate repetitive work for Quebec small businesses in any industry: follow-ups, appointments, incoming requests, documents, invoices and reports. n8n, AI and the tools you already use.",
+    crumb="Services",
+    eyebrow="Small business automation",
+    h1="Automate your small business's repetitive work",
+    lead="Whatever your industry, part of every week goes into following up, copying, confirming and filing. We set up automations (n8n and AI) that handle that work, connected to the tools you already use. Someone on your team keeps the decisions.",
+    body=f"""
+<section class="block">
+  <h2>What we automate</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Incoming requests</h3><p>A form or email comes in: instant acknowledgment, the request is summarized and filed in your spreadsheet or CRM, and the right person is notified.</p></div>
+    <div class="card"><span class="num">02</span><h3>Appointments</h3><p>Online booking in your calendar, confirmation, a reminder the day before and cancellation handling.</p></div>
+    <div class="card"><span class="num">03</span><h3>Follow-ups</h3><p>An unanswered quote, a missing document, a late invoice: a polite reminder goes out at the right time and stops as soon as the person replies.</p></div>
+    <div class="card"><span class="num">04</span><h3>Documents and data</h3><p>Attachments read and filed, information copied from one tool to another, records filled in without copy-pasting.</p></div>
+    <div class="card"><span class="num">05</span><h3>Tracking and reports</h3><p>Your team is notified when a file changes stage, and a weekly summary is ready to review and send.</p></div>
+    <div class="card"><span class="num">06</span><h3>AI agent</h3><p>An assistant that answers your customers' frequent questions in French and English, and hands off to a person as soon as something is unclear.</p></div>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>With the tools you already have</h2>
+  <p>We start from what you use: Gmail or Outlook, Google Calendar, Google Sheets or Excel, your CRM, your management or invoicing software, Slack or Teams. To connect it all, we mostly work with n8n, and with Zapier or Make when that's simpler for you.</p>
+  <p>If a tool offers no way to connect to it, we'll tell you on the first call, before you pay anything.</p>
+</section>
+
+<section class="block">
+  <h2>Examples by industry</h2>
+  <div class="grid">
+    <div class="card"><h3><a href="/en/industries/clinics">Clinics</a></h3><p>Appointments, reminders, intake forms and waitlists.</p></div>
+    <div class="card"><h3><a href="/en/industries/accounting-firms">Accounting firms</a></h3><p>Tax document collection and missing-document reminders.</p></div>
+    <div class="card"><h3><a href="/en/industries/construction-contractors">Construction and renovation</a></h3><p>Complete quote requests, site visits and quote follow-ups.</p></div>
+    <div class="card"><h3><a href="/en/industries/real-estate-brokers">Real estate brokers</a></h3><p>Fast replies to inquiries, showings and buyer follow-up.</p></div>
+    <div class="card"><h3><a href="/en/industries/retail-shops">Retail shops</a></h3><p>Customer questions, orders and a compliant newsletter.</p></div>
+    <div class="card"><h3><a href="/en/recruitment-automation">Recruitment agencies</a></h3><p>Candidate follow-ups, interviews and resume screening (<a href="/en/demo-resume-screening">try the demo</a>).</p></div>
+  </div>
+  <p class="prose" style="margin-top:18px;color:var(--muted);">These examples are concepts (DEMO / CONCEPT), not client projects.</p>
+</section>
+
+<section class="block prose">
+  <h2>People keep the decisions</h2>
+  <p>Our automations prepare, remind and sort. Accepting a client, sending a price or turning down an application stays with someone on your team. In Quebec, an organization that makes a decision based exclusively on automated processing must also inform the person concerned.</p>
+  <p>We take Quebec's Law 25 into account from the start: minimal personal information, limited access, and you know where your data is hosted. We are not lawyers; your privacy policy should be reviewed by a professional.</p>
+</section>
+
+<section class="block prose">
+  <h2>Pricing</h2>
+  <p>Our <a href="/en/pricing">packages</a> are published, as one-time payments: <a href="/en/website-package">Website</a> $1,500, <a href="/en/website-automation-package">Website + Automation</a> $3,200, <a href="/en/automation-pro-package">Automation Pro</a> $2,800 and <a href="/en/ai-suite-package">Complete AI Suite</a> $5,500 to $7,000. Third-party tools (n8n, Zapier or Make subscription, AI model usage fees) are listed with you before we start.</p>
+  <p>We are not taking on projects yet. You can <a href="/en/waitlist">join the waitlist</a> or book a 20-minute call to talk it over, with no commitment.</p>
+</section>
+""",
+    cta_h="Which task costs you the most time?",
+    cta_p="Walk us through it in 20 minutes. We'll tell you honestly whether it's worth automating.",
 )

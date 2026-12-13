@@ -6,9 +6,9 @@ CAI_RECRUT = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/su
 CRTC_FAQ_EN = "https://crtc.gc.ca/eng/com500/faq500.htm"
 
 DEMO = '<span class="tag-demo">DEMO / CONCEPT</span>'
-HONEST = ('<div class="notice"><strong>To be transparent:</strong> our specialty is recruitment. '
-          'We do not have a client in this industry yet. The examples on these pages are concepts, not results. '
-          'The mechanics are the same ones we build for recruitment agencies.</div>')
+HONEST = ('<div class="notice"><strong>To be transparent:</strong> Rouages IA is a young agency and '
+          'we do not have a client in this industry yet. The examples on these pages are concepts, not results. '
+          'The mechanics (follow-ups, appointments, forms, documents) are the same from one industry to the next.</div>')
 WAITLIST = ('<p class="prose" style="margin-top:22px;color:var(--muted);">We are not taking on projects yet. '
             'You can <a class="inline-link" href="/en/waitlist">join the waitlist</a> '
             'or book a 20-minute call to talk it over, with no commitment.</p>')
@@ -62,7 +62,7 @@ PAGES["interview-scheduling-automation"] = dict(
 
 <section class="block prose">
   <h2>Package and related pages</h2>
-  <p>Interview scheduling is part of the <a href="/en/recruitment-pro-package">Recruitment Pro package</a> ($2,800, one-time payment). It pairs well with <a href="/en/automated-candidate-follow-ups">automated candidate follow-ups</a> and <a href="/en/client-reporting-recruitment">search tracking for your clients</a>. Overview: <a href="/en/recruitment-automation">automation for recruitment agencies</a>.</p>
+  <p>Interview scheduling is part of the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800, one-time payment). It pairs well with <a href="/en/automated-candidate-follow-ups">automated candidate follow-ups</a> and <a href="/en/client-reporting-recruitment">search tracking for your clients</a>. Overview: <a href="/en/recruitment-automation">automation for recruitment agencies</a>.</p>
 </section>
 """,
     faq=[
@@ -110,7 +110,7 @@ PAGES["automated-candidate-follow-ups"] = dict(
 
 <section class="block prose">
   <h2>Going further</h2>
-  <p>Our article <a href="/en/blog/candidate-follow-up-automation">Following up with candidates without spending your days on it</a> covers what to automate and what to keep human. The <a href="/en/use-cases">silent candidate use case</a> shows an example (DEMO / CONCEPT). Follow-ups are part of the <a href="/en/recruitment-pro-package">Recruitment Pro package</a> ($2,800).</p>
+  <p>Our article <a href="/en/blog/candidate-follow-up-automation">Following up with candidates without spending your days on it</a> covers what to automate and what to keep human. The <a href="/en/use-cases">silent candidate use case</a> shows an example (DEMO / CONCEPT). Follow-ups are part of the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800).</p>
 </section>
 """,
     faq=[
@@ -159,7 +159,7 @@ PAGES["law-25-recruitment-agencies"] = dict(
     <li>Guarantee compliance. Tools help apply the rules; they do not replace the accountability of the person in charge of personal information in your agency.</li>
     <li>Delete files automatically without human validation.</li>
   </ul>
-  <p>To understand the rules in detail, read <a href="/en/blog/law-25-candidate-resumes">Law 25 and resumes</a>. To see how we build them into a project, see the <a href="/en/recruitment-pro-package">Recruitment Pro package</a>.</p>
+  <p>To understand the rules in detail, read <a href="/en/blog/law-25-candidate-resumes">Law 25 and resumes</a>. To see how we build them into a project, see the <a href="/en/automation-pro-package">Automation Pro package</a>.</p>
 </section>
 """,
     faq=[
@@ -208,7 +208,7 @@ PAGES["client-reporting-recruitment"] = dict(
 
 <section class="block prose">
   <h2>Package and related pages</h2>
-  <p>The weekly report is part of the <a href="/en/recruitment-pro-package">Recruitment Pro package</a> ($2,800). It works even better when steps update themselves, thanks to <a href="/en/interview-scheduling-automation">automated interview scheduling</a> and <a href="/en/automated-candidate-follow-ups">automated follow-ups</a>.</p>
+  <p>The weekly report is part of the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800). It works even better when steps update themselves, thanks to <a href="/en/interview-scheduling-automation">automated interview scheduling</a> and <a href="/en/automated-candidate-follow-ups">automated follow-ups</a>.</p>
 </section>
 """,
     faq=[
@@ -223,12 +223,12 @@ PAGES["client-reporting-recruitment"] = dict(
 # Other industries
 # ---------------------------------------------------------------------------
 PAGES["industries"] = dict(
-    title="Automation and AI for Quebec small businesses: clinics, accountants, brokers, contractors, retail | Rouages IA",
-    desc="Our specialty is recruitment, but the same automations serve other Quebec small businesses: appointments, follow-ups, forms, documents and invoices. Examples labelled DEMO / CONCEPT.",
-    crumb="Other industries",
-    eyebrow="Other industries",
-    h1="The same gears, for other Quebec small businesses",
-    lead="Our specialty is recruitment. But the tasks that slow down a recruitment agency (booking appointments, following up, collecting documents, keeping clients informed) show up in nearly every small business. Here is how we approach them in other industries.",
+    title="Automation and AI by industry: clinics, accountants, construction, real estate, retail, recruiting | Rouages IA",
+    desc="The same automations serve every Quebec small business: appointments, follow-ups, forms, documents and invoices. Examples by industry, labelled DEMO / CONCEPT.",
+    crumb="Industries",
+    eyebrow="Industries",
+    h1="The same gears, for every Quebec small business",
+    lead="Booking appointments, following up, collecting documents, keeping clients informed: these tasks show up in nearly every small business. Here is how we approach them, industry by industry.",
     body="""
 <section class="block">
   <h2>Choose your industry</h2>
@@ -238,6 +238,7 @@ PAGES["industries"] = dict(
     <div class="card"><span class="num">03</span><h3><a href="/en/industries/real-estate-brokers">Real estate brokers</a></h3><p>Fast response to inquiries, showing scheduling, follow-up with buyers and past clients.</p></div>
     <div class="card"><span class="num">04</span><h3><a href="/en/industries/construction-contractors">Construction and renovation contractors</a></h3><p>Complete quote requests the first time, site visits, quote follow-ups and job updates.</p></div>
     <div class="card"><span class="num">05</span><h3><a href="/en/industries/retail-shops">Retail shops</a></h3><p>Customer questions, orders and in-store pickup, newsletters that comply with anti-spam law.</p></div>
+    <div class="card"><span class="num">06</span><h3><a href="/en/recruitment-automation">Recruitment agencies</a></h3><p>Candidate follow-ups, interview scheduling, client reports and resume screening, with a <a href="/en/demo-resume-screening">demo you can try</a>.</p></div>
   </div>
 </section>
 
@@ -258,7 +259,7 @@ PAGES["industries"] = dict(
     <li>We start from your current tools before suggesting new ones.</li>
     <li>A person keeps the decisions. Automation prepares, reminds and files.</li>
     <li>We account for Law 25 and Canada's anti-spam legislation from the design stage.</li>
-    <li>Published prices: <a href="/en/website-package">Website</a> $1,500, <a href="/en/website-automation-package">Website + Automation</a> $3,200, <a href="/en/ai-suite-package">Complete AI Suite</a> $5,500 to $7,000.</li>
+    <li>Published prices: <a href="/en/website-package">Website</a> $1,500, <a href="/en/website-automation-package">Website + Automation</a> $3,200, <a href="/en/automation-pro-package">Automation Pro</a> $2,800, <a href="/en/ai-suite-package">Complete AI Suite</a> $5,500 to $7,000.</li>
   </ul>
 </section>
 
@@ -275,7 +276,7 @@ PAGES["clinics"] = dict(
     title="Automation for clinics in Quebec: appointments, reminders, intake forms | Rouages IA",
     desc="Online booking, reminders, intake forms and waitlists for clinics and health professionals in Quebec. Health information treated as sensitive (Law 25).",
     crumb="Clinics",
-    eyebrow="Other industries · Health",
+    eyebrow="Industries · Health",
     h1="Automation for clinics and health professionals",
     lead="Physiotherapy, osteopathy, psychology, dentistry, private clinics: the phone rings during treatments, patients forget appointments and forms get filled out by hand in the waiting room. These are mechanical tasks that tools can handle, carefully.",
     body=f"""
@@ -329,7 +330,7 @@ PAGES["accounting-firms"] = dict(
     title="Automation for accounting firms in Quebec: documents, reminders, tracking | Rouages IA",
     desc="Tax-season document collection, missing-document reminders, engagement letters and file tracking for accounting and bookkeeping firms in Quebec.",
     crumb="Accounting firms",
-    eyebrow="Other industries · Accounting",
+    eyebrow="Industries · Accounting",
     h1="Automation for accounting and bookkeeping firms",
     lead="Every spring it's the same race: chasing slips, answering \"did you get my papers?\" and following up with the same clients three times. Much of this work is mechanical. Tools can take it on so your team can focus on the files.",
     body=f"""
@@ -381,7 +382,7 @@ PAGES["real-estate-brokers"] = dict(
     title="Automation for real estate brokers in Quebec: inquiries, showings, follow-up | Rouages IA",
     desc="Fast response to inquiries, showing scheduling, follow-up with buyers and past clients in line with anti-spam law. Automations for real estate brokers and teams in Quebec.",
     crumb="Real estate brokers",
-    eyebrow="Other industries · Real estate",
+    eyebrow="Industries · Real estate",
     h1="Automation for real estate brokers and teams",
     lead="An inquiry about a property comes in during a showing, a buyer waits for an answer on a Sunday night, and past clients hear nothing after the sale. The job is about relationships; part of the logistics can run on its own.",
     body=f"""
@@ -429,7 +430,7 @@ PAGES["construction-contractors"] = dict(
     title="Automation for construction and renovation contractors in Quebec | Rouages IA",
     desc="Complete quote requests, site visit scheduling, quote follow-ups, job updates and payment reminders for construction and renovation contractors in Quebec.",
     crumb="Construction contractors",
-    eyebrow="Other industries · Construction",
+    eyebrow="Industries · Construction",
     h1="Automation for construction and renovation contractors",
     lead="The phone rings when you're on a roof, quote requests come in with no photo or address, and quotes you sent go unanswered. You're on the job site, not in the office. Part of the office work can run on its own.",
     body=f"""
@@ -480,7 +481,7 @@ PAGES["retail-shops"] = dict(
     title="Automation for retail shops in Quebec: customers, orders, newsletter | Rouages IA",
     desc="Answers to customer questions, orders and in-store pickup, back-in-stock alerts and anti-spam compliant newsletters for retail shops in Quebec.",
     crumb="Retail shops",
-    eyebrow="Other industries · Retail",
+    eyebrow="Industries · Retail",
     h1="Automation for retail shops",
     lead="Opening hours, product availability, order status: the same questions come in every day, by email, on Messenger and by phone. And the newsletter you wanted to launch is still waiting. Here is what a small shop can automate without losing its personal touch.",
     body=f"""

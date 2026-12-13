@@ -50,6 +50,7 @@ GA_ID = "G-9M5EVNJFSD"
 #   type "legal"    = FR existante, EN générée depuis pages_en
 ROUTES = {
     "home":       ("/", "/en/", "index.html", "en/index.html", "existing"),
+    "services":   ("/automatisation-pme", "/en/business-automation", "automatisation-pme.html", "en/business-automation.html", "content"),
     "recruit":    ("/automatisation-recrutement", "/en/recruitment-automation", "automatisation-recrutement.html", "en/recruitment-automation.html", "content"),
     "agent":      ("/agent-ia-recrutement", "/en/ai-agent-recruiting", "agent-ia-recrutement.html", "en/ai-agent-recruiting.html", "content"),
     "pricing":    ("/forfaits", "/en/pricing", "forfaits.html", "en/pricing.html", "content"),
@@ -59,7 +60,7 @@ ROUTES = {
     "about":      ("/a-propos", "/en/about", "a-propos.html", "en/about.html", "content"),
     "p-site":     ("/forfait-site", "/en/website-package", "forfait-site.html", "en/website-package.html", "existing"),
     "p-siteauto": ("/forfait-site-automatisation", "/en/website-automation-package", "forfait-site-automatisation.html", "en/website-automation-package.html", "existing"),
-    "p-recruit":  ("/forfait-recrutement-pro", "/en/recruitment-pro-package", "forfait-recrutement-pro.html", "en/recruitment-pro-package.html", "existing"),
+    "p-recruit":  ("/forfait-automatisation-pro", "/en/automation-pro-package", "forfait-automatisation-pro.html", "en/automation-pro-package.html", "existing"),
     "p-suite":    ("/forfait-suite-ia", "/en/ai-suite-package", "forfait-suite-ia.html", "en/ai-suite-package.html", "existing"),
     "terms":      ("/conditions", "/en/terms", "conditions.html", "en/terms.html", "legal"),
     "privacy":    ("/confidentialite", "/en/privacy", "confidentialite.html", "en/privacy.html", "legal"),
@@ -97,7 +98,8 @@ NOINDEX = {"waitlist-ok"}
 for _p in blog.POSTS:
     ROUTES[_p["key"]] = ("/blog/" + _p["fr"]["slug"], "/en/blog/" + _p["en"]["slug"],
                          "blog/" + _p["fr"]["slug"] + ".html", "en/blog/" + _p["en"]["slug"] + ".html", "post")
-CONTENT_KEYS = {"recruit": ("automatisation-recrutement", "recruitment-automation"),
+CONTENT_KEYS = {"services": ("automatisation-pme", "business-automation"),
+                "recruit": ("automatisation-recrutement", "recruitment-automation"),
                 "agent": ("agent-ia-recrutement", "ai-agent-recruiting"),
                 "pricing": ("forfaits", "pricing"),
                 "usecases": ("cas-usage", "use-cases"),
@@ -112,10 +114,10 @@ LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
 # Titres et descriptions des pages existantes
 EXISTING_META = {
     "home": dict(
-        fr=("Rouages IA | Automatisation IA pour cabinets de recrutement et PME au Québec",
-            "Sites web, automatisations et agents IA sur mesure pour les cabinets de recrutement et les PME du Québec. Forfaits à prix affichés dès 1 500 $. Appel découverte de 20 minutes."),
-        en=("Rouages IA | AI Automation for Recruitment Agencies and SMBs in Quebec",
-            "Custom websites, automations and AI agents for recruitment agencies and small businesses in Quebec. Published pricing from $1,500. 20-minute discovery call.")),
+        fr=("Rouages IA | Automatisation et IA pour PME au Québec",
+            "Automatisations n8n, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes et documents. Prix affichés dès 1 500 $. Appel de 20 minutes."),
+        en=("Rouages IA | Automation and AI for Quebec Small Businesses",
+            "n8n automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests and documents. Published pricing from $1,500. 20-minute call.")),
     "p-site": dict(
         fr=("Forfait Site web sur mesure à 1 500 $ | Rouages IA",
             "Site vitrine sur mesure jusqu'à 5 pages, formulaire avec notification, mise en ligne incluse. Livré en 5 à 10 jours ouvrables. 1 500 $, paiement unique."),
@@ -127,10 +129,10 @@ EXISTING_META = {
         en=("Website + Automation Package, $3,200 | Rouages IA",
             "Custom website, automated online booking and up to 3 automations (follow-ups, notifications, qualification). Delivered in 2 to 3 weeks. $3,200.")),
     "p-recruit": dict(
-        fr=("Forfait Recrutement Pro à 2 800 $ : automatisation pour cabinets | Rouages IA",
-            "Suivi des candidats, relances automatiques, qualification des demandes et notifications d'équipe pour cabinets de recrutement. 2 800 $, paiement unique."),
-        en=("Recruitment Pro Package, $2,800: Agency Automation | Rouages IA",
-            "Candidate tracking, automatic follow-ups, request qualification and team notifications for recruitment agencies. $2,800, one-time payment.")),
+        fr=("Forfait Automatisation Pro à 2 800 $ : automatisations pour PME | Rouages IA",
+            "Pour les PME qui ont déjà un site : suivi des clients ou des dossiers, relances automatiques, qualification des demandes et avis à l'équipe, sur vos outils actuels. 2 800 $, paiement unique."),
+        en=("Automation Pro Package, $2,800: Small Business Automation | Rouages IA",
+            "For small businesses that already have a website: client or file tracking, automatic follow-ups, request qualification and team notifications, on your current tools. $2,800, one-time payment.")),
     "p-suite": dict(
         fr=("Suite IA Complète de 5 500 $ à 7 000 $ | Rouages IA",
             "Automatisations connectées, intégration CRM complète, agent IA sur mesure, formation et 6 mois de support. Portée établie avec vous. 5 500 $ à 7 000 $."),
@@ -161,7 +163,8 @@ def org_jsonld():
         "email": EMAIL,
         "logo": BASE + "/logo.svg",
         "image": OG_IMAGE,
-        "description": "Agence d'automatisation IA au Québec : sites web, automatisations et agents IA pour cabinets de recrutement et PME.",
+        "description": "Agence d'automatisation IA au Québec : automatisations (n8n), agents IA et sites web pour les PME de tous les secteurs.",
+        "knowsAbout": ["Automatisation des processus d'affaires", "n8n", "Agents IA", "Loi 25"],
         "areaServed": [{"@type": "AdministrativeArea", "name": "Québec"}, {"@type": "Country", "name": "Canada"}],
         "knowsLanguage": ["fr-CA", "en-CA"],
         "priceRange": "1500 $ – 7000 $ CAD",
@@ -253,7 +256,7 @@ INDEX_EDITS = []  # accueil réécrit à la main (PR humaniser)
 PRICE_LINES = [
     ('<div class="price-tag" data-fr="Site" data-en="Website">Site</div>', "1 500 $", "$1,500", "paiement unique", "one-time payment"),
     ('<div class="price-tag" data-fr="Site + Automatisation" data-en="Website + Automation">Site + Automatisation</div>', "3 200 $", "$3,200", "paiement unique", "one-time payment"),
-    ('<div class="price-tag" data-fr="Recrutement Pro" data-en="Recruitment Pro">Recrutement Pro</div>', "2 800 $", "$2,800", "paiement unique", "one-time payment"),
+    ('<div class="price-tag" data-fr="Automatisation Pro" data-en="Automation Pro">Automatisation Pro</div>', "2 800 $", "$2,800", "paiement unique", "one-time payment"),
     ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "5 500 $ – 7 000 $", "$5,500 – $7,000", "selon la portée", "depending on scope"),
 ]
 PRICE_STYLE = 'style="font-family:\'Archivo\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
@@ -263,12 +266,12 @@ FOOTER_LINKS_MARK = "<!-- seo:footer-links -->"
 
 
 def footer_links_html():
-    items = [("/automatisation-recrutement", "Automatisation recrutement", "Recruitment automation"),
-             ("/agent-ia-recrutement", "Agent IA recrutement", "AI agent for recruiting"),
+    items = [("/automatisation-pme", "Services", "Services"),
+             ("/automatisation-recrutement", "Recrutement", "Recruitment"),
              ("/cas-usage", "Cas d'usage", "Use cases"),
              ("/forfaits", "Forfaits et prix", "Pricing"),
              ("/demo-tri-cv", "Démo tri de CV", "Resume screening demo"),
-             ("/secteurs/", "Autres secteurs", "Other industries"),
+             ("/secteurs/", "Secteurs", "Industries"),
              ("/faq", "FAQ", "FAQ"),
              ("/a-propos", "À propos", "About")]
     links = " · ".join(
@@ -301,7 +304,7 @@ def patch_fr_existing(key):
                 src = src.replace(tag, tag +
                     f'\n      <div class="price-amount" {PRICE_STYLE} data-fr="{pfr}" data-en="{pen}">{pfr}</div>'
                     f'\n      <div class="price-sub" {PRICE_SUB_STYLE} data-fr="{sfr}" data-en="{sen}">{sfr}</div>')
-        for f in ("forfait-site", "forfait-site-automatisation", "forfait-recrutement-pro", "forfait-suite-ia"):
+        for f in ("forfait-site", "forfait-site-automatisation", "forfait-automatisation-pro", "forfait-suite-ia"):
             src = src.replace(f'href="{f}.html"', f'href="/{f}"')
         if FOOTER_LINKS_MARK in src:
             src = re.sub(re.escape(FOOTER_LINKS_MARK) + r"\n\s*<p class=\"footer-links\".*?</p>\n\s*", lambda m: footer_links_html(), src, count=1, flags=re.S)
@@ -396,30 +399,30 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("recruit", "Recrutement"), ("agent", "Agent IA"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
+    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("recruit", "Recruitment"), ("agent", "AI agent"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
+    "en": [("services", "Services"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
     "fr": dict(cta="Discutons", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
-               write="ou écrire à", foot_tag="Automatisation IA pour cabinets de recrutement et PME, au Québec.",
-               services="Services", sectors="Autres secteurs", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité", cookies="Préférences cookies",
+               write="ou écrire à", foot_tag="Automatisation et IA pour les PME du Québec, tous secteurs.",
+               services="Services", sectors="Secteurs", recruiting="Recrutement", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité", cookies="Préférences cookies",
                home_contact="Contact", skip="Aller au contenu"),
     "en": dict(cta="Let's talk", book="Book a 20-min call", see_pricing="See pricing",
-               write="or email", foot_tag="AI automation for recruitment agencies and small businesses, in Quebec.",
-               services="Services", sectors="Other industries", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy", cookies="Cookie preferences",
+               write="or email", foot_tag="Automation and AI for Quebec small businesses, in any industry.",
+               services="Services", sectors="Industries", recruiting="Recruitment", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy", cookies="Cookie preferences",
                home_contact="Contact", skip="Skip to content"),
 }
 
 
 FOOT_LABELS = {
     "fr": {"r-entrevues": "Planification d'entrevues", "r-relances": "Relances automatiques", "r-loi25": "Loi 25 et recrutement",
-           "r-rapports": "Rapports aux clients", "sectors": "Tous les secteurs", "s-cliniques": "Cliniques",
+           "r-rapports": "Rapports aux clients", "sectors": "Tous les secteurs", "recruit": "Cabinets de recrutement", "agent": "Agent IA recrutement", "s-cliniques": "Cliniques",
            "s-comptables": "Cabinets comptables", "s-immobilier": "Courtiers immobiliers",
            "s-construction": "Entrepreneurs en construction", "s-commerces": "Commerces"},
     "en": {"r-entrevues": "Interview scheduling", "r-relances": "Automated follow-ups", "r-loi25": "Law 25 and recruiting",
-           "r-rapports": "Client reports", "sectors": "All industries", "s-cliniques": "Clinics",
+           "r-rapports": "Client reports", "sectors": "All industries", "recruit": "Recruitment agencies", "agent": "AI agent for recruiting", "s-cliniques": "Clinics",
            "s-comptables": "Accounting firms", "s-immobilier": "Real estate brokers",
            "s-construction": "Construction contractors", "s-commerces": "Retail shops"},
 }
@@ -446,12 +449,13 @@ def header(lang, key, current=None):
 
 def footer(lang):
     u = UI[lang]
-    SERV_KEYS = ("recruit", "agent", "usecases", "pricing")
+    SERV_KEYS = ("services", "usecases", "pricing")
     labels = dict(NAV[lang])
     serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
-    serv += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    serv += "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in RECRUIT_TASK_KEYS)
-    sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS)
+    serv += f'<li><a href="{r("waitlist", lang)}">{"Liste d’attente" if lang == "fr" else "Waitlist"}</a></li>'
+    sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS + ("recruit",))
+    recr = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("agent",) + RECRUIT_TASK_KEYS)
+    recr += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
     comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors"))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
@@ -461,6 +465,7 @@ def footer(lang):
     <div><a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
     <div><h4>{u['services']}</h4><ul>{serv}</ul></div>
     <div><h4>{u['sectors']}</h4><ul>{sect}</ul></div>
+    <div><h4>{u['recruiting']}</h4><ul>{recr}</ul></div>
     <div><h4>{u['company']}</h4><ul>{comp}</ul></div>
     <div><h4>{u['legal']}</h4><ul>{legal}</ul></div>
   </div>
@@ -518,8 +523,8 @@ def render_page(key, lang, p):
         body = body + faq_html(p["faq"], lang).replace('<section class="block faq">', f'<section class="block faq">\n<h2>{faq_h}</h2>', 1)
     elif p.get("faq"):
         body = faq_html(p["faq"], lang) + body
-    in_sector = key in SECTOR_KEYS
-    hub = (f'<a href="{r("sectors", lang)}">{"Autres secteurs" if lang == "fr" else "Other industries"}</a> / ') if in_sector else ""
+    in_sector = key in SECTOR_KEYS + ("recruit",)
+    hub = (f'<a href="{r("sectors", lang)}">{"Secteurs" if lang == "fr" else "Industries"}</a> / ') if in_sector else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>

@@ -5,9 +5,9 @@ PAGES = {}
 
 PAGES["automatisation-recrutement"] = dict(
     title="Automatisation pour cabinets de recrutement au Québec | Rouages IA",
-    desc="Relances de candidats, préqualification, rappels d'entrevue et suivi des mandats automatisés pour les cabinets de recrutement indépendants au Québec. Forfait Recrutement Pro : 2 800 $.",
+    desc="Relances de candidats, préqualification, rappels d'entrevue et suivi des mandats automatisés pour les cabinets de recrutement indépendants au Québec. Forfait Automatisation Pro : 2 800 $.",
     crumb="Automatisation recrutement",
-    eyebrow="Cabinets de recrutement",
+    eyebrow="Secteurs · Recrutement",
     h1="Automatisation pour cabinets de recrutement",
     lead="Vous dirigez un cabinet de 5 à 50 personnes. Vos recruteurs passent une bonne partie de la semaine à relancer, trier, copier-coller et planifier. Nous construisons les automatisations qui s'occupent de ce travail répétitif, branchées sur les outils que vous utilisez déjà.",
     body=f"""
@@ -62,10 +62,10 @@ PAGES["automatisation-recrutement"] = dict(
   <div class="price-grid">
     <div class="price-card">
       <div class="for">Cabinets de recrutement</div>
-      <h3>Recrutement Pro</h3>
+      <h3>Automatisation Pro</h3>
       <div class="amount">2 800 $</div><div class="sub">paiement unique, taxes en sus</div>
       <ul><li>Suivi automatisé des candidats</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe en temps réel</li><li>Intégration à vos outils de suivi actuels</li><li>Entretien mensuel optionnel : 250 $/mois</li></ul>
-      <a class="btn-ghost" href="/forfait-recrutement-pro">Voir le forfait</a>
+      <a class="btn-ghost" href="/forfait-automatisation-pro">Voir le forfait</a>
     </div>
     <div class="price-card">
       <div class="for">Besoins plus larges</div>
@@ -126,7 +126,7 @@ PAGES["agent-ia-recrutement"] = dict(
 <section class="block prose">
   <h2>Combien ça coûte</h2>
   <p>Un agent IA sur mesure fait partie de la <a href="/forfait-suite-ia">Suite IA Complète</a> (5 500 $ à 7 000 $ selon la portée). Les frais d'utilisation du modèle d'IA s'ajoutent et dépendent du volume de conversations. Nous les estimons avec vous au diagnostic, pour éviter les surprises.</p>
-  <p>Si vous voulez d'abord automatiser vos relances et votre suivi, sans agent conversationnel, le <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a> (2 800 $) est un meilleur point de départ.</p>
+  <p>Si vous voulez d'abord automatiser vos relances et votre suivi, sans agent conversationnel, le <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $) est un meilleur point de départ.</p>
 </section>
 """,
     cta_h="Voyez si un agent IA a du sens pour votre cabinet",
@@ -135,11 +135,11 @@ PAGES["agent-ia-recrutement"] = dict(
 
 PAGES["forfaits"] = dict(
     title="Forfaits et prix : sites, automatisations et agents IA | Rouages IA",
-    desc="Prix clairs, en paiement unique : Site 1 500 $, Site + Automatisation 3 200 $, Recrutement Pro 2 800 $, Suite IA Complète 5 500 $ à 7 000 $. Ce qui est inclus et les délais.",
+    desc="Prix clairs, en paiement unique : Site 1 500 $, Site + Automatisation 3 200 $, Automatisation Pro 2 800 $, Suite IA Complète 5 500 $ à 7 000 $. Ce qui est inclus et les délais.",
     crumb="Forfaits",
     eyebrow="Forfaits et prix",
     h1="Nos prix",
-    lead="Quatre forfaits en paiement unique. Pour l'instant, on ne prend aucun paiement en ligne : on commence par un appel. Les prix sont en dollars canadiens, taxes en sus. Pas sûr de celui qu'il vous faut? Un appel de 20 minutes suffit pour le déterminer.",
+    lead="Quatre forfaits en paiement unique, pour les PME de tous les secteurs. Pour l'instant, on ne prend aucun paiement en ligne : on commence par un appel. Les prix sont en dollars canadiens, taxes en sus. Pas sûr de celui qu'il vous faut? Un appel de 20 minutes suffit pour le déterminer.",
     body="""
 <section class="block">
   <h2>Les quatre forfaits</h2>
@@ -157,10 +157,10 @@ PAGES["forfaits"] = dict(
       <a class="btn-ghost" href="/forfait-site-automatisation">Détails</a>
     </div>
     <div class="price-card">
-      <div class="for">Cabinets de recrutement</div><h3>Recrutement Pro</h3>
+      <div class="for">Vous avez déjà un site</div><h3>Automatisation Pro</h3>
       <div class="amount">2 800 $</div><div class="sub">paiement unique</div>
-      <ul><li>Suivi automatisé des candidats</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe</li><li>Intégration à vos outils actuels</li><li>Entretien optionnel : 250 $/mois</li></ul>
-      <a class="btn-ghost" href="/forfait-recrutement-pro">Détails</a>
+      <ul><li>Suivi automatisé de vos clients ou dossiers</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe</li><li>Branché sur vos outils actuels</li><li>Entretien optionnel : 250 $/mois</li></ul>
+      <a class="btn-ghost" href="/forfait-automatisation-pro">Détails</a>
     </div>
     <div class="price-card">
       <div class="for">Projets sur mesure</div><h3>Suite IA Complète</h3>
@@ -174,7 +174,7 @@ PAGES["forfaits"] = dict(
 <section class="block">
   <h2>Comparer en un coup d'œil</h2>
   <div class="table-wrap"><table>
-    <tr><th></th><th>Site</th><th>Site + Auto</th><th>Recrutement Pro</th><th>Suite IA</th></tr>
+    <tr><th></th><th>Site</th><th>Site + Auto</th><th>Automatisation Pro</th><th>Suite IA</th></tr>
     <tr><td>Site web</td><td>Oui</td><td>Oui</td><td>Non</td><td>Selon la portée</td></tr>
     <tr><td>Automatisations</td><td>Notification de formulaire</td><td>Jusqu'à 3</td><td>Suivi, relances, qualification</td><td>Plusieurs, connectées</td></tr>
     <tr><td>Agent IA</td><td>Non</td><td>Non</td><td>Non</td><td>Oui</td></tr>
@@ -196,19 +196,63 @@ PAGES["forfaits"] = dict(
 )
 
 PAGES["cas-usage"] = dict(
-    title="Cas d'usage : automatisation en recrutement (DÉMO / CONCEPT) | Rouages IA",
-    desc="Quatre concepts d'automatisation pour cabinets de recrutement : relances de candidats, préqualification, rappels d'entrevue et rapport de mandats. Démonstrations, non liées à un client réel.",
+    title="Cas d'usage : automatisation pour PME (DÉMO / CONCEPT) | Rouages IA",
+    desc="Sept concepts d'automatisation pour PME québécoises : demandes de soumission, rendez-vous, documents manquants, et quatre exemples en recrutement. Démonstrations, non liées à un client réel.",
     crumb="Cas d'usage",
     eyebrow="Démos · Concepts",
-    h1="Cas d'usage en recrutement",
-    lead="Voici comment nous aborderions quatre irritants fréquents dans un cabinet de recrutement. Chaque exemple décrit le problème, le fonctionnement de l'automatisation et ce qui reste entre les mains de votre équipe.",
+    h1="Cas d'usage",
+    lead="Voici comment nous aborderions des irritants fréquents dans une PME, d'abord peu importe le secteur, puis dans un cabinet de recrutement. Chaque exemple décrit le problème, le fonctionnement de l'automatisation et ce qui reste entre les mains de votre équipe.",
     body="""
 <div class="notice"><strong>DÉMO / CONCEPT.</strong> Ces exemples sont des concepts de démonstration. Ils ne décrivent pas un client réel et ne contiennent aucun résultat mesuré.</div>
 <a class="demo-card" href="/demo-tri-cv"><span class="tag-demo">Démo interactive · À essayer</span><span class="demo-card-h">Triez 4 CV fictifs vous-même</span><span class="demo-card-p">Réglez vos critères, lancez le tri et voyez le score, le résumé et les questions d'entrevue de chaque candidature. Rien n'est envoyé.</span><span class="btn-primary">Essayer la démo ›</span></a>
 
 <section class="block prose">
   <span class="tag-demo">Démo · Concept</span>
-  <h2>1. Relancer les candidats silencieux</h2>
+  <h2>1. Répondre vite aux demandes de soumission</h2>
+  <p><strong>Le problème :</strong> une demande arrive par le site pendant que vous êtes sur un chantier ou avec un client. Elle attend, incomplète, et le client appelle ailleurs.</p>
+  <p><strong>Le fonctionnement :</strong></p>
+  <ol>
+    <li>Le formulaire demande dès le départ ce qu'il faut : adresse, photos, échéance, budget approximatif.</li>
+    <li>Le client reçoit un accusé de réception immédiat avec la suite des choses.</li>
+    <li>La demande est résumée et ajoutée à votre tableau; vous recevez un avis. Sans réponse à votre soumission après quelques jours, une relance polie part toute seule.</li>
+  </ol>
+  <p><strong>Ce qui reste humain :</strong> le prix, la visite et la décision de prendre ou non le contrat.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Démo · Concept</span>
+  <h2>2. Moins de rendez-vous oubliés</h2>
+  <p><strong>Le problème :</strong> dans une clinique ou un bureau de services, un rendez-vous manqué est une plage perdue, et rappeler chaque client à la main prend du temps.</p>
+  <p><strong>Le fonctionnement :</strong></p>
+  <ol>
+    <li>Le client réserve en ligne dans les plages que vous ouvrez.</li>
+    <li>Il reçoit une confirmation, puis un rappel la veille avec un lien pour déplacer ou annuler.</li>
+    <li>S'il annule, la plage se libère et la première personne sur la liste d'attente est avisée.</li>
+  </ol>
+  <p><strong>Ce qui reste humain :</strong> les cas particuliers et l'accueil du client.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Démo · Concept</span>
+  <h2>3. Ramasser les documents manquants</h2>
+  <p><strong>Le problème :</strong> en période d'impôts ou au début d'un dossier, il manque toujours une pièce, et la demander trois fois use tout le monde.</p>
+  <p><strong>Le fonctionnement :</strong></p>
+  <ol>
+    <li>Une liste de documents attendus est créée pour chaque client.</li>
+    <li>Les fichiers reçus par courriel ou par un lien de dépôt sont rangés et cochés.</li>
+    <li>Ce qui manque fait l'objet d'un rappel automatique, espacé, qui s'arrête dès que tout est reçu.</li>
+  </ol>
+  <p><strong>Ce qui reste humain :</strong> la vérification des documents et le travail sur le dossier.</p>
+</section>
+
+<section class="block prose">
+  <h2>Exemples en recrutement</h2>
+  <p>Les cabinets de recrutement sont un bon exemple de PME où les relances et la planification prennent beaucoup de place. Vous pouvez même <a href="/demo-tri-cv">essayer notre démo de tri de CV</a>.</p>
+</section>
+
+<section class="block prose">
+  <span class="tag-demo">Démo · Concept</span>
+  <h2>4. Relancer les candidats silencieux</h2>
   <p><strong>Le problème :</strong> un candidat intéressant ne répond plus. Le recruteur oublie de le relancer, ou le fait trop tard.</p>
   <p><strong>Le fonctionnement :</strong></p>
   <ol>
@@ -221,7 +265,7 @@ PAGES["cas-usage"] = dict(
 
 <section class="block prose">
   <span class="tag-demo">Démo · Concept</span>
-  <h2>2. Préqualifier un afflux de candidatures</h2>
+  <h2>5. Préqualifier un afflux de candidatures</h2>
   <p><strong>Le problème :</strong> une offre populaire reçoit beaucoup de CV, dont plusieurs ne remplissent pas les exigences de base.</p>
   <p><strong>Le fonctionnement :</strong></p>
   <ol>
@@ -234,7 +278,7 @@ PAGES["cas-usage"] = dict(
 
 <section class="block prose">
   <span class="tag-demo">Démo · Concept</span>
-  <h2>3. Confirmer les entrevues et réduire les oublis</h2>
+  <h2>6. Confirmer les entrevues et réduire les oublis</h2>
   <p><strong>Le problème :</strong> trouver une plage commune entre le candidat et le client prend plusieurs courriels, et une entrevue oubliée gaspille le temps de tout le monde.</p>
   <p><strong>Le fonctionnement :</strong></p>
   <ol>
@@ -247,7 +291,7 @@ PAGES["cas-usage"] = dict(
 
 <section class="block prose">
   <span class="tag-demo">Démo · Concept</span>
-  <h2>4. Rapport hebdomadaire des mandats</h2>
+  <h2>7. Rapport hebdomadaire des mandats</h2>
   <p><strong>Le problème :</strong> les clients employeurs veulent savoir où en est leur mandat, et préparer ces mises à jour prend du temps chaque semaine.</p>
   <p><strong>Le fonctionnement :</strong></p>
   <ol>
@@ -260,7 +304,7 @@ PAGES["cas-usage"] = dict(
 
 <section class="block prose">
   <h2>Et chez vous?</h2>
-  <p>Ces concepts correspondent à notre <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a>. Pour un assistant qui répond aux candidats, voyez la page <a href="/agent-ia-recrutement">agent IA pour recruteurs</a>. La vue d'ensemble se trouve sur la page <a href="/automatisation-recrutement">automatisation pour cabinets de recrutement</a>.</p>
+  <p>Pour d'autres exemples par secteur (cliniques, comptables, construction, immobilier, commerces), voyez la page <a href="/secteurs/">Secteurs</a>. Ces concepts correspondent surtout à notre <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a>. Pour les exemples en recrutement, voyez aussi la page <a href="/agent-ia-recrutement">agent IA pour recruteurs</a>. La vue d'ensemble se trouve sur la page <a href="/automatisation-recrutement">automatisation pour cabinets de recrutement</a>.</p>
 </section>
 """,
     cta_h="Lequel de ces irritants vous coûte le plus cher?",
@@ -268,11 +312,13 @@ PAGES["cas-usage"] = dict(
 )
 
 FAQ_FR = [
-    ("Est-ce que l'automatisation va remplacer mes recruteurs?",
-     "Non. Elle enlève les tâches répétitives : relances, tri, planification, rapports. Vos recruteurs gardent le contact humain et les décisions. C'est d'ailleurs ce que vos candidats et vos clients attendent d'eux."),
-    ("Est-ce compatible avec mon ATS ou mon CRM?",
-     "Souvent, oui. Si votre outil offre une API ou des intégrations avec Zapier, Make ou n8n, nous pouvons nous y brancher. Sinon, nous vous le disons au diagnostic, avant que vous payiez quoi que ce soit."),
-    ("Comment gérez-vous les renseignements personnels des candidats (Loi 25)?",
+    ("Travaillez-vous avec mon secteur?",
+     "Probablement. Nous nous adressons aux PME de tous les secteurs : cliniques, cabinets comptables, construction et rénovation, immobilier, commerces, cabinets de recrutement et autres. Ce qu'on automatise (relances, rendez-vous, demandes entrantes, documents, rapports) se retrouve presque partout. Si votre cas ne s'y prête pas, nous vous le dirons."),
+    ("Est-ce que l'automatisation va remplacer mes employés?",
+     "Non. Elle enlève les tâches répétitives : relances, tri, planification, rapports. Votre équipe garde le contact humain et les décisions. C'est d'ailleurs ce que vos clients attendent d'elle."),
+    ("Est-ce compatible avec mes logiciels (CRM, logiciel de gestion, ATS)?",
+     "Souvent, oui. Si votre outil offre une API ou des intégrations avec n8n, Zapier ou Make, nous pouvons nous y brancher. Sinon, nous vous le disons au diagnostic, avant que vous payiez quoi que ce soit."),
+    ("Comment gérez-vous les renseignements personnels de vos clients (Loi 25)?",
      "Nous collectons seulement ce dont le processus a besoin, nous limitons les accès et nous vous indiquons où les données sont hébergées. Si elles sortent du Québec, la Loi 25 exige une évaluation des facteurs relatifs à la vie privée. Nous ne sommes pas des avocats : faites valider votre politique par un professionnel."),
     ("Combien de temps pour livrer un projet?",
      "Un site vitrine simple prend 5 à 10 jours ouvrables. Avec des automatisations, comptez 2 à 3 semaines selon la complexité des intégrations. Le délai dépend aussi de la vitesse à laquelle vous nous fournissez le contenu et vos retours."),
@@ -287,14 +333,14 @@ FAQ_FR = [
     ("Travaillez-vous en anglais et en dehors du Québec?",
      "Oui. Nous travaillons à distance, en français et en anglais, et nos agents IA peuvent répondre dans les deux langues."),
     ("C'est quoi, concrètement, un agent IA?",
-     "Un programme qui accomplit des tâches de façon autonome à votre place : répondre à un candidat, trier des courriels, remplir une fiche, relancer quelqu'un. Il suit des règles que vous fixez et passe la main à une personne quand c'est nécessaire."),
+     "Un programme qui accomplit des tâches de façon autonome à votre place : répondre à un client, trier des courriels, remplir une fiche, relancer quelqu'un. Il suit des règles que vous fixez et passe la main à une personne quand c'est nécessaire."),
     ("Avez-vous des clients que je peux contacter?",
      "Nous sommes une jeune agence. Nous ne publions pas de faux témoignages, et nos exemples sont clairement identifiés comme des démos. Nous préférons vous montrer notre façon de travailler pendant un appel, puis vous laisser juger."),
 ]
 
 PAGES["faq"] = dict(
-    title="FAQ : automatisation et IA pour cabinets de recrutement | Rouages IA",
-    desc="Réponses claires sur l'automatisation en recrutement : compatibilité ATS, Loi 25, délais, prix, propriété, frais récurrents et agents IA.",
+    title="FAQ : automatisation et IA pour PME au Québec | Rouages IA",
+    desc="Réponses claires sur l'automatisation pour PME : secteurs, compatibilité avec vos logiciels, Loi 25, délais, prix, propriété, frais récurrents et agents IA.",
     crumb="FAQ",
     eyebrow="Questions fréquentes",
     h1="Questions fréquentes",
@@ -307,11 +353,11 @@ PAGES["faq"] = dict(
 
 PAGES["a-propos"] = dict(
     title="À propos de Rouages IA, agence d'automatisation IA au Québec",
-    desc="Rouages IA est une agence d'automatisation IA basée au Québec, spécialisée dans les cabinets de recrutement indépendants. Notre approche, nos outils et nos engagements.",
+    desc="Rouages IA est une agence d'automatisation IA basée au Québec, au service des PME de tous les secteurs. Notre approche, nos outils et nos engagements.",
     crumb="À propos",
     eyebrow="À propos",
     h1="À propos de Rouages IA",
-    lead="Rouages IA est une petite agence d'automatisation basée au Québec. Nous montons des sites, des automatisations et des agents IA pour les cabinets de recrutement indépendants.",
+    lead="Rouages IA est une petite agence d'automatisation basée au Québec. Nous montons des automatisations, des agents IA et des sites web pour les PME québécoises, peu importe leur secteur.",
     body="""
 <section class="block founder">
   <img src="/yassine-marouazi.jpg" alt="Yassine Marouazi, fondateur de Rouages IA" width="200" height="200" loading="lazy">
@@ -324,9 +370,9 @@ PAGES["a-propos"] = dict(
 </section>
 
 <section class="block prose">
-  <h2>Pourquoi le recrutement</h2>
-  <p>Un cabinet de recrutement vit de relations humaines, mais une grande partie de la journée passe dans des tâches qui n'en sont pas : relancer, trier, planifier, mettre à jour un tableau. Ce sont exactement les tâches qu'on peut automatiser de façon fiable.</p>
-  <p>Les grandes firmes ont des équipes TI pour ça. Les cabinets de 5 à 50 personnes, rarement. C'est là que nous voulons être utiles.</p>
+  <h2>Pourquoi les PME</h2>
+  <p>Une clinique, un cabinet comptable, un entrepreneur, un commerce ou un cabinet de recrutement vivent tous de relations humaines. Pourtant, une grande partie de la journée passe dans des tâches qui n'en sont pas : relancer, recopier, planifier, mettre à jour un tableau. Ce sont exactement les tâches qu'on peut automatiser de façon fiable.</p>
+  <p>Les grandes entreprises ont des équipes TI pour ça. Les PME, rarement. C'est là que nous voulons être utiles. Notre <a href="/demo-tri-cv">démo de tri de CV</a> montre un exemple concret, en recrutement.</p>
 </section>
 
 <section class="block prose">
@@ -356,7 +402,7 @@ PAGES["a-propos"] = dict(
 </section>
 """,
     cta_h="Faisons connaissance",
-    cta_p="Un appel de 20 minutes pour comprendre votre cabinet et voir si nous sommes le bon partenaire.",
+    cta_p="Un appel de 20 minutes pour comprendre votre entreprise et voir si nous sommes le bon partenaire.",
 )
 
 PAGES["demo-tri-cv"] = dict(
@@ -414,7 +460,7 @@ PAGES["demo-tri-cv"] = dict(
 # doivent rester identiques en FR et en EN (une seule liste dans Netlify).
 PAGES["liste-attente"] = dict(
     title="Liste d'attente | Rouages IA",
-    desc="Inscrivez votre cabinet sur la liste d'attente de Rouages IA. On vous écrit dès qu'on ouvre les premiers mandats. Aucun paiement, aucun engagement.",
+    desc="Inscrivez votre entreprise sur la liste d'attente de Rouages IA. On vous écrit dès qu'on ouvre les premiers mandats. Aucun paiement, aucun engagement.",
     crumb="Liste d'attente",
     eyebrow="Liste d'attente",
     h1="Rejoindre la liste d'attente",
@@ -436,7 +482,7 @@ PAGES["liste-attente"] = dict(
       </div>
     </div>
     <div class="wl-field">
-      <label for="wl-cabinet">Cabinet ou entreprise</label>
+      <label for="wl-cabinet">Entreprise</label>
       <input id="wl-cabinet" type="text" name="cabinet" autocomplete="organization" required maxlength="160">
     </div>
     <div class="wl-field">
@@ -445,13 +491,13 @@ PAGES["liste-attente"] = dict(
         <option value="">Pas encore sûr</option>
         <option value="Site">Site (1 500 $)</option>
         <option value="Site + Automatisation">Site + Automatisation (3 200 $)</option>
-        <option value="Recrutement Pro">Recrutement Pro (2 800 $)</option>
+        <option value="Automatisation Pro">Automatisation Pro (2 800 $)</option>
         <option value="Suite IA Complète">Suite IA Complète (5 500 $ à 7 000 $)</option>
       </select>
     </div>
     <label class="wl-consent">
       <input type="checkbox" name="consentement" value="oui" required>
-      <span>J'accepte que Rouages IA conserve mon nom, mon courriel et le nom de mon cabinet pour me contacter au sujet de la liste d'attente. Je peux me retirer en tout temps en écrivant à <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. Détails dans la <a href="/confidentialite">politique de confidentialité</a>.</span>
+      <span>J'accepte que Rouages IA conserve mon nom, mon courriel et le nom de mon entreprise pour me contacter au sujet de la liste d'attente. Je peux me retirer en tout temps en écrivant à <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. Détails dans la <a href="/confidentialite">politique de confidentialité</a>.</span>
     </label>
     <button type="submit" class="btn-primary">M'inscrire à la liste d'attente</button>
   </form>
@@ -487,4 +533,60 @@ PAGES["liste-attente-merci"] = dict(
 </section>
 """,
     cta_h=None,
+)
+
+# Page de services générale (repositionnement PME, décembre 2026)
+PAGES["automatisation-pme"] = dict(
+    title="Automatisation et IA pour PME au Québec : n8n, agents IA, relances | Rouages IA",
+    desc="Nous automatisons les tâches répétitives des PME québécoises, tous secteurs : relances, rendez-vous, demandes entrantes, documents, factures et rapports. n8n, IA et vos outils actuels.",
+    crumb="Services",
+    eyebrow="Automatisation pour PME",
+    h1="Automatiser les tâches répétitives de votre PME",
+    lead="Peu importe votre secteur, une partie de la semaine passe à relancer, recopier, confirmer et classer. Nous montons des automatisations (n8n et IA) qui font ce travail-là, branchées sur les outils que vous utilisez déjà. Une personne de votre équipe garde les décisions.",
+    body=f"""
+<section class="block">
+  <h2>Ce que nous automatisons</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Demandes entrantes</h3><p>Un formulaire ou un courriel arrive : accusé de réception immédiat, demande résumée et classée dans votre tableau ou votre CRM, la bonne personne est avisée.</p></div>
+    <div class="card"><span class="num">02</span><h3>Rendez-vous</h3><p>Réservation en ligne dans votre calendrier, confirmation, rappel la veille et gestion des annulations.</p></div>
+    <div class="card"><span class="num">03</span><h3>Relances</h3><p>Soumission sans réponse, document manquant, facture en retard : un rappel poli part au bon moment et s'arrête dès que la personne répond.</p></div>
+    <div class="card"><span class="num">04</span><h3>Documents et données</h3><p>Pièces jointes lues et rangées, informations recopiées d'un outil à l'autre, fiches remplies sans copier-coller.</p></div>
+    <div class="card"><span class="num">05</span><h3>Suivi et rapports</h3><p>L'équipe est avisée quand un dossier change d'étape, et un résumé hebdomadaire est prêt à relire et à envoyer.</p></div>
+    <div class="card"><span class="num">06</span><h3>Agent IA</h3><p>Un assistant qui répond aux questions fréquentes de vos clients, en français et en anglais, et qui passe la main à une personne dès que ce n'est pas clair.</p></div>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>Avec les outils que vous avez déjà</h2>
+  <p>Nous partons de ce que vous utilisez : Gmail ou Outlook, Google Agenda, Google Sheets ou Excel, votre CRM, votre logiciel de gestion ou de facturation, Slack ou Teams. Pour relier tout ça, nous travaillons surtout avec n8n, et avec Zapier ou Make quand c'est plus simple pour vous.</p>
+  <p>Si un outil n'offre aucune façon de s'y brancher, nous vous le disons dès l'appel, avant que vous payiez quoi que ce soit.</p>
+</section>
+
+<section class="block">
+  <h2>Des exemples par secteur</h2>
+  <div class="grid">
+    <div class="card"><h3><a href="/secteurs/cliniques">Cliniques</a></h3><p>Rendez-vous, rappels, formulaires d'accueil et listes d'attente.</p></div>
+    <div class="card"><h3><a href="/secteurs/cabinets-comptables">Cabinets comptables</a></h3><p>Collecte des documents d'impôt et rappels de pièces manquantes.</p></div>
+    <div class="card"><h3><a href="/secteurs/entrepreneurs-construction">Construction et rénovation</a></h3><p>Demandes de soumission complètes, visites et relances de soumissions.</p></div>
+    <div class="card"><h3><a href="/secteurs/courtiers-immobiliers">Courtiers immobiliers</a></h3><p>Réponse rapide aux demandes, visites et suivi des acheteurs.</p></div>
+    <div class="card"><h3><a href="/secteurs/commerces">Commerces</a></h3><p>Questions des clients, commandes et infolettre conforme.</p></div>
+    <div class="card"><h3><a href="/automatisation-recrutement">Cabinets de recrutement</a></h3><p>Relances de candidats, entrevues et tri de CV (<a href="/demo-tri-cv">démo à essayer</a>).</p></div>
+  </div>
+  <p class="prose" style="margin-top:18px;color:var(--muted);">Ces exemples sont des concepts (DÉMO / CONCEPT), pas des projets de clients.</p>
+</section>
+
+<section class="block prose">
+  <h2>L'humain garde les décisions</h2>
+  <p>Nos automatisations préparent, rappellent et classent. Accepter un client, envoyer un prix ou refuser une candidature, ça reste à une personne de votre équipe. Au Québec, une organisation qui prend une décision fondée exclusivement sur un traitement automatisé doit d'ailleurs en informer la personne concernée.</p>
+  <p>Nous tenons compte de la Loi 25 dès la conception : le minimum de renseignements, des accès limités, et vous savez où vos données sont hébergées. Nous ne sommes pas des avocats; votre politique de confidentialité devrait être validée par un professionnel.</p>
+</section>
+
+<section class="block prose">
+  <h2>Prix</h2>
+  <p>Nos <a href="/forfaits">forfaits</a> sont affichés, en paiement unique : <a href="/forfait-site">Site</a> 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> 2 800 $ et <a href="/forfait-suite-ia">Suite IA Complète</a> 5 500 $ à 7 000 $. Les outils tiers (abonnement n8n, Zapier ou Make, frais d'un modèle d'IA) sont listés avec vous avant de commencer.</p>
+  <p>Nous ne prenons pas encore de mandats. Vous pouvez <a href="/liste-attente">rejoindre la liste d'attente</a> ou réserver un appel de 20 minutes pour en parler, sans engagement.</p>
+</section>
+""",
+    cta_h="Quelle tâche vous fait perdre le plus de temps?",
+    cta_p="Décrivez-la-nous en 20 minutes. Nous vous dirons franchement si ça vaut la peine de l'automatiser.",
 )
