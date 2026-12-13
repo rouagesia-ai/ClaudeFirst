@@ -1,0 +1,15 @@
+# En-têtes Netlify (audit SEO du 13 décembre 2026)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Polices : fichiers qui ne changent jamais sous le même nom
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS et JS : noms non versionnés, donc cache court
+/assets/*.css
+  Cache-Control: public, max-age=3600
+/assets/*.js
+  Cache-Control: public, max-age=3600

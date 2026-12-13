@@ -8,9 +8,8 @@
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#B8823D"}},hideEventTypeDetails:false,layout:"month_view"});</script>
@@ -73,7 +72,7 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
   <ul>
     <li><strong>Google Analytics</strong> (<code>_ga</code>, <code>_ga_*</code>): audience measurement, with your consent only. These cookies expire after 2 years at most. We do not use Google Analytics for advertising or to profile you.</li>
     <li><strong>Site preferences</strong> (browser local storage): your consent choice (kept 12 months), your language and whether you closed the language suggestion. They stay on your device and are not sent to us.</li>
-    <li><strong>Embedded services</strong>: the Cal.com booking widget may use its own cookies when you open it to book a call. Fonts are loaded from Google Fonts, which receives your IP address to deliver them.</li>
+    <li><strong>Embedded services</strong>: the Cal.com booking widget may use its own cookies when you open it to book a call. Fonts are hosted on our own site: no request is made to Google Fonts.</li>
   </ul>
   <p>You can change your choice at any time with the <a href="#preferences-cookies" data-consent-open>Cookie preferences</a> link, also at the bottom of every page. If you withdraw consent, Google Analytics stops collecting data and its cookies are deleted from our domain.</p>
   <h2>4. How we use this information</h2>
@@ -89,7 +88,7 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
   <p>We use these providers. Some host or process data outside Quebec, including in the United States:</p>
   <ul>
     <li><strong>Netlify</strong>: website hosting, receipt of contact form messages and storage of waitlist signups (Netlify Forms). Each signup is also forwarded to us by email.</li>
-    <li><strong>Google</strong>: Google Analytics (with consent) and Google Fonts.</li>
+    <li><strong>Google</strong>: Google Analytics (with consent).</li>
     <li><strong>Cal.com</strong>: call booking.</li>
     <li><strong>Stripe</strong>: payments.</li>
     <li><strong>Email provider</strong>: receiving and sending our emails.</li>
