@@ -29,6 +29,25 @@ let changed = [];
 
 module.exports = {
   async onPostBuild({ constants, utils }) {
+    try {
+      await prepare(constants, utils);
+    } catch (e) {
+      // Ne jamais faire échouer un déploiement pour IndexNow
+      changed = [];
+      console.log('IndexNow : préparation impossible (' + (e && e.stack || e) + ')');
+    }
+  },
+
+  async onSuccess() {
+    try {
+      await send();
+    } catch (e) {
+      console.log('IndexNow : envoi impossible (' + (e && e.message || e) + ')');
+    }
+  },
+};
+
+async function prepare(constants, utils) {
     const dir = constants.PUBLISH_DIR;
     const sitemap = fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8');
     const inSitemap = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]));
@@ -46,9 +65,9 @@ module.exports = {
     fs.writeFileSync(CACHE_FILE, JSON.stringify(now));
     await utils.cache.save(CACHE_FILE);
     console.log('IndexNow : ' + changed.length + ' page(s) modifiée(s)');
-  },
+}
 
-  async onSuccess() {
+async function send() {
     if (process.env.CONTEXT !== 'production') {
       console.log('IndexNow : pas en production, rien envoyé');
       return;
@@ -62,8 +81,6 @@ module.exports = {
       });
       console.log('IndexNow : ' + changed.length + ' URL envoyée(s), réponse ' + res.status);
     } catch (e) {
-      // Ne jamais faire échouer un déploiement pour IndexNow
       console.log('IndexNow : envoi impossible (' + e.message + ')');
     }
-  },
-};
+}
