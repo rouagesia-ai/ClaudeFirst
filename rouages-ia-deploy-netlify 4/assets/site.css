@@ -204,3 +204,37 @@ td{color:var(--muted);}
 .wl-form button{align-self:flex-start;font-family:inherit;}
 .wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 @media (max-width:600px){.wl-row{grid-template-columns:1fr;}.wl-form{padding:26px 20px;}}
+
+/* ===== Refonte « plus techno » (décembre 2026) : mêmes codes que l'accueil ===== */
+.page-hero{position:relative;}
+.page-hero::before{content:'';position:absolute;z-index:-1;left:-6vw;right:-6vw;top:0;bottom:0;pointer-events:none;
+  background-image:linear-gradient(rgba(237,234,225,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(237,234,225,0.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 30% 30%,#000 20%,transparent 75%);
+          mask-image:radial-gradient(ellipse 70% 80% at 30% 30%,#000 20%,transparent 75%);}
+main{position:relative;z-index:0;}
+.page-hero h1{font-weight:800;letter-spacing:-0.025em;line-height:1.02;}
+.block h2,.cta-band h2{font-weight:800;letter-spacing:-0.02em;line-height:1.05;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:18px;height:1px;background:var(--brass-hi);}
+.btn-primary,.btn-ghost,.nav-cta{border-radius:999px;}
+.btn-primary{box-shadow:0 0 0 1px rgba(217,168,92,0.4) inset;transition:box-shadow .2s,transform .12s;}
+.btn-primary:hover{box-shadow:0 10px 30px -8px rgba(184,130,61,0.6);}
+.btn-primary:active,.btn-ghost:active{transform:scale(.98);}
+.grid{gap:14px;}
+.card{outline:none;border:1px solid rgba(237,234,225,0.16);border-radius:14px;background:rgba(38,40,43,0.5);transition:border-color .2s,transform .2s;}
+.card:hover{border-color:rgba(184,130,61,0.5);}
+.price-card,.dt-panel,.post-card{border-radius:14px;border-color:rgba(237,234,225,0.16);}
+.price-card:hover,.post-card:hover{border-color:rgba(184,130,61,0.5);}
+.cta-band{border-radius:20px;border-color:rgba(237,234,225,0.16);background:linear-gradient(135deg,rgba(184,130,61,0.1),var(--ink-2) 55%);}
+.notice{border-radius:0 10px 10px 0;}
+.tag-demo{border-radius:3px;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brass-hi);outline-offset:3px;}
+@media (prefers-reduced-motion: no-preference){
+  .page-hero > *{animation:rise-in .7s cubic-bezier(.2,.7,.2,1) both;}
+  .page-hero > *:nth-child(2){animation-delay:.05s;}
+  .page-hero > *:nth-child(3){animation-delay:.1s;}
+  .page-hero > *:nth-child(4){animation-delay:.15s;}
+  @keyframes rise-in{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .card:hover{transform:translateY(-2px);}
+}
