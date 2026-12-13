@@ -75,10 +75,9 @@
 </header>
 
 
-<section class="hero">
-  <div class="hero-grid" aria-hidden="true"></div>
+<section class="hero paper">
   <div class="hero-content">
-    <div class="hero-kicker mono" data-reveal><span class="pulse-dot" aria-hidden="true"></span><span data-fr="Automatisation n8n + IA · PME du Québec, tous secteurs" data-en="n8n + AI automation · Quebec small businesses, any industry">Automatisation n8n + IA · PME du Québec, tous secteurs</span></div>
+    <div class="hero-kicker mono" data-reveal><span data-fr="Rouages IA · Québec" data-en="Rouages IA · Quebec">Rouages IA · Québec</span></div>
     <h1 data-reveal data-fr-html="Moins de tâches à la main pour les <span>PME du Québec</span>." data-en-html="Less manual work for <span>Quebec small businesses</span>.">Moins de tâches à la main pour les <span>PME du Québec</span>.</h1>
     <p class="hero-lead" data-reveal data-fr="Relances, rendez-vous, demandes qui entrent : on monte des automatisations (n8n et IA) qui font ces tâches-là pour vous, sur les outils que vous utilisez déjà. Votre équipe garde son temps pour son vrai travail." data-en="Follow-ups, appointments, incoming requests: we build automations (n8n and AI) that handle those tasks for you, on the tools you already use. Your team keeps its time for the real work.">Relances, rendez-vous, demandes qui entrent : on monte des automatisations (n8n et IA) qui font ces tâches-là pour vous, sur les outils que vous utilisez déjà. Votre équipe garde son temps pour son vrai travail.</p>
     <div class="hero-actions" data-reveal>
@@ -86,25 +85,23 @@
       <a href="/demo-tri-cv" class="btn-demo" data-fr="Essayer la démo ›" data-en="Try the demo ›">Essayer la démo ›</a>
       <a href="/forfaits" class="btn-ghost" data-fr="Voir les prix" data-en="See pricing">Voir les prix</a>
     </div>
-    <ul class="hero-facts mono" data-reveal>
-      <li data-fr="Prix affichés dès 1 500 $" data-en="Prices shown from $1,500">Prix affichés dès 1 500 $</li>
-      <li data-fr="Vous gardez tous les accès" data-en="You keep full access">Vous gardez tous les accès</li>
-      <li data-fr="Une personne décide, pas l'IA" data-en="A person decides, not the AI">Une personne décide, pas l'IA</li>
-    </ul>
+    <div class="hello" data-reveal>
+      <img src="/yassine-marouazi.jpg" alt="" width="64" height="64" loading="eager">
+      <p data-fr="Bonjour, c'est Yassine. Je monte moi-même chaque automatisation, et c'est à moi que vous parlez du premier appel jusqu'à la livraison." data-en="Hi, I'm Yassine. I build every automation myself, and you deal with me from the first call to delivery.">Bonjour, c'est Yassine. Je monte moi-même chaque automatisation, et c'est à moi que vous parlez du premier appel jusqu'à la livraison.</p>
+    </div>
   </div>
 
   <div class="app-window run" id="heroRun" data-anim>
     <div class="app-bar">
-      <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="app-title mono" data-fr="workflow · relance-soumissions" data-en="workflow · quote-follow-up">workflow · relance-soumissions</span>
+      <span class="app-title mono" data-fr="Exemple : relance d'une soumission" data-en="Example: following up on a quote">Exemple : relance d'une soumission</span>
       <span class="app-tag mono" data-fr="DÉMO / CONCEPT" data-en="DEMO / CONCEPT">DÉMO / CONCEPT</span>
     </div>
     <div class="app-body">
       <ol class="flow">
-        <li class="node" style="--i:0"><span class="node-ic" aria-hidden="true">⏱</span><span class="node-txt"><b data-fr="Déclencheur" data-en="Trigger">Déclencheur</b><small data-fr="Soumission sans réponse depuis 3 jours" data-en="Quote unanswered for 3 days">Soumission sans réponse depuis 3 jours</small></span></li>
-        <li class="node" style="--i:1"><span class="node-ic" aria-hidden="true">✉</span><span class="node-txt"><b data-fr="Courriel de relance" data-en="Follow-up email">Courriel de relance</b><small data-fr="Texte validé par vous, avec lien de rendez-vous" data-en="Wording you approved, with a booking link">Texte validé par vous, avec lien de rendez-vous</small></span></li>
-        <li class="node" style="--i:2"><span class="node-ic" aria-hidden="true">⇄</span><span class="node-txt"><b data-fr="Attendre la réponse" data-en="Wait for a reply">Attendre la réponse</b><small data-fr="3 jours de plus" data-en="3 more days">3 jours de plus</small></span></li>
-        <li class="node" style="--i:3"><span class="node-ic" aria-hidden="true">☎</span><span class="node-txt"><b data-fr="Avis à votre équipe" data-en="Heads-up to your team">Avis à votre équipe</b><small data-fr="Quelqu'un appelle le client" data-en="Someone calls the client">Quelqu'un appelle le client</small></span></li>
+        <li class="node" style="--i:0"><span class="node-ic mono" aria-hidden="true">1</span><span class="node-txt"><b data-fr="Déclencheur" data-en="Trigger">Déclencheur</b><small data-fr="Soumission sans réponse depuis 3 jours" data-en="Quote unanswered for 3 days">Soumission sans réponse depuis 3 jours</small></span></li>
+        <li class="node" style="--i:1"><span class="node-ic mono" aria-hidden="true">2</span><span class="node-txt"><b data-fr="Courriel de relance" data-en="Follow-up email">Courriel de relance</b><small data-fr="Texte validé par vous, avec lien de rendez-vous" data-en="Wording you approved, with a booking link">Texte validé par vous, avec lien de rendez-vous</small></span></li>
+        <li class="node" style="--i:2"><span class="node-ic mono" aria-hidden="true">3</span><span class="node-txt"><b data-fr="Attendre la réponse" data-en="Wait for a reply">Attendre la réponse</b><small data-fr="3 jours de plus" data-en="3 more days">3 jours de plus</small></span></li>
+        <li class="node" style="--i:3"><span class="node-ic mono" aria-hidden="true">4</span><span class="node-txt"><b data-fr="Avis à votre équipe" data-en="Heads-up to your team">Avis à votre équipe</b><small data-fr="Quelqu'un appelle le client" data-en="Someone calls the client">Quelqu'un appelle le client</small></span></li>
       </ol>
       <div class="log mono" aria-hidden="true">
         <div class="log-head" data-fr="Journal d'exécution (exemple fictif)" data-en="Run log (fictional example)">Journal d'exécution (exemple fictif)</div>
@@ -118,17 +115,12 @@
 </section>
 
 <div class="tools-strip">
-  <p class="tools-label mono" data-fr="On branche ce que vous utilisez déjà" data-en="We connect what you already use">On branche ce que vous utilisez déjà</p>
-  <div class="marquee"><div class="marquee-track">
-    <ul><li>Gmail</li><li>Outlook</li><li>Google Agenda</li><li>Google Sheets</li><li>Excel</li><li>Microsoft Teams</li><li>Slack</li><li>HubSpot</li><li>QuickBooks</li><li>Cal.com</li><li>n8n</li><li data-fr="Formulaires web" data-en="Web forms">Formulaires web</li></ul>
-    <ul aria-hidden="true"><li>Gmail</li><li>Outlook</li><li>Google Agenda</li><li>Google Sheets</li><li>Excel</li><li>Microsoft Teams</li><li>Slack</li><li>HubSpot</li><li>QuickBooks</li><li>Cal.com</li><li>n8n</li><li data-fr="Formulaires web" data-en="Web forms">Formulaires web</li></ul>
-  </div></div>
+  <p data-fr-html="<strong>On travaille avec ce que vous avez déjà.</strong> Gmail, Outlook, Google Agenda, Google Sheets, Excel, Teams, Slack, HubSpot, QuickBooks, vos formulaires web. Les automatisations roulent sur n8n." data-en-html="<strong>We work with what you already have.</strong> Gmail, Outlook, Google Calendar, Google Sheets, Excel, Teams, Slack, HubSpot, QuickBooks, your web forms. The automations run on n8n."><strong>On travaille avec ce que vous avez déjà.</strong> Gmail, Outlook, Google Agenda, Google Sheets, Excel, Teams, Slack, HubSpot, QuickBooks, vos formulaires web. Les automatisations roulent sur n8n.</p>
 </div>
 
 <section id="services">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="Ce qu'on automatise" data-en="What we automate">Ce qu'on automatise</div>
-    <h2 data-fr="Quatre tâches qui mangent vos journées." data-en="Four tasks that eat up your days.">Quatre tâches qui mangent vos journées.</h2>
+    <h2 data-fr="Ce qu'on automatise, concrètement" data-en="What we automate, in practice">Ce qu'on automatise, concrètement</h2>
     <p class="section-lead" data-fr="Pas besoin de changer vos outils. On branche ce qu'il faut sur ce que vous utilisez déjà : courriel, calendrier, tableau, CRM ou logiciel de gestion." data-en="No need to change your tools. We connect what's needed to what you already use: email, calendar, spreadsheet, CRM or management software.">Pas besoin de changer vos outils. On branche ce qu'il faut sur ce que vous utilisez déjà : courriel, calendrier, tableau, CRM ou logiciel de gestion.</p>
   </div>
   <div class="showcase" data-reveal>
@@ -213,10 +205,9 @@
   </div>
 </section>
 
-<section id="process">
+<section id="process" class="paper">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="Comment ça se passe" data-en="How it works">Comment ça se passe</div>
-    <h2 data-fr="Trois étapes. Pas de surprise." data-en="Three steps. No surprises.">Trois étapes. Pas de surprise.</h2>
+    <h2 data-fr="Comment ça se passe" data-en="How it works">Comment ça se passe</h2>
   </div>
   <ol class="steps-row" data-anim>
     <li><span class="step-n mono">01</span><p data-fr-html="<strong>On se parle 20 minutes.</strong> Vous nous expliquez comment ça fonctionne chez vous aujourd'hui et ce qui vous fait perdre du temps." data-en-html="<strong>We talk for 20 minutes.</strong> You walk us through how things work today and what eats up your time."><strong>On se parle 20 minutes.</strong> Vous nous expliquez comment ça fonctionne chez vous aujourd'hui et ce qui vous fait perdre du temps.</p></li>
@@ -227,7 +218,6 @@
 
 <section id="secteurs">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="Secteurs" data-en="Industries">Secteurs</div>
     <h2 data-fr="Pour quels secteurs?" data-en="Which industries?">Pour quels secteurs?</h2>
     <p class="section-lead" data-fr="Toutes les PME qui perdent du temps en relances, en rendez-vous et en copier-coller. Voici des exemples par secteur, étiquetés DÉMO / CONCEPT." data-en="Any small business that loses time on follow-ups, appointments and copy-pasting. Here are examples by industry, labelled DEMO / CONCEPT.">Toutes les PME qui perdent du temps en relances, en rendez-vous et en copier-coller. Voici des exemples par secteur, étiquetés DÉMO / CONCEPT.</p>
   </div>
@@ -242,9 +232,8 @@
   <div class="section-more"><a href="/secteurs/" class="btn-ghost" data-fr="Voir tous les secteurs" data-en="See all industries">Voir tous les secteurs</a></div>
 </section>
 
-<section id="engagements">
+<section id="engagements" class="paper">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="Nos limites" data-en="Our limits">Nos limites</div>
     <h2 data-fr="Ce qu'on ne fera pas" data-en="What we won't do">Ce qu'on ne fera pas</h2>
   </div>
   <ul class="wont-list" data-reveal>
@@ -256,7 +245,6 @@
 
 <section id="calculateur">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="Calculateur" data-en="Calculator">Calculateur</div>
     <h2 data-fr="Ce que vous coûtent les tâches répétitives" data-en="What repetitive tasks cost you">Ce que vous coûtent les tâches répétitives</h2>
   </div>
   <div class="calc-wrap" data-reveal>
@@ -292,7 +280,6 @@
 
 <section id="forfaits">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="Forfaits" data-en="Pricing">Forfaits</div>
     <h2 data-fr="Les prix" data-en="Pricing">Les prix</h2>
     <p class="section-lead" data-fr="Payés une seule fois. Le détail de ce qui est inclus est sur la page de chaque forfait." data-en="Paid once. What's included is listed on each package page.">Payés une seule fois. Le détail de ce qui est inclus est sur la page de chaque forfait.</p>
   </div>
@@ -330,7 +317,7 @@
   <div class="section-more"><a href="/forfaits" class="btn-ghost" data-fr="Comparer les forfaits en détail" data-en="Compare packages in detail">Comparer les forfaits en détail</a></div>
 </section>
 
-<section id="apropos">
+<section id="apropos" class="paper">
   <div class="founder" data-reveal>
     <img src="/yassine-marouazi.jpg" alt="Yassine Marouazi, fondateur de Rouages IA" width="240" height="240" loading="lazy">
     <div>
@@ -347,8 +334,7 @@
 
 <section id="demos">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="Démos" data-en="Demos">Démos</div>
-    <h2 data-fr="Voyez-le tourner." data-en="See it run.">Voyez-le tourner.</h2>
+    <h2 data-fr="Des exemples, en DÉMO" data-en="Examples, as DEMOS">Des exemples, en DÉMO</h2>
     <p class="section-lead" data-fr="Des exemples pour montrer comment on travaille. Ce sont des concepts, pas des projets de clients." data-en="Examples to show how we work. These are concepts, not client projects.">Des exemples pour montrer comment on travaille. Ce sont des concepts, pas des projets de clients.</p>
   </div>
   <div class="demo-feature" data-reveal>
@@ -465,9 +451,8 @@
   <div class="section-more"><a href="/cas-usage" class="btn-ghost" data-fr="Voir les cas d'usage" data-en="See use cases">Voir les cas d'usage</a></div>
 </section>
 
-<section id="faq">
+<section id="faq" class="paper">
   <div class="section-head" data-reveal>
-    <div class="eyebrow" data-fr="FAQ" data-en="FAQ">FAQ</div>
     <h2 data-fr="Questions qu'on nous pose" data-en="Questions we get">Questions qu'on nous pose</h2>
   </div>
   <div class="faq-list" data-reveal>
