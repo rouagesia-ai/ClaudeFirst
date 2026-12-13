@@ -42,317 +42,8 @@
   Cal("ui", {styles:{branding:{brandColor:"#B8823D"}}, hideEventTypeDetails:false, layout:"month_view"});
   const CAL_LINK = "momenauto-ia-xogetm";
 </script>
-<style>
-  :root{
-    --ink:#1B1D1F;
-    --ink-2:#26282B;
-    --paper:#EDEAE1;
-    --brass:#B8823D;
-    --brass-hi:#D9A85C;
-    --steel:#3E6E64;
-    --line:rgba(237,234,225,0.1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--ink);color:var(--paper);font-family:'Karla',sans-serif;overflow-x:hidden;cursor:default;}
-  h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.05;}
-  .mono{font-family:'Karla',monospace;}
-  a{color:inherit;text-decoration:none;}
-
-
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:26px 6vw;
-    transition:background .3s, backdrop-filter .3s;
-  }
-  header.scrolled{background:rgba(27,29,31,0.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo';font-size:19px;font-weight:700;}
-  nav ul{list-style:none;display:flex;gap:34px;font-size:14px;color:rgba(237,234,225,0.7);}
-  nav a{position:relative;}
-  nav a:hover{color:var(--brass-hi);}
-  nav a.nav-demo{color:var(--brass-hi);}
-  .nav-cta{border:1px solid var(--brass);color:var(--brass-hi);padding:9px 20px;font-size:13px;font-weight:500;border-radius:2px;transition:.25s;}
-  .nav-cta:hover{background:var(--brass);color:var(--ink);}
-
-  .lang-switch{display:flex;align-items:center;gap:6px;font-family:'Karla',monospace;font-size:12px;margin-right:20px;}
-  .lang-sep{color:rgba(237,234,225,0.25);}
-  .lang-btn{background:none;border:none;color:rgba(237,234,225,0.4);cursor:pointer;font-family:inherit;font-size:inherit;padding:2px 4px;transition:color .2s;}
-  .lang-btn:hover{color:var(--paper);}
-  .lang-btn.active{color:var(--brass-hi);font-weight:600;}
-  @media (max-width:860px){.lang-switch{margin-right:10px;}}
-
-  .hero{
-    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;
-    padding:150px 6vw 90px;position:relative;
-  }
-  .hero-kicker{font-size:12px;color:rgba(237,234,225,0.55);margin-bottom:20px;}
-  .hero h1{font-size:clamp(34px,4.6vw,60px);font-weight:700;max-width:760px;line-height:1.08;}
-  .hero h1 span{color:var(--brass-hi);}
-  .hero p{max-width:560px;font-size:17px;line-height:1.65;color:rgba(237,234,225,0.75);margin-top:24px;}
-  .hero-actions{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;}
-  .hero-example{background:var(--paper);color:var(--ink);border-radius:4px;padding:26px 26px 22px;font-size:14px;line-height:1.6;max-width:440px;justify-self:end;}
-  .hero-example .ex-tag{font-size:11px;letter-spacing:0.06em;color:var(--steel);margin-bottom:14px;}
-  .hero-example .ex-meta{font-weight:600;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(27,29,31,0.15);}
-  .hero-example p{color:var(--ink);font-size:14px;margin:0;max-width:none;}
-  .hero-example figcaption{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(27,29,31,0.25);font-size:13px;color:rgba(27,29,31,0.7);}
-  @media(max-width:960px){.hero{grid-template-columns:1fr;padding-top:130px;}.hero-example{justify-self:start;}}
-  .btn-primary{background:var(--brass);color:var(--ink);font-weight:600;font-size:14px;padding:15px 28px;border-radius:2px;transition:background .2s;display:inline-block;}
-  .btn-primary:hover{background:var(--brass-hi);}
-  .btn-ghost{border:1px solid rgba(237,234,225,0.3);font-size:14px;padding:15px 28px;border-radius:2px;transition:border-color .2s;}
-  .btn-ghost:hover{border-color:var(--paper);}
-  .btn-demo{border:1px solid var(--brass);color:var(--brass-hi);font-weight:600;font-size:14px;padding:15px 28px;border-radius:2px;transition:background .2s,color .2s;display:inline-block;}
-  .btn-demo:hover{background:var(--brass);color:var(--ink);}
-  .demo-callout{display:flex;flex-direction:column;gap:6px;margin-top:26px;max-width:560px;padding:14px 18px;border-left:3px solid var(--brass);background:rgba(184,130,61,0.08);text-decoration:none;transition:background .2s;}
-  .demo-callout:hover{background:rgba(184,130,61,0.16);}
-  .demo-callout-tag{font-size:11px;letter-spacing:0.08em;color:var(--brass-hi);}
-  .demo-callout-text{font-size:14.5px;color:var(--paper);}
-
-
-  section{padding:96px 6vw;position:relative;border-top:1px solid var(--line);}
-  .eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brass-hi);margin-bottom:16px;}
-  .section-head{max-width:640px;margin-bottom:44px;}
-  .section-lead{font-size:15px;line-height:1.65;color:rgba(237,234,225,0.65);margin-top:14px;}
-  .section-head h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;}
-
-  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:60px;align-items:start;}
-  .task-list{list-style:none;}
-  .task-list li{padding:26px 0;border-top:1px solid var(--line);}
-  .task-list li:last-child{border-bottom:1px solid var(--line);}
-  .task-list h3{font-size:21px;margin-bottom:8px;}
-  .task-list p{font-size:15px;line-height:1.6;color:rgba(237,234,225,0.7);max-width:560px;}
-  .steps{max-width:720px;list-style:none;counter-reset:st;position:relative;}
-  .steps::before{content:'';position:absolute;left:15px;top:18px;bottom:18px;width:1px;background:rgba(184,130,61,0.45);transform-origin:top;}
-  .steps li{counter-increment:st;position:relative;padding:12px 0 12px 52px;font-size:16px;line-height:1.65;color:rgba(237,234,225,0.75);}
-  .steps li::before{content:counter(st);position:absolute;left:0;top:12px;width:31px;height:31px;border-radius:50%;border:1px solid var(--brass);background:var(--ink);color:var(--brass-hi);font-family:'Karla',monospace;font-size:13px;display:flex;align-items:center;justify-content:center;}
-  .steps strong{color:var(--paper);}
-  .founder{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start;max-width:960px;}
-  .founder img{width:240px;height:240px;object-fit:cover;border-radius:4px;}
-  .founder h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px;}
-  .founder p{font-size:16px;line-height:1.7;color:rgba(237,234,225,0.75);margin-bottom:14px;max-width:600px;}
-  .calc-note{font-size:14px;line-height:1.6;color:rgba(237,234,225,0.7);}
-  @media(max-width:860px){.split,.founder{grid-template-columns:1fr;gap:28px;}.founder img{width:160px;height:160px;}}
-
-
-  .contact-cta{
-    background:var(--steel);
-    border-radius:6px;padding:70px 6vw;text-align:center;position:relative;overflow:hidden;
-  }
-  .contact-cta h2{font-size:clamp(30px,4vw,48px);color:var(--paper);margin-bottom:18px;}
-  .contact-cta p{color:rgba(237,234,225,0.8);max-width:480px;margin:0 auto 32px;font-size:16px;}
-  .contact-cta .btn-primary:hover{box-shadow:0 8px 24px rgba(0,0,0,0.25);}
-
-  footer{border-top:1px solid var(--line);padding:60px 6vw 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;}
-  footer .brand{margin-bottom:8px;}
-  footer p{font-size:13px;color:rgba(237,234,225,0.45);}
-
-  .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
-  .price-card{
-    background:var(--ink-2);border:1px solid var(--line);border-radius:6px;
-    padding:40px 34px;position:relative;transition:border-color .3s, transform .25s;
-  }
-  
-  .price-card.featured{border:1px solid var(--brass);}
-  .price-badge{
-    position:absolute;top:-13px;left:34px;background:var(--brass);color:var(--ink);
-    font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:0.04em;
-  }
-  .price-tag{font-family:'Karla';font-size:13px;color:var(--brass-hi);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:18px;}
-  .price-amount{font-family:'Archivo';font-size:42px;font-weight:700;margin-bottom:26px;}
-  .price-amount span{display:block;font-family:'Karla';font-size:13px;font-weight:400;color:rgba(237,234,225,0.5);margin-top:4px;}
-  .price-features{list-style:none;margin-bottom:32px;}
-  .price-features li{font-size:14px;color:rgba(237,234,225,0.75);padding:9px 0;border-top:1px solid var(--line);padding-left:22px;position:relative;}
-  .price-features li:first-child{border-top:none;}
-  .price-features li::before{content:'·';position:absolute;left:0;color:var(--brass-hi);}
-  .price-cta{width:100%;text-align:center;display:block;}
-  .price-note{margin-top:36px;font-size:14px;color:rgba(237,234,225,0.55);text-align:center;}
-
-  .calc-wrap{background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:50px 6vw;position:relative;overflow:hidden;}
-  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;max-width:1000px;margin:0 auto;}
-  .calc-field{margin-bottom:24px;}
-  .calc-field label{display:block;font-size:13px;color:rgba(237,234,225,0.6);margin-bottom:10px;}
-  .calc-field .val{color:var(--brass-hi);font-family:'Karla';font-weight:600;}
-  .calc-field input[type="range"]{width:100%;accent-color:var(--brass);height:5px;cursor:pointer;}
-  .calc-result{background:var(--ink);border:1px solid rgba(184,130,61,0.3);border-radius:6px;padding:34px;text-align:center;}
-  .calc-result .label{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:rgba(237,234,225,0.5);margin-bottom:10px;}
-  .calc-result .amount{font-family:'Archivo';font-size:44px;font-weight:700;color:var(--brass-hi);margin-bottom:6px;line-height:1;}
-  .calc-result .sub{font-size:13px;color:rgba(237,234,225,0.55);margin-bottom:24px;}
-  .calc-result .divider{height:1px;background:var(--line);margin:22px 0;}
-  .calc-result .savings{font-family:'Archivo';font-size:30px;font-weight:700;color:var(--steel-light,#5fa393);margin-bottom:4px;}
-  @media(max-width:860px){.calc-grid{grid-template-columns:1fr;gap:30px;}}
-
-  .demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;}
-  .demo-card{background:var(--ink-2);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .3s, transform .25s;}
-  .demo-card:hover{border-color:rgba(184,130,61,0.35);}
-  .demo-visual{aspect-ratio:16/10;background:var(--ink);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
-  .demo-visual svg{width:100%;height:100%;}
-  .demo-info{padding:26px 28px 30px;}
-  .demo-badge{display:inline-block;font-family:'Karla';font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:var(--steel);background:rgba(62,110,100,0.15);border:1px solid rgba(62,110,100,0.4);padding:4px 10px;border-radius:20px;margin-bottom:14px;}
-  .demo-info h3{font-size:19px;margin-bottom:10px;}
-  .demo-info p{font-size:14px;color:rgba(237,234,225,0.6);line-height:1.55;}
-
-  .faq-list{max-width:760px;}
-  .faq-item{border-bottom:1px solid var(--line);}
-  .faq-item:first-child{border-top:1px solid var(--line);}
-  .faq-q{
-    width:100%;background:none;border:none;color:var(--paper);cursor:pointer;
-    display:flex;justify-content:space-between;align-items:center;gap:20px;
-    padding:26px 4px;text-align:left;font-family:'Archivo';font-size:18px;font-weight:500;
-    transition:color .2s;
-  }
-  .faq-q:hover{color:var(--brass-hi);}
-  .faq-icon{
-    font-family:'Karla';font-size:20px;color:var(--brass-hi);flex-shrink:0;
-    transition:transform .3s ease;
-  }
-  .faq-item.open .faq-icon{transform:rotate(45deg);}
-  .faq-a{
-    max-height:0;overflow:hidden;transition:max-height .35s ease, padding .35s ease;
-    padding:0 4px;
-  }
-  .faq-item.open .faq-a{max-height:200px;padding:0 4px 26px;}
-  .faq-a p{font-size:15px;line-height:1.65;color:rgba(237,234,225,0.65);max-width:640px;}
-
-  .contact-form-wrap{max-width:600px;margin:70px auto 0;}
-  .contact-form{display:flex;flex-direction:column;gap:20px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  .form-field{display:flex;flex-direction:column;gap:8px;}
-  .form-field label{font-size:13px;color:rgba(237,234,225,0.6);}
-  .form-field input, .form-field textarea{
-    background:var(--ink-2);border:1px solid var(--line);border-radius:4px;
-    padding:13px 14px;color:var(--paper);font-family:'Karla';font-size:14px;
-    transition:border-color .2s;resize:vertical;
-  }
-  .form-field input:focus, .form-field textarea:focus{outline:none;border-color:var(--brass);}
-  .contact-form button{align-self:flex-start;margin-top:6px;}
-
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
-  .about-list{list-style:none;display:flex;flex-direction:column;gap:0;}
-  .about-list li{
-    font-size:15px;color:rgba(237,234,225,0.75);padding:16px 0 16px 24px;
-    border-top:1px solid var(--line);position:relative;
-  }
-  .about-list li:last-child{border-bottom:1px solid var(--line);}
-  .about-list li::before{content:'·';position:absolute;left:0;color:var(--brass-hi);}
-
-  @media(max-width:860px){
-    .about-grid{grid-template-columns:1fr;}
-    .form-row{grid-template-columns:1fr;}
-    nav ul{display:none;}
-  }
-
-  /* Menu mobile */
-  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:2px;width:40px;height:38px;cursor:pointer;position:relative;flex-shrink:0;}
-  .menu-toggle .bar{position:absolute;left:10px;right:10px;height:1.5px;background:var(--paper);transition:transform .25s, opacity .25s;}
-  .menu-toggle .bar:nth-child(1){top:12px;}
-  .menu-toggle .bar:nth-child(2){top:18px;}
-  .menu-toggle .bar:nth-child(3){top:24px;}
-  header.menu-open .menu-toggle .bar:nth-child(1){transform:translateY(6px) rotate(45deg);}
-  header.menu-open .menu-toggle .bar:nth-child(2){opacity:0;}
-  header.menu-open .menu-toggle .bar:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  @media(max-width:860px){
-    header{gap:10px;}
-    .brand{margin-right:auto;}
-    .menu-toggle{display:block;}
-    header.menu-open{background:var(--ink);}
-    header.menu-open nav ul{
-      display:flex;flex-direction:column;gap:0;
-      position:absolute;top:100%;left:0;right:0;
-      background:var(--ink);border-bottom:1px solid var(--line);
-      padding:8px 6vw 20px;font-size:16px;
-      max-height:calc(100vh - 90px);overflow-y:auto;
-    }
-    header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
-  }
-  @media(max-width:420px){.nav-cta{display:none;}}
-  /* Menu : une seule ligne; menu hamburger jusqu'à 1080px (8 liens) */
-  nav a,.brand{white-space:nowrap;}
-  @media(max-width:1280px){nav ul{gap:22px;}}
-  @media(max-width:1080px){
-    nav ul{display:none;}
-    header{gap:10px;}
-    .brand{margin-right:auto;}
-    header .menu-toggle{display:block;}
-    .lang-switch{margin-right:10px;}
-    header.menu-open{background:var(--ink);}
-    header.menu-open nav ul{
-      display:flex;flex-direction:column;gap:0;
-      position:absolute;top:100%;left:0;right:0;
-      background:var(--ink);border-bottom:1px solid var(--line);
-      padding:8px 6vw 20px;font-size:16px;
-      max-height:calc(100vh - 90px);overflow-y:auto;
-    }
-    header.menu-open nav li a{display:block;padding:14px 0;border-bottom:1px solid var(--line);}
-  }
-  .section-more{margin-top:40px;text-align:center;}
-  .section-more a{display:inline-block;}
-  .card-more{display:inline-block;margin-top:14px;font-size:13px;color:var(--brass-hi);text-decoration:none;}
-  .card-more::after{content:'›';display:inline-block;margin-left:5px;transition:transform .2s;}
-  a:hover .card-more::after,.card-more:hover::after{transform:translateX(4px);}
-  /* ===== Animations utiles (PR animations) ===== */
-  .hero-kicker{display:flex;align-items:center;gap:10px;}
-  .gear-a{transform-origin:28px 30px;} .gear-b{transform-origin:60px 17px;}
-  .ex-timeline{list-style:none;display:flex;gap:6px;margin-top:14px;font-size:12px;flex-wrap:wrap;}
-  .ex-timeline li{padding:5px 9px;border:1px solid rgba(27,29,31,0.2);border-radius:2px;color:rgba(27,29,31,0.75);}
-  .ex-timeline .mono{font-size:11px;color:var(--steel);font-weight:600;}
-  .mini-demo{display:block;margin-top:34px;max-width:420px;background:var(--ink-2);border:1px solid var(--line);border-radius:4px;padding:20px 22px;transition:border-color .2s;}
-  .mini-demo:hover{border-color:rgba(184,130,61,0.5);}
-  .mini-tag{font-size:11px;letter-spacing:0.06em;color:var(--brass-hi);}
-  .mini-rows{list-style:none;margin:14px 0 12px;}
-  .mini-rows li{display:grid;grid-template-columns:118px 1fr 28px;gap:10px;align-items:center;padding:6px 0;font-size:12px;color:rgba(237,234,225,0.75);}
-  .mini-rows .bar{height:6px;background:rgba(237,234,225,0.08);border-radius:3px;overflow:hidden;}
-  .mini-rows .bar i{display:block;height:100%;width:var(--s);background:var(--steel);border-radius:3px;}
-  .mini-rows li:nth-child(-n+2) .bar i{background:var(--brass);}
-  .mini-rows b{font-size:12px;text-align:right;color:var(--paper);}
-  .mini-foot{display:block;font-size:13px;color:rgba(237,234,225,0.65);line-height:1.5;}
-  .wont-list{list-style:none;max-width:760px;}
-  .wont-list li{padding:16px 0 16px 30px;border-top:1px solid var(--line);position:relative;font-size:15.5px;line-height:1.6;color:rgba(237,234,225,0.7);}
-  .wont-list li:last-child{border-bottom:1px solid var(--line);}
-  .wont-list li::before{content:'×';position:absolute;left:4px;top:14px;color:var(--brass-hi);font-family:'Karla',monospace;}
-  .wont-list strong{color:var(--paper);font-weight:600;}
-  .contact-who{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;color:rgba(237,234,225,0.9);}
-  .contact-who img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(237,234,225,0.5);}
-  .btn-primary:active,.btn-ghost:active,.btn-demo:active,.nav-cta:active{transform:scale(.98);}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--brass-hi);outline-offset:3px;}
-  @media (prefers-reduced-motion: no-preference){
-    .brand-gear{transition:transform .8s cubic-bezier(.3,.7,.2,1);}
-    .brand:hover .brand-gear{transform:rotate(90deg);}
-    .gear-a{animation:spin 16s linear infinite;}
-    .gear-b{animation:spin 16s linear infinite reverse;}
-    @keyframes spin{to{transform:rotate(360deg);}}
-    .btn-primary,.btn-ghost,.btn-demo{transition:background .2s,border-color .2s,color .2s,transform .12s;}
-    /* étapes de la relance qui s'allument l'une après l'autre */
-    .js-anim .ex-timeline li{animation:step 7.5s ease-in-out infinite;animation-play-state:paused;}
-    .js-anim .ex-timeline.is-visible li{animation-play-state:running;}
-    .ex-timeline li:nth-child(2){animation-delay:1.5s;} .ex-timeline li:nth-child(3){animation-delay:3s;}
-    @keyframes step{0%,6%{background:transparent;color:rgba(27,29,31,0.75);border-color:rgba(27,29,31,0.2);}12%,55%{background:var(--ink);color:var(--paper);border-color:var(--ink);}65%,100%{background:transparent;color:rgba(27,29,31,0.75);border-color:rgba(27,29,31,0.2);}}
-    .js-anim .ex-timeline li .mono{transition:color .3s;}
-    /* aperçu de la démo : les barres se remplissent */
-    .js-anim .mini-rows .bar i{width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1) var(--d);}
-    .js-anim .mini-demo.is-visible .bar i{width:var(--s);}
-    .js-anim .mini-rows b{opacity:0;transition:opacity .4s calc(var(--d) + .7s);}
-    .js-anim .mini-demo.is-visible .mini-rows b{opacity:1;}
-    /* étapes : la ligne se trace, les numéros s'allument */
-    .js-anim .steps::before{transform:scaleY(0);transition:transform 1.4s ease .1s;}
-    .js-anim .steps.is-visible::before{transform:scaleY(1);}
-    .js-anim .steps li{opacity:.35;transition:opacity .5s ease;}
-    .js-anim .steps.is-visible li{opacity:1;}
-    .js-anim .steps.is-visible li:nth-child(2){transition-delay:.45s;}
-    .js-anim .steps.is-visible li:nth-child(3){transition-delay:.9s;}
-    .js-anim .steps li::before{transition:background .4s ease,color .4s ease;}
-    .js-anim .steps.is-visible li::before{background:var(--brass);color:var(--ink);}
-    .js-anim .steps.is-visible li:nth-child(2)::before{transition-delay:.45s;}
-    .js-anim .steps.is-visible li:nth-child(3)::before{transition-delay:.9s;}
-  }
-  @media(max-width:860px){.mini-rows li{grid-template-columns:104px 1fr 26px;}}
-  .card-more:hover{text-decoration:underline;}
-  #siteNav a[aria-current="page"]{color:var(--brass-hi);}
-  .sector-links{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;}
-  .sector-links a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:10px;color:var(--paper);font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;text-decoration:none;transition:border-color .2s,color .2s;}
-  .sector-links a::after{content:' ›';color:var(--brass-hi);}
-  .sector-links a:hover{border-color:var(--brass);color:var(--brass-hi);}
-</style>
+<link href="/assets/home.css" rel="stylesheet"/>
+<script defer="" src="/assets/home.js"></script>
 </head>
 <body>
 <header id="siteHeader">
@@ -382,86 +73,144 @@
 <a class="nav-cta" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" data-en="Let's talk" data-fr="Discutons" href="#">Let's talk</a>
 <button aria-controls="siteNav" aria-expanded="false" class="menu-toggle" type="button"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="sr-only" data-en="Open menu" data-fr="Ouvrir le menu">Open menu</span></button>
 </header>
-<section class="hero">
+<section class="hero paper">
 <div class="hero-content">
-<div class="hero-kicker mono"><svg aria-hidden="true" class="gear-pair" height="30" viewbox="0 0 88 60" width="44"><g class="gear-a"><path d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z" fill="#B8823D" transform="translate(-4 -2)"></path><circle cx="28" cy="30" fill="#1B1D1F" r="9.5"></circle></g><g class="gear-b"><path d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z" fill="#3E6E64" transform="translate(60 17) scale(.5) translate(-32 -32)"></path><circle cx="60" cy="17" fill="#1B1D1F" r="4.7"></circle></g></svg><span data-en="Rouages IA · Quebec" data-fr="Rouages IA · Québec">Rouages IA · Quebec</span></div>
-<h1 data-en-html="Less manual work for &lt;span&gt;Quebec small businesses&lt;/span&gt;." data-fr-html="Moins de tâches à la main pour les &lt;span&gt;PME du Québec&lt;/span&gt;.">Less manual work for <span>Quebec small businesses</span>.</h1>
-<p data-en="Following up on a quote that went unanswered, confirming an appointment, copying a request into your spreadsheet. Whatever your industry, we set up automations (n8n and AI) that handle those tasks for you, so your team spends its time on real work instead of chasing emails." data-fr="Relancer une soumission restée sans réponse, confirmer un rendez-vous, recopier une demande dans votre tableau. Peu importe votre secteur, on monte des automatisations (n8n et IA) qui font ces tâches-là pour vous. Votre équipe passe son temps sur son vrai travail, pas à courir après les courriels.">Following up on a quote that went unanswered, confirming an appointment, copying a request into your spreadsheet. Whatever your industry, we set up automations (n8n and AI) that handle those tasks for you, so your team spends its time on real work instead of chasing emails.</p>
-<div class="hero-actions">
+<div class="hero-kicker mono" data-reveal=""><span data-en="Rouages IA · Quebec" data-fr="Rouages IA · Québec">Rouages IA · Quebec</span></div>
+<h1 data-en-html="Less manual work for &lt;span&gt;Quebec small businesses&lt;/span&gt;." data-fr-html="Moins de tâches à la main pour les &lt;span&gt;PME du Québec&lt;/span&gt;." data-reveal="">Less manual work for <span>Quebec small businesses</span>.</h1>
+<p class="hero-lead" data-en="Follow-ups, appointments, incoming requests: we build automations (n8n and AI) that handle those tasks for you, on the tools you already use. Your team keeps its time for the real work." data-fr="Relances, rendez-vous, demandes qui entrent : on monte des automatisations (n8n et IA) qui font ces tâches-là pour vous, sur les outils que vous utilisez déjà. Votre équipe garde son temps pour son vrai travail." data-reveal="">Follow-ups, appointments, incoming requests: we build automations (n8n and AI) that handle those tasks for you, on the tools you already use. Your team keeps its time for the real work.</p>
+<div class="hero-actions" data-reveal="">
 <a class="btn-primary" data-cal-config='{"layout":"month_view"}' data-cal-link="momenauto-ia-xogetm" href="#"><span data-en="Book a 20-min call" data-fr="Réserver un appel de 20 min">Book a 20-min call</span></a>
 <a class="btn-demo" data-en="Try the demo ›" data-fr="Essayer la démo ›" href="/en/demo-resume-screening">Try the demo ›</a>
 <a class="btn-ghost" data-en="See pricing" data-fr="Voir les prix" href="/en/pricing">See pricing</a>
 </div>
-<a class="demo-callout" href="/en/demo-resume-screening"><span class="demo-callout-tag mono" data-en="DEMO / CONCEPT · recruiting example" data-fr="DÉMO / CONCEPT · exemple en recrutement">DEMO / CONCEPT · recruiting example</span><span class="demo-callout-text" data-en="Screen 4 fictional resumes in one click: score, summary and interview questions, right in your browser." data-fr="Triez 4 CV fictifs en un clic : score, résumé et questions d'entrevue, directement dans votre navigateur.">Screen 4 fictional resumes in one click: score, summary and interview questions, right in your browser.</span></a>
+<div class="hello" data-reveal="">
+<img alt="" height="64" loading="eager" src="/yassine-marouazi.jpg" width="64"/>
+<p data-en="Hi, I'm Yassine. I build every automation myself, and you deal with me from the first call to delivery." data-fr="Bonjour, c'est Yassine. Je monte moi-même chaque automatisation, et c'est à moi que vous parlez du premier appel jusqu'à la livraison.">Hi, I'm Yassine. I build every automation myself, and you deal with me from the first call to delivery.</p>
 </div>
-<figure aria-label="Exemple de relance automatique d'une soumission" class="hero-example">
-<div class="ex-tag mono" data-en="Example · DEMO / CONCEPT" data-fr="Exemple · DÉMO / CONCEPT">Example · DEMO / CONCEPT</div>
-<div class="ex-meta"><span data-en="Subject: Your quote for the kitchen renovation" data-fr="Objet : Votre soumission pour la rénovation de cuisine">Subject: Your quote for the kitchen renovation</span></div>
+</div>
+<div class="app-window run" data-anim="" id="heroRun">
+<div class="app-bar">
+<span class="app-title mono" data-en="Example: following up on a quote" data-fr="Exemple : relance d'une soumission">Example: following up on a quote</span>
+<span class="app-tag mono" data-en="DEMO / CONCEPT" data-fr="DÉMO / CONCEPT">DEMO / CONCEPT</span>
+</div>
+<div class="app-body">
+<ol class="flow">
+<li class="node" style="--i:0"><span aria-hidden="true" class="node-ic mono">1</span><span class="node-txt"><b data-en="Trigger" data-fr="Déclencheur">Trigger</b><small data-en="Quote unanswered for 3 days" data-fr="Soumission sans réponse depuis 3 jours">Quote unanswered for 3 days</small></span></li>
+<li class="node" style="--i:1"><span aria-hidden="true" class="node-ic mono">2</span><span class="node-txt"><b data-en="Follow-up email" data-fr="Courriel de relance">Follow-up email</b><small data-en="Wording you approved, with a booking link" data-fr="Texte validé par vous, avec lien de rendez-vous">Wording you approved, with a booking link</small></span></li>
+<li class="node" style="--i:2"><span aria-hidden="true" class="node-ic mono">3</span><span class="node-txt"><b data-en="Wait for a reply" data-fr="Attendre la réponse">Wait for a reply</b><small data-en="3 more days" data-fr="3 jours de plus">3 more days</small></span></li>
+<li class="node" style="--i:3"><span aria-hidden="true" class="node-ic mono">4</span><span class="node-txt"><b data-en="Heads-up to your team" data-fr="Avis à votre équipe">Heads-up to your team</b><small data-en="Someone calls the client" data-fr="Quelqu'un appelle le client">Someone calls the client</small></span></li>
+</ol>
+<div aria-hidden="true" class="log mono">
+<div class="log-head" data-en="Run log (fictional example)" data-fr="Journal d'exécution (exemple fictif)">Run log (fictional example)</div>
+<p style="--i:0"><span class="t">09:00</span> <span data-en="Quote #1042: no reply" data-fr="Soumission n° 1042 : aucune réponse">Quote #1042: no reply</span> <em>OK</em></p>
+<p style="--i:1"><span class="t">09:00</span> <span data-en="Follow-up sent to Julie T." data-fr="Relance envoyée à Julie T.">Follow-up sent to Julie T.</span> <em>OK</em></p>
+<p style="--i:2"><span class="t">09:00</span> <span data-en="Reminder scheduled in 3 days" data-fr="Rappel prévu dans 3 jours">Reminder scheduled in 3 days</span> <em>OK</em></p>
+<p style="--i:3"><span class="t">+3 j</span> <span data-en="Task created: call Julie T." data-fr="Tâche créée : appeler Julie T.">Task created: call Julie T.</span> <em>OK</em></p>
+</div>
+</div>
+</div>
+</section>
+<div class="tools-strip">
+<p data-en-html="&lt;strong&gt;We work with what you already have.&lt;/strong&gt; Gmail, Outlook, Google Calendar, Google Sheets, Excel, Teams, Slack, HubSpot, QuickBooks, your web forms. The automations run on n8n." data-fr-html="&lt;strong&gt;On travaille avec ce que vous avez déjà.&lt;/strong&gt; Gmail, Outlook, Google Agenda, Google Sheets, Excel, Teams, Slack, HubSpot, QuickBooks, vos formulaires web. Les automatisations roulent sur n8n."><strong>We work with what you already have.</strong> Gmail, Outlook, Google Calendar, Google Sheets, Excel, Teams, Slack, HubSpot, QuickBooks, your web forms. The automations run on n8n.</p>
+</div>
+<section id="services">
+<div class="section-head" data-reveal="">
+<h2 data-en="What we automate, in practice" data-fr="Ce qu'on automatise, concrètement">What we automate, in practice</h2>
+<p class="section-lead" data-en="No need to change your tools. We connect what's needed to what you already use: email, calendar, spreadsheet, CRM or management software." data-fr="Pas besoin de changer vos outils. On branche ce qu'il faut sur ce que vous utilisez déjà : courriel, calendrier, tableau, CRM ou logiciel de gestion.">No need to change your tools. We connect what's needed to what you already use: email, calendar, spreadsheet, CRM or management software.</p>
+</div>
+<div class="showcase" data-reveal="">
+<div class="tabs" role="tablist">
+<button aria-controls="panel-relances" aria-selected="true" class="tab" id="tab-relances" role="tab"><span class="tab-n mono">01</span><span data-en="Follow-ups" data-fr="Les relances">Follow-ups</span></button>
+<button aria-controls="panel-rdv" aria-selected="false" class="tab" id="tab-rdv" role="tab"><span class="tab-n mono">02</span><span data-en="Appointments" data-fr="Les rendez-vous">Appointments</span></button>
+<button aria-controls="panel-demandes" aria-selected="false" class="tab" id="tab-demandes" role="tab"><span class="tab-n mono">03</span><span data-en="Incoming requests" data-fr="Les demandes qui entrent">Incoming requests</span></button>
+<button aria-controls="panel-site" aria-selected="false" class="tab" id="tab-site" role="tab"><span class="tab-n mono">04</span><span data-en="Your website" data-fr="Votre site web">Your website</span></button>
+</div>
+<div aria-labelledby="tab-relances" class="panel" id="panel-relances" role="tabpanel">
+<div class="panel-text">
+<h3 data-en="Follow-ups" data-fr="Les relances">Follow-ups</h3>
+<p data-en="A quote, an invoice, a document or an answer that's taking too long? The person gets a polite reminder. If nothing moves, your team is notified." data-fr="Une soumission, une facture, un document ou une réponse qui se fait attendre? La personne reçoit un rappel poli. Si rien ne bouge, votre équipe est avertie.">A quote, an invoice, a document or an answer that's taking too long? The person gets a polite reminder. If nothing moves, your team is notified.</p>
+<a class="card-more" data-en="What we can automate" data-fr="Ce qu'on peut automatiser" href="/en/business-automation">What we can automate</a>
+</div>
+<figure class="mock mock-mail">
+<div class="mock-tag mono" data-en="Example · DEMO / CONCEPT" data-fr="Exemple · DÉMO / CONCEPT">Example · DEMO / CONCEPT</div>
+<div class="mail-meta"><span data-en="Subject: Your quote for the kitchen renovation" data-fr="Objet : Votre soumission pour la rénovation de cuisine">Subject: Your quote for the kitchen renovation</span></div>
 <p data-en="Hi Julie, following up on the quote we sent Tuesday. If you have questions, you can pick a time for a short call with this link. If not, no problem, just reply “no thanks” and I'll close your file." data-fr="Bonjour Julie, je reviens vers vous pour la soumission envoyée mardi. Si vous avez des questions, vous pouvez choisir un moment pour un court appel avec ce lien. Sinon, aucun problème, répondez simplement « non merci » et je ferme votre dossier.">Hi Julie, following up on the quote we sent Tuesday. If you have questions, you can pick a time for a short call with this link. If not, no problem, just reply “no thanks” and I'll close your file.</p>
-<figcaption data-en="Sent automatically 3 days after the quote went unanswered. If she still doesn't reply, someone on your team gets a heads-up to call her." data-fr="Envoyé tout seul 3 jours après la soumission restée sans réponse. Si elle ne répond toujours pas, quelqu'un de votre équipe reçoit un avis pour l'appeler.">Sent automatically 3 days after the quote went unanswered. If she still doesn't reply, someone on your team gets a heads-up to call her.</figcaption>
 <ol class="ex-timeline" data-anim="">
 <li><span class="mono" data-en="Day 0" data-fr="Jour 0">Day 0</span> <span data-en="quote sent" data-fr="soumission envoyée">quote sent</span></li>
 <li><span class="mono" data-en="Day 3" data-fr="Jour 3">Day 3</span> <span data-en="follow-up sent" data-fr="relance envoyée">follow-up sent</span></li>
 <li><span class="mono" data-en="Day 6" data-fr="Jour 6">Day 6</span> <span data-en="team notified" data-fr="avis à votre équipe">team notified</span></li>
 </ol>
 </figure>
-</section>
-<section id="services">
-<div class="split">
-<div class="section-head">
-<h2 data-en="What we automate, in practice" data-fr="Ce qu'on automatise, concrètement">What we automate, in practice</h2>
-<p class="section-lead" data-en="No need to change your tools. We connect what's needed to what you already use: email, calendar, spreadsheet, CRM or management software." data-fr="Pas besoin de changer vos outils. On branche ce qu'il faut sur ce que vous utilisez déjà : courriel, calendrier, tableau, CRM ou logiciel de gestion.">No need to change your tools. We connect what's needed to what you already use: email, calendar, spreadsheet, CRM or management software.</p>
-<a class="mini-demo" data-anim="" href="/en/demo-resume-screening">
-<span class="mini-tag mono" data-en="Recruiting example · DEMO / CONCEPT" data-fr="Exemple en recrutement · DÉMO / CONCEPT">Recruiting example · DEMO / CONCEPT</span>
-<ol class="mini-rows">
-<li style="--s:86%;--d:0.00s"><span class="mono" data-en="Fictional resume A" data-fr="CV fictif A">Fictional resume A</span><span class="bar"><i></i></span><b class="mono">86</b></li>
-<li style="--s:71%;--d:0.18s"><span class="mono" data-en="Fictional resume B" data-fr="CV fictif B">Fictional resume B</span><span class="bar"><i></i></span><b class="mono">71</b></li>
-<li style="--s:54%;--d:0.36s"><span class="mono" data-en="Fictional resume C" data-fr="CV fictif C">Fictional resume C</span><span class="bar"><i></i></span><b class="mono">54</b></li>
-<li style="--s:38%;--d:0.54s"><span class="mono" data-en="Fictional resume D" data-fr="CV fictif D">Fictional resume D</span><span class="bar"><i></i></span><b class="mono">38</b></li>
-</ol>
-<span class="mini-foot" data-en="The tool ranks and summarizes. The recruiter reviews and decides." data-fr="L'outil classe et résume. Le recruteur relit et décide.">The tool ranks and summarizes. The recruiter reviews and decides.</span>
-<span class="card-more" data-en="Try the demo" data-fr="Essayer la démo">Try the demo</span>
-</a>
 </div>
-<ul class="task-list">
-<li>
-<h3 data-en="Follow-ups" data-fr="Les relances">Follow-ups</h3>
-<p data-en="A quote, an invoice, a document or an answer that's taking too long? The person gets a polite reminder. If nothing moves, your team is notified." data-fr="Une soumission, une facture, un document ou une réponse qui se fait attendre? La personne reçoit un rappel poli. Si rien ne bouge, votre équipe est avertie.">A quote, an invoice, a document or an answer that's taking too long? The person gets a polite reminder. If nothing moves, your team is notified.</p>
-<a class="card-more" data-en="What we can automate" data-fr="Ce qu'on peut automatiser" href="/en/business-automation">What we can automate</a>
-</li>
-<li>
+<div aria-labelledby="tab-rdv" class="panel" id="panel-rdv" role="tabpanel">
+<div class="panel-text">
 <h3 data-en="Appointment booking" data-fr="La prise de rendez-vous">Appointment booking</h3>
 <p data-en="Your clients pick their own time in your calendar. They get a confirmation, then a reminder the day before. If they cancel, the slot opens back up." data-fr="Votre client choisit lui-même son heure dans votre calendrier. Il reçoit la confirmation, puis un rappel la veille. S'il annule, la plage se libère.">Your clients pick their own time in your calendar. They get a confirmation, then a reminder the day before. If they cancel, the slot opens back up.</p>
-</li>
-<li>
+</div>
+<figure class="mock mock-cal">
+<div class="mock-tag mono" data-en="Example · DEMO / CONCEPT" data-fr="Exemple · DÉMO / CONCEPT">Example · DEMO / CONCEPT</div>
+<div class="cal-grid mono">
+<span class="cal-h" data-en="Mon" data-fr="lun">Mon</span><span class="cal-h" data-en="Tue" data-fr="mar">Tue</span><span class="cal-h" data-en="Wed" data-fr="mer">Wed</span><span class="cal-h" data-en="Thu" data-fr="jeu">Thu</span><span class="cal-h" data-en="Fri" data-fr="ven">Fri</span>
+<span class="slot busy"></span><span class="slot"></span><span class="slot busy"></span><span class="slot"></span><span class="slot"></span>
+<span class="slot"></span><span class="slot busy"></span><span class="slot booked" data-en="10 AM · M. Roy" data-fr="10 h · M. Roy">10 AM · M. Roy</span><span class="slot"></span><span class="slot busy"></span>
+<span class="slot busy"></span><span class="slot"></span><span class="slot"></span><span class="slot busy"></span><span class="slot"></span>
+</div>
+<ul class="chips mono">
+<li data-en="✓ Confirmation sent" data-fr="✓ Confirmation envoyée">✓ Confirmation sent</li>
+<li data-en="⏰ Reminder the day before" data-fr="⏰ Rappel la veille">⏰ Reminder the day before</li>
+<li data-en="↺ Cancellation: slot freed" data-fr="↺ Annulation : plage libérée">↺ Cancellation: slot freed</li>
+</ul>
+</figure>
+</div>
+<div aria-labelledby="tab-demandes" class="panel" id="panel-demandes" role="tabpanel">
+<div class="panel-text">
 <h3 data-en="Incoming requests and documents" data-fr="Les demandes et les documents qui entrent">Incoming requests and documents</h3>
 <p data-en="What comes in by email or form (quote request, attachment, resume) is read, summarized and filed in your spreadsheet or CRM with the basic info already filled in. You decide what happens next." data-fr="Ce qui arrive par courriel ou par formulaire (demande de soumission, pièce jointe, CV) est lu, résumé et classé dans votre tableau ou votre CRM, avec les infos de base déjà remplies. C'est vous qui décidez de la suite.">What comes in by email or form (quote request, attachment, resume) is read, summarized and filed in your spreadsheet or CRM with the basic info already filled in. You decide what happens next.</p>
 <a class="card-more" data-en="See examples" data-fr="Voir des exemples" href="/en/use-cases">See examples</a>
-</li>
-<li>
+</div>
+<figure class="mock mock-table">
+<div class="mock-tag mono" data-en="Example · DEMO / CONCEPT · fictional data" data-fr="Exemple · DÉMO / CONCEPT · données fictives">Example · DEMO / CONCEPT · fictional data</div>
+<div class="tbl mono">
+<div class="tr th"><span data-en="Source" data-fr="Source">Source</span><span data-en="Request" data-fr="Demande">Request</span><span data-en="Status" data-fr="Statut">Status</span></div>
+<div class="tr"><span data-en="Web form" data-fr="Formulaire">Web form</span><span data-en="Quote: roofing" data-fr="Soumission : toiture">Quote: roofing</span><span class="st st-new" data-en="Call back" data-fr="À rappeler">Call back</span></div>
+<div class="tr"><span data-en="Email" data-fr="Courriel">Email</span><span data-en="Invoice attached (PDF)" data-fr="Facture jointe (PDF)">Invoice attached (PDF)</span><span class="st" data-en="Filed" data-fr="Classée">Filed</span></div>
+<div class="tr"><span data-en="Email" data-fr="Courriel">Email</span><span data-en="Resume: technician role" data-fr="CV : poste de technicien">Resume: technician role</span><span class="st" data-en="Summary ready" data-fr="Résumé prêt">Summary ready</span></div>
+<div class="tr"><span data-en="Web form" data-fr="Formulaire">Web form</span><span data-en="Pricing question" data-fr="Question sur les prix">Pricing question</span><span class="st st-new" data-en="To review" data-fr="À valider">To review</span></div>
+</div>
+</figure>
+</div>
+<div aria-labelledby="tab-site" class="panel" id="panel-site" role="tabpanel">
+<div class="panel-text">
 <h3 data-en="Your website" data-fr="Votre site web">Your website</h3>
-<p data-en="If yours is outdated or missing, we build a simple, fast one under your name. You own it outright." data-fr="Si le vôtre date ou n'existe pas, on en fait un simple et rapide, à votre nom. Il vous appartient au complet.">If yours is outdated or missing, we build a simple, fast one under your name. You own it outright.</p>
+<p data-en="If yours is outdated or missing, we build a simple, fast one under your name. You own it outright, and its forms land straight in your tools." data-fr="Si le vôtre date ou n'existe pas, on en fait un simple et rapide, à votre nom. Il vous appartient au complet, et ses formulaires arrivent directement dans vos outils.">If yours is outdated or missing, we build a simple, fast one under your name. You own it outright, and its forms land straight in your tools.</p>
 <a class="card-more" data-en="The Website package" data-fr="Le forfait Site" href="/en/website-package">The Website package</a>
-</li>
-</ul>
+</div>
+<figure class="mock mock-site">
+<div class="mock-tag mono" data-en="Example · DEMO / CONCEPT" data-fr="Exemple · DÉMO / CONCEPT">Example · DEMO / CONCEPT</div>
+<div class="browser"><div class="browser-bar mono"><i></i><i></i><i></i><span>votre-entreprise.ca</span></div>
+<div class="browser-body"><span class="sk sk-h"></span><span class="sk"></span><span class="sk sk-s"></span><span class="sk-btn mono" data-en="Request a quote" data-fr="Demander une soumission">Request a quote</span></div>
+</div>
+<div class="site-flow mono"><span data-en="Form" data-fr="Formulaire">Form</span><i aria-hidden="true"></i><span data-en="Your spreadsheet" data-fr="Votre tableau">Your spreadsheet</span><i aria-hidden="true"></i><span data-en="Team notified" data-fr="Avis à l'équipe">Team notified</span></div>
+</figure>
+</div>
 </div>
 </section>
-<section id="process">
-<div class="section-head">
+<section class="paper" id="process">
+<div class="section-head" data-reveal="">
 <h2 data-en="How it works" data-fr="Comment ça se passe">How it works</h2>
 </div>
-<ol class="steps" data-anim="">
-<li><p data-en-html="&lt;strong&gt;We talk for 20 minutes.&lt;/strong&gt; You walk us through how things work today and what eats up your time." data-fr-html="&lt;strong&gt;On se parle 20 minutes.&lt;/strong&gt; Vous nous expliquez comment ça fonctionne chez vous aujourd'hui et ce qui vous fait perdre du temps."><strong>We talk for 20 minutes.</strong> You walk us through how things work today and what eats up your time.</p></li>
-<li><p data-en-html="&lt;strong&gt;We send you a written proposal.&lt;/strong&gt; What we'd automate first, with which tools, and the price." data-fr-html="&lt;strong&gt;On vous envoie une proposition écrite.&lt;/strong&gt; Ce qu'on automatiserait en premier, avec quels outils, et le prix."><strong>We send you a written proposal.</strong> What we'd automate first, with which tools, and the price.</p></li>
-<li><p data-en-html="&lt;strong&gt;We build it and test it with you.&lt;/strong&gt; On real files, then we adjust over the first few weeks based on what gets stuck." data-fr-html="&lt;strong&gt;On le monte et on le teste avec vous.&lt;/strong&gt; Sur de vrais dossiers, puis on ajuste dans les premières semaines selon ce qui accroche."><strong>We build it and test it with you.</strong> On real files, then we adjust over the first few weeks based on what gets stuck.</p></li>
+<ol class="steps-row" data-anim="">
+<li><span class="step-n mono">01</span><p data-en-html="&lt;strong&gt;We talk for 20 minutes.&lt;/strong&gt; You walk us through how things work today and what eats up your time." data-fr-html="&lt;strong&gt;On se parle 20 minutes.&lt;/strong&gt; Vous nous expliquez comment ça fonctionne chez vous aujourd'hui et ce qui vous fait perdre du temps."><strong>We talk for 20 minutes.</strong> You walk us through how things work today and what eats up your time.</p></li>
+<li><span class="step-n mono">02</span><p data-en-html="&lt;strong&gt;We send you a written proposal.&lt;/strong&gt; What we'd automate first, with which tools, and the price." data-fr-html="&lt;strong&gt;On vous envoie une proposition écrite.&lt;/strong&gt; Ce qu'on automatiserait en premier, avec quels outils, et le prix."><strong>We send you a written proposal.</strong> What we'd automate first, with which tools, and the price.</p></li>
+<li><span class="step-n mono">03</span><p data-en-html="&lt;strong&gt;We build it and test it with you.&lt;/strong&gt; On real files, then we adjust over the first few weeks based on what gets stuck." data-fr-html="&lt;strong&gt;On le monte et on le teste avec vous.&lt;/strong&gt; Sur de vrais dossiers, puis on ajuste dans les premières semaines selon ce qui accroche."><strong>We build it and test it with you.</strong> On real files, then we adjust over the first few weeks based on what gets stuck.</p></li>
 </ol>
 </section>
 <section id="secteurs">
-<div class="section-head">
+<div class="section-head" data-reveal="">
 <h2 data-en="Which industries?" data-fr="Pour quels secteurs?">Which industries?</h2>
 <p class="section-lead" data-en="Any small business that loses time on follow-ups, appointments and copy-pasting. Here are examples by industry, labelled DEMO / CONCEPT." data-fr="Toutes les PME qui perdent du temps en relances, en rendez-vous et en copier-coller. Voici des exemples par secteur, étiquetés DÉMO / CONCEPT.">Any small business that loses time on follow-ups, appointments and copy-pasting. Here are examples by industry, labelled DEMO / CONCEPT.</p>
 </div>
-<ul class="sector-links">
+<ul class="sector-links" data-reveal="">
 <li><a data-en="Clinics" data-fr="Cliniques" href="/en/industries/clinics">Clinics</a></li>
 <li><a data-en="Accounting firms" data-fr="Cabinets comptables" href="/en/industries/accounting-firms">Accounting firms</a></li>
 <li><a data-en="Construction and renovation" data-fr="Construction et rénovation" href="/en/industries/construction-contractors">Construction and renovation</a></li>
@@ -471,21 +220,21 @@
 </ul>
 <div class="section-more"><a class="btn-ghost" data-en="See all industries" data-fr="Voir tous les secteurs" href="/en/industries/">See all industries</a></div>
 </section>
-<section id="engagements">
-<div class="section-head">
+<section class="paper" id="engagements">
+<div class="section-head" data-reveal="">
 <h2 data-en="What we won't do" data-fr="Ce qu'on ne fera pas">What we won't do</h2>
 </div>
-<ul class="wont-list">
+<ul class="wont-list" data-reveal="">
 <li><strong data-en="Let AI make the important calls on its own." data-fr="Laisser l'IA décider seule de ce qui compte.">Let AI make the important calls on its own.</strong> <span data-en="The tool sorts, summarizes and prepares. Accepting a client, turning down a candidate or sending a price stays with someone on your team." data-fr="L'outil trie, résume et prépare. Accepter un client, refuser un candidat ou envoyer un prix, ça reste à une personne de votre équipe.">The tool sorts, summarizes and prepares. Accepting a client, turning down a candidate or sending a price stays with someone on your team.</span></li>
 <li><strong data-en="Promise you a savings percentage." data-fr="Vous promettre un pourcentage d'économie.">Promise you a savings percentage.</strong> <span data-en="Not before seeing how you actually work." data-fr="Pas avant d'avoir vu comment vous travaillez pour vrai.">Not before seeing how you actually work.</span></li>
 <li><strong data-en="Lock you in." data-fr="Vous enfermer.">Lock you in.</strong> <span data-en="What we build is yours, with full access." data-fr="Ce qu'on monte vous appartient, avec tous les accès.">What we build is yours, with full access.</span></li>
 </ul>
 </section>
 <section id="calculateur">
-<div class="section-head">
+<div class="section-head" data-reveal="">
 <h2 data-en="What repetitive tasks cost you" data-fr="Ce que vous coûtent les tâches répétitives">What repetitive tasks cost you</h2>
 </div>
-<div class="calc-wrap">
+<div class="calc-wrap" data-reveal="">
 <div class="calc-grid">
 <div>
 <div class="calc-field">
@@ -516,11 +265,11 @@
 </div>
 </section>
 <section id="forfaits">
-<div class="section-head">
+<div class="section-head" data-reveal="">
 <h2 data-en="Pricing" data-fr="Les prix">Pricing</h2>
 <p class="section-lead" data-en="Paid once. What's included is listed on each package page." data-fr="Payés une seule fois. Le détail de ce qui est inclus est sur la page de chaque forfait.">Paid once. What's included is listed on each package page.</p>
 </div>
-<div class="pricing-grid">
+<div class="pricing-grid" data-reveal="">
 <div class="price-card">
 <div class="price-tag" data-en="Website" data-fr="Site">Website</div>
 <div class="price-amount" data-en="$1,500" data-fr="1 500 $" style="font-family:'Archivo',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;">$1,500</div>
@@ -553,8 +302,8 @@
 </div>
 <div class="section-more"><a class="btn-ghost" data-en="Compare packages in detail" data-fr="Comparer les forfaits en détail" href="/en/pricing">Compare packages in detail</a></div>
 </section>
-<section id="apropos">
-<div class="founder">
+<section class="paper" id="apropos">
+<div class="founder" data-reveal="">
 <img alt="Yassine Marouazi, fondateur de Rouages IA" height="240" loading="lazy" src="/yassine-marouazi.jpg" width="240"/>
 <div>
 <h2 data-en="Who's behind Rouages IA" data-fr="Qui est derrière Rouages IA">Who's behind Rouages IA</h2>
@@ -566,11 +315,30 @@
 </div>
 </section>
 <section id="demos">
-<div class="section-head">
-<h2 data-en="Three examples, as DEMOS" data-fr="Trois exemples, en DÉMO">Three examples, as DEMOS</h2>
-<p data-en="Examples to show how we work. These are concepts, not client projects." data-fr="Des exemples pour montrer comment on travaille. Ce sont des concepts, pas des projets de clients." style="font-size:14px;color:rgba(237,234,225,0.5);margin-top:14px;max-width:560px;">Examples to show how we work. These are concepts, not client projects.</p>
+<div class="section-head" data-reveal="">
+<h2 data-en="Examples, as DEMOS" data-fr="Des exemples, en DÉMO">Examples, as DEMOS</h2>
+<p class="section-lead" data-en="Examples to show how we work. These are concepts, not client projects." data-fr="Des exemples pour montrer comment on travaille. Ce sont des concepts, pas des projets de clients.">Examples to show how we work. These are concepts, not client projects.</p>
 </div>
-<div class="demo-grid">
+<div class="demo-feature" data-reveal="">
+<div class="demo-feature-text">
+<span class="demo-badge" data-en="Interactive demo · fictional data" data-fr="Démo interactive · données fictives">Interactive demo · fictional data</span>
+<h3 data-en="Resume screening, in your browser" data-fr="Tri de CV, dans votre navigateur">Resume screening, in your browser</h3>
+<p data-en="Screen 4 fictional resumes in one click: score, summary and interview questions. Nothing is sent anywhere." data-fr="Triez 4 CV fictifs en un clic : score, résumé et questions d'entrevue. Rien n'est envoyé nulle part.">Screen 4 fictional resumes in one click: score, summary and interview questions. Nothing is sent anywhere.</p>
+<a class="btn-demo" data-en="Try the demo ›" data-fr="Essayer la démo ›" href="/en/demo-resume-screening">Try the demo ›</a>
+</div>
+<a class="mini-demo" data-anim="" href="/en/demo-resume-screening">
+<span class="mini-tag mono" data-en="Recruiting example · DEMO / CONCEPT" data-fr="Exemple en recrutement · DÉMO / CONCEPT">Recruiting example · DEMO / CONCEPT</span>
+<ol class="mini-rows">
+<li style="--s:86%;--d:0.00s"><span class="mono" data-en="Fictional resume A" data-fr="CV fictif A">Fictional resume A</span><span class="bar"><i></i></span><b class="mono">86</b></li>
+<li style="--s:71%;--d:0.18s"><span class="mono" data-en="Fictional resume B" data-fr="CV fictif B">Fictional resume B</span><span class="bar"><i></i></span><b class="mono">71</b></li>
+<li style="--s:54%;--d:0.36s"><span class="mono" data-en="Fictional resume C" data-fr="CV fictif C">Fictional resume C</span><span class="bar"><i></i></span><b class="mono">54</b></li>
+<li style="--s:38%;--d:0.54s"><span class="mono" data-en="Fictional resume D" data-fr="CV fictif D">Fictional resume D</span><span class="bar"><i></i></span><b class="mono">38</b></li>
+</ol>
+<span class="mini-foot" data-en="The tool ranks and summarizes. The recruiter reviews and decides." data-fr="L'outil classe et résume. Le recruteur relit et décide.">The tool ranks and summarizes. The recruiter reviews and decides.</span>
+<span class="card-more" data-en="Try the demo" data-fr="Essayer la démo">Try the demo</span>
+</a>
+</div>
+<div class="demo-grid" data-reveal="">
 <div class="demo-card">
 <div class="demo-visual">
 <svg viewbox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
@@ -660,11 +428,11 @@
 </div>
 <div class="section-more"><a class="btn-ghost" data-en="See use cases" data-fr="Voir les cas d'usage" href="/en/use-cases">See use cases</a></div>
 </section>
-<section id="faq">
-<div class="section-head">
+<section class="paper" id="faq">
+<div class="section-head" data-reveal="">
 <h2 data-en="Questions we get" data-fr="Questions qu'on nous pose">Questions we get</h2>
 </div>
-<div class="faq-list">
+<div class="faq-list" data-reveal="">
 <div class="faq-item">
 <button class="faq-q">
 <span data-en="How long does it take to deliver a website?" data-fr="Combien de temps pour livrer un site?">How long does it take to deliver a website?</span>
@@ -690,7 +458,7 @@
 <div class="section-more"><a class="btn-ghost" data-en="See all questions" data-fr="Voir toutes les questions" href="/en/faq">See all questions</a></div>
 </section>
 <section id="contact">
-<div class="contact-cta">
+<div class="contact-cta" data-reveal="">
 <div class="contact-who"><img alt="" height="56" loading="lazy" src="/yassine-marouazi.jpg" width="56"/><span data-en="You'll be talking directly with Yassine." data-fr="Vous parlerez directement avec Yassine.">You'll be talking directly with Yassine.</span></div>
 <h2 data-en="Want to talk?" data-fr="On en parle?">Want to talk?</h2>
 <p data-en="20 minutes to see what could be automated in your business. If it's not a fit, we'll tell you." data-fr="20 minutes pour voir ce qui pourrait être automatisé dans votre entreprise. Si ce n'est pas pour vous, on vous le dira.">20 minutes to see what could be automated in your business. If it's not a fit, we'll tell you.</p>
