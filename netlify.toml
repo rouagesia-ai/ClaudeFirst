@@ -4,3 +4,7 @@
 # Le dossier publié reste celui défini dans l'interface Netlify.
 [build]
   ignore = "exit 1"
+
+# IndexNow : prévient Bing des pages modifiées après chaque mise en ligne de production
+[[plugins]]
+  package = "./netlify/plugins/indexnow"
