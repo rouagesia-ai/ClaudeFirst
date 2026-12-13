@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/"/>
   </url>
   <url>
+    <loc>https://rouagesia.com/automatisation-pme</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/automatisation-pme"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/business-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/automatisation-pme"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/business-automation</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/automatisation-pme"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/business-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/automatisation-pme"/>
+  </url>
+  <url>
     <loc>https://rouagesia.com/automatisation-recrutement</loc>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/automatisation-recrutement"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/recruitment-automation"/>
@@ -121,16 +133,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/forfait-site-automatisation"/>
   </url>
   <url>
-    <loc>https://rouagesia.com/forfait-recrutement-pro</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/forfait-recrutement-pro"/>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/recruitment-pro-package"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/forfait-recrutement-pro"/>
+    <loc>https://rouagesia.com/forfait-automatisation-pro</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/forfait-automatisation-pro"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/automation-pro-package"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/forfait-automatisation-pro"/>
   </url>
   <url>
-    <loc>https://rouagesia.com/en/recruitment-pro-package</loc>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/forfait-recrutement-pro"/>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/recruitment-pro-package"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/forfait-recrutement-pro"/>
+    <loc>https://rouagesia.com/en/automation-pro-package</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/forfait-automatisation-pro"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/automation-pro-package"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/forfait-automatisation-pro"/>
   </url>
   <url>
     <loc>https://rouagesia.com/forfait-suite-ia</loc>

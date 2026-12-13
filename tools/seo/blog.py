@@ -5,18 +5,18 @@ Les articles juridiques portent un avis « pas un avis juridique ».
 """
 
 BLOG_UI = {
-    "fr": dict(index_title="Blog : automatisation, Loi 25 et IA pour cabinets de recrutement et PME | Rouages IA",
-               index_desc="Articles pratiques pour les cabinets de recrutement et les PME du Québec : Loi 25, loi anti-pourriel, IA dans le tri des candidatures, relances et automatisation.",
+    "fr": dict(index_title="Blog : automatisation, Loi 25 et IA pour les PME du Québec | Rouages IA",
+               index_desc="Articles pratiques pour les PME du Québec, dont les cabinets de recrutement : Loi 25, loi anti-pourriel, IA dans le tri des candidatures, relances et automatisation.",
                crumb="Blog", eyebrow="Blog", h1="Le blog de Rouages IA",
-               lead="Des articles concrets pour les cabinets de recrutement et les PME du Québec : ce que la loi demande, ce qu'on peut automatiser, et ce qui doit rester humain.",
+               lead="Des articles concrets pour les PME du Québec, dont les cabinets de recrutement : ce que la loi demande, ce qu'on peut automatiser, et ce qui doit rester humain.",
                read="Lire l'article →", published="Publié le", updated="Mis à jour le", sources="Sources",
                legal="Cet article vulgarise la loi et les orientations de la Commission d'accès à l'information. Ce n'est pas un avis juridique : pour votre situation précise, consultez un avocat.",
                cta_h="Vous voulez mettre ça en place sans y passer vos soirées?",
                cta_p="Un appel de 20 minutes pour regarder votre processus actuel et voir ce qui peut être automatisé."),
-    "en": dict(index_title="Blog: automation, Law 25 and AI for recruitment agencies and small businesses | Rouages IA",
-               index_desc="Practical articles for recruitment agencies and small businesses in Quebec: Law 25, anti-spam law, AI in candidate screening, follow-ups and automation.",
+    "en": dict(index_title="Blog: automation, Law 25 and AI for Quebec small businesses | Rouages IA",
+               index_desc="Practical articles for Quebec small businesses, including recruitment agencies: Law 25, anti-spam law, AI in candidate screening, follow-ups and automation.",
                crumb="Blog", eyebrow="Blog", h1="The Rouages IA blog",
-               lead="Practical articles for recruitment agencies and small businesses in Quebec: what the law requires, what can be automated, and what should stay human.",
+               lead="Practical articles for Quebec small businesses, including recruitment agencies: what the law requires, what can be automated, and what should stay human.",
                read="Read the article →", published="Published", updated="Updated", sources="Sources",
                legal="This article explains the law and the guidance of Quebec's Commission d'accès à l'information in plain language. It is not legal advice: for your specific situation, consult a lawyer.",
                cta_h="Want to put this in place without spending your evenings on it?",
@@ -312,7 +312,7 @@ POSTS.append(dict(
 
   <h2>Commencer petit</h2>
   <p>Inutile de tout automatiser d'un coup. Choisissez une seule situation, par exemple le candidat qui ne répond pas après un premier contact. Mettez en place le rappel interne et une relance, puis regardez pendant quelques semaines ce qui se passe avec vos propres données : combien de candidats répondent, combien de dossiers ne tombent plus dans l'oubli. Ensuite seulement, passez à la suivante.</p>
-  <p>Vous voulez voir à quoi ça ressemble concrètement? Notre <a href="/cas-usage">cas d'usage sur les candidats silencieux</a> décrit un exemple (démo, pas un client réel), et notre forfait <a href="/forfait-recrutement-pro">Recrutement Pro</a> couvre ce type d'automatisation.</p>
+  <p>Vous voulez voir à quoi ça ressemble concrètement? Notre <a href="/cas-usage">cas d'usage sur les candidats silencieux</a> décrit un exemple (démo, pas un client réel), et notre forfait <a href="/forfait-automatisation-pro">Automatisation Pro</a> couvre ce type d'automatisation.</p>
 </section>
 """),
     en=dict(
@@ -362,7 +362,7 @@ POSTS.append(dict(
 
   <h2>Start small</h2>
   <p>No need to automate everything at once. Pick one situation, for example the candidate who does not reply after a first contact. Set up the internal reminder and one follow-up, then watch what happens for a few weeks with your own data: how many candidates reply, how many files no longer fall through the cracks. Only then move on to the next one.</p>
-  <p>Want to see what this looks like in practice? Our <a href="/en/use-cases">use case on silent candidates</a> describes an example (a demo, not a real client), and our <a href="/en/recruitment-pro-package">Recruitment Pro</a> package covers this kind of automation.</p>
+  <p>Want to see what this looks like in practice? Our <a href="/en/use-cases">use case on silent candidates</a> describes an example (a demo, not a real client), and our <a href="/en/automation-pro-package">Automation Pro</a> package covers this kind of automation.</p>
 </section>
 """),
 ))

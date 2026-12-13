@@ -8,9 +8,9 @@ CAI_RECRUT = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/su
 CRTC_FAQ_FR = "https://crtc.gc.ca/fra/com500/faq500.htm"
 
 DEMO = '<span class="tag-demo">DÉMO / CONCEPT</span>'
-HONNETE = ('<div class="notice"><strong>Pour être transparents :</strong> notre spécialité, c\'est le recrutement. '
-           'Nous n\'avons pas encore de client dans ce secteur. Les exemples présentés sur ces pages sont des concepts, '
-           'pas des résultats. Les mécaniques, elles, sont les mêmes que celles que nous construisons pour les cabinets.</div>')
+HONNETE = ('<div class="notice"><strong>Pour être transparents :</strong> Rouages IA est une jeune agence et '
+           'nous n\'avons pas encore de client dans ce secteur. Les exemples présentés sur ces pages sont des concepts, '
+           'pas des résultats. Les mécaniques (relances, rendez-vous, formulaires, documents) sont les mêmes d\'un secteur à l\'autre.</div>')
 WAITLIST = ('<p class="prose" style="margin-top:22px;color:var(--muted);">Nous ne prenons pas encore de mandats. '
             'Vous pouvez <a class="inline-link" href="/liste-attente">rejoindre la liste d\'attente</a> '
             'ou réserver un appel de 20 minutes pour en parler, sans engagement.</p>')
@@ -64,7 +64,7 @@ PAGES["planification-entrevues-recrutement"] = dict(
 
 <section class="block prose">
   <h2>Forfait et liens utiles</h2>
-  <p>La planification d'entrevues fait partie du <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a> (2 800 $, paiement unique). Elle se combine bien avec les <a href="/relances-candidats-automatiques">relances automatiques de candidats</a> et le <a href="/rapports-clients-recrutement">suivi des mandats pour vos clients</a>. Vue d'ensemble : <a href="/automatisation-recrutement">automatisation pour cabinets de recrutement</a>.</p>
+  <p>La planification d'entrevues fait partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $, paiement unique). Elle se combine bien avec les <a href="/relances-candidats-automatiques">relances automatiques de candidats</a> et le <a href="/rapports-clients-recrutement">suivi des mandats pour vos clients</a>. Vue d'ensemble : <a href="/automatisation-recrutement">automatisation pour cabinets de recrutement</a>.</p>
 </section>
 """,
     faq=[
@@ -112,7 +112,7 @@ PAGES["relances-candidats-automatiques"] = dict(
 
 <section class="block prose">
   <h2>Pour aller plus loin</h2>
-  <p>Notre article <a href="/blog/relancer-candidats-automatisation">Relancer les candidats sans y passer vos journées</a> détaille quoi automatiser et quoi garder humain. Le <a href="/cas-usage">cas d'usage du candidat silencieux</a> montre un exemple (DÉMO / CONCEPT). Les relances font partie du <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a> (2 800 $).</p>
+  <p>Notre article <a href="/blog/relancer-candidats-automatisation">Relancer les candidats sans y passer vos journées</a> détaille quoi automatiser et quoi garder humain. Le <a href="/cas-usage">cas d'usage du candidat silencieux</a> montre un exemple (DÉMO / CONCEPT). Les relances font partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $).</p>
 </section>
 """,
     faq=[
@@ -161,7 +161,7 @@ PAGES["loi-25-cabinets-recrutement"] = dict(
     <li>Vous garantir la conformité. Les outils aident à appliquer les règles, ils ne remplacent pas la responsabilité de la personne en charge de la protection des renseignements personnels dans votre cabinet.</li>
     <li>Supprimer des dossiers automatiquement sans validation humaine.</li>
   </ul>
-  <p>Pour comprendre les règles en détail, lisez <a href="/blog/loi-25-cv-candidats">Loi 25 et CV : quoi faire avec les candidatures</a>. Pour voir comment on les intègre à un projet, consultez le <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a>.</p>
+  <p>Pour comprendre les règles en détail, lisez <a href="/blog/loi-25-cv-candidats">Loi 25 et CV : quoi faire avec les candidatures</a>. Pour voir comment on les intègre à un projet, consultez le <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a>.</p>
 </section>
 """,
     faq=[
@@ -210,7 +210,7 @@ PAGES["rapports-clients-recrutement"] = dict(
 
 <section class="block prose">
   <h2>Forfait et liens utiles</h2>
-  <p>Le rapport hebdomadaire fait partie du <a href="/forfait-recrutement-pro">forfait Recrutement Pro</a> (2 800 $). Il fonctionne encore mieux quand les étapes se mettent à jour toutes seules, grâce à la <a href="/planification-entrevues-recrutement">planification d'entrevues automatisée</a> et aux <a href="/relances-candidats-automatiques">relances automatiques</a>.</p>
+  <p>Le rapport hebdomadaire fait partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $). Il fonctionne encore mieux quand les étapes se mettent à jour toutes seules, grâce à la <a href="/planification-entrevues-recrutement">planification d'entrevues automatisée</a> et aux <a href="/relances-candidats-automatiques">relances automatiques</a>.</p>
 </section>
 """,
     faq=[
@@ -225,12 +225,12 @@ PAGES["rapports-clients-recrutement"] = dict(
 # Autres secteurs
 # ---------------------------------------------------------------------------
 PAGES["secteurs"] = dict(
-    title="Automatisation et IA pour PME québécoises : cliniques, comptables, courtiers, entrepreneurs, commerces | Rouages IA",
-    desc="Notre spécialité est le recrutement, mais les mêmes automatisations servent d'autres PME du Québec : rendez-vous, relances, formulaires, documents et factures. Exemples étiquetés DÉMO / CONCEPT.",
-    crumb="Autres secteurs",
-    eyebrow="Autres secteurs",
-    h1="Les mêmes rouages, pour d'autres PME québécoises",
-    lead="Notre spécialité, c'est le recrutement. Mais les tâches qui ralentissent un cabinet de recrutement (prendre des rendez-vous, relancer, ramasser des documents, tenir les clients au courant) se retrouvent dans à peu près toutes les petites entreprises. Voici comment on les aborde dans d'autres secteurs.",
+    title="Automatisation et IA par secteur : cliniques, comptables, construction, immobilier, commerces, recrutement | Rouages IA",
+    desc="Les mêmes automatisations servent toutes les PME du Québec : rendez-vous, relances, formulaires, documents et factures. Exemples par secteur, étiquetés DÉMO / CONCEPT.",
+    crumb="Secteurs",
+    eyebrow="Secteurs",
+    h1="Les mêmes rouages, pour toutes les PME québécoises",
+    lead="Prendre des rendez-vous, relancer, ramasser des documents, tenir les clients au courant : ces tâches se retrouvent dans à peu près toutes les petites entreprises. Voici comment on les aborde, secteur par secteur.",
     body="""
 <section class="block">
   <h2>Choisissez votre secteur</h2>
@@ -240,6 +240,7 @@ PAGES["secteurs"] = dict(
     <div class="card"><span class="num">03</span><h3><a href="/secteurs/courtiers-immobiliers">Courtiers immobiliers</a></h3><p>Réponse rapide aux demandes, planification des visites, suivi des acheteurs et des anciens clients.</p></div>
     <div class="card"><span class="num">04</span><h3><a href="/secteurs/entrepreneurs-construction">Entrepreneurs en construction et rénovation</a></h3><p>Demandes de soumission complètes du premier coup, visites, relances de soumissions et nouvelles de chantier.</p></div>
     <div class="card"><span class="num">05</span><h3><a href="/secteurs/commerces">Commerces et boutiques</a></h3><p>Questions des clients, commandes et ramassage en magasin, infolettre conforme à la loi anti-pourriel.</p></div>
+    <div class="card"><span class="num">06</span><h3><a href="/automatisation-recrutement">Cabinets de recrutement</a></h3><p>Relances de candidats, planification d'entrevues, rapports aux clients employeurs et tri de CV, avec une <a href="/demo-tri-cv">démo à essayer</a>.</p></div>
   </div>
 </section>
 
@@ -260,7 +261,7 @@ PAGES["secteurs"] = dict(
     <li>Nous partons de vos outils actuels avant d'en proposer de nouveaux.</li>
     <li>Une personne garde les décisions. L'automatisation prépare, rappelle et classe.</li>
     <li>Nous tenons compte de la Loi 25 et de la loi canadienne anti-pourriel dès la conception.</li>
-    <li>Prix affichés : <a href="/forfait-site">Site</a> 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> 3 200 $, <a href="/forfait-suite-ia">Suite IA Complète</a> 5 500 $ à 7 000 $.</li>
+    <li>Prix affichés : <a href="/forfait-site">Site</a> 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> 2 800 $, <a href="/forfait-suite-ia">Suite IA Complète</a> 5 500 $ à 7 000 $.</li>
   </ul>
 </section>
 
@@ -277,7 +278,7 @@ PAGES["cliniques"] = dict(
     title="Automatisation pour cliniques au Québec : rendez-vous, rappels, formulaires | Rouages IA",
     desc="Prise de rendez-vous en ligne, rappels, formulaires d'accueil et listes d'attente pour cliniques et professionnels de la santé au Québec. Renseignements de santé traités comme sensibles (Loi 25).",
     crumb="Cliniques",
-    eyebrow="Autres secteurs · Santé",
+    eyebrow="Secteurs · Santé",
     h1="Automatisation pour cliniques et professionnels de la santé",
     lead="Physiothérapie, ostéopathie, psychologie, dentisterie, clinique privée : le téléphone sonne pendant les traitements, des patients oublient leur rendez-vous et les formulaires se remplissent à la main dans la salle d'attente. Ce sont des tâches mécaniques qu'on peut confier à des outils, avec prudence.",
     body=f"""
@@ -331,7 +332,7 @@ PAGES["cabinets-comptables"] = dict(
     title="Automatisation pour cabinets comptables au Québec : documents, rappels, suivi | Rouages IA",
     desc="Collecte des documents de la période des impôts, rappels de pièces manquantes, lettres de mission et suivi des dossiers pour cabinets comptables et tenue de livres au Québec.",
     crumb="Cabinets comptables",
-    eyebrow="Autres secteurs · Comptabilité",
+    eyebrow="Secteurs · Comptabilité",
     h1="Automatisation pour cabinets comptables et tenue de livres",
     lead="Chaque printemps, c'est la même course : courir après les feuillets, répondre « est-ce que vous avez reçu mes papiers? » et relancer les mêmes clients trois fois. Une bonne partie de ce travail est mécanique. On peut le confier à des outils pour que votre équipe se concentre sur les dossiers.",
     body=f"""
@@ -383,7 +384,7 @@ PAGES["courtiers-immobiliers"] = dict(
     title="Automatisation pour courtiers immobiliers au Québec : demandes, visites, suivi | Rouages IA",
     desc="Réponse rapide aux demandes, planification des visites, suivi des acheteurs et des anciens clients conforme à la loi anti-pourriel. Automatisations pour courtiers et équipes immobilières au Québec.",
     crumb="Courtiers immobiliers",
-    eyebrow="Autres secteurs · Immobilier",
+    eyebrow="Secteurs · Immobilier",
     h1="Automatisation pour courtiers et équipes immobilières",
     lead="Une demande sur une propriété arrive pendant une visite, un acheteur attend une réponse un dimanche soir, et les anciens clients n'ont plus de nouvelles après la vente. Le métier est dans les relations; une partie de la logistique peut se faire toute seule.",
     body=f"""
@@ -431,7 +432,7 @@ PAGES["entrepreneurs-construction"] = dict(
     title="Automatisation pour entrepreneurs en construction et rénovation au Québec | Rouages IA",
     desc="Demandes de soumission complètes, planification des visites, relances de soumissions, nouvelles de chantier et rappels de paiement pour entrepreneurs en construction et rénovation au Québec.",
     crumb="Entrepreneurs en construction",
-    eyebrow="Autres secteurs · Construction",
+    eyebrow="Secteurs · Construction",
     h1="Automatisation pour entrepreneurs en construction et rénovation",
     lead="Le téléphone sonne quand vous êtes sur un toit, les demandes de soumission arrivent sans photo ni adresse, et les soumissions envoyées restent sans réponse. Vous êtes sur le chantier, pas au bureau. Une partie du bureau peut se faire toute seule.",
     body=f"""
@@ -482,7 +483,7 @@ PAGES["commerces"] = dict(
     title="Automatisation pour commerces et boutiques au Québec : clients, commandes, infolettre | Rouages IA",
     desc="Réponses aux questions des clients, commandes et ramassage en magasin, alertes de retour en stock et infolettre conforme à la loi anti-pourriel pour commerces et boutiques au Québec.",
     crumb="Commerces",
-    eyebrow="Autres secteurs · Commerce",
+    eyebrow="Secteurs · Commerce",
     h1="Automatisation pour commerces et boutiques",
     lead="Heures d'ouverture, disponibilité d'un produit, statut d'une commande : les mêmes questions reviennent tous les jours, par courriel, sur Messenger et au téléphone. Et l'infolettre qu'on voulait lancer attend toujours. Voici ce qu'un petit commerce peut automatiser sans perdre sa touche personnelle.",
     body=f"""

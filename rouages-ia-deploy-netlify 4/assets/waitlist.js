@@ -3,7 +3,8 @@
   var map = {
     "site": "Site",
     "site-automatisation": "Site + Automatisation",
-    "recrutement-pro": "Recrutement Pro",
+    "automatisation-pro": "Automatisation Pro",
+    "recrutement-pro": "Automatisation Pro",
     "suite-ia": "Suite IA Complète"
   };
   var sel = document.getElementById("wl-forfait");
