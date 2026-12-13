@@ -464,7 +464,7 @@ PAGES["privacy"] = dict(
   <ul>
     <li><strong>Google Analytics</strong> (<code>_ga</code>, <code>_ga_*</code>): audience measurement, with your consent only. These cookies expire after 2 years at most. We do not use Google Analytics for advertising or to profile you.</li>
     <li><strong>Site preferences</strong> (browser local storage): your consent choice (kept 12 months), your language and whether you closed the language suggestion. They stay on your device and are not sent to us.</li>
-    <li><strong>Embedded services</strong>: the Cal.com booking widget may use its own cookies when you open it to book a call. Fonts are loaded from Google Fonts, which receives your IP address to deliver them.</li>
+    <li><strong>Embedded services</strong>: the Cal.com booking widget may use its own cookies when you open it to book a call. Fonts are hosted on our own site: no request is made to Google Fonts.</li>
   </ul>
   <p>You can change your choice at any time with the <a href="#preferences-cookies" data-consent-open>Cookie preferences</a> link, also at the bottom of every page. If you withdraw consent, Google Analytics stops collecting data and its cookies are deleted from our domain.</p>
   <h2>4. How we use this information</h2>
@@ -480,7 +480,7 @@ PAGES["privacy"] = dict(
   <p>We use these providers. Some host or process data outside Quebec, including in the United States:</p>
   <ul>
     <li><strong>Netlify</strong>: website hosting, receipt of contact form messages and storage of waitlist signups (Netlify Forms). Each signup is also forwarded to us by email.</li>
-    <li><strong>Google</strong>: Google Analytics (with consent) and Google Fonts.</li>
+    <li><strong>Google</strong>: Google Analytics (with consent).</li>
     <li><strong>Cal.com</strong>: call booking.</li>
     <li><strong>Stripe</strong>: payments.</li>
     <li><strong>Email provider</strong>: receiving and sending our emails.</li>

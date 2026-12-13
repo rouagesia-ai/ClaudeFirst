@@ -31,6 +31,7 @@ import blog  # noqa: E402
 import blog_plus  # noqa: E402
 import pages_plus_fr  # noqa: E402
 import pages_plus_en  # noqa: E402
+from meta_overrides import META as META_OVERRIDES  # noqa: E402
 
 blog.POSTS.extend(blog_plus.POSTS_PLUS)
 pages_fr.PAGES.update(pages_plus_fr.PAGES)
@@ -43,6 +44,19 @@ OG_IMAGE = BASE + "/og-image.png"
 EMAIL = "contact@rouagesia.com"
 CAL_SLUG = "momenauto-ia-xogetm"
 GA_ID = "G-9M5EVNJFSD"
+# Profils publics réels de Rouages IA (ajouter LinkedIn quand la page existera)
+SAME_AS = ["https://www.instagram.com/rouages.ia/"]
+FOUNDER = {
+    "@type": "Person",
+    "@id": "https://rouagesia.com/#yassine",
+    "name": "Yassine Marouazi",
+    "jobTitle": "Fondateur",
+    "url": "https://rouagesia.com/a-propos",
+    "image": "https://rouagesia.com/yassine-marouazi.jpg",
+    "worksFor": {"@id": "https://rouagesia.com/#organisation"},
+}
+# Prix des forfaits, tels qu'affichés sur le site (CAD, paiement unique)
+PACKAGE_PRICES = {"p-site": (1500, None), "p-siteauto": (3200, None), "p-recruit": (2800, None), "p-suite": (5500, 7000)}
 
 # key: (url FR, url EN, fichier FR, fichier EN, type)
 #   type "existing" = page FR existante, EN générée par traduction data-en
@@ -168,7 +182,23 @@ def org_jsonld():
         "areaServed": [{"@type": "AdministrativeArea", "name": "Québec"}, {"@type": "Country", "name": "Canada"}],
         "knowsLanguage": ["fr-CA", "en-CA"],
         "priceRange": "1500 $ – 7000 $ CAD",
+        "founder": FOUNDER,
+        "sameAs": SAME_AS,
     }
+
+
+def service_jsonld(key, lang, name, desc):
+    low, high = PACKAGE_PRICES[key]
+    path = ROUTES[key][0 if lang == "fr" else 1]
+    if high:
+        offer = {"@type": "Offer", "priceCurrency": "CAD",
+                 "priceSpecification": {"@type": "PriceSpecification", "minPrice": low, "maxPrice": high, "priceCurrency": "CAD"},
+                 "url": url(path)}
+    else:
+        offer = {"@type": "Offer", "price": low, "priceCurrency": "CAD", "url": url(path)}
+    return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
+            "provider": {"@id": BASE + "/#organisation"}, "areaServed": {"@type": "AdministrativeArea", "name": "Québec"},
+            "inLanguage": "fr-CA" if lang == "fr" else "en-CA", "url": url(path), "offers": offer}
 
 
 def breadcrumb_jsonld(lang, key, name):
@@ -194,6 +224,7 @@ def faq_jsonld(items):
 
 
 def seo_block(key, lang, title, desc, jsonld=()):
+    title, desc = META_OVERRIDES.get((key, lang), (title, desc))
     fr_path, en_path = ROUTES[key][0], ROUTES[key][1]
     canonical = url(fr_path if lang == "fr" else en_path)
     e = html.escape
@@ -286,6 +317,8 @@ def patch_fr_existing(key):
     orig = src
     title, desc = EXISTING_META[key]["fr"]
     jsonld = [org_jsonld()] if key == "home" else [breadcrumb_jsonld("fr", key, title.split(" | ")[0])]
+    if key in PACKAGE_PRICES:
+        jsonld.append(service_jsonld(key, "fr", title.split(" | ")[0], desc))
     src = SEO_RE.sub("", src)
     head_end = src.index("</head>")
     head, rest = src[:head_end], src[head_end:]
@@ -311,10 +344,14 @@ def patch_fr_existing(key):
         else:
             src = src.replace("<p>© 2026 Rouages IA", footer_links_html() + "<p>© 2026 Rouages IA", 1)
     if typ_is_legal(key):
-        back = '<a href="index.html" class="back">← Retour au site</a>'
+        back = '<a href="/" class="back">← Retour au site</a>'
         en_link = f' <a href="{ROUTES[key][1]}" class="back" hreflang="en" lang="en" style="margin-left:14px;">English</a>'
         if back in src and back + en_link not in src:
             src = src.replace(back, back + en_link, 1)
+    # Liens internes sans .html (une seule adresse par page)
+    for old, new in (('href="index.html"', 'href="/"'), ('href="conditions.html"', 'href="/conditions"'),
+                     ('href="confidentialite.html"', 'href="/confidentialite"')):
+        src = src.replace(old, new)
     if src != orig:
         open(path, "w", encoding="utf-8").write(src)
     return src
@@ -364,6 +401,8 @@ def fix_prices(text):
 def translate_existing(key, fr_src):
     title, desc = EXISTING_META[key]["en"]
     jsonld = [org_jsonld()] if key == "home" else [breadcrumb_jsonld("en", key, title.split(" | ")[0])]
+    if key in PACKAGE_PRICES:
+        jsonld.append(service_jsonld(key, "en", title.split(" | ")[0], desc))
     src = SEO_RE.sub(seo_block(key, "en", title, desc, jsonld) + "\n", fr_src)
     src = src.replace('<html lang="fr">', '<html lang="en">', 1)
     soup = BeautifulSoup(src, "html.parser")
@@ -481,9 +520,8 @@ def head_common(lang):
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
@@ -625,10 +663,13 @@ def render_post(p, lang):
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": c["h1"], "description": c["desc"],
          "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
          "inLanguage": "fr-CA" if lang == "fr" else "en-CA", "mainEntityOfPage": url(r(key, lang)),
-         "image": OG_IMAGE, "author": {"@type": "Organization", "name": "Rouages IA", "url": BASE + "/"},
+         "image": OG_IMAGE, "author": FOUNDER,
          "publisher": {"@id": BASE + "/#organisation"}},
     ]
-    meta = f'<p class="post-meta"><time datetime="{p["date"]}">{u["published"]} {fmt_date(p["date"], lang)}</time></p>'
+    by = "Par" if lang == "fr" else "By"
+    about = r("about", lang)
+    meta = (f'<p class="post-meta"><time datetime="{p["date"]}">{u["published"]} {fmt_date(p["date"], lang)}</time>'
+            f' · {by} <a href="{about}" rel="author">Yassine Marouazi</a></p>')
     src = "".join(f'<li><a href="{h}" rel="noopener">{html.escape(t, quote=False)}</a></li>' for t, h in c.get("sources", []))
     sources = f'<section class="block prose"><h2>{u["sources"]}</h2><ul>{src}</ul></section>' if src else ""
     legal = f'<div class="notice">{html.escape(c.get("legal", u["legal"]), quote=False)}</div>' if c.get("sources") else ""
@@ -636,6 +677,39 @@ def render_post(p, lang):
     crumbs = [(BREAD[lang], r("home", lang)), (u["crumb"], r("blog", lang)), (c["h1"], None)]
     return page_shell(lang, key, "blog", c["title"], c["desc"], jsonld, crumbs, u["eyebrow"], c["h1"], c["lead"],
                       body, dict(cta_h=u["cta_h"], cta_p=u["cta_p"]), og_type="article")
+
+
+def render_404():
+    links = "".join(f'<li><a href="{r(k, "fr")}">{html.escape(l, quote=False)}</a></li>'
+                    for k, l in (("services", "Nos services"), ("sectors", "Exemples par secteur"),
+                                 ("pricing", "Forfaits et prix"), ("blog", "Blog"), ("faq", "FAQ")))
+    links_en = "".join(f'<li><a href="{r(k, "en")}">{html.escape(l, quote=False)}</a></li>'
+                       for k, l in (("services", "Our services"), ("pricing", "Pricing"), ("blog", "Blog")))
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+{head_common("fr")}
+<title>Page introuvable | Rouages IA</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+{header("fr", "home", "none")}
+<main id="contenu">
+<div class="page-hero">
+  <div class="eyebrow">Erreur 404</div>
+  <h1>Cette page n'existe pas (ou plus).</h1>
+  <p class="lead">Le lien est peut-être ancien. Voici où aller ensuite.</p>
+</div>
+<section class="block prose">
+<ul>{links}</ul>
+<p lang="en"><strong>Page not found.</strong> Try:</p>
+<ul lang="en">{links_en}</ul>
+</section>
+</main>
+{footer("fr")}
+</body>
+</html>
+"""
 
 
 def write(rel, content):
@@ -647,6 +721,10 @@ def write(rel, content):
 # ---------------------------------------------------------------------------
 # 4. Sitemap et robots
 # ---------------------------------------------------------------------------
+# Dates réelles des articles (lastmod seulement là où on la connaît)
+POST_DATES = {p["key"]: p.get("updated", p["date"]) for p in blog.POSTS}
+
+
 def sitemap():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -656,6 +734,8 @@ def sitemap():
         for loc in (fr, en):
             out.append("  <url>")
             out.append(f"    <loc>{url(loc)}</loc>")
+            if key in POST_DATES:
+                out.append(f"    <lastmod>{POST_DATES[key]}</lastmod>")
             out.append(f'    <xhtml:link rel="alternate" hreflang="fr-CA" href="{url(fr)}"/>')
             out.append(f'    <xhtml:link rel="alternate" hreflang="en-CA" href="{url(en)}"/>')
             out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url(fr)}"/>')
@@ -683,6 +763,7 @@ def main():
         write(ROUTES["blog"][2 if lang == "fr" else 3], render_blog_index(lang))
         for p in blog.POSTS:
             write(ROUTES[p["key"]][2 if lang == "fr" else 3], render_post(p, lang))
+    write("404.html", render_404())
     sitemap()
     print("OK :", len(ROUTES) * 2, "URL dans le sitemap")
 

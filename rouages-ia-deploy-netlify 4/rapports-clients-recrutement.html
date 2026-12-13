@@ -8,23 +8,22 @@
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#B8823D"}},hideEventTypeDetails:false,layout:"month_view"});</script>
 <!-- seo:start (généré par tools/seo/build.py) -->
-<title>Suivi des mandats et rapports automatiques aux clients employeurs | Rouages IA</title>
-<meta name="description" content="Un résumé hebdomadaire par mandat, prêt à envoyer au client employeur : candidats présentés, entrevues, rétroactions en attente. Généré à partir de vos outils, relu par le recruteur.">
+<title>Rapports automatiques aux clients employeurs</title>
+<meta name="description" content="Un résumé hebdomadaire par mandat, prêt à envoyer au client : candidats présentés, entrevues, rétroactions en attente. Relu par le recruteur.">
 <link rel="canonical" href="https://rouagesia.com/rapports-clients-recrutement">
 <link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/rapports-clients-recrutement">
 <link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/client-reporting-recruitment">
 <link rel="alternate" hreflang="x-default" href="https://rouagesia.com/rapports-clients-recrutement">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rouages IA">
-<meta property="og:title" content="Suivi des mandats et rapports automatiques aux clients employeurs | Rouages IA">
-<meta property="og:description" content="Un résumé hebdomadaire par mandat, prêt à envoyer au client employeur : candidats présentés, entrevues, rétroactions en attente. Généré à partir de vos outils, relu par le recruteur.">
+<meta property="og:title" content="Rapports automatiques aux clients employeurs">
+<meta property="og:description" content="Un résumé hebdomadaire par mandat, prêt à envoyer au client : candidats présentés, entrevues, rétroactions en attente. Relu par le recruteur.">
 <meta property="og:url" content="https://rouagesia.com/rapports-clients-recrutement">
 <meta property="og:image" content="https://rouagesia.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -32,8 +31,8 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Suivi des mandats et rapports automatiques aux clients employeurs | Rouages IA">
-<meta name="twitter:description" content="Un résumé hebdomadaire par mandat, prêt à envoyer au client employeur : candidats présentés, entrevues, rétroactions en attente. Généré à partir de vos outils, relu par le recruteur.">
+<meta name="twitter:title" content="Rapports automatiques aux clients employeurs">
+<meta name="twitter:description" content="Un résumé hebdomadaire par mandat, prêt à envoyer au client : candidats présentés, entrevues, rétroactions en attente. Relu par le recruteur.">
 <meta name="twitter:image" content="https://rouagesia.com/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://rouagesia.com/"}, {"@type": "ListItem", "position": 2, "name": "Rapports aux clients", "item": "https://rouagesia.com/rapports-clients-recrutement"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il un ATS pour avoir ces rapports?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Un fichier de suivi bien structuré (Google Sheets ou Excel) suffit. Si vous en avez un, nous nous branchons dessus. Si votre fichier est désorganisé, nous vous aidons à le structurer d'abord."}}, {"@type": "Question", "name": "Le rapport peut-il partir automatiquement, sans relecture?", "acceptedAnswer": {"@type": "Answer", "text": "Techniquement oui, mais nous le déconseillons. Une relecture de 30 secondes évite d'envoyer une information périmée à un client."}}]}</script>
