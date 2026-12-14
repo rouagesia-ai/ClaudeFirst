@@ -352,3 +352,8 @@ th{color:var(--ink);font-weight:800;}
 .site-nav a{padding:8px 12px;font-weight:500;}
 .lang-switch{display:flex;align-items:center;gap:2px;}
 .lang-sep{color:var(--line);}
+
+/* Petite roue devant le mot-symbole */
+.brand{gap:9px;}
+.brand-gear{flex-shrink:0;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+.brand:hover .brand-gear{transform:rotate(90deg);}

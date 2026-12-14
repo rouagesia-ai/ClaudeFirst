@@ -502,7 +502,7 @@ def header(lang, key, current=None):
         f'<li><a href="{r(k, lang)}"{" class=\"nav-demo\"" if k == "demo" else ""}{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
         for k, label in NAV[lang])
     return f"""<header class="site-header">
-  <a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a>
+  <a class="brand" href="{r('home', lang)}"><svg class="brand-gear" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path fill="#B8823D" fill-rule="evenodd" d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z M 41.5 32 A 9.5 9.5 0 1 0 22.5 32 A 9.5 9.5 0 1 0 41.5 32 Z"/></svg><span class="wordmark">rouages ia</span></a>
   <nav class="site-nav" aria-label="{'Navigation principale' if lang == 'fr' else 'Main navigation'}"><ul>{nav}</ul></nav>
   <div class="lang-switch">
     <a class="{'active' if lang == 'fr' else ''}" href="{r(key, 'fr')}" hreflang="fr" lang="fr">FR</a><span class="lang-sep">/</span><a class="{'active' if lang == 'en' else ''}" href="{r(key, 'en')}" hreflang="en" lang="en">EN</a>
@@ -527,7 +527,7 @@ def footer(lang):
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
     return f"""<footer class="site-footer">
   <div class="footer-cols">
-    <div><a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> · <a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
+    <div><a class="brand" href="{r('home', lang)}"><svg class="brand-gear" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path fill="#B8823D" fill-rule="evenodd" d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z M 41.5 32 A 9.5 9.5 0 1 0 22.5 32 A 9.5 9.5 0 1 0 41.5 32 Z"/></svg><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> · <a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
     <div><h4>{u['services']}</h4><ul>{serv}</ul></div>
     <div><h4>{u['sectors']}</h4><ul>{sect}</ul></div>
     <div><h4>{u['recruiting']}</h4><ul>{recr}</ul></div>
@@ -552,7 +552,7 @@ def head_common(lang):
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261214b">
+<link rel="stylesheet" href="/assets/site.css?v=20261214c">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
