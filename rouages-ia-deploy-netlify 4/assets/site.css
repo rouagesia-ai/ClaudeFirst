@@ -1,7 +1,7 @@
 /* Rouages IA — styles partagés des pages de contenu (FR/EN) */
 :root{
   --ink:#1B1D1F;--ink-2:#26282B;--paper:#EDEAE1;--brass:#B8823D;--brass-hi:#D9A85C;--steel:#3E6E64;
-  --line:rgba(27,29,31,0.13);--muted:rgba(27,29,31,0.76);--bg:#D8D2C3;--paper-2:#E6E1D5;--paper-3:#C9C2B1;--brass-dk:#8A5F26;
+  --line:rgba(27,29,31,0.13);--muted:rgba(27,29,31,0.76);--bg:#CCC3AE;--paper-2:#DAD2C1;--paper-3:#BDB39D;--brass-dk:#8A5F26;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
