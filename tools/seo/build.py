@@ -184,7 +184,7 @@ def org_jsonld():
         "name": "Rouages IA",
         "url": BASE + "/",
         "email": EMAIL,
-        "logo": BASE + "/logo.svg",
+        "logo": BASE + "/logo.png",
         "image": OG_IMAGE,
         "description": "Agence d'automatisation IA au Québec : automatisations (n8n), agents IA et sites web pour les PME de tous les secteurs.",
         "knowsAbout": ["Automatisation des processus d'affaires", "n8n", "Agents IA", "Loi 25"],
@@ -502,7 +502,7 @@ def header(lang, key, current=None):
         f'<li><a href="{r(k, lang)}"{" class=\"nav-demo\"" if k == "demo" else ""}{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
         for k, label in NAV[lang])
     return f"""<header class="site-header">
-  <a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a>
+  <a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a>
   <nav class="site-nav" aria-label="{'Navigation principale' if lang == 'fr' else 'Main navigation'}"><ul>{nav}</ul></nav>
   <div class="lang-switch">
     <a class="{'active' if lang == 'fr' else ''}" href="{r(key, 'fr')}" hreflang="fr" lang="fr">FR</a><span class="lang-sep">/</span><a class="{'active' if lang == 'en' else ''}" href="{r(key, 'en')}" hreflang="en" lang="en">EN</a>
@@ -527,7 +527,7 @@ def footer(lang):
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
     return f"""<footer class="site-footer">
   <div class="footer-cols">
-    <div><a class="brand" href="{r('home', lang)}">{GEAR_SVG}Rouages IA</a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> · <a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
+    <div><a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> · <a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
     <div><h4>{u['services']}</h4><ul>{serv}</ul></div>
     <div><h4>{u['sectors']}</h4><ul>{sect}</ul></div>
     <div><h4>{u['recruiting']}</h4><ul>{recr}</ul></div>
@@ -542,14 +542,17 @@ def footer(lang):
 def head_common(lang):
     return f"""<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="{FAVICON}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#1B1D1F">
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261213d">
+<link rel="stylesheet" href="/assets/site.css?v=20261214a">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
