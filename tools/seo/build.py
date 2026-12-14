@@ -433,6 +433,10 @@ def translate_existing(key, fr_src):
     for el in soup.select("[data-en-html]"):
         el.clear()
         el.append(BeautifulSoup(el["data-en-html"], "html.parser"))
+    for el in soup.select("[data-en-aria]"):
+        el["aria-label"] = el["data-en-aria"]
+    for el in soup.select("[data-en-alt]"):
+        el["alt"] = el["data-en-alt"]
     for a in soup.find_all("a", href=True):
         a["href"] = map_href(a["href"])
     for a in soup.select(".lang-switch a"):
@@ -504,6 +508,7 @@ def header(lang, key, current=None):
     <a class="{'active' if lang == 'fr' else ''}" href="{r(key, 'fr')}" hreflang="fr" lang="fr">FR</a><span class="lang-sep">/</span><a class="{'active' if lang == 'en' else ''}" href="{r(key, 'en')}" hreflang="en" lang="en">EN</a>
   </div>
   <a class="nav-cta" href="#" data-cal-link="{CAL_SLUG}" data-cal-config='{{"layout":"month_view"}}'>{UI[lang]['cta']}</a>
+  <button class="site-menu" type="button" aria-expanded="false" aria-label="{'Ouvrir le menu' if lang == 'fr' else 'Open menu'}"><i></i><i></i></button>
 </header>"""
 
 
@@ -530,7 +535,8 @@ def footer(lang):
     <div><h4>{u['legal']}</h4><ul>{legal}</ul></div>
   </div>
   <div class="footer-bottom">© 2026 Rouages IA</div>
-</footer>"""
+</footer>
+<script>(function(){{var h=document.querySelector('.site-header'),b=h&&h.querySelector('.site-menu');if(!b)return;function o(v){{h.classList.toggle('menu-open',v);b.setAttribute('aria-expanded',v?'true':'false');}}b.addEventListener('click',function(){{o(!h.classList.contains('menu-open'));}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')o(false);}});}})();</script>"""
 
 
 def head_common(lang):
@@ -543,7 +549,7 @@ def head_common(lang):
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261213d">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
