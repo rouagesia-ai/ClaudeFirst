@@ -1,7 +1,7 @@
 /* Rouages IA — styles partagés des pages de contenu (FR/EN) */
 :root{
   --ink:#1B1D1F;--ink-2:#26282B;--paper:#EDEAE1;--brass:#B8823D;--brass-hi:#D9A85C;--steel:#3E6E64;
-  --line:rgba(27,29,31,0.13);--muted:rgba(27,29,31,0.7);--paper-2:#F5F3EC;--paper-3:#E3DFD3;--brass-dk:#8A5F26;
+  --line:rgba(27,29,31,0.13);--muted:rgba(27,29,31,0.76);--bg:#D8D2C3;--paper-2:#E6E1D5;--paper-3:#C9C2B1;--brass-dk:#8A5F26;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -209,7 +209,7 @@ td{color:var(--muted);}
 /* ===== Refonte « atelier » (décembre 2026) : même système que l'accueil =====
    Fond papier, titres Archivo condensés, encre et laiton. Pas de lueur, de verre ni de pilules. */
 :root{--r-lg:28px;--r-md:18px;--r-sm:12px;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.2,.7,.2,1);}
-body{background:var(--paper);color:var(--ink);font-size:17px;line-height:1.65;}
+body{background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;}
 h1,h2,h3{font-weight:800;letter-spacing:-0.02em;}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--brass);outline-offset:3px;}
 
@@ -338,3 +338,5 @@ th{color:var(--ink);font-weight:800;}
 }
 .block .dt-panel h2{font-size:clamp(24px,2.2vw,32px);}
 .block .dt-results h2{max-width:none;}
+#dt-cv,.dt-pre,.wl-field input,.wl-field select{background:var(--paper-2);}
+.dt-bar{background:var(--paper-3);}
