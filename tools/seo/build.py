@@ -433,6 +433,10 @@ def translate_existing(key, fr_src):
     for el in soup.select("[data-en-html]"):
         el.clear()
         el.append(BeautifulSoup(el["data-en-html"], "html.parser"))
+    for el in soup.select("[data-en-aria]"):
+        el["aria-label"] = el["data-en-aria"]
+    for el in soup.select("[data-en-alt]"):
+        el["alt"] = el["data-en-alt"]
     for a in soup.find_all("a", href=True):
         a["href"] = map_href(a["href"])
     for a in soup.select(".lang-switch a"):
@@ -504,6 +508,7 @@ def header(lang, key, current=None):
     <a class="{'active' if lang == 'fr' else ''}" href="{r(key, 'fr')}" hreflang="fr" lang="fr">FR</a><span class="lang-sep">/</span><a class="{'active' if lang == 'en' else ''}" href="{r(key, 'en')}" hreflang="en" lang="en">EN</a>
   </div>
   <a class="nav-cta" href="#" data-cal-link="{CAL_SLUG}" data-cal-config='{{"layout":"month_view"}}'>{UI[lang]['cta']}</a>
+  <button class="site-menu" type="button" aria-expanded="false" aria-label="{'Ouvrir le menu' if lang == 'fr' else 'Open menu'}"><i></i><i></i></button>
 </header>"""
 
 
@@ -530,7 +535,8 @@ def footer(lang):
     <div><h4>{u['legal']}</h4><ul>{legal}</ul></div>
   </div>
   <div class="footer-bottom">© 2026 Rouages IA</div>
-</footer>"""
+</footer>
+<script>(function(){{var h=document.querySelector('.site-header'),b=h&&h.querySelector('.site-menu');if(!b)return;function o(v){{h.classList.toggle('menu-open',v);b.setAttribute('aria-expanded',v?'true':'false');}}b.addEventListener('click',function(){{o(!h.classList.contains('menu-open'));}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')o(false);}});}})();</script>"""
 
 
 def head_common(lang):

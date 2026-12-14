@@ -46,6 +46,7 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
     <a class="" href="/secteurs/" hreflang="fr" lang="fr">FR</a><span class="lang-sep">/</span><a class="active" href="/en/industries/" hreflang="en" lang="en">EN</a>
   </div>
   <a class="nav-cta" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Let's talk</a>
+  <button class="site-menu" type="button" aria-expanded="false" aria-label="Open menu"><i></i><i></i></button>
 </header>
 <main id="contenu">
 <div class="page-hero">
@@ -113,5 +114,6 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
   </div>
   <div class="footer-bottom">© 2026 Rouages IA</div>
 </footer>
+<script>(function(){var h=document.querySelector('.site-header'),b=h&&h.querySelector('.site-menu');if(!b)return;function o(v){h.classList.toggle('menu-open',v);b.setAttribute('aria-expanded',v?'true':'false');}b.addEventListener('click',function(){o(!h.classList.contains('menu-open'));});document.addEventListener('keydown',function(e){if(e.key==='Escape')o(false);});})();</script>
 </body>
 </html>
