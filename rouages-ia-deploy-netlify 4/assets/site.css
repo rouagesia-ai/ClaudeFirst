@@ -341,3 +341,14 @@ th{color:var(--ink);font-weight:800;}
 #dt-cv,.dt-pre,.wl-field input,.wl-field select{background:var(--paper-2);}
 .dt-bar{background:var(--paper-3);}
 .wordmark{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:100%;font-size:24px;letter-spacing:-0.03em;line-height:1;white-space:nowrap;}
+
+/* Menu centré dans l'en-tête, comme sur l'accueil */
+@media (min-width:1081px){
+  .site-nav{display:flex;justify-content:center;}
+}
+/* Mêmes espacements que l'en-tête de l'accueil */
+.site-header{top:14px;margin-top:14px;gap:22px;}
+.site-nav ul{gap:4px;}
+.site-nav a{padding:8px 12px;font-weight:500;}
+.lang-switch{display:flex;align-items:center;gap:2px;}
+.lang-sep{color:var(--line);}

@@ -469,11 +469,11 @@ NAV = {
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
-    "fr": dict(cta="Discutons", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
+    "fr": dict(cta="Réserver un appel", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
                write="ou écrire à", foot_tag="Automatisation et IA pour les PME du Québec, tous secteurs.",
                services="Services", sectors="Secteurs", recruiting="Recrutement", company="Rouages IA", legal="Légal", terms="Conditions", privacy="Confidentialité", cookies="Préférences cookies",
                home_contact="Contact", skip="Aller au contenu"),
-    "en": dict(cta="Let's talk", book="Book a 20-min call", see_pricing="See pricing",
+    "en": dict(cta="Book a call", book="Book a 20-min call", see_pricing="See pricing",
                write="or email", foot_tag="Automation and AI for Quebec small businesses, in any industry.",
                services="Services", sectors="Industries", recruiting="Recruitment", company="Rouages IA", legal="Legal", terms="Terms", privacy="Privacy", cookies="Cookie preferences",
                home_contact="Contact", skip="Skip to content"),
@@ -552,7 +552,7 @@ def head_common(lang):
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261214a">
+<link rel="stylesheet" href="/assets/site.css?v=20261214b">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
@@ -719,33 +719,40 @@ def render_post(p, lang):
 
 
 def render_404():
-    links = "".join(f'<li><a href="{r(k, "fr")}">{html.escape(l, quote=False)}</a></li>'
-                    for k, l in (("services", "Nos services"), ("sectors", "Exemples par secteur"),
-                                 ("pricing", "Forfaits et prix"), ("blog", "Blog"), ("faq", "FAQ")))
-    links_en = "".join(f'<li><a href="{r(k, "en")}">{html.escape(l, quote=False)}</a></li>'
-                       for k, l in (("services", "Our services"), ("pricing", "Pricing"), ("blog", "Blog")))
-    return f"""<!DOCTYPE html>
+    # Page d'erreur volontairement minimale : pas d'en-tête de site, pas de pied de page.
+    return """<!DOCTYPE html>
 <html lang="fr">
 <head>
-{head_common("fr")}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page introuvable | Rouages IA</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#CCC3AE">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{background:#CCC3AE;color:#1B1D1F;font-family:'Karla',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased;}
+main{max-width:560px;}
+.code{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:75%;font-size:clamp(96px,22vw,180px);line-height:.9;letter-spacing:-0.04em;}
+h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:18px;}
+p{font-size:17px;color:#4A4843;margin-top:12px;}
+a{display:inline-block;margin-top:28px;background:#1B1D1F;color:#EDEAE1;font-weight:700;padding:15px 24px;border-radius:12px;text-decoration:none;}
+a:hover{background:#B8823D;color:#1B1D1F;}
+a:focus-visible{outline:3px solid #B8823D;outline-offset:3px;}
+.en{margin-top:36px;font-size:15px;}
+</style>
 </head>
 <body>
-{header("fr", "home", "none")}
-<main id="contenu">
-<div class="page-hero">
-  <div class="eyebrow">Erreur 404</div>
-  <h1>Cette page n'existe pas (ou plus).</h1>
-  <p class="lead">Le lien est peut-être ancien. Voici où aller ensuite.</p>
-</div>
-<section class="block prose">
-<ul>{links}</ul>
-<p lang="en"><strong>Page not found.</strong> Try:</p>
-<ul lang="en">{links_en}</ul>
-</section>
+<main>
+  <div class="code" aria-hidden="true">404</div>
+  <h1>Cette page n'existe pas.</h1>
+  <p>Le lien est peut-être ancien ou mal écrit.</p>
+  <a href="/">Retour à l'accueil</a>
+  <p class="en" lang="en">Page not found.</p>
 </main>
-{footer("fr")}
 </body>
 </html>
 """
