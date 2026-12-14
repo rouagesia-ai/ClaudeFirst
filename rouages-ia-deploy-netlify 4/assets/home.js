@@ -1,4 +1,4 @@
-/* Rouages IA — accueil : train d'engrenages, mot qui change, index des services,
+/* Rouages IA — accueil : cartes animées du héros, mot qui change, index des services,
    avant/après, rouage du processus, carrousel des secteurs.
    Tout reste lisible sans JS. Aucun mouvement automatique si l'utilisateur demande moins d'animations. */
 (function(){
@@ -16,85 +16,39 @@
   window.addEventListener('scroll', onScrollHeader, {passive:true});
   onScrollHeader();
 
-  /* ---------- Train d'engrenages du héros ---------- */
-  var svg = document.getElementById('gearTrain');
-  var gears = [];
+  /* ---------- Héros : une demande fictive passe d'une carte à l'autre, en boucle ---------- */
   var kick = 0;
-  if (svg) {
-    var NS = 'http://www.w3.org/2000/svg';
-    var M = 8; // module : taille des dents, identique pour que les dents s'engrènent
-    function gearPath(n){
-      var r = n * M / 2, ra = r + M, rr = r - 1.25 * M, p = 2 * Math.PI / n;
-      var hwr = p * 0.29, hwt = p * 0.16, d = '';
-      for (var i = 0; i < n; i++) {
-        var c = i * p;
-        var pts = [[rr, c - hwr], [ra, c - hwt], [ra, c + hwt], [rr, c + hwr]];
-        pts.forEach(function(q, j){
-          d += (i === 0 && j === 0 ? 'M' : 'L') + (q[0] * Math.cos(q[1])).toFixed(2) + ' ' + (q[0] * Math.sin(q[1])).toFixed(2) + ' ';
+  var flow = document.getElementById('heroFlow');
+  if (flow) {
+    var fcs = flow.querySelectorAll('.fc');
+    var step = 0, timer = null;
+    function paint(){
+      fcs.forEach(function(c, i){ c.classList.toggle('on', i < step); });
+      flow.style.setProperty('--draw', String(Math.max(0, step - 1) / (fcs.length - 1)));
+    }
+    function tick(){
+      if (step < fcs.length) { step++; paint(); timer = setTimeout(tick, step === fcs.length ? 3200 : 1100); }
+      else {
+        flow.classList.add('out');
+        timer = setTimeout(function(){ flow.classList.remove('out'); step = 0; paint(); timer = setTimeout(tick, 500); }, 600);
+      }
+    }
+    if (reduce || !hasIO) { step = fcs.length; paint(); }
+    else {
+      paint();
+      new IntersectionObserver(function(e){
+        if (e[0].isIntersecting && !timer) timer = setTimeout(tick, 600);
+        else if (!e[0].isIntersecting && timer) { clearTimeout(timer); timer = null; }
+      }, {threshold:0.25}).observe(flow);
+      /* léger relief qui suit la souris (ordinateur seulement) */
+      if (window.matchMedia('(pointer:fine)').matches) {
+        flow.addEventListener('pointermove', function(e){
+          var r = flow.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          flow.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)';
         });
-        var next = c + p - hwr;
-        d += 'A' + rr.toFixed(2) + ' ' + rr.toFixed(2) + ' 0 0 1 ' + (rr * Math.cos(next)).toFixed(2) + ' ' + (rr * Math.sin(next)).toFixed(2) + ' ';
+        flow.addEventListener('pointerleave', function(){ flow.style.transform = ''; });
       }
-      return d + 'Z';
-    }
-    function el(name, attrs, parent){
-      var e = document.createElementNS(NS, name);
-      for (var k in attrs) e.setAttribute(k, attrs[k]);
-      (parent || svg).appendChild(e);
-      return e;
-    }
-    /* n = nombre de dents, mesh = engrenage voisin, ang = direction depuis le voisin (degrés) */
-    var spec = [
-      {n:30, x:196, y:262, cls:'g-brass', holes:5},
-      {n:16, mesh:0, ang:-28, cls:'g-ink', holes:0},
-      {n:22, mesh:1, ang:62, cls:'g-steel', holes:5},
-      {n:12, mesh:0, ang:128, cls:'g-paper', holes:0}
-    ];
-    spec.forEach(function(s, i){
-      s.r = s.n * M / 2;
-      s.p = 2 * Math.PI / s.n;
-      if (s.mesh !== undefined) {
-        var o = spec[s.mesh], th = s.ang * Math.PI / 180, dist = o.r + s.r;
-        s.x = o.x + dist * Math.cos(th);
-        s.y = o.y + dist * Math.sin(th);
-        s.th = th;
-      }
-      var g = el('g', {'class':'gear'});
-      el('path', {d:gearPath(s.n), 'class':'g-body ' + s.cls}, g);
-      for (var h = 0; h < s.holes; h++) {
-        var a = h * 2 * Math.PI / s.holes;
-        el('circle', {cx:(s.r * 0.6 * Math.cos(a + 0.6)).toFixed(2), cy:(s.r * 0.6 * Math.sin(a + 0.6)).toFixed(2), r:(s.r * 0.13).toFixed(2), 'class':'g-hole'}, g);
-      }
-      el('circle', {cx:0, cy:0, r:(s.r * (s.holes ? 0.36 : 0.5)).toFixed(2), 'class':'g-hub'}, g);
-      el('circle', {cx:0, cy:0, r:5, 'class':'g-axle'}, g);
-      s.g = g; s.rot = 0;
-      gears.push(s);
-      var lab = document.querySelector('.gear-labels .gl-' + i);
-      if (lab) { lab.style.left = (s.x / 5.6) + '%'; lab.style.top = (s.y / 5.6) + '%'; }
-    });
-    /* Rotation : chaque engrenage suit son voisin (rapport des dents, dents dans les creux) */
-    function place(rotA){
-      gears[0].rot = rotA;
-      for (var i = 1; i < gears.length; i++) {
-        var s = gears[i], o = gears[s.mesh], th = s.th;
-        s.rot = th + Math.PI - s.p * (0.5 - (th - o.rot) / o.p);
-      }
-      gears.forEach(function(s){
-        s.g.setAttribute('transform', 'translate(' + s.x.toFixed(2) + ' ' + s.y.toFixed(2) + ') rotate(' + (s.rot * 180 / Math.PI).toFixed(3) + ')');
-      });
-    }
-    var angle = 0;
-    place(angle);
-    if (!reduce) {
-      var last = performance.now(), lastY = window.scrollY, vel = 0, visible = true;
-      if (hasIO) new IntersectionObserver(function(e){ visible = e[0].isIntersecting; }, {threshold:0}).observe(svg);
-      (function frame(now){
-        var dt = Math.min(64, now - last) / 1000; last = now;
-        var y = window.scrollY; vel += (y - lastY) * 0.004; lastY = y; vel *= 0.92;
-        kick *= 0.94;
-        if (visible) { angle += dt * (0.12 + kick) + vel * 0.05; place(angle); }
-        requestAnimationFrame(frame);
-      })(last);
     }
   }
 

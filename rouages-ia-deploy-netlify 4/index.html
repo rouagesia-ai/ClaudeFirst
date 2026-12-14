@@ -95,15 +95,28 @@
     </div>
   </div>
 
-  <figure class="hero-machine" aria-hidden="true">
-    <svg id="gearTrain" viewBox="0 0 560 560"></svg>
-    <div class="gear-labels">
-      <span class="gl gl-0" data-fr="Courriel" data-en="Email">Courriel</span>
-      <span class="gl gl-1" data-fr="Agenda" data-en="Calendar">Agenda</span>
-      <span class="gl gl-2" data-fr="Tableau" data-en="Spreadsheet">Tableau</span>
-      <span class="gl gl-3" data-fr="Équipe" data-en="Team">Équipe</span>
+  <figure class="hero-flow" id="heroFlow" aria-label="Exemple fictif d'une demande traitée automatiquement" data-fr-aria="Exemple fictif d'une demande traitée automatiquement" data-en-aria="Fictional example of a request handled automatically">
+    <span class="flow-tag" data-fr="Exemple fictif, DÉMO / CONCEPT" data-en="Fictional example, DEMO / CONCEPT">Exemple fictif, DÉMO / CONCEPT</span>
+    <svg class="flow-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 16 C 18 30, 70 22, 70 38 S 26 52, 28 66 S 74 74, 76 86"/></svg>
+    <div class="fc fc-mail" style="--i:0">
+      <span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <div><b data-fr="Nouvelle demande de soumission" data-en="New quote request">Nouvelle demande de soumission</b><small data-fr="Formulaire du site, il y a 2 min" data-en="Website form, 2 min ago">Formulaire du site, il y a 2 min</small></div>
     </div>
-    <figcaption class="machine-note" data-fr="Vos outils, branchés ensemble. Quand un rouage tourne, les autres suivent." data-en="Your tools, connected. When one gear turns, the others follow.">Vos outils, branchés ensemble. Quand un rouage tourne, les autres suivent.</figcaption>
+    <div class="fc fc-sheet" style="--i:1">
+      <div class="fc-head"><b data-fr="Demandes" data-en="Requests">Demandes</b><small data-fr="Votre tableau" data-en="Your spreadsheet">Votre tableau</small></div>
+      <div class="fc-row ghost"><i></i><i></i><i></i></div>
+      <div class="fc-row ghost"><i></i><i></i><i></i></div>
+      <div class="fc-row new"><span>Julie T.</span><span data-fr="Toiture" data-en="Roofing">Toiture</span><em data-fr="À rappeler" data-en="Call back">À rappeler</em></div>
+    </div>
+    <div class="fc fc-cal" style="--i:2">
+      <span class="fc-day"><small data-fr="jeu." data-en="Thu">jeu.</small><b>18</b></span>
+      <div><b data-fr="Rendez-vous confirmé" data-en="Appointment confirmed">Rendez-vous confirmé</b><small data-fr="10 h, appel de 20 min" data-en="10 AM, 20-min call">10 h, appel de 20 min</small></div>
+      <span class="fc-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    </div>
+    <div class="fc fc-team" style="--i:3">
+      <span class="fc-dot" aria-hidden="true"></span>
+      <div><b data-fr="Relance prévue au jour 3" data-en="Follow-up set for day 3">Relance prévue au jour 3</b><small data-fr="Votre équipe est avertie si rien ne bouge." data-en="Your team is told if nothing moves.">Votre équipe est avertie si rien ne bouge.</small></div>
+    </div>
   </figure>
 </section>
 
