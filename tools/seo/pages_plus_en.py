@@ -9,9 +9,9 @@ DEMO = '<span class="tag-demo">DEMO / CONCEPT</span>'
 HONEST = ('<div class="notice"><strong>To be transparent:</strong> Rouages IA is a young agency and '
           'we do not have a client in this industry yet. The examples on these pages are concepts, not results. '
           'The mechanics (follow-ups, appointments, forms, documents) are the same from one industry to the next.</div>')
-WAITLIST = ('<p class="prose" style="margin-top:22px;color:var(--muted);">We are not taking on projects yet. '
-            'You can <a class="inline-link" href="/en/waitlist">join the waitlist</a> '
-            'or book a 20-minute call to talk it over, with no commitment.</p>')
+WAITLIST = ('<p class="prose" style="margin-top:22px;"><strong>Taking on new projects starting in January.</strong> '
+            '<a class="inline-link" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config=\'{"layout":"month_view"}\'>Book a 20-minute call</a> '
+            'to talk it over, with no commitment.</p>')
 
 PAGES = {}
 

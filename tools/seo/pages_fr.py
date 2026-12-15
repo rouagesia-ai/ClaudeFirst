@@ -460,11 +460,11 @@ PAGES["demo-tri-cv"] = dict(
 # doivent rester identiques en FR et en EN (une seule liste dans Netlify).
 PAGES["liste-attente"] = dict(
     title="Liste d'attente | Rouages IA",
-    desc="Inscrivez votre entreprise sur la liste d'attente de Rouages IA. On vous écrit dès qu'on ouvre les premiers mandats. Aucun paiement, aucun engagement.",
+    desc="Inscrivez votre entreprise sur la liste d'attente de Rouages IA. Nouveaux mandats à partir de janvier : on vous écrit pour planifier la suite. Aucun paiement, aucun engagement.",
     crumb="Liste d'attente",
     eyebrow="Liste d'attente",
     h1="Rejoindre la liste d'attente",
-    lead="On ne prend pas encore de mandats. Laissez vos coordonnées et on vous écrit quand on ouvre les premières places. Aucun paiement, aucun engagement, et vous pouvez vous retirer quand vous voulez.",
+    lead="Nouveaux mandats à partir de janvier. Le plus simple est de réserver un appel de 20 minutes avec le bouton en haut de la page. Vous préférez qu'on vous écrive? Laissez vos coordonnées. Aucun paiement, aucun engagement, et vous pouvez vous retirer quand vous voulez.",
     body="""
 <section class="block">
   <form class="wl-form" name="liste-attente" method="POST" action="/liste-attente-merci" data-netlify="true" netlify-honeypot="bot-field">
@@ -523,7 +523,7 @@ PAGES["liste-attente-merci"] = dict(
     crumb="Inscription reçue",
     eyebrow="Liste d'attente",
     h1="Merci, c'est noté!",
-    lead="Votre inscription à la liste d'attente est bien reçue. On vous écrit dès qu'on ouvre les premières places. Pour vous retirer, écrivez simplement à contact@rouagesia.com.",
+    lead="Votre inscription à la liste d'attente est bien reçue. On vous écrit pour planifier la suite. Pour vous retirer, écrivez simplement à contact@rouagesia.com.",
     body="""
 <section class="block">
   <div class="actions" style="margin-top:0;">
@@ -584,7 +584,7 @@ PAGES["automatisation-pme"] = dict(
 <section class="block prose">
   <h2>Prix</h2>
   <p>Nos <a href="/forfaits">forfaits</a> sont affichés, en paiement unique : <a href="/forfait-site">Site</a> 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> 2 800 $ et <a href="/forfait-suite-ia">Suite IA Complète</a> 5 500 $ à 7 000 $. Les outils tiers (abonnement n8n, Zapier ou Make, frais d'un modèle d'IA) sont listés avec vous avant de commencer.</p>
-  <p>Nous ne prenons pas encore de mandats. Vous pouvez <a href="/liste-attente">rejoindre la liste d'attente</a> ou réserver un appel de 20 minutes pour en parler, sans engagement.</p>
+  <p><strong>Nouveaux mandats à partir de janvier.</strong> <a href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{{"layout":"month_view"}}'>Réservez un appel de 20 minutes</a> pour en parler, sans engagement.</p>
 </section>
 """,
     cta_h="Quelle tâche vous fait perdre le plus de temps?",

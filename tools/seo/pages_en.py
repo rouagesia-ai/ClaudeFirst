@@ -557,11 +557,11 @@ PAGES["demo-resume-screening"] = dict(
 # (one single list in Netlify).
 PAGES["waitlist"] = dict(
     title="Waitlist | Rouages IA",
-    desc="Put your business on the Rouages IA waitlist. We'll email you as soon as we open our first spots. No payment, no commitment.",
+    desc="Put your business on the Rouages IA waitlist. We take on new projects starting in January: we'll email you to plan next steps. No payment, no commitment.",
     crumb="Waitlist",
     eyebrow="Waitlist",
     h1="Join the waitlist",
-    lead="We're not taking on projects yet. Leave your details and we'll email you when we open the first spots. No payment, no commitment, and you can opt out anytime.",
+    lead="Taking on new projects starting in January. The simplest way is to book a 20-minute call with the button at the top of the page. Prefer that we email you? Leave your details. No payment, no commitment, and you can opt out anytime.",
     body="""
 <section class="block">
   <form class="wl-form" name="liste-attente" method="POST" action="/en/waitlist-thanks" data-netlify="true" netlify-honeypot="bot-field">
@@ -620,7 +620,7 @@ PAGES["waitlist-thanks"] = dict(
     crumb="Signup received",
     eyebrow="Waitlist",
     h1="Thanks, you're on the list!",
-    lead="Your waitlist signup was received. We'll email you as soon as we open the first spots. To opt out, just email contact@rouagesia.com.",
+    lead="Your waitlist signup was received. We'll email you to plan next steps. To opt out, just email contact@rouagesia.com.",
     body="""
 <section class="block">
   <div class="actions" style="margin-top:0;">
@@ -681,7 +681,7 @@ PAGES["business-automation"] = dict(
 <section class="block prose">
   <h2>Pricing</h2>
   <p>Our <a href="/en/pricing">packages</a> are published, as one-time payments: <a href="/en/website-package">Website</a> $1,500, <a href="/en/website-automation-package">Website + Automation</a> $3,200, <a href="/en/automation-pro-package">Automation Pro</a> $2,800 and <a href="/en/ai-suite-package">Complete AI Suite</a> $5,500 to $7,000. Third-party tools (n8n, Zapier or Make subscription, AI model usage fees) are listed with you before we start.</p>
-  <p>We are not taking on projects yet. You can <a href="/en/waitlist">join the waitlist</a> or book a 20-minute call to talk it over, with no commitment.</p>
+  <p><strong>Taking on new projects starting in January.</strong> <a href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{{"layout":"month_view"}}'>Book a 20-minute call</a> to talk it over, with no commitment.</p>
 </section>
 """,
     cta_h="Which task costs you the most time?",

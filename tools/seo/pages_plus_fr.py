@@ -11,9 +11,9 @@ DEMO = '<span class="tag-demo">DÉMO / CONCEPT</span>'
 HONNETE = ('<div class="notice"><strong>Pour être transparents :</strong> Rouages IA est une jeune agence et '
            'nous n\'avons pas encore de client dans ce secteur. Les exemples présentés sur ces pages sont des concepts, '
            'pas des résultats. Les mécaniques (relances, rendez-vous, formulaires, documents) sont les mêmes d\'un secteur à l\'autre.</div>')
-WAITLIST = ('<p class="prose" style="margin-top:22px;color:var(--muted);">Nous ne prenons pas encore de mandats. '
-            'Vous pouvez <a class="inline-link" href="/liste-attente">rejoindre la liste d\'attente</a> '
-            'ou réserver un appel de 20 minutes pour en parler, sans engagement.</p>')
+WAITLIST = ('<p class="prose" style="margin-top:22px;"><strong>Nouveaux mandats à partir de janvier.</strong> '
+            '<a class="inline-link" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config=\'{"layout":"month_view"}\'>Réservez un appel de 20 minutes</a> '
+            'pour en parler, sans engagement.</p>')
 
 PAGES = {}
 
