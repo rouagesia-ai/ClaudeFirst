@@ -402,27 +402,18 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .brand-gear{flex-shrink:0;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
 .brand:hover .brand-gear{transform:rotate(90deg);}
 
-/* ============ HALFTONE (trames fortes, décembre 2026) ============
-   Variantes d'aperçu : html[data-ht="d"] bandes (photo, bannière, engrenage contact),
-   "e" vague de points dans le héros, "f" tout.
+/* ============ HALFTONE : « empreinte de Yassine » (identité, décembre 2026) ============
+   Vague de points encre dans le héros, engrenage tramé laiton au contact.
    Images générées par tools/halftone/halftone.py. Rien d'animé. */
-.ht-trame{display:none;position:absolute;pointer-events:none;background-repeat:no-repeat;}
+.ht-trame{position:absolute;pointer-events:none;background-repeat:no-repeat;}
 .hero > *:not(.ht-trame){position:relative;}
 .contact > *:not(.ht-trame):not(.contact-gear){position:relative;}
-/* vague de points dans le héros */
-.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261215e);background-position:right bottom;background-size:cover;}
-html[data-ht="e"] .ht-hero,html[data-ht="f"] .ht-hero{display:block;}
-html[data-ht="e"] .hero-flow .fc,html[data-ht="f"] .hero-flow .fc{box-shadow:6px 6px 0 var(--ink);}
-/* engrenage tramé dans le contact */
-.ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215e);background-size:contain;opacity:.5;}
-html[data-ht="d"] .ht-contact,html[data-ht="f"] .ht-contact{display:block;}
-html[data-ht="d"] .contact-gear,html[data-ht="f"] .contact-gear{display:none;}
+.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261215f);background-position:right bottom;background-size:cover;}
+.hero-flow .fc{box-shadow:6px 6px 0 var(--ink);}
+.flow-tag{background:var(--bg);padding:3px 8px;border:1.5px solid var(--steel);}
+.ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215f);background-size:contain;opacity:.5;}
+.contact-gear{display:none;}
 @media (max-width:860px){
   .ht-hero{width:100%;height:46%;top:auto;bottom:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);}
   .ht-contact{width:110vw;right:-50vw;top:0;transform:none;opacity:.3;}
 }
-/* Sélecteur d'aperçu (visible seulement hors rouagesia.com) */
-.ht-switch{position:fixed;left:16px;bottom:16px;z-index:200;display:flex;gap:6px;align-items:center;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:var(--r-sm);font:600 14px 'Karla',sans-serif;}
-.ht-switch a{color:var(--paper);text-decoration:none;padding:4px 10px;border:1px solid rgba(237,234,225,.35);border-radius:8px;}
-.ht-switch a[aria-current]{background:var(--brass);color:var(--ink);border-color:var(--brass);}
-html[data-ht="e"] .flow-tag,html[data-ht="f"] .flow-tag{background:var(--bg);padding:3px 8px;border:1.5px solid var(--steel);}

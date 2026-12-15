@@ -172,17 +172,3 @@
   }
 })();
 
-/* Aperçu halftone : petit sélecteur A/B/C, seulement sur les aperçus Netlify et en local */
-(function(){
-  if (/(^|\.)rouagesia\.com$/.test(location.hostname)) return;
-  var cur = document.documentElement.getAttribute('data-ht') || 'f';
-  var box = document.createElement('div'); box.className = 'ht-switch';
-  box.appendChild(document.createTextNode('Halftone :'));
-  [['d','D engrenage'],['e','E vague'],['f','F les deux']].forEach(function(o){
-    var a = document.createElement('a'); a.href = '?ht=' + o[0]; a.textContent = o[1];
-    if (o[0] === cur) a.setAttribute('aria-current','true');
-    box.appendChild(a);
-  });
-  document.body.appendChild(box);
-})();
-
