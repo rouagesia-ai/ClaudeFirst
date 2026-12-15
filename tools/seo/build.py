@@ -550,6 +550,7 @@ def head_common(lang):
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
+<script src="/assets/halftone-cursor.js?v=20261215d" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=20261214c">
@@ -744,6 +745,7 @@ a:hover{background:#B8823D;color:#1B1D1F;}
 a:focus-visible{outline:3px solid #B8823D;outline-offset:3px;}
 .en{margin-top:36px;font-size:15px;}
 </style>
+<script src="/assets/halftone-cursor.js?v=20261215d" defer></script>
 </head>
 <body>
 <main>

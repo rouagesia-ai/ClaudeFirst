@@ -9,12 +9,11 @@ Produit dans « rouages-ia-deploy-netlify 4/assets/halftone/ » :
                           vagues, lignes verticales, croisillons). Encre sur papier.
   - vague.png           : grande vague de points « grunge » (encre, fond
                           transparent) pour le haut de l'accueil.
-  - banniere.png       : bande pleine largeur en 5 trames, sous le héros.
   - engrenage-bandes.png: engrenage 8 dents en 5 bandes tramées, laiton sur
                           transparent, pour le bloc contact (fond encre).
 Chaque trame est un seuil : un pixel est encré si sa densité dépasse la
 valeur de la trame à cet endroit. Suréchantillonnage ×2 pour adoucir.
-Prérequis : numpy, pillow, fonttools, brotli.
+Prérequis : numpy, pillow.
 """
 import math
 import os
@@ -123,49 +122,6 @@ def vague(dst, w=1800, h=1100, seed=7):
     compose(cov, INK).save(dst, optimize=True)
 
 
-def texte_masque(texte, w, h, largeur):
-    """Masque 0..1 du texte en Archivo 800 condensé (police du site), bords adoucis."""
-    from io import BytesIO
-    from fontTools.ttLib import TTFont
-    from PIL import ImageDraw, ImageFont
-    f = TTFont(os.path.join(SITE, "assets", "fonts", "archivo-latin-1.woff2"))
-    f.flavor = None
-    buf = BytesIO()
-    f.save(buf)
-    taille = h
-    while True:
-        buf.seek(0)
-        font = ImageFont.truetype(buf, taille)
-        font.set_variation_by_axes([800, 75])
-        x0, y0, x1, y1 = font.getbbox(texte)
-        if x1 - x0 <= w * largeur:
-            break
-        taille -= 8
-    m = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(m).text(((w - (x1 - x0)) / 2 - x0, (h - (y1 - y0)) / 2 - y0), texte, font=font, fill=255)
-    return np.array(m.filter(ImageFilter.GaussianBlur(4)), np.float32) / 255.0
-
-
-def banniere(dst, w=1800, h=640, seed=11):
-    """Bannière pleine largeur : vague de densité en 5 bandes, encre sur papier."""
-    rng = np.random.default_rng(seed)
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    t = xx / w
-    c1 = h * (0.5 + 0.32 * np.sin(t * 6.3 + 0.6))
-    d = np.exp(-((yy - c1) / (h * 0.30)) ** 2)
-    d = np.maximum(d, 0.85 * np.exp(-(((xx - w * 0.72) ** 2) / (w * 0.16) ** 2 + ((yy - h * 0.4) ** 2) / (h * 0.5) ** 2)))
-    bruit = rng.random((h // 10, w // 10)).astype(np.float32)
-    bruit = np.array(Image.fromarray((bruit * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
-                     .filter(ImageFilter.GaussianBlur(5))) / 255.0
-    d = np.clip(0.58 + d * (0.35 + 0.4 * bruit), 0, 1)
-    # « rouages ia » découpé dans la trame : les points rapetissent jusqu'à
-    # disparaître dans les lettres, qui restent couleur papier.
-    lettres = texte_masque("rouages ia", w, h, largeur=0.80)
-    d = d * (1 - lettres)
-    img = bandes(d, cells=[10, 12, 10, 9, 13], gap=26, bg=PAPER)
-    img.convert("P", palette=Image.ADAPTIVE, colors=16).save(dst, optimize=True)
-
-
 def engrenage_bandes(dst, size=1000):
     """Engrenage 8 dents dégradé (sombre en bas à gauche), en 5 bandes laiton."""
     from PIL import ImageDraw
@@ -197,6 +153,5 @@ if __name__ == "__main__":
     photo_bandes(os.path.join(SITE, "yassine-marouazi.jpg"), os.path.join(OUT, "photo-bandes.png"))
     vague(os.path.join(OUT, "vague.png"))
     engrenage_bandes(os.path.join(OUT, "engrenage-bandes.png"))
-    banniere(os.path.join(OUT, "banniere.png"))
     for f in sorted(os.listdir(OUT)):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "Ko")
