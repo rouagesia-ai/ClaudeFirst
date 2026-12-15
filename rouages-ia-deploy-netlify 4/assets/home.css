@@ -402,23 +402,35 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .brand-gear{flex-shrink:0;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
 .brand:hover .brand-gear{transform:rotate(90deg);}
 
-/* ============ HALFTONE (trame de points, décembre 2026) ============
-   Variantes (aperçu) : html[data-ht="a"] photo seulement,
-   "b" photo + trame laiton dans le héros, "c" b + contact + carte laiton tramée.
+/* ============ HALFTONE (trames fortes, décembre 2026) ============
+   Variantes d'aperçu : html[data-ht="d"] bandes (photo, bannière, engrenage contact),
+   "e" vague de points dans le héros + photo, "f" tout.
    Images générées par tools/halftone/halftone.py. Rien d'animé. */
 .founder-photo img.real-photo{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease);}
 .founder-photo:hover img.real-photo,.founder-photo:focus-within img.real-photo{opacity:1;}
-.founder-photo img.ht-photo{image-rendering:auto;}
-.ht-trame{display:none;position:absolute;pointer-events:none;background:url(/assets/halftone/trame.svg?v=20261215a) right bottom/cover no-repeat;}
-html[data-ht="b"] .ht-hero,html[data-ht="c"] .ht-hero{display:block;right:0;bottom:0;width:min(62vw,880px);height:min(80%,820px);opacity:.55;}
+.founder-photo::before{background:var(--ink);}
+.ht-trame{display:none;position:absolute;pointer-events:none;background-repeat:no-repeat;}
 .hero > *:not(.ht-trame){position:relative;}
-html[data-ht="c"] .ht-contact{display:block;left:0;bottom:0;width:min(52vw,620px);height:min(90%,620px);opacity:.28;transform:scaleX(-1);}
 .contact > *:not(.ht-trame):not(.contact-gear){position:relative;}
-html[data-ht="c"] .founder-photo::before{background:radial-gradient(circle,var(--brass) 38%,transparent 41%) 0 0/9px 9px;}
+/* vague de points dans le héros */
+.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261215b);background-position:right bottom;background-size:cover;}
+html[data-ht="e"] .ht-hero,html[data-ht="f"] .ht-hero{display:block;}
+html[data-ht="e"] .hero-flow .fc,html[data-ht="f"] .hero-flow .fc{box-shadow:6px 6px 0 var(--ink);}
+/* bannière pleine largeur en 5 trames */
+.ht-banner{display:none;position:relative;margin:0 var(--pad);aspect-ratio:1800/640;max-height:560px;width:calc(100% - 2*var(--pad));background:url(/assets/halftone/banniere.png?v=20261215b) center/100% 100% no-repeat;border:2px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;align-items:center;justify-content:center;}
+.ht-banner span{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:75%;letter-spacing:-0.04em;line-height:1;font-size:clamp(64px,15vw,250px);color:var(--paper);-webkit-text-stroke:2px var(--ink);text-shadow:6px 6px 0 var(--ink);}
+html[data-ht="d"] .ht-banner,html[data-ht="f"] .ht-banner{display:flex;}
+/* engrenage tramé dans le contact */
+.ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215b);background-size:contain;opacity:.5;}
+html[data-ht="d"] .ht-contact,html[data-ht="f"] .ht-contact{display:block;}
+html[data-ht="d"] .contact-gear,html[data-ht="f"] .contact-gear{display:none;}
 @media (max-width:860px){
-  html[data-ht="b"] .ht-hero,html[data-ht="c"] .ht-hero{width:100%;height:55%;opacity:.4;}
+  .ht-hero{width:100%;height:46%;top:auto;bottom:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);}
+  .ht-banner{aspect-ratio:900/640;background-size:cover;background-position:left center;}
+  .ht-contact{width:110vw;right:-50vw;top:0;transform:none;opacity:.3;}
 }
 /* Sélecteur d'aperçu (visible seulement hors rouagesia.com) */
 .ht-switch{position:fixed;left:16px;bottom:16px;z-index:200;display:flex;gap:6px;align-items:center;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:var(--r-sm);font:600 14px 'Karla',sans-serif;}
 .ht-switch a{color:var(--paper);text-decoration:none;padding:4px 10px;border:1px solid rgba(237,234,225,.35);border-radius:8px;}
 .ht-switch a[aria-current]{background:var(--brass);color:var(--ink);border-color:var(--brass);}
+html[data-ht="e"] .flow-tag,html[data-ht="f"] .flow-tag{background:var(--bg);padding:3px 8px;border:1.5px solid var(--steel);}
