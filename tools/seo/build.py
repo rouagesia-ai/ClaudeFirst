@@ -550,10 +550,10 @@ def head_common(lang):
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
-<script src="/assets/halftone-cursor.js?v=20261215d" defer></script>
+<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261214c">
+<link rel="stylesheet" href="/assets/site.css?v=20261215e">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
@@ -745,7 +745,7 @@ a:hover{background:#B8823D;color:#1B1D1F;}
 a:focus-visible{outline:3px solid #B8823D;outline-offset:3px;}
 .en{margin-top:36px;font-size:15px;}
 </style>
-<script src="/assets/halftone-cursor.js?v=20261215d" defer></script>
+<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 </head>
 <body>
 <main>

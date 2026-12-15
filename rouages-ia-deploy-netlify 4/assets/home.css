@@ -404,20 +404,17 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 
 /* ============ HALFTONE (trames fortes, décembre 2026) ============
    Variantes d'aperçu : html[data-ht="d"] bandes (photo, bannière, engrenage contact),
-   "e" vague de points dans le héros + photo, "f" tout.
+   "e" vague de points dans le héros, "f" tout.
    Images générées par tools/halftone/halftone.py. Rien d'animé. */
-.founder-photo img.real-photo{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease);}
-.founder-photo:hover img.real-photo,.founder-photo:focus-within img.real-photo{opacity:1;}
-.founder-photo::before{background:var(--ink);}
 .ht-trame{display:none;position:absolute;pointer-events:none;background-repeat:no-repeat;}
 .hero > *:not(.ht-trame){position:relative;}
 .contact > *:not(.ht-trame):not(.contact-gear){position:relative;}
 /* vague de points dans le héros */
-.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261215d);background-position:right bottom;background-size:cover;}
+.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261215e);background-position:right bottom;background-size:cover;}
 html[data-ht="e"] .ht-hero,html[data-ht="f"] .ht-hero{display:block;}
 html[data-ht="e"] .hero-flow .fc,html[data-ht="f"] .hero-flow .fc{box-shadow:6px 6px 0 var(--ink);}
 /* engrenage tramé dans le contact */
-.ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215d);background-size:contain;opacity:.5;}
+.ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215e);background-size:contain;opacity:.5;}
 html[data-ht="d"] .ht-contact,html[data-ht="f"] .ht-contact{display:block;}
 html[data-ht="d"] .contact-gear,html[data-ht="f"] .contact-gear{display:none;}
 @media (max-width:860px){

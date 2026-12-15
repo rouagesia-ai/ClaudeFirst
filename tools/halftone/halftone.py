@@ -4,11 +4,9 @@
 Usage : python3 -I tools/halftone/halftone.py   (depuis la racine du dépôt)
 
 Produit dans « rouages-ia-deploy-netlify 4/assets/halftone/ » :
-  - photo-bandes.png    : photo du fondateur découpée en 5 bandes verticales,
-                          chacune avec une trame différente (points, lignes,
-                          vagues, lignes verticales, croisillons). Encre sur papier.
   - vague.png           : grande vague de points « grunge » (encre, fond
                           transparent) pour le haut de l'accueil.
+  - coin-pages.png     : lignes ondulées encre en haut à droite des autres pages.
   - engrenage-bandes.png: engrenage 8 dents en 5 bandes tramées, laiton sur
                           transparent, pour le bloc contact (fond encre).
 Chaque trame est un seuil : un pixel est encré si sa densité dépasse la
@@ -92,16 +90,6 @@ def bandes(dark, cells, gap, bg=None, fg=INK):
 
 
 # ---------- images ----------
-def photo_bandes(src, dst, size=960):
-    im = Image.open(src).convert("L").resize((size, size), Image.LANCZOS)
-    im = ImageOps.autocontrast(im, cutoff=1)
-    im = im.point(lambda v: int(255 * (v / 255) ** 0.6))
-    im = im.filter(ImageFilter.UnsharpMask(radius=4, percent=140, threshold=2))
-    dark = 1 - np.array(im, np.float32) / 255.0
-    img = bandes(dark, cells=[9, 10, 9, 8, 11], gap=18, bg=PAPER)
-    img.convert("P", palette=Image.ADAPTIVE, colors=16).save(dst, optimize=True)
-
-
 def vague(dst, w=1800, h=1100, seed=7):
     """Ruban de points qui ondule en diagonale, bords rongés par du bruit."""
     rng = np.random.default_rng(seed)
@@ -120,6 +108,20 @@ def vague(dst, w=1800, h=1100, seed=7):
     d = np.clip(d * (0.55 + 0.9 * bruit), 0, 1)
     cov = screen(d, lambda x, y, c: s_dots(x, y, c, angle=20), 15, ss=1)
     compose(cov, INK).save(dst, optimize=True)
+
+
+def coin(dst, w=1000, h=620, seed=5):
+    """Pages intérieures : lignes ondulées encre qui épaississent vers le coin
+    haut-droit (plus petit et différent de la vague de points de l'accueil)."""
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.hypot((w - xx) / w, yy / h * 0.9)
+    d = np.clip(1.05 - r * 1.25, 0, 1) ** 1.3
+    bruit = rng.random((h // 8, w // 8)).astype(np.float32)
+    bruit = np.array(Image.fromarray((bruit * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+                     .filter(ImageFilter.GaussianBlur(5))) / 255.0
+    d = np.clip(d * (0.6 + 0.8 * bruit), 0, 1)
+    compose(screen(d, s_waves, 9), INK).save(dst, optimize=True)
 
 
 def engrenage_bandes(dst, size=1000):
@@ -150,8 +152,8 @@ def engrenage_bandes(dst, size=1000):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    photo_bandes(os.path.join(SITE, "yassine-marouazi.jpg"), os.path.join(OUT, "photo-bandes.png"))
     vague(os.path.join(OUT, "vague.png"))
     engrenage_bandes(os.path.join(OUT, "engrenage-bandes.png"))
+    coin(os.path.join(OUT, "coin-pages.png"))
     for f in sorted(os.listdir(OUT)):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "Ko")

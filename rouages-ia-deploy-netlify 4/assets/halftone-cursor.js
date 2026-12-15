@@ -10,7 +10,7 @@
   var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
   // Accueil : gros points. Autres pages : plus petit et différent (fines lignes).
   var accueil = /^\/(en\/?)?(index\.html)?$/.test(location.pathname);
-  var CELL = accueil ? 14 : 8, RAYON = accueil ? 70 : 40, cells = new Map(), raf = 0, lx = null, ly = null;
+  var CELL = accueil ? 9 : 6, RAYON = accueil ? 40 : 26, cells = new Map(), raf = 0, lx = null, ly = null;
   function size(){ cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
   size(); addEventListener('resize', size);
   function stamp(x, y){
