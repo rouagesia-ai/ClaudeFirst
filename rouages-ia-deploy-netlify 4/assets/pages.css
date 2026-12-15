@@ -32,3 +32,9 @@ body > footer .brand svg circle{fill:var(--ink);}
 body > footer a{color:rgba(237,234,225,.75)!important;text-decoration:none;}
 body > footer a:hover{color:var(--brass-hi)!important;}
 body > footer p{margin-top:8px;}
+
+/* Halftone des pages intérieures : lignes ondulées encre en haut à droite
+   (image générée par tools/halftone/halftone.py). Décor seulement. */
+body{position:relative;}
+body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);height:min(520px,62vh);background:url(/assets/halftone/coin-pages.png?v=20261215e) right top/contain no-repeat;pointer-events:none;z-index:0;}
+@media (max-width:860px){body::before{width:70vw;height:260px;opacity:.55;}}

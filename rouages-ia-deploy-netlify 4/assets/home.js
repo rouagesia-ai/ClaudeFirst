@@ -171,3 +171,4 @@
     car.addEventListener('click', function(e){ if (moved) { e.preventDefault(); moved = false; } }, true);
   }
 })();
+

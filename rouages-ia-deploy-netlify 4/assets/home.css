@@ -401,3 +401,19 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .brand{gap:9px;}
 .brand-gear{flex-shrink:0;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
 .brand:hover .brand-gear{transform:rotate(90deg);}
+
+/* ============ HALFTONE : « empreinte de Yassine » (identité, décembre 2026) ============
+   Vague de points encre dans le héros, engrenage tramé laiton au contact.
+   Images générées par tools/halftone/halftone.py. Rien d'animé. */
+.ht-trame{position:absolute;pointer-events:none;background-repeat:no-repeat;}
+.hero > *:not(.ht-trame){position:relative;}
+.contact > *:not(.ht-trame):not(.contact-gear){position:relative;}
+.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261215f);background-position:right bottom;background-size:cover;}
+.hero-flow .fc{box-shadow:6px 6px 0 var(--ink);}
+.flow-tag{background:var(--bg);padding:3px 8px;border:1.5px solid var(--steel);}
+.ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215f);background-size:contain;opacity:.5;}
+.contact-gear{display:none;}
+@media (max-width:860px){
+  .ht-hero{width:100%;height:46%;top:auto;bottom:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);}
+  .ht-contact{width:110vw;right:-50vw;top:0;transform:none;opacity:.3;}
+}
