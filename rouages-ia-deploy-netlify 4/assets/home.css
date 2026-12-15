@@ -401,3 +401,24 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .brand{gap:9px;}
 .brand-gear{flex-shrink:0;transition:transform .8s cubic-bezier(.2,.7,.2,1);}
 .brand:hover .brand-gear{transform:rotate(90deg);}
+
+/* ============ HALFTONE (trame de points, décembre 2026) ============
+   Variantes (aperçu) : html[data-ht="a"] photo seulement,
+   "b" photo + trame laiton dans le héros, "c" b + contact + carte laiton tramée.
+   Images générées par tools/halftone/halftone.py. Rien d'animé. */
+.founder-photo img.real-photo{position:absolute;inset:0;opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease);}
+.founder-photo:hover img.real-photo,.founder-photo:focus-within img.real-photo{opacity:1;}
+.founder-photo img.ht-photo{image-rendering:auto;}
+.ht-trame{display:none;position:absolute;pointer-events:none;background:url(/assets/halftone/trame.svg?v=20261215a) right bottom/cover no-repeat;}
+html[data-ht="b"] .ht-hero,html[data-ht="c"] .ht-hero{display:block;right:0;bottom:0;width:min(62vw,880px);height:min(80%,820px);opacity:.55;}
+.hero > *:not(.ht-trame){position:relative;}
+html[data-ht="c"] .ht-contact{display:block;left:0;bottom:0;width:min(52vw,620px);height:min(90%,620px);opacity:.28;transform:scaleX(-1);}
+.contact > *:not(.ht-trame):not(.contact-gear){position:relative;}
+html[data-ht="c"] .founder-photo::before{background:radial-gradient(circle,var(--brass) 38%,transparent 41%) 0 0/9px 9px;}
+@media (max-width:860px){
+  html[data-ht="b"] .ht-hero,html[data-ht="c"] .ht-hero{width:100%;height:55%;opacity:.4;}
+}
+/* Sélecteur d'aperçu (visible seulement hors rouagesia.com) */
+.ht-switch{position:fixed;left:16px;bottom:16px;z-index:200;display:flex;gap:6px;align-items:center;background:var(--ink);color:var(--paper);padding:8px 10px;border-radius:var(--r-sm);font:600 14px 'Karla',sans-serif;}
+.ht-switch a{color:var(--paper);text-decoration:none;padding:4px 10px;border:1px solid rgba(237,234,225,.35);border-radius:8px;}
+.ht-switch a[aria-current]{background:var(--brass);color:var(--ink);border-color:var(--brass);}
