@@ -139,7 +139,7 @@ LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
 EXISTING_META = {
     "home": dict(
         fr=("Rouages IA | Automatisation et IA pour PME au Québec",
-            "Automatisations n8n, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes et documents. Prix à partir de 1 500 $. Appel de 20 minutes."),
+            "Automatisations n8n, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes et documents. Prix à partir de 750 $. Appel de 20 minutes."),
         en=("Rouages IA | Automation and AI for Quebec Small Businesses",
             "n8n automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests and documents. Starting prices from $1,500. 20-minute call.")),
     "p-site": dict(

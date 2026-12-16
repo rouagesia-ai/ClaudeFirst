@@ -9,9 +9,9 @@ au H1 ni au texte des pages. Clé : (clé de route, langue).
 META = {
     # Accueil : la marque et la promesse générale. La page Services vise le concret.
     ("home", "fr"): ("Rouages IA : automatisation et IA pour PME du Québec",
-                     "Automatisations, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes, documents. Prix à partir de 1 500 $."),
+                     "Automatisations, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes, documents. Prix à partir de 750 $."),
     ("home", "en"): ("Rouages IA: Automation and AI for Quebec Small Businesses",
-                     "Automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests, documents. Pricing from $1,500."),
+                     "Automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests, documents. Pricing from $750."),
     ("services", "fr"): ("Services d'automatisation pour PME | Rouages IA",
                          "Relances, prise de rendez-vous, demandes entrantes, documents, factures et rapports : nous automatisons les tâches répétitives des PME québécoises."),
     ("services", "en"): ("Small Business Automation Services | Rouages IA",
