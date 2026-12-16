@@ -5,7 +5,7 @@ PAGES = {}
 
 PAGES["automatisation-recrutement"] = dict(
     title="Automatisation pour cabinets de recrutement au Québec | Rouages IA",
-    desc="Relances de candidats, préqualification, rappels d'entrevue et suivi des mandats automatisés pour les cabinets de recrutement indépendants au Québec. Forfait Automatisation Pro : 2 800 $.",
+    desc="Relances de candidats, préqualification, rappels d'entrevue et suivi des mandats automatisés pour les cabinets de recrutement indépendants au Québec. Forfait Automatisation Pro : dès 2 800 $.",
     crumb="Automatisation recrutement",
     eyebrow="Secteurs · Recrutement",
     h1="Automatisation pour cabinets de recrutement",
@@ -63,14 +63,14 @@ PAGES["automatisation-recrutement"] = dict(
     <div class="price-card">
       <div class="for">Cabinets de recrutement</div>
       <h3>Automatisation Pro</h3>
-      <div class="amount">2 800 $</div><div class="sub">paiement unique, taxes en sus</div>
-      <ul><li>Suivi automatisé des candidats</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe en temps réel</li><li>Intégration à vos outils de suivi actuels</li><li>Entretien mensuel optionnel : 250 $/mois</li></ul>
+      <div class="from">À partir de</div><div class="amount">2 800 $</div><div class="sub">paiement unique, taxes en sus</div>
+      <ul><li>Suivi automatisé des candidats</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe en temps réel</li><li>Intégration à vos outils de suivi actuels</li><li>Entretien mensuel optionnel : dès 150 $/mois</li></ul>
       <a class="btn-ghost" href="/forfait-automatisation-pro">Voir le forfait</a>
     </div>
     <div class="price-card">
       <div class="for">Besoins plus larges</div>
       <h3>Suite IA Complète</h3>
-      <div class="amount">5 500 $ – 7 000 $</div><div class="sub">selon la portée du projet</div>
+      <div class="from">À partir de</div><div class="amount">5 500 $</div><div class="sub">selon la portée du projet</div>
       <ul><li>Plusieurs automatisations connectées</li><li>Intégration CRM complète</li><li>Agent IA / chatbot sur mesure</li><li>Formation d'équipe</li><li>6 mois de support prioritaire</li></ul>
       <a class="btn-ghost" href="/forfait-suite-ia">Voir le forfait</a>
     </div>
@@ -125,8 +125,8 @@ PAGES["agent-ia-recrutement"] = dict(
 
 <section class="block prose">
   <h2>Combien ça coûte</h2>
-  <p>Un agent IA sur mesure fait partie de la <a href="/forfait-suite-ia">Suite IA Complète</a> (5 500 $ à 7 000 $ selon la portée). Les frais d'utilisation du modèle d'IA s'ajoutent et dépendent du volume de conversations. Nous les estimons avec vous au diagnostic, pour éviter les surprises.</p>
-  <p>Si vous voulez d'abord automatiser vos relances et votre suivi, sans agent conversationnel, le <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $) est un meilleur point de départ.</p>
+  <p>Un agent IA sur mesure fait partie de la <a href="/forfait-suite-ia">Suite IA Complète</a> (dès 5 500 $, selon la portée). Les frais d'utilisation du modèle d'IA s'ajoutent et dépendent du volume de conversations. Nous les estimons avec vous au diagnostic, pour éviter les surprises.</p>
+  <p>Si vous voulez d'abord automatiser vos relances et votre suivi, sans agent conversationnel, le <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (dès 2 800 $) est un meilleur point de départ.</p>
 </section>
 """,
     cta_h="Voyez si un agent IA a du sens pour votre cabinet",
@@ -135,38 +135,57 @@ PAGES["agent-ia-recrutement"] = dict(
 
 PAGES["forfaits"] = dict(
     title="Forfaits et prix : sites, automatisations et agents IA | Rouages IA",
-    desc="Prix clairs, en paiement unique : Site 1 500 $, Site + Automatisation 3 200 $, Automatisation Pro 2 800 $, Suite IA Complète 5 500 $ à 7 000 $. Ce qui est inclus et les délais.",
+    desc="Prix de départ, en paiement unique : Site dès 1 500 $, Site + Automatisation dès 3 200 $, Automatisation Pro dès 2 800 $, Suite IA Complète dès 5 500 $. Ce qui est inclus et les délais.",
     crumb="Forfaits",
     eyebrow="Forfaits et prix",
     h1="Nos prix",
-    lead="Quatre forfaits en paiement unique, pour les PME de tous les secteurs. Pour l'instant, on ne prend aucun paiement en ligne : on commence par un appel. Les prix sont en dollars canadiens, taxes en sus. Pas sûr de celui qu'il vous faut? Un appel de 20 minutes suffit pour le déterminer.",
+    lead="Quatre forfaits en paiement unique, plus une porte d'entrée à partir de 750 $, pour les PME de tous les secteurs. Les prix affichés sont des prix de départ : le prix exact est fixé après un appel de 20 minutes et écrit dans la proposition, avant tout paiement. Pour l'instant, on ne prend aucun paiement en ligne : on commence par un appel. Les prix sont en dollars canadiens, taxes en sus.",
     body="""
 <section class="block">
   <h2>Les quatre forfaits</h2>
   <div class="price-grid">
     <div class="price-card">
       <div class="for">Présence en ligne</div><h3>Site</h3>
-      <div class="amount">1 500 $</div><div class="sub">paiement unique</div>
+      <div class="from">À partir de</div><div class="amount">1 500 $</div><div class="sub">paiement unique</div>
       <ul><li>Site vitrine sur mesure, jusqu'à 5 pages</li><li>Formulaire de contact avec notification</li><li>Mobile, tablette et ordinateur</li><li>Mise en ligne incluse</li><li>Livraison en 5 à 10 jours ouvrables</li><li>30 jours d'ajustements mineurs</li></ul>
       <a class="btn-ghost" href="/forfait-site">Détails</a>
     </div>
     <div class="price-card">
       <div class="for">Site et premières automatisations</div><h3>Site + Automatisation</h3>
-      <div class="amount">3 200 $</div><div class="sub">paiement unique</div>
+      <div class="from">À partir de</div><div class="amount">3 200 $</div><div class="sub">paiement unique</div>
       <ul><li>Tout le forfait Site</li><li>Réservation en ligne automatisée</li><li>Jusqu'à 3 automatisations</li><li>Intégration calendrier et courriel</li><li>1 mois de support prioritaire</li><li>Livraison en 2 à 3 semaines</li></ul>
       <a class="btn-ghost" href="/forfait-site-automatisation">Détails</a>
     </div>
     <div class="price-card">
       <div class="for">Vous avez déjà un site</div><h3>Automatisation Pro</h3>
-      <div class="amount">2 800 $</div><div class="sub">paiement unique</div>
-      <ul><li>Suivi automatisé de vos clients ou dossiers</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe</li><li>Branché sur vos outils actuels</li><li>Entretien optionnel : 250 $/mois</li></ul>
+      <div class="from">À partir de</div><div class="amount">2 800 $</div><div class="sub">paiement unique</div>
+      <ul><li>Suivi automatisé de vos clients ou dossiers</li><li>Relances après X jours sans réponse</li><li>Qualification des demandes entrantes</li><li>Notifications d'équipe</li><li>Branché sur vos outils actuels</li><li>Entretien mensuel optionnel : dès 150 $/mois</li></ul>
       <a class="btn-ghost" href="/forfait-automatisation-pro">Détails</a>
     </div>
     <div class="price-card">
       <div class="for">Projets sur mesure</div><h3>Suite IA Complète</h3>
-      <div class="amount">5 500 $ – 7 000 $</div><div class="sub">selon la portée</div>
+      <div class="from">À partir de</div><div class="amount">5 500 $</div><div class="sub">selon la portée</div>
       <ul><li>Plusieurs automatisations connectées</li><li>Intégration CRM complète</li><li>Agent IA / chatbot sur mesure</li><li>Formation d'équipe</li><li>6 mois de support prioritaire</li></ul>
       <a class="btn-ghost" href="/forfait-suite-ia">Détails</a>
+    </div>
+  </div>
+  <p class="price-note">Prix exact après un appel de 20 minutes. Taxes en sus.</p>
+</section>
+
+<section class="block">
+  <h2>Pour commencer petit, ou après la livraison</h2>
+  <div class="price-grid price-grid-2">
+    <div class="price-card">
+      <div class="for">Porte d'entrée</div><h3>Première automatisation</h3>
+      <div class="from">À partir de</div><div class="amount">750 $</div><div class="sub">paiement unique</div>
+      <ul><li>Une seule tâche répétitive automatisée</li><li>Choisie avec vous pendant l'appel</li><li>Branchée sur vos outils actuels</li><li>Livrée en environ une semaine</li><li>Une bonne façon de tester avant un plus gros projet</li></ul>
+      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Réserver un appel</a>
+    </div>
+    <div class="price-card">
+      <div class="for">En complément d'un forfait</div><h3>Entretien mensuel</h3>
+      <div class="from">À partir de</div><div class="amount">150 $</div><div class="sub">par mois, optionnel</div>
+      <ul><li>Surveillance de vos automatisations</li><li>Corrections si un outil change ou bloque</li><li>Petits ajustements au besoin</li><li>Sans engagement à long terme</li></ul>
+      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Réserver un appel</a>
     </div>
   </div>
 </section>
@@ -185,7 +204,7 @@ PAGES["forfaits"] = dict(
 
 <section class="block prose">
   <h2>Après la livraison</h2>
-  <p>Vous êtes propriétaire de votre site et de vos automatisations une fois le projet payé et livré. Si vous voulez qu'on reste dans le portrait (ajustements, nouvelles automatisations, support prioritaire), l'entretien mensuel est offert à partir de 150 $/mois, selon vos besoins.</p>
+  <p>Vous êtes propriétaire de votre site et de vos automatisations une fois le projet payé et livré. Si vous voulez qu'on reste dans le portrait (ajustements, nouvelles automatisations, support prioritaire), l'entretien mensuel est offert à partir de 150 $/mois, selon vos besoins (voir plus haut).</p>
   <p>Service complémentaire : l'optimisation de votre site pour être cité par les outils d'IA (ChatGPT, Perplexity, aperçus IA de Google). Parlons-en pendant l'appel.</p>
   <p>Certains outils tiers (hébergement d'un CRM, abonnement Zapier ou Make, frais d'utilisation d'un modèle d'IA) ont leurs propres frais. Nous les listons avec vous avant de commencer.</p>
   <p>Questions sur le paiement, les délais ou la propriété? Voir la <a href="/faq">FAQ</a> et nos <a href="/conditions">conditions</a>.</p>
@@ -328,6 +347,8 @@ FAQ_FR = [
      "Oui. Une fois le projet payé et livré, le site et les automatisations vous appartiennent, avec tous les accès. Nous pouvons aussi vous montrer les bases pour faire de petites modifications vous-même."),
     ("Y a-t-il des frais récurrents?",
      "Nos forfaits sont en paiement unique. Certains outils tiers ont leurs propres abonnements (CRM, Zapier ou Make, frais d'utilisation d'un modèle d'IA). Nous les listons avec vous avant de commencer. L'entretien mensuel est optionnel, à partir de 150 $/mois."),
+    ("Pourquoi des prix « à partir de »?",
+     "Chaque PME a ses outils et ses besoins. Le prix affiché est le point de départ du forfait. Le prix exact est fixé après un appel de 20 minutes et écrit dans la proposition, avant tout paiement. Pour commencer petit, la Première automatisation (à partir de 750 $) automatise une seule tâche, livrée en environ une semaine."),
     ("Quels moyens de paiement acceptez-vous?",
      "Pour l'instant, on ne prend aucun paiement en ligne. Tout commence par un appel, et les modalités de paiement sont indiquées dans la proposition écrite."),
     ("Travaillez-vous en anglais et en dehors du Québec?",
@@ -489,10 +510,11 @@ PAGES["liste-attente"] = dict(
       <label for="wl-forfait">Forfait qui vous intéresse <span class="wl-opt">(facultatif)</span></label>
       <select id="wl-forfait" name="forfait">
         <option value="">Pas encore sûr</option>
-        <option value="Site">Site (1 500 $)</option>
-        <option value="Site + Automatisation">Site + Automatisation (3 200 $)</option>
-        <option value="Automatisation Pro">Automatisation Pro (2 800 $)</option>
-        <option value="Suite IA Complète">Suite IA Complète (5 500 $ à 7 000 $)</option>
+        <option value="Première automatisation">Première automatisation (dès 750 $)</option>
+        <option value="Site">Site (dès 1 500 $)</option>
+        <option value="Site + Automatisation">Site + Automatisation (dès 3 200 $)</option>
+        <option value="Automatisation Pro">Automatisation Pro (dès 2 800 $)</option>
+        <option value="Suite IA Complète">Suite IA Complète (dès 5 500 $)</option>
       </select>
     </div>
     <label class="wl-consent">
@@ -583,7 +605,7 @@ PAGES["automatisation-pme"] = dict(
 
 <section class="block prose">
   <h2>Prix</h2>
-  <p>Nos <a href="/forfaits">forfaits</a> sont affichés, en paiement unique : <a href="/forfait-site">Site</a> 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> 2 800 $ et <a href="/forfait-suite-ia">Suite IA Complète</a> 5 500 $ à 7 000 $. Les outils tiers (abonnement n8n, Zapier ou Make, frais d'un modèle d'IA) sont listés avec vous avant de commencer.</p>
+  <p>Nos <a href="/forfaits">forfaits</a> ont des prix de départ affichés, en paiement unique : <a href="/forfait-site">Site</a> dès 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> dès 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> dès 2 800 $ et <a href="/forfait-suite-ia">Suite IA Complète</a> dès 5 500 $. Le prix exact est fixé après un appel de 20 minutes. Pour commencer petit : une <a href="/forfaits">Première automatisation</a> à partir de 750 $, une seule tâche, livrée en environ une semaine. Les outils tiers (abonnement n8n, Zapier ou Make, frais d'un modèle d'IA) sont listés avec vous avant de commencer.</p>
   <p><strong>Nouveaux mandats à partir de janvier.</strong> <a href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{{"layout":"month_view"}}'>Réservez un appel de 20 minutes</a> pour en parler, sans engagement.</p>
 </section>
 """,

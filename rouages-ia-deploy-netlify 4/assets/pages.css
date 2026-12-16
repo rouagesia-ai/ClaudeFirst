@@ -19,6 +19,8 @@
 .detail-features li::before{content:'';position:absolute;left:2px;top:50%;width:12px;height:7px;border-left:3px solid var(--steel);border-bottom:3px solid var(--steel);transform:translateY(-70%) rotate(-45deg);}
 .detail-sidebar{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:clamp(26px,3vw,40px);height:fit-content;position:sticky;top:110px;display:flex;flex-direction:column;gap:12px;}
 .detail-sidebar .price{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:75%;font-size:clamp(40px,3.6vw,56px);letter-spacing:-0.03em;line-height:1;color:var(--brass-hi);}
+.detail-amount .from{display:block;margin:0 0 8px;font-size:15px;font-weight:700;}
+.detail-sidebar .price-from{color:rgba(237,234,225,.65);font-weight:700;margin-bottom:4px;}
 .detail-sidebar .price-sub{color:rgba(237,234,225,.65);margin-bottom:14px;}
 .detail-sidebar .btn-primary{background:var(--brass);border-color:var(--brass);color:var(--ink);}
 .detail-sidebar .btn-primary:hover{background:var(--paper);border-color:var(--paper);}

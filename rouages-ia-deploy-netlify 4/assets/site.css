@@ -275,6 +275,9 @@ main{padding:0 var(--pad);}
 .price-card .for{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--steel);}
 .price-card .amount{font-size:clamp(38px,3.4vw,50px);font-stretch:75%;letter-spacing:-0.03em;color:var(--ink);}
 .price-card li::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--brass);margin-right:10px;vertical-align:middle;}
+.price-card .from{font-size:14px;font-weight:700;color:var(--muted);margin-top:6px;}
+.price-note{margin-top:16px;font-size:15px;color:var(--muted);}
+.price-grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:860px;}
 th{color:var(--ink);font-weight:800;}
 
 /* FAQ */

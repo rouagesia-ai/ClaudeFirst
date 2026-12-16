@@ -65,7 +65,8 @@ FOUNDER = {
     "worksFor": {"@id": "https://rouagesia.com/#organisation"},
 }
 # Prix des forfaits, tels qu'affichés sur le site (CAD, paiement unique)
-PACKAGE_PRICES = {"p-site": (1500, None), "p-siteauto": (3200, None), "p-recruit": (2800, None), "p-suite": (5500, 7000)}
+PACKAGE_PRICES = {"p-site": (1500, None), "p-siteauto": (3200, None), "p-recruit": (2800, None), "p-suite": (5500, None)}
+# Prix « à partir de » (2026-12-16) : le prix exact est fixé après un appel de 20 minutes
 
 # key: (url FR, url EN, fichier FR, fichier EN, type)
 #   type "existing" = page FR existante, EN générée par traduction data-en
@@ -138,29 +139,29 @@ LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
 EXISTING_META = {
     "home": dict(
         fr=("Rouages IA | Automatisation et IA pour PME au Québec",
-            "Automatisations n8n, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes et documents. Prix affichés dès 1 500 $. Appel de 20 minutes."),
+            "Automatisations n8n, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes et documents. Prix à partir de 1 500 $. Appel de 20 minutes."),
         en=("Rouages IA | Automation and AI for Quebec Small Businesses",
-            "n8n automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests and documents. Published pricing from $1,500. 20-minute call.")),
+            "n8n automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests and documents. Starting prices from $1,500. 20-minute call.")),
     "p-site": dict(
-        fr=("Forfait Site web sur mesure à 1 500 $ | Rouages IA",
-            "Site vitrine sur mesure jusqu'à 5 pages, formulaire avec notification, mise en ligne incluse. Livré en 5 à 10 jours ouvrables. 1 500 $, paiement unique."),
-        en=("Custom Website Package, $1,500 | Rouages IA",
-            "Custom showcase website up to 5 pages, contact form with notification, launch included. Delivered in 5 to 10 business days. $1,500, one-time payment.")),
+        fr=("Forfait Site web sur mesure dès 1 500 $ | Rouages IA",
+            "Site vitrine sur mesure jusqu'à 5 pages, formulaire avec notification, mise en ligne incluse. Livré en 5 à 10 jours ouvrables. À partir de 1 500 $, paiement unique."),
+        en=("Custom Website Package, from $1,500 | Rouages IA",
+            "Custom showcase website up to 5 pages, contact form with notification, launch included. Delivered in 5 to 10 business days. From $1,500, one-time payment.")),
     "p-siteauto": dict(
-        fr=("Forfait Site + Automatisation à 3 200 $ | Rouages IA",
-            "Site sur mesure, réservation en ligne automatisée et jusqu'à 3 automatisations (relances, notifications, qualification). Livré en 2 à 3 semaines. 3 200 $."),
-        en=("Website + Automation Package, $3,200 | Rouages IA",
-            "Custom website, automated online booking and up to 3 automations (follow-ups, notifications, qualification). Delivered in 2 to 3 weeks. $3,200.")),
+        fr=("Forfait Site + Automatisation dès 3 200 $ | Rouages IA",
+            "Site sur mesure, réservation en ligne automatisée et jusqu'à 3 automatisations (relances, notifications, qualification). Livré en 2 à 3 semaines. À partir de 3 200 $."),
+        en=("Website + Automation Package, from $3,200 | Rouages IA",
+            "Custom website, automated online booking and up to 3 automations (follow-ups, notifications, qualification). Delivered in 2 to 3 weeks. From $3,200.")),
     "p-recruit": dict(
-        fr=("Forfait Automatisation Pro à 2 800 $ : automatisations pour PME | Rouages IA",
-            "Pour les PME qui ont déjà un site : suivi des clients ou des dossiers, relances automatiques, qualification des demandes et avis à l'équipe, sur vos outils actuels. 2 800 $, paiement unique."),
-        en=("Automation Pro Package, $2,800: Small Business Automation | Rouages IA",
-            "For small businesses that already have a website: client or file tracking, automatic follow-ups, request qualification and team notifications, on your current tools. $2,800, one-time payment.")),
+        fr=("Forfait Automatisation Pro dès 2 800 $ : automatisations pour PME | Rouages IA",
+            "Pour les PME qui ont déjà un site : suivi des clients ou des dossiers, relances automatiques, qualification des demandes et avis à l'équipe, sur vos outils actuels. À partir de 2 800 $, paiement unique."),
+        en=("Automation Pro Package, from $2,800: Small Business Automation | Rouages IA",
+            "For small businesses that already have a website: client or file tracking, automatic follow-ups, request qualification and team notifications, on your current tools. From $2,800, one-time payment.")),
     "p-suite": dict(
-        fr=("Suite IA Complète de 5 500 $ à 7 000 $ | Rouages IA",
-            "Automatisations connectées, intégration CRM complète, agent IA sur mesure, formation et 6 mois de support. Portée établie avec vous. 5 500 $ à 7 000 $."),
-        en=("Complete AI Suite, $5,500 to $7,000 | Rouages IA",
-            "Connected automations, full CRM integration, custom AI agent, training and 6 months of support. Scope set with you. $5,500 to $7,000.")),
+        fr=("Suite IA Complète dès 5 500 $ | Rouages IA",
+            "Automatisations connectées, intégration CRM complète, agent IA sur mesure, formation et 6 mois de support. Portée établie avec vous. À partir de 5 500 $."),
+        en=("Complete AI Suite, from $5,500 | Rouages IA",
+            "Connected automations, full CRM integration, custom AI agent, training and 6 months of support. Scope set with you. From $5,500.")),
     "terms": dict(fr=("Conditions générales | Rouages IA",
                       "Conditions générales de Rouages IA : services, commande et paiement, délais, révisions, annulation, propriété et droit applicable."), en=None),
     "privacy": dict(fr=("Politique de confidentialité | Rouages IA",
@@ -190,7 +191,7 @@ def org_jsonld():
         "knowsAbout": ["Automatisation des processus d'affaires", "n8n", "Agents IA", "Loi 25"],
         "areaServed": [{"@type": "AdministrativeArea", "name": "Québec"}, {"@type": "Country", "name": "Canada"}],
         "knowsLanguage": ["fr-CA", "en-CA"],
-        "priceRange": "1500 $ – 7000 $ CAD",
+        "priceRange": "À partir de 750 $ CAD",
         "founder": FOUNDER,
         "sameAs": SAME_AS,
     }
@@ -204,7 +205,9 @@ def service_jsonld(key, lang, name, desc):
                  "priceSpecification": {"@type": "PriceSpecification", "minPrice": low, "maxPrice": high, "priceCurrency": "CAD"},
                  "url": url(path)}
     else:
-        offer = {"@type": "Offer", "price": low, "priceCurrency": "CAD", "url": url(path)}
+        offer = {"@type": "Offer", "priceCurrency": "CAD",
+                 "priceSpecification": {"@type": "PriceSpecification", "minPrice": low, "priceCurrency": "CAD"},
+                 "url": url(path)}
     return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc,
             "provider": {"@id": BASE + "/#organisation"}, "areaServed": {"@type": "AdministrativeArea", "name": "Québec"},
             "inLanguage": "fr-CA" if lang == "fr" else "en-CA", "url": url(path), "offers": offer}
@@ -297,10 +300,10 @@ def lang_links(key, active):
 INDEX_EDITS = []  # accueil réécrit à la main (PR humaniser)
 # Prix visibles sur les cartes de l'accueil
 PRICE_LINES = [
-    ('<div class="price-tag" data-fr="Site" data-en="Website">Site</div>', "1 500 $", "$1,500", "paiement unique", "one-time payment"),
-    ('<div class="price-tag" data-fr="Site + Automatisation" data-en="Website + Automation">Site + Automatisation</div>', "3 200 $", "$3,200", "paiement unique", "one-time payment"),
-    ('<div class="price-tag" data-fr="Automatisation Pro" data-en="Automation Pro">Automatisation Pro</div>', "2 800 $", "$2,800", "paiement unique", "one-time payment"),
-    ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "5 500 $ – 7 000 $", "$5,500 – $7,000", "selon la portée", "depending on scope"),
+    ('<div class="price-tag" data-fr="Site" data-en="Website">Site</div>', "dès 1 500 $", "from $1,500", "paiement unique", "one-time payment"),
+    ('<div class="price-tag" data-fr="Site + Automatisation" data-en="Website + Automation">Site + Automatisation</div>', "dès 3 200 $", "from $3,200", "paiement unique", "one-time payment"),
+    ('<div class="price-tag" data-fr="Automatisation Pro" data-en="Automation Pro">Automatisation Pro</div>', "dès 2 800 $", "from $2,800", "paiement unique", "one-time payment"),
+    ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "dès 5 500 $", "from $5,500", "selon la portée", "depending on scope"),
 ]
 PRICE_STYLE = 'style="font-family:\'Archivo\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
 PRICE_SUB_STYLE = 'style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;"'
@@ -553,7 +556,7 @@ def head_common(lang):
 <script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261215e">
+<link rel="stylesheet" href="/assets/site.css?v=20261216a">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 

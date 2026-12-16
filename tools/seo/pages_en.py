@@ -4,7 +4,7 @@ PAGES = {}
 
 PAGES["recruitment-automation"] = dict(
     title="Recruitment Agency Automation in Quebec | Rouages IA",
-    desc="Automated candidate follow-ups, pre-screening, interview reminders and job order tracking for independent recruitment and staffing agencies in Quebec and Canada. Automation Pro: $2,800.",
+    desc="Automated candidate follow-ups, pre-screening, interview reminders and job order tracking for independent recruitment and staffing agencies in Quebec and Canada. Automation Pro: from $2,800.",
     crumb="Recruitment automation",
     eyebrow="Industries · Recruitment",
     h1="Automation for recruitment agencies",
@@ -62,14 +62,14 @@ PAGES["recruitment-automation"] = dict(
     <div class="price-card">
       <div class="for">Recruitment agencies</div>
       <h3>Automation Pro</h3>
-      <div class="amount">$2,800</div><div class="sub">one-time payment, plus taxes</div>
-      <ul><li>Automated candidate tracking</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Real-time team notifications</li><li>Integration with your current tracking tools</li><li>Optional monthly maintenance: $250/month</li></ul>
+      <div class="from">From</div><div class="amount">$2,800</div><div class="sub">one-time payment, plus taxes</div>
+      <ul><li>Automated candidate tracking</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Real-time team notifications</li><li>Integration with your current tracking tools</li><li>Optional monthly maintenance: from $150/month</li></ul>
       <a class="btn-ghost" href="/en/automation-pro-package">See the package</a>
     </div>
     <div class="price-card">
       <div class="for">Broader needs</div>
       <h3>Complete AI Suite</h3>
-      <div class="amount">$5,500 – $7,000</div><div class="sub">depending on project scope</div>
+      <div class="from">From</div><div class="amount">$5,500</div><div class="sub">depending on project scope</div>
       <ul><li>Several connected automations</li><li>Full CRM integration</li><li>Custom AI agent / chatbot</li><li>Team training</li><li>6 months of priority support</li></ul>
       <a class="btn-ghost" href="/en/ai-suite-package">See the package</a>
     </div>
@@ -124,8 +124,8 @@ PAGES["ai-agent-recruiting"] = dict(
 
 <section class="block prose">
   <h2>What it costs</h2>
-  <p>A custom AI agent is part of the <a href="/en/ai-suite-package">Complete AI Suite</a> ($5,500 to $7,000 depending on scope). AI model usage fees are extra and depend on conversation volume. We estimate them with you during discovery, so there are no surprises.</p>
-  <p>If you'd rather start by automating follow-ups and tracking, without a conversational agent, the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800) is a better starting point.</p>
+  <p>A custom AI agent is part of the <a href="/en/ai-suite-package">Complete AI Suite</a> (from $5,500, depending on scope). AI model usage fees are extra and depend on conversation volume. We estimate them with you during discovery, so there are no surprises.</p>
+  <p>If you'd rather start by automating follow-ups and tracking, without a conversational agent, the <a href="/en/automation-pro-package">Automation Pro package</a> (from $2,800) is a better starting point.</p>
 </section>
 """,
     cta_h="See whether an AI agent makes sense for your agency",
@@ -134,38 +134,57 @@ PAGES["ai-agent-recruiting"] = dict(
 
 PAGES["pricing"] = dict(
     title="Pricing: Websites, Automations and AI Agents | Rouages IA",
-    desc="Clear one-time pricing: Website $1,500, Website + Automation $3,200, Automation Pro $2,800, Complete AI Suite $5,500 to $7,000. What's included and timelines.",
+    desc="Starting prices, one-time payment: Website from $1,500, Website + Automation from $3,200, Automation Pro from $2,800, Complete AI Suite from $5,500. What's included and timelines.",
     crumb="Pricing",
     eyebrow="Packages and pricing",
     h1="Our pricing",
-    lead="Four packages, each a one-time payment, for small businesses in any industry. For now, we don't take online payments: we start with a call. Prices are in Canadian dollars, plus applicable taxes. Not sure which one you need? A 20-minute call is enough to find out.",
+    lead="Four packages, each a one-time payment, plus an entry point from $750, for small businesses in any industry. Posted prices are starting prices: the exact price is set after a 20-minute call and written in the proposal, before any payment. For now, we don't take online payments: we start with a call. Prices are in Canadian dollars, plus applicable taxes.",
     body="""
 <section class="block">
   <h2>The four packages</h2>
   <div class="price-grid">
     <div class="price-card">
       <div class="for">Online presence</div><h3>Website</h3>
-      <div class="amount">$1,500</div><div class="sub">one-time payment</div>
+      <div class="from">From</div><div class="amount">$1,500</div><div class="sub">one-time payment</div>
       <ul><li>Custom showcase site, up to 5 pages</li><li>Contact form with notification</li><li>Mobile, tablet and desktop</li><li>Launch included</li><li>Delivered in 5 to 10 business days</li><li>30 days of minor adjustments</li></ul>
       <a class="btn-ghost" href="/en/website-package">Details</a>
     </div>
     <div class="price-card">
       <div class="for">Website and first automations</div><h3>Website + Automation</h3>
-      <div class="amount">$3,200</div><div class="sub">one-time payment</div>
+      <div class="from">From</div><div class="amount">$3,200</div><div class="sub">one-time payment</div>
       <ul><li>Everything in Website</li><li>Automated online booking</li><li>Up to 3 automations</li><li>Calendar and email integration</li><li>1 month of priority support</li><li>Delivered in 2 to 3 weeks</li></ul>
       <a class="btn-ghost" href="/en/website-automation-package">Details</a>
     </div>
     <div class="price-card">
       <div class="for">You already have a website</div><h3>Automation Pro</h3>
-      <div class="amount">$2,800</div><div class="sub">one-time payment</div>
-      <ul><li>Automated tracking of your clients or files</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Team notifications</li><li>Connected to your current tools</li><li>Optional maintenance: $250/month</li></ul>
+      <div class="from">From</div><div class="amount">$2,800</div><div class="sub">one-time payment</div>
+      <ul><li>Automated tracking of your clients or files</li><li>Follow-ups after X days without a reply</li><li>Qualification of incoming requests</li><li>Team notifications</li><li>Connected to your current tools</li><li>Optional monthly maintenance: from $150/month</li></ul>
       <a class="btn-ghost" href="/en/automation-pro-package">Details</a>
     </div>
     <div class="price-card">
       <div class="for">Custom projects</div><h3>Complete AI Suite</h3>
-      <div class="amount">$5,500 – $7,000</div><div class="sub">depending on scope</div>
+      <div class="from">From</div><div class="amount">$5,500</div><div class="sub">depending on scope</div>
       <ul><li>Several connected automations</li><li>Full CRM integration</li><li>Custom AI agent / chatbot</li><li>Team training</li><li>6 months of priority support</li></ul>
       <a class="btn-ghost" href="/en/ai-suite-package">Details</a>
+    </div>
+  </div>
+  <p class="price-note">Exact price after a 20-minute call. Plus applicable taxes.</p>
+</section>
+
+<section class="block">
+  <h2>To start small, or after delivery</h2>
+  <div class="price-grid price-grid-2">
+    <div class="price-card">
+      <div class="for">Entry point</div><h3>First Automation</h3>
+      <div class="from">From</div><div class="amount">$750</div><div class="sub">one-time payment</div>
+      <ul><li>One repetitive task automated</li><li>Chosen with you during the call</li><li>Connected to your current tools</li><li>Delivered in about one week</li><li>A good way to test before a bigger project</li></ul>
+      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Book a call</a>
+    </div>
+    <div class="price-card">
+      <div class="for">Add-on to any package</div><h3>Monthly Maintenance</h3>
+      <div class="from">From</div><div class="amount">$150</div><div class="sub">per month, optional</div>
+      <ul><li>Monitoring of your automations</li><li>Fixes if a tool changes or breaks</li><li>Small adjustments as needed</li><li>No long-term commitment</li></ul>
+      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Book a call</a>
     </div>
   </div>
 </section>
@@ -325,6 +344,8 @@ FAQ_EN = [
      "The full website, an integrated booking system, up to 3 automations (follow-ups, notifications, qualification), calendar and email integration, and one month of priority support after launch."),
     ("Do I own what you build?",
      "Yes. Once the project is paid in full and delivered, the website and automations are yours, with full access. We can also show you the basics so you can make small changes yourself."),
+    ("Why “starting at” prices?",
+     "Every small business has its own tools and needs. The posted price is where the package starts. The exact price is set after a 20-minute call and written in the proposal, before any payment. To start small, the First Automation (from $750) automates a single task, delivered in about one week."),
     ("Are there recurring fees?",
      "Our packages are one-time payments. Some third-party tools have their own subscriptions (CRM, Zapier or Make, AI model usage fees). We list them with you before we start. Monthly maintenance is optional, from $150/month."),
     ("Which payment methods do you accept?",
@@ -586,10 +607,11 @@ PAGES["waitlist"] = dict(
       <label for="wl-forfait">Package you're interested in <span class="wl-opt">(optional)</span></label>
       <select id="wl-forfait" name="forfait">
         <option value="">Not sure yet</option>
-        <option value="Site">Website ($1,500)</option>
-        <option value="Site + Automatisation">Website + Automation ($3,200)</option>
-        <option value="Automatisation Pro">Automation Pro ($2,800)</option>
-        <option value="Suite IA Complète">Complete AI Suite ($5,500 to $7,000)</option>
+        <option value="Première automatisation">First Automation (from $750)</option>
+        <option value="Site">Website (from $1,500)</option>
+        <option value="Site + Automatisation">Website + Automation (from $3,200)</option>
+        <option value="Automatisation Pro">Automation Pro (from $2,800)</option>
+        <option value="Suite IA Complète">Complete AI Suite (from $5,500)</option>
       </select>
     </div>
     <label class="wl-consent">
@@ -680,7 +702,7 @@ PAGES["business-automation"] = dict(
 
 <section class="block prose">
   <h2>Pricing</h2>
-  <p>Our <a href="/en/pricing">packages</a> are published, as one-time payments: <a href="/en/website-package">Website</a> $1,500, <a href="/en/website-automation-package">Website + Automation</a> $3,200, <a href="/en/automation-pro-package">Automation Pro</a> $2,800 and <a href="/en/ai-suite-package">Complete AI Suite</a> $5,500 to $7,000. Third-party tools (n8n, Zapier or Make subscription, AI model usage fees) are listed with you before we start.</p>
+  <p>Our <a href="/en/pricing">packages</a> have published starting prices, as one-time payments: <a href="/en/website-package">Website</a> from $1,500, <a href="/en/website-automation-package">Website + Automation</a> from $3,200, <a href="/en/automation-pro-package">Automation Pro</a> from $2,800 and <a href="/en/ai-suite-package">Complete AI Suite</a> from $5,500. The exact price is set after a 20-minute call. To start small: a <a href="/en/pricing">First Automation</a> from $750, a single task, delivered in about one week. Third-party tools (n8n, Zapier or Make subscription, AI model usage fees) are listed with you before we start.</p>
   <p><strong>Taking on new projects starting in January.</strong> <a href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{{"layout":"month_view"}}'>Book a 20-minute call</a> to talk it over, with no commitment.</p>
 </section>
 """,
