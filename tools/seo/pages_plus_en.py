@@ -62,7 +62,7 @@ PAGES["interview-scheduling-automation"] = dict(
 
 <section class="block prose">
   <h2>Package and related pages</h2>
-  <p>Interview scheduling is part of the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800, one-time payment). It pairs well with <a href="/en/automated-candidate-follow-ups">automated candidate follow-ups</a> and <a href="/en/client-reporting-recruitment">search tracking for your clients</a>. Overview: <a href="/en/recruitment-automation">automation for recruitment agencies</a>.</p>
+  <p>Interview scheduling is part of the <a href="/en/automation-pro-package">Automation Pro package</a> (from $2,800, one-time payment). It pairs well with <a href="/en/automated-candidate-follow-ups">automated candidate follow-ups</a> and <a href="/en/client-reporting-recruitment">search tracking for your clients</a>. Overview: <a href="/en/recruitment-automation">automation for recruitment agencies</a>.</p>
 </section>
 """,
     faq=[
@@ -110,7 +110,7 @@ PAGES["automated-candidate-follow-ups"] = dict(
 
 <section class="block prose">
   <h2>Going further</h2>
-  <p>Our article <a href="/en/blog/candidate-follow-up-automation">Following up with candidates without spending your days on it</a> covers what to automate and what to keep human. The <a href="/en/use-cases">silent candidate use case</a> shows an example (DEMO / CONCEPT). Follow-ups are part of the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800).</p>
+  <p>Our article <a href="/en/blog/candidate-follow-up-automation">Following up with candidates without spending your days on it</a> covers what to automate and what to keep human. The <a href="/en/use-cases">silent candidate use case</a> shows an example (DEMO / CONCEPT). Follow-ups are part of the <a href="/en/automation-pro-package">Automation Pro package</a> (from $2,800).</p>
 </section>
 """,
     faq=[
@@ -208,7 +208,7 @@ PAGES["client-reporting-recruitment"] = dict(
 
 <section class="block prose">
   <h2>Package and related pages</h2>
-  <p>The weekly report is part of the <a href="/en/automation-pro-package">Automation Pro package</a> ($2,800). It works even better when steps update themselves, thanks to <a href="/en/interview-scheduling-automation">automated interview scheduling</a> and <a href="/en/automated-candidate-follow-ups">automated follow-ups</a>.</p>
+  <p>The weekly report is part of the <a href="/en/automation-pro-package">Automation Pro package</a> (from $2,800). It works even better when steps update themselves, thanks to <a href="/en/interview-scheduling-automation">automated interview scheduling</a> and <a href="/en/automated-candidate-follow-ups">automated follow-ups</a>.</p>
 </section>
 """,
     faq=[
@@ -259,7 +259,7 @@ PAGES["industries"] = dict(
     <li>We start from your current tools before suggesting new ones.</li>
     <li>A person keeps the decisions. Automation prepares, reminds and files.</li>
     <li>We account for Law 25 and Canada's anti-spam legislation from the design stage.</li>
-    <li>Published prices: <a href="/en/website-package">Website</a> $1,500, <a href="/en/website-automation-package">Website + Automation</a> $3,200, <a href="/en/automation-pro-package">Automation Pro</a> $2,800, <a href="/en/ai-suite-package">Complete AI Suite</a> $5,500 to $7,000.</li>
+    <li>Starting prices: <a href="/en/website-package">Website</a> from $1,500, <a href="/en/website-automation-package">Website + Automation</a> from $3,200, <a href="/en/automation-pro-package">Automation Pro</a> from $2,800, <a href="/en/ai-suite-package">Complete AI Suite</a> from $5,500.</li>
   </ul>
 </section>
 
@@ -313,7 +313,7 @@ PAGES["clinics"] = dict(
 
 <section class="block prose">
   <h2>Where to start</h2>
-  <p>Many clinics already use practice management software that offers online booking and reminders. In that case, the first step is to configure it well, not to add a tool. We work on what's missing around it: a clear website, forms, waitlist, frequent questions. The <a href="/en/website-automation-package">Website + Automation</a> package ($3,200) covers most of these needs.</p>
+  <p>Many clinics already use practice management software that offers online booking and reminders. In that case, the first step is to configure it well, not to add a tool. We work on what's missing around it: a clear website, forms, waitlist, frequent questions. The <a href="/en/website-automation-package">Website + Automation</a> package (from $3,200) covers most of these needs.</p>
 {HONEST}
 {WAITLIST}
 </section>
@@ -365,7 +365,7 @@ PAGES["accounting-firms"] = dict(
 
 <section class="block prose">
   <h2>Where to start</h2>
-  <p>Many accounting packages and client portals already offer some of these features. We start by looking at what you have and what isn't being used. The <a href="/en/website-automation-package">Website + Automation</a> package ($3,200) covers a first set of automations; the <a href="/en/ai-suite-package">Complete AI Suite</a> fits when several tools need to be connected.</p>
+  <p>Many accounting packages and client portals already offer some of these features. We start by looking at what you have and what isn't being used. The <a href="/en/website-automation-package">Website + Automation</a> package (from $3,200) covers a first set of automations; the <a href="/en/ai-suite-package">Complete AI Suite</a> fits when several tools need to be connected.</p>
 {HONEST}
 {WAITLIST}
 </section>
@@ -413,7 +413,7 @@ PAGES["real-estate-brokers"] = dict(
 
 <section class="block prose">
   <h2>Where to start</h2>
-  <p>If you already use a real estate CRM, the first step is often to connect your inquiry sources to it properly. The <a href="/en/website-automation-package">Website + Automation</a> package ($3,200) covers a personal website and a first set of automations.</p>
+  <p>If you already use a real estate CRM, the first step is often to connect your inquiry sources to it properly. The <a href="/en/website-automation-package">Website + Automation</a> package (from $3,200) covers a personal website and a first set of automations.</p>
 {HONEST}
 {WAITLIST}
 </section>
@@ -464,7 +464,7 @@ PAGES["construction-contractors"] = dict(
 
 <section class="block prose">
   <h2>Where to start</h2>
-  <p>Often the best first step is the quote request form: it's what avoids wasted trips. The <a href="/en/website-package">Website</a> package ($1,500) includes a form with notification; the <a href="/en/website-automation-package">Website + Automation</a> package ($3,200) adds scheduling and follow-ups.</p>
+  <p>Often the best first step is the quote request form: it's what avoids wasted trips. The <a href="/en/website-package">Website</a> package (from $1,500) includes a form with notification; the <a href="/en/website-automation-package">Website + Automation</a> package (from $3,200) adds scheduling and follow-ups.</p>
 {HONEST}
 {WAITLIST}
 </section>
@@ -512,7 +512,7 @@ PAGES["retail-shops"] = dict(
 
 <section class="block prose">
   <h2>Where to start</h2>
-  <p>If you already have an e-commerce platform or a modern point of sale, many features already exist. We start by turning them on properly. The <a href="/en/website-automation-package">Website + Automation</a> package ($3,200) covers a website and a first set of automations; a custom AI assistant is part of the <a href="/en/ai-suite-package">Complete AI Suite</a>.</p>
+  <p>If you already have an e-commerce platform or a modern point of sale, many features already exist. We start by turning them on properly. The <a href="/en/website-automation-package">Website + Automation</a> package (from $3,200) covers a website and a first set of automations; a custom AI assistant is part of the <a href="/en/ai-suite-package">Complete AI Suite</a>.</p>
 {HONEST}
 {WAITLIST}
 </section>

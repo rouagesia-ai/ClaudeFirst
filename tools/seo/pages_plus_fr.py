@@ -64,7 +64,7 @@ PAGES["planification-entrevues-recrutement"] = dict(
 
 <section class="block prose">
   <h2>Forfait et liens utiles</h2>
-  <p>La planification d'entrevues fait partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $, paiement unique). Elle se combine bien avec les <a href="/relances-candidats-automatiques">relances automatiques de candidats</a> et le <a href="/rapports-clients-recrutement">suivi des mandats pour vos clients</a>. Vue d'ensemble : <a href="/automatisation-recrutement">automatisation pour cabinets de recrutement</a>.</p>
+  <p>La planification d'entrevues fait partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (dès 2 800 $, paiement unique). Elle se combine bien avec les <a href="/relances-candidats-automatiques">relances automatiques de candidats</a> et le <a href="/rapports-clients-recrutement">suivi des mandats pour vos clients</a>. Vue d'ensemble : <a href="/automatisation-recrutement">automatisation pour cabinets de recrutement</a>.</p>
 </section>
 """,
     faq=[
@@ -112,7 +112,7 @@ PAGES["relances-candidats-automatiques"] = dict(
 
 <section class="block prose">
   <h2>Pour aller plus loin</h2>
-  <p>Notre article <a href="/blog/relancer-candidats-automatisation">Relancer les candidats sans y passer vos journées</a> détaille quoi automatiser et quoi garder humain. Le <a href="/cas-usage">cas d'usage du candidat silencieux</a> montre un exemple (DÉMO / CONCEPT). Les relances font partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $).</p>
+  <p>Notre article <a href="/blog/relancer-candidats-automatisation">Relancer les candidats sans y passer vos journées</a> détaille quoi automatiser et quoi garder humain. Le <a href="/cas-usage">cas d'usage du candidat silencieux</a> montre un exemple (DÉMO / CONCEPT). Les relances font partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (dès 2 800 $).</p>
 </section>
 """,
     faq=[
@@ -210,7 +210,7 @@ PAGES["rapports-clients-recrutement"] = dict(
 
 <section class="block prose">
   <h2>Forfait et liens utiles</h2>
-  <p>Le rapport hebdomadaire fait partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (2 800 $). Il fonctionne encore mieux quand les étapes se mettent à jour toutes seules, grâce à la <a href="/planification-entrevues-recrutement">planification d'entrevues automatisée</a> et aux <a href="/relances-candidats-automatiques">relances automatiques</a>.</p>
+  <p>Le rapport hebdomadaire fait partie du <a href="/forfait-automatisation-pro">forfait Automatisation Pro</a> (dès 2 800 $). Il fonctionne encore mieux quand les étapes se mettent à jour toutes seules, grâce à la <a href="/planification-entrevues-recrutement">planification d'entrevues automatisée</a> et aux <a href="/relances-candidats-automatiques">relances automatiques</a>.</p>
 </section>
 """,
     faq=[
@@ -261,7 +261,7 @@ PAGES["secteurs"] = dict(
     <li>Nous partons de vos outils actuels avant d'en proposer de nouveaux.</li>
     <li>Une personne garde les décisions. L'automatisation prépare, rappelle et classe.</li>
     <li>Nous tenons compte de la Loi 25 et de la loi canadienne anti-pourriel dès la conception.</li>
-    <li>Prix affichés : <a href="/forfait-site">Site</a> 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> 2 800 $, <a href="/forfait-suite-ia">Suite IA Complète</a> 5 500 $ à 7 000 $.</li>
+    <li>Prix de départ : <a href="/forfait-site">Site</a> dès 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> dès 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> dès 2 800 $, <a href="/forfait-suite-ia">Suite IA Complète</a> dès 5 500 $.</li>
   </ul>
 </section>
 
@@ -315,7 +315,7 @@ PAGES["cliniques"] = dict(
 
 <section class="block prose">
   <h2>Par où commencer</h2>
-  <p>Beaucoup de cliniques utilisent déjà un logiciel de gestion qui offre la réservation en ligne et les rappels. Dans ce cas, la première étape est de bien le configurer, pas d'ajouter un outil. Nous intervenons sur ce qui manque autour : site web clair, formulaires, liste d'attente, questions fréquentes. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (3 200 $) couvre la plupart de ces besoins.</p>
+  <p>Beaucoup de cliniques utilisent déjà un logiciel de gestion qui offre la réservation en ligne et les rappels. Dans ce cas, la première étape est de bien le configurer, pas d'ajouter un outil. Nous intervenons sur ce qui manque autour : site web clair, formulaires, liste d'attente, questions fréquentes. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (dès 3 200 $) couvre la plupart de ces besoins.</p>
 {HONNETE}
 {WAITLIST}
 </section>
@@ -367,7 +367,7 @@ PAGES["cabinets-comptables"] = dict(
 
 <section class="block prose">
   <h2>Par où commencer</h2>
-  <p>Plusieurs logiciels de comptabilité et portails clients offrent déjà une partie de ces fonctions. Nous commençons par voir ce que vous avez et ce qui n'est pas utilisé. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (3 200 $) couvre un premier ensemble d'automatisations; la <a href="/forfait-suite-ia">Suite IA Complète</a> convient quand plusieurs outils doivent être reliés.</p>
+  <p>Plusieurs logiciels de comptabilité et portails clients offrent déjà une partie de ces fonctions. Nous commençons par voir ce que vous avez et ce qui n'est pas utilisé. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (dès 3 200 $) couvre un premier ensemble d'automatisations; la <a href="/forfait-suite-ia">Suite IA Complète</a> convient quand plusieurs outils doivent être reliés.</p>
 {HONNETE}
 {WAITLIST}
 </section>
@@ -415,7 +415,7 @@ PAGES["courtiers-immobiliers"] = dict(
 
 <section class="block prose">
   <h2>Par où commencer</h2>
-  <p>Si vous utilisez déjà un CRM immobilier, la première étape est souvent de mieux brancher vos sources de demandes dessus. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (3 200 $) couvre un site personnel et un premier ensemble d'automatisations.</p>
+  <p>Si vous utilisez déjà un CRM immobilier, la première étape est souvent de mieux brancher vos sources de demandes dessus. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (dès 3 200 $) couvre un site personnel et un premier ensemble d'automatisations.</p>
 {HONNETE}
 {WAITLIST}
 </section>
@@ -466,7 +466,7 @@ PAGES["entrepreneurs-construction"] = dict(
 
 <section class="block prose">
   <h2>Par où commencer</h2>
-  <p>Souvent, le meilleur premier pas est le formulaire de soumission : c'est lui qui évite les déplacements inutiles. Le forfait <a href="/forfait-site">Site</a> (1 500 $) inclut un formulaire avec notification; le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (3 200 $) ajoute la planification et les relances.</p>
+  <p>Souvent, le meilleur premier pas est le formulaire de soumission : c'est lui qui évite les déplacements inutiles. Le forfait <a href="/forfait-site">Site</a> (dès 1 500 $) inclut un formulaire avec notification; le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (dès 3 200 $) ajoute la planification et les relances.</p>
 {HONNETE}
 {WAITLIST}
 </section>
@@ -514,7 +514,7 @@ PAGES["commerces"] = dict(
 
 <section class="block prose">
   <h2>Par où commencer</h2>
-  <p>Si vous avez déjà une plateforme de commerce en ligne ou un point de vente moderne, beaucoup de fonctions existent déjà. Nous commençons par les activer correctement. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (3 200 $) couvre un site et un premier ensemble d'automatisations; un assistant IA sur mesure fait partie de la <a href="/forfait-suite-ia">Suite IA Complète</a>.</p>
+  <p>Si vous avez déjà une plateforme de commerce en ligne ou un point de vente moderne, beaucoup de fonctions existent déjà. Nous commençons par les activer correctement. Le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a> (dès 3 200 $) couvre un site et un premier ensemble d'automatisations; un assistant IA sur mesure fait partie de la <a href="/forfait-suite-ia">Suite IA Complète</a>.</p>
 {HONNETE}
 {WAITLIST}
 </section>
