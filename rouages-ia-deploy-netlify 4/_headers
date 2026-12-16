@@ -1,8 +1,11 @@
 # En-têtes Netlify (audit SEO du 13 décembre 2026)
+# X-Frame-Options et frame-ancestors : empêchent d'afficher le site dans un cadre ailleurs (clickjacking)
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
 
 # Polices : fichiers qui ne changent jamais sous le même nom
 /assets/fonts/*
