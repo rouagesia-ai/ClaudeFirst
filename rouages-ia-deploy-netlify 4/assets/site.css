@@ -343,7 +343,8 @@ th{color:var(--ink);font-weight:800;}
 .block .dt-results h2{max-width:none;}
 #dt-cv,.dt-pre,.wl-field input,.wl-field select{background:var(--paper-2);}
 .dt-bar{background:var(--paper-3);}
-.wordmark{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:100%;font-size:24px;letter-spacing:-0.03em;line-height:1;white-space:nowrap;}
+.wordmark{display:inline-block;width:158px;height:35px;background:currentColor;-webkit-mask:url(/assets/logo-rouages-ia.svg) no-repeat left center/contain;mask:url(/assets/logo-rouages-ia.svg) no-repeat left center/contain;overflow:hidden;text-indent:200%;white-space:nowrap;font-size:16px;line-height:1;}
+@media (max-width:760px){.wordmark{width:140px;height:31px;}}
 
 /* Menu centré dans l'en-tête, comme sur l'accueil */
 @media (min-width:1081px){
