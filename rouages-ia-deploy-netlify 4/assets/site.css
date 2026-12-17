@@ -103,7 +103,7 @@ td{color:var(--muted);}
 /* Pied de page */
 .site-footer{border-top:1px solid var(--line);padding:56px 6vw 40px;font-size:14px;color:rgba(27,29,31,0.55);}
 .footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:30px;margin-bottom:36px;}
-.footer-cols h4{font-family:'Archivo',sans-serif;color:var(--ink);font-size:15px;margin-bottom:12px;font-weight:500;}
+.footer-cols h4,.footer-cols .ft-h{font-family:'Archivo',sans-serif;color:var(--ink);font-size:15px;margin-bottom:12px;font-weight:500;line-height:1.3;letter-spacing:-0.01em;}
 .footer-cols ul{list-style:none;}
 .footer-cols li{margin-bottom:8px;}
 .footer-cols a{text-decoration:none;}
@@ -307,7 +307,7 @@ th{color:var(--ink);font-weight:800;}
 .site-footer{background:var(--ink);color:rgba(237,234,225,.7);border:none;border-radius:var(--r-lg) var(--r-lg) 0 0;margin-top:40px;padding:60px var(--pad) 30px;}
 .site-footer .brand{color:var(--paper);}
 .site-footer .brand svg circle{fill:var(--ink);}
-.footer-cols h4{color:var(--paper);font-weight:800;}
+.footer-cols h4,.footer-cols .ft-h{color:var(--paper);font-weight:800;}
 .footer-cols a:hover{color:var(--brass-hi);}
 .footer-bottom{border-top:1px solid rgba(237,234,225,.14);}
 
@@ -367,3 +367,14 @@ th{color:var(--ink);font-weight:800;}
 body{position:relative;}
 body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);height:min(520px,62vh);background:url(/assets/halftone/coin-pages.png?v=20261215e) right top/contain no-repeat;pointer-events:none;z-index:0;}
 @media (max-width:860px){body::before{width:70vw;height:260px;opacity:.55;}}
+
+/* Zones tactiles 44 px sur mobile (audit ui-ux-pro-max) */
+@media (max-width:760px){
+  .lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
+  .footer-cols li{margin-bottom:0;}
+  .footer-cols li a,.crumbs a{display:inline-flex;align-items:center;min-height:44px;}
+  .faq summary{min-height:44px;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media (max-width:760px){.post-more{display:inline-flex;align-items:center;min-height:44px;}}
