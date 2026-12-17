@@ -42,7 +42,7 @@
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", {origin:"https://cal.com"});
   Cal("ui", {styles:{branding:{brandColor:"#B8823D"}}, hideEventTypeDetails:false, layout:"month_view"});
-  const CAL_LINK = "rouagesia-pw0sil/appel-decouverte";
+  const CAL_LINK = "rouagesia/appel-decouverte";
 </script>
 
 <link rel="stylesheet" href="/assets/home.css?v=20261216c">
@@ -67,7 +67,7 @@
     <span class="lang-sep">/</span>
     <a class="lang-btn" data-lang="en" href="/en/website-package" hreflang="en" lang="en">EN</a>
   </div>
-  <a href="#" class="nav-cta" data-cal-link="rouagesia-pw0sil/appel-decouverte" data-cal-config='{"layout":"month_view"}' data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</a>
+  <a href="#" class="nav-cta" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{"layout":"month_view"}' data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"><span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="sr-only" data-fr="Ouvrir le menu" data-en="Open menu">Ouvrir le menu</span></button>
 </header>
 
@@ -97,7 +97,7 @@
     <div class="price">1 500 $</div>
     <div class="price-sub" data-fr="paiement unique. Prix exact après un appel de 20 minutes." data-en="one-time payment. Exact price after a 20-minute call.">paiement unique. Prix exact après un appel de 20 minutes.</div>
     <!-- STRIPE en pause (2026-12-12) : remettre le bouton « Payer maintenant » avec data-stripe-link="https://buy.stripe.com/3cI3cneSGeoecr5034bZe00" -->
-    <a href="#" class="btn-primary price-cta" data-cal-link="rouagesia-pw0sil/appel-decouverte" data-cal-config='{"layout":"month_view"}'><span data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</span></a>
+    <a href="#" class="btn-primary price-cta" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{"layout":"month_view"}'><span data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</span></a>
     <p class="note" data-fr-html="<strong>Nouveaux mandats à partir de janvier.</strong> On commence par un appel de 20 minutes, sans engagement. Aucun paiement en ligne pour l'instant." data-en-html="<strong>Taking on new projects starting in January.</strong> We start with a 20-minute call, no commitment. No online payment for now."><strong>Nouveaux mandats à partir de janvier.</strong> On commence par un appel de 20 minutes, sans engagement. Aucun paiement en ligne pour l'instant.</p>
   </div>
 </section>

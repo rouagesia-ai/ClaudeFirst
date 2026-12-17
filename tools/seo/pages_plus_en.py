@@ -10,7 +10,7 @@ HONEST = ('<div class="notice"><strong>To be transparent:</strong> Rouages IA is
           'we do not have a client in this industry yet. The examples on these pages are concepts, not results. '
           'The mechanics (follow-ups, appointments, forms, documents) are the same from one industry to the next.</div>')
 WAITLIST = ('<p class="prose" style="margin-top:22px;"><strong>Taking on new projects starting in January.</strong> '
-            '<a class="inline-link" href="#" data-cal-link="rouagesia-pw0sil/appel-decouverte" data-cal-config=\'{"layout":"month_view"}\'>Book a 20-minute call</a> '
+            '<a class="inline-link" href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config=\'{"layout":"month_view"}\'>Book a 20-minute call</a> '
             'to talk it over, with no commitment.</p>')
 
 PAGES = {}

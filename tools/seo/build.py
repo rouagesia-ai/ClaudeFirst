@@ -49,7 +49,7 @@ SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
 BASE = "https://rouagesia.com"
 OG_IMAGE = BASE + "/og-image.png"
 EMAIL = "contact@rouagesia.com"
-CAL_SLUG = "rouagesia-pw0sil/appel-decouverte"
+CAL_SLUG = "rouagesia/appel-decouverte"
 GA_ID = "G-9M5EVNJFSD"
 # Profils publics réels de Rouages IA (ajouter LinkedIn quand la page existera)
 LINKEDIN = "https://www.linkedin.com/company/rouagesia/"
