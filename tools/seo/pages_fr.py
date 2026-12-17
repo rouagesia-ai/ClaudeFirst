@@ -559,11 +559,11 @@ PAGES["liste-attente-merci"] = dict(
 
 # Page de services générale (repositionnement PME, décembre 2026)
 PAGES["automatisation-pme"] = dict(
-    title="Automatisation et IA pour PME au Québec : n8n, agents IA, relances | Rouages IA",
+    title="Automatisation IA pour PME au Québec | Rouages IA",
     desc="Nous automatisons les tâches répétitives des PME québécoises, tous secteurs : relances, rendez-vous, demandes entrantes, documents, factures et rapports. n8n, IA et vos outils actuels.",
     crumb="Services",
     eyebrow="Automatisation pour PME",
-    h1="Automatiser les tâches répétitives de votre PME",
+    h1="Automatisation IA pour les PME du Québec",
     lead="Peu importe votre secteur, une partie de la semaine passe à relancer, recopier, confirmer et classer. Nous montons des automatisations (n8n et IA) qui font ce travail-là, branchées sur les outils que vous utilisez déjà. Une personne de votre équipe garde les décisions.",
     body=f"""
 <section class="block">
@@ -595,6 +595,12 @@ PAGES["automatisation-pme"] = dict(
     <div class="card"><h3><a href="/automatisation-recrutement">Cabinets de recrutement</a></h3><p>Relances de candidats, entrevues et tri de CV (<a href="/demo-tri-cv">démo à essayer</a>).</p></div>
   </div>
   <p class="prose" style="margin-top:18px;color:var(--muted);">Ces exemples sont des concepts (DÉMO / CONCEPT), pas des projets de clients.</p>
+</section>
+
+<section class="block prose">
+  <h2>Une agence d'automatisation IA d'ici</h2>
+  <p>Rouages IA est une petite agence d'automatisation IA au Québec. Vous parlez directement avec la personne qui monte vos automatisations, en français ou en anglais. Nous connaissons les règles qui s'appliquent ici, comme la Loi 25 sur les renseignements personnels et la loi anti-pourriel pour les relances par courriel, et nous en tenons compte dès le départ.</p>
+  <p>Vous voulez voir à quoi ça ressemble? Essayez notre <a href="/demo-tri-cv">démo de tri de CV</a> ou parcourez les <a href="/cas-usage">cas d'usage</a>.</p>
 </section>
 
 <section class="block prose">

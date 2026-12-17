@@ -77,6 +77,9 @@ PAGES["recruitment-automation"] = dict(
   <p class="prose" style="margin-top:22px;color:var(--muted);">Want to see what it looks like? Try our <a class="inline-link" href="/en/demo-resume-screening">interactive resume screening demo</a>, browse our <a class="inline-link" href="/en/use-cases">recruitment use cases</a> (DEMO / CONCEPT) or the <a class="inline-link" href="/en/ai-agent-recruiting">AI agent for recruiters</a> page.</p>
   <p class="prose" style="color:var(--muted);">Details by task: <a class="inline-link" href="/en/interview-scheduling-automation">interview scheduling</a>, <a class="inline-link" href="/en/automated-candidate-follow-ups">automated follow-ups</a>, <a class="inline-link" href="/en/client-reporting-recruitment">reports to employer clients</a> and <a class="inline-link" href="/en/law-25-recruitment-agencies">Law 25 day to day</a>.</p>
 </section>
+<section class="block prose">
+  <p>Thinking about AI for resume screening? Our article <a href="/en/blog/ai-candidate-screening-law-25">AI candidate screening and Law 25</a> explains the rules to follow in Quebec.</p>
+</section>
 """,
     cta_h="How many hours do your recruiters spend on follow-ups?",
     cta_p="In 20 minutes, we look at your process and tell you honestly what is worth automating.",
@@ -126,6 +129,9 @@ PAGES["ai-agent-recruiting"] = dict(
   <h2>What it costs</h2>
   <p>A custom AI agent is part of the <a href="/en/ai-suite-package">Complete AI Suite</a> (from $5,500, depending on scope). AI model usage fees are extra and depend on conversation volume. We estimate them with you during discovery, so there are no surprises.</p>
   <p>If you'd rather start by automating follow-ups and tracking, without a conversational agent, the <a href="/en/automation-pro-package">Automation Pro package</a> (from $2,800) is a better starting point.</p>
+</section>
+<section class="block prose">
+  <p>Before using AI to screen candidates in Quebec, read our article <a href="/en/blog/ai-candidate-screening-law-25">AI candidate screening and Law 25</a>: what to tell candidates, and why a person keeps the final decision.</p>
 </section>
 """,
     cta_h="See whether an AI agent makes sense for your agency",
@@ -569,6 +575,9 @@ PAGES["demo-resume-screening"] = dict(
   </ul>
   <div class="notice"><strong>Note:</strong> we are not lawyers. Your privacy policy should be reviewed by a professional.</div>
 </section>
+<section class="block prose">
+  <p>Using a tool like this with real candidates? Read <a href="/en/blog/ai-candidate-screening-law-25">AI candidate screening and Law 25</a> first.</p>
+</section>
 """,
     cta_h="Want to see it with your own criteria?",
     cta_p="In 20 minutes, we look at one of your typical job orders and tell you honestly whether this screening would save you time.",
@@ -656,11 +665,11 @@ PAGES["waitlist-thanks"] = dict(
 
 # General services page (small business repositioning, December 2026)
 PAGES["business-automation"] = dict(
-    title="Automation and AI for Quebec Small Businesses: n8n, AI agents, follow-ups | Rouages IA",
+    title="AI Automation for Quebec Small Businesses | Rouages IA",
     desc="We automate repetitive work for Quebec small businesses in any industry: follow-ups, appointments, incoming requests, documents, invoices and reports. n8n, AI and the tools you already use.",
     crumb="Services",
     eyebrow="Small business automation",
-    h1="Automate your small business's repetitive work",
+    h1="AI automation for Quebec small businesses",
     lead="Whatever your industry, part of every week goes into following up, copying, confirming and filing. We set up automations (n8n and AI) that handle that work, connected to the tools you already use. Someone on your team keeps the decisions.",
     body=f"""
 <section class="block">
@@ -692,6 +701,12 @@ PAGES["business-automation"] = dict(
     <div class="card"><h3><a href="/en/recruitment-automation">Recruitment agencies</a></h3><p>Candidate follow-ups, interviews and resume screening (<a href="/en/demo-resume-screening">try the demo</a>).</p></div>
   </div>
   <p class="prose" style="margin-top:18px;color:var(--muted);">These examples are concepts (DEMO / CONCEPT), not client projects.</p>
+</section>
+
+<section class="block prose">
+  <h2>A Quebec AI automation agency</h2>
+  <p>Rouages IA is a small AI automation agency in Quebec. You talk directly with the person who builds your automations, in French or English. We know the rules that apply here, like Law 25 on personal information and Canada's anti-spam law for email follow-ups, and we take them into account from the start.</p>
+  <p>Want to see what it looks like? Try our <a href="/en/demo-resume-screening">resume screening demo</a> or browse the <a href="/en/use-cases">use cases</a>.</p>
 </section>
 
 <section class="block prose">
