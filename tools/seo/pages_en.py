@@ -178,13 +178,13 @@ PAGES["pricing"] = dict(
       <div class="for">Entry point</div><h3>First Automation</h3>
       <div class="from">From</div><div class="amount">$750</div><div class="sub">one-time payment</div>
       <ul><li>One repetitive task automated</li><li>Chosen with you during the call</li><li>Connected to your current tools</li><li>Delivered in about one week</li><li>A good way to test before a bigger project</li></ul>
-      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Book a call</a>
+      <a class="btn-ghost" href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{"layout":"month_view"}'>Book a call</a>
     </div>
     <div class="price-card">
       <div class="for">Add-on to any package</div><h3>Monthly Maintenance</h3>
       <div class="from">From</div><div class="amount">$150</div><div class="sub">per month, optional</div>
       <ul><li>Monitoring of your automations</li><li>Fixes if a tool changes or breaks</li><li>Small adjustments as needed</li><li>No long-term commitment</li></ul>
-      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Book a call</a>
+      <a class="btn-ghost" href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{"layout":"month_view"}'>Book a call</a>
     </div>
   </div>
 </section>
@@ -703,7 +703,7 @@ PAGES["business-automation"] = dict(
 <section class="block prose">
   <h2>Pricing</h2>
   <p>Our <a href="/en/pricing">packages</a> have published starting prices, as one-time payments: <a href="/en/website-package">Website</a> from $1,500, <a href="/en/website-automation-package">Website + Automation</a> from $3,200, <a href="/en/automation-pro-package">Automation Pro</a> from $2,800 and <a href="/en/ai-suite-package">Complete AI Suite</a> from $5,500. The exact price is set after a 20-minute call. To start small: a <a href="/en/pricing">First Automation</a> from $750, a single task, delivered in about one week. Third-party tools (n8n, Zapier or Make subscription, AI model usage fees) are listed with you before we start.</p>
-  <p><strong>Taking on new projects starting in January.</strong> <a href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{{"layout":"month_view"}}'>Book a 20-minute call</a> to talk it over, with no commitment.</p>
+  <p><strong>Taking on new projects starting in January.</strong> <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Book a 20-minute call</a> to talk it over, with no commitment.</p>
 </section>
 """,
     cta_h="Which task costs you the most time?",
