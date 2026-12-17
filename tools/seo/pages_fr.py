@@ -1,5 +1,5 @@
 # Contenu des pages FR. Voix « nous / Rouages IA ». Aucun chiffre, client ou témoignage inventé.
-CAL = 'href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config=\'{"layout":"month_view"}\''
+CAL = 'href="#" data-cal-link="rouagesia-pw0sil/appel-decouverte" data-cal-config=\'{"layout":"month_view"}\''
 
 PAGES = {}
 
@@ -179,13 +179,13 @@ PAGES["forfaits"] = dict(
       <div class="for">Porte d'entrée</div><h3>Première automatisation</h3>
       <div class="from">À partir de</div><div class="amount">750 $</div><div class="sub">paiement unique</div>
       <ul><li>Une seule tâche répétitive automatisée</li><li>Choisie avec vous pendant l'appel</li><li>Branchée sur vos outils actuels</li><li>Livrée en environ une semaine</li><li>Une bonne façon de tester avant un plus gros projet</li></ul>
-      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Réserver un appel</a>
+      <a class="btn-ghost" href="#" data-cal-link="rouagesia-pw0sil/appel-decouverte" data-cal-config='{"layout":"month_view"}'>Réserver un appel</a>
     </div>
     <div class="price-card">
       <div class="for">En complément d'un forfait</div><h3>Entretien mensuel</h3>
       <div class="from">À partir de</div><div class="amount">150 $</div><div class="sub">par mois, optionnel</div>
       <ul><li>Surveillance de vos automatisations</li><li>Corrections si un outil change ou bloque</li><li>Petits ajustements au besoin</li><li>Sans engagement à long terme</li></ul>
-      <a class="btn-ghost" href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{"layout":"month_view"}'>Réserver un appel</a>
+      <a class="btn-ghost" href="#" data-cal-link="rouagesia-pw0sil/appel-decouverte" data-cal-config='{"layout":"month_view"}'>Réserver un appel</a>
     </div>
   </div>
 </section>
@@ -606,7 +606,7 @@ PAGES["automatisation-pme"] = dict(
 <section class="block prose">
   <h2>Prix</h2>
   <p>Nos <a href="/forfaits">forfaits</a> ont des prix de départ affichés, en paiement unique : <a href="/forfait-site">Site</a> dès 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> dès 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> dès 2 800 $ et <a href="/forfait-suite-ia">Suite IA Complète</a> dès 5 500 $. Le prix exact est fixé après un appel de 20 minutes. Pour commencer petit : une <a href="/forfaits">Première automatisation</a> à partir de 750 $, une seule tâche, livrée en environ une semaine. Les outils tiers (abonnement n8n, Zapier ou Make, frais d'un modèle d'IA) sont listés avec vous avant de commencer.</p>
-  <p><strong>Nouveaux mandats à partir de janvier.</strong> <a href="#" data-cal-link="momenauto-ia-xogetm" data-cal-config='{{"layout":"month_view"}}'>Réservez un appel de 20 minutes</a> pour en parler, sans engagement.</p>
+  <p><strong>Nouveaux mandats à partir de janvier.</strong> <a href="#" data-cal-link="rouagesia-pw0sil/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Réservez un appel de 20 minutes</a> pour en parler, sans engagement.</p>
 </section>
 """,
     cta_h="Quelle tâche vous fait perdre le plus de temps?",
