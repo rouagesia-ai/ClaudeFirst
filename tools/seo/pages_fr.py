@@ -192,8 +192,8 @@ PAGES["forfaits"] = dict(
 
 <section class="block">
   <h2>Comparer en un coup d'œil</h2>
-  <div class="table-wrap"><table>
-    <tr><th></th><th>Site</th><th>Site + Auto</th><th>Automatisation Pro</th><th>Suite IA</th></tr>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Comparaison des forfaits"><table>
+    <tr><th><span class="sr-only">Inclus</span></th><th>Site</th><th>Site + Auto</th><th>Automatisation Pro</th><th>Suite IA</th></tr>
     <tr><td>Site web</td><td>Oui</td><td>Oui</td><td>Non</td><td>Selon la portée</td></tr>
     <tr><td>Automatisations</td><td>Notification de formulaire</td><td>Jusqu'à 3</td><td>Suivi, relances, qualification</td><td>Plusieurs, connectées</td></tr>
     <tr><td>Agent IA</td><td>Non</td><td>Non</td><td>Non</td><td>Oui</td></tr>

@@ -197,8 +197,8 @@ PAGES["pricing"] = dict(
 
 <section class="block">
   <h2>Compare at a glance</h2>
-  <div class="table-wrap"><table>
-    <tr><th></th><th>Website</th><th>Website + Auto</th><th>Automation Pro</th><th>AI Suite</th></tr>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Package comparison"><table>
+    <tr><th><span class="sr-only">Included</span></th><th>Website</th><th>Website + Auto</th><th>Automation Pro</th><th>AI Suite</th></tr>
     <tr><td>Website</td><td>Yes</td><td>Yes</td><td>No</td><td>Depends on scope</td></tr>
     <tr><td>Automations</td><td>Form notification</td><td>Up to 3</td><td>Tracking, follow-ups, qualification</td><td>Several, connected</td></tr>
     <tr><td>AI agent</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>

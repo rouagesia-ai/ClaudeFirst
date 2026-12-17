@@ -531,11 +531,11 @@ def footer(lang):
     return f"""<footer class="site-footer">
   <div class="footer-cols">
     <div><a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> · <a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
-    <div><h4>{u['services']}</h4><ul>{serv}</ul></div>
-    <div><h4>{u['sectors']}</h4><ul>{sect}</ul></div>
-    <div><h4>{u['recruiting']}</h4><ul>{recr}</ul></div>
-    <div><h4>{u['company']}</h4><ul>{comp}</ul></div>
-    <div><h4>{u['legal']}</h4><ul>{legal}</ul></div>
+    <div><h2 class="ft-h">{u['services']}</h2><ul>{serv}</ul></div>
+    <div><h2 class="ft-h">{u['sectors']}</h2><ul>{sect}</ul></div>
+    <div><h2 class="ft-h">{u['recruiting']}</h2><ul>{recr}</ul></div>
+    <div><h2 class="ft-h">{u['company']}</h2><ul>{comp}</ul></div>
+    <div><h2 class="ft-h">{u['legal']}</h2><ul>{legal}</ul></div>
   </div>
   <div class="footer-bottom">© 2026 Rouages IA</div>
 </footer>
@@ -556,7 +556,7 @@ def head_common(lang):
 <script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261216b">
+<link rel="stylesheet" href="/assets/site.css?v=20261217b">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
