@@ -442,3 +442,34 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 }
 .sc p{opacity:1;}
 .founder-copy > p:not(.sign){color:var(--ink-2);}
+
+/* ===== Essai taste-skill (2026-12-17) : lisibilité, échelle des titres, micro-interactions ===== */
+:root{--muted:#35332F;}
+.lang-sep{color:var(--muted);}
+.fc-day small{color:var(--paper);}
+/* Anneau de focus visible sur fond sable (encre + halo papier) */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--paper);}
+/* Échelle des titres : rien de plus grand que le titre principal */
+.huge{font-size:clamp(52px,7vw,112px);}
+.step-n{font-size:clamp(64px,7vw,104px);}
+/* Boutons : montent au survol, s'enfoncent au clic */
+.btn{transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .18s var(--ease);}
+.btn:hover{transform:translateY(-2px);}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.06s;}
+/* Cartes cliquables : soulèvement de 2 px */
+.sc a{transition:transform .25s var(--ease),box-shadow .25s var(--ease);}
+.sc a:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(27,29,31,.45);}
+.pc:hover{transform:translateY(-2px);}
+.pc{transition:background .25s,transform .25s var(--ease);}
+/* Liens « Voir… » : le trait se dessine */
+.more{border-bottom-color:transparent;background:linear-gradient(var(--brass),var(--brass)) left bottom/100% 2px no-repeat;transition:gap .25s var(--ease),background-size .3s var(--ease);}
+.more:hover{background-size:0 2px;border-bottom-color:transparent;}
+.more:hover{background-image:linear-gradient(var(--ink),var(--ink));background-size:100% 2px;}
+/* Entrée du héros, une seule fois au chargement */
+@keyframes tasteUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+.hero-text > *{animation:tasteUp .7s var(--ease) both;}
+.hero-text > *:nth-child(2){animation-delay:.08s;}
+.hero-text > *:nth-child(3){animation-delay:.16s;}
+.hero-text > *:nth-child(4){animation-delay:.24s;}
+.hero-text > *:nth-child(5){animation-delay:.32s;}
+@media (prefers-reduced-motion:reduce){.hero-text > *{animation:none;}.btn:hover,.sc a:hover,.pc:hover{transform:none;}}

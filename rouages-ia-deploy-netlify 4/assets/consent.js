@@ -84,7 +84,7 @@
         + '.consent-banner p{margin:0 0 14px;color:rgba(237,234,225,.78)}'
         + '.consent-banner a{color:#D9A85C}'
         + '.consent-actions{display:flex;gap:10px;flex-wrap:wrap}'
-        + '.consent-actions button{flex:1 1 120px;cursor:pointer;font:600 14px Inter,sans-serif;padding:11px 16px;min-height:44px;border-radius:2px;border:1px solid #B8823D}'
+        + '.consent-actions button{flex:1 1 120px;cursor:pointer;font:600 14px Inter,sans-serif;padding:11px 16px;min-height:44px;border-radius:12px;border:1px solid #B8823D}'
         + '.consent-yes{background:#B8823D;color:#1B1D1F}.consent-no{background:transparent;color:#EDEAE1}'
         + '.consent-actions button:focus-visible{outline:2px solid #D9A85C;outline-offset:2px}';
       document.head.appendChild(css);
