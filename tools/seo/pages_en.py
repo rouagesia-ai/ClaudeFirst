@@ -140,7 +140,7 @@ PAGES["ai-agent-recruiting"] = dict(
 
 PAGES["pricing"] = dict(
     title="Pricing: Websites, Automations and AI Agents | Rouages IA",
-    desc="Starting prices, one-time payment: Website from $1,500, Website + Automation from $3,200, Automation Pro from $2,800, Complete AI Suite from $5,500. What's included and timelines.",
+    desc="Starting prices, one-time payment: Website from $1,500, Website + Automation from $3,200, Automation Pro from $2,800, Complete AI Suite from $5,500.",
     crumb="Pricing",
     eyebrow="Packages and pricing",
     h1="Our pricing",
