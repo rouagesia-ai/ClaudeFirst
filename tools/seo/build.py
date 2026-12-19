@@ -42,7 +42,7 @@ for _p in blog.POSTS:
     if _p["key"] in aeo_leads.LEADS:
         for _l in ("fr", "en"):
             _p[_l]["lead"] = aeo_leads.LEADS[_p["key"]][_l]
-        _p["updated"] = aeo_leads.UPDATED
+        _p["updated"] = max(aeo_leads.UPDATED, _p["date"])
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
