@@ -366,7 +366,7 @@ th{color:var(--ink);font-weight:800;}
 /* Halftone des pages intérieures : lignes ondulées encre en haut à droite
    (image générée par tools/halftone/halftone.py). Décor seulement. */
 body{position:relative;}
-body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);height:min(520px,62vh);background:url(/assets/halftone/coin-pages.png?v=20261219b) right top/contain no-repeat;pointer-events:none;z-index:0;}
+body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);height:min(520px,62vh);background:url(/assets/halftone/coin-pages.png?v=20261219c) right top/contain no-repeat;pointer-events:none;z-index:0;}
 @media (max-width:860px){body::before{width:70vw;height:260px;opacity:.55;}}
 
 /* Zones tactiles 44 px sur mobile (audit ui-ux-pro-max) */
