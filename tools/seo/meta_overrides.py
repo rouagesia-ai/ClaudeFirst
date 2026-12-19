@@ -37,7 +37,7 @@ META = {
     ("demo", "en"): ("Demo: Resume Screening with Score and Summary",
                      "Try a resume screening demo: weighted criteria, score, summary, interview questions and a client shortlist. Fictional data, nothing is sent."),
     ("p-recruit", "fr"): ("Forfait Automatisation Pro dès 2 800 $ | Rouages IA",
-                          "Pour les PME qui ont déjà un site : suivi des dossiers, relances automatiques, qualification des demandes et avis à l'équipe. À partir de 2 800 $, paiement unique."),
+                          "Pour les PME qui ont déjà un site : suivi des dossiers, relances automatiques, qualification des demandes et avis à l'équipe. Dès 2 800 $, paiement unique."),
     ("p-recruit", "en"): ("Automation Pro Package, from $2,800 | Rouages IA",
                           "For small businesses that already have a website: file tracking, automatic follow-ups, request qualification and team alerts. From $2,800, one-time."),
     ("blog", "fr"): ("Blog : automatisation et Loi 25 pour PME | Rouages IA",

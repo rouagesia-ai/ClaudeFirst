@@ -481,7 +481,7 @@ PAGES["demo-tri-cv"] = dict(
 # doivent rester identiques en FR et en EN (une seule liste dans Netlify).
 PAGES["liste-attente"] = dict(
     title="Liste d'attente | Rouages IA",
-    desc="Inscrivez votre entreprise sur la liste d'attente de Rouages IA. Nouveaux mandats à partir de janvier : on vous écrit pour planifier la suite. Aucun paiement, aucun engagement.",
+    desc="Inscrivez votre entreprise sur la liste d'attente de Rouages IA. Nouveaux mandats dès janvier : on vous écrit pour la suite. Sans paiement ni engagement.",
     crumb="Liste d'attente",
     eyebrow="Liste d'attente",
     h1="Rejoindre la liste d'attente",

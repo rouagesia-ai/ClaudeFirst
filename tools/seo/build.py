@@ -144,12 +144,12 @@ EXISTING_META = {
             "n8n automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests and documents. Starting prices from $1,500. 20-minute call.")),
     "p-site": dict(
         fr=("Forfait Site web sur mesure dès 1 500 $ | Rouages IA",
-            "Site vitrine sur mesure jusqu'à 5 pages, formulaire avec notification, mise en ligne incluse. Livré en 5 à 10 jours ouvrables. À partir de 1 500 $, paiement unique."),
+            "Site vitrine sur mesure jusqu'à 5 pages, formulaire avec notification, mise en ligne incluse. Livré en 5 à 10 jours ouvrables. Dès 1 500 $."),
         en=("Custom Website Package, from $1,500 | Rouages IA",
             "Custom showcase website up to 5 pages, contact form with notification, launch included. Delivered in 5 to 10 business days. From $1,500, one-time payment.")),
     "p-siteauto": dict(
         fr=("Forfait Site + Automatisation dès 3 200 $ | Rouages IA",
-            "Site sur mesure, réservation en ligne automatisée et jusqu'à 3 automatisations (relances, notifications, qualification). Livré en 2 à 3 semaines. À partir de 3 200 $."),
+            "Site sur mesure, réservation en ligne et jusqu'à 3 automatisations (relances, notifications, qualification). Livré en 2 à 3 semaines. Dès 3 200 $."),
         en=("Website + Automation Package, from $3,200 | Rouages IA",
             "Custom website, automated online booking and up to 3 automations (follow-ups, notifications, qualification). Delivered in 2 to 3 weeks. From $3,200.")),
     "p-recruit": dict(
