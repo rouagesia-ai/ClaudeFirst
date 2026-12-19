@@ -316,3 +316,122 @@ POSTS_PLUS.append(dict(
 </section>
 """),
 ))
+
+POSTS_PLUS.append(dict(
+    key="post-ia-pme",
+    date="2026-12-18",
+    fr=dict(
+        slug="integrer-ia-pme-quebec",
+        title="Intégrer l'IA dans une PME au Québec : par où commencer | Rouages IA",
+        desc="Ce que l'IA fait bien, ce qu'elle fait mal, quand une simple règle suffit, où garder un humain et ce que la Loi 25 demande : un guide clair pour les PME.",
+        h1="Intégrer l'IA dans une PME au Québec : par où commencer",
+        lead="L'IA peut faire gagner du temps à une petite équipe, à condition de lui confier les bonnes tâches. Voici ce qu'elle fait bien, ce qu'elle fait mal, où garder un humain et ce que la Loi 25 demande avant d'y envoyer des renseignements personnels.",
+        card="Ce que l'IA fait bien, ce qu'elle fait mal, où garder un humain et ce que la Loi 25 demande.",
+        sources=[("Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)", LOI_FR)],
+        body=f"""
+<section class="block prose">
+  <p>« Il faudrait bien mettre de l'IA dans l'entreprise. » Beaucoup de propriétaires de PME se le disent, sans trop savoir par quoi commencer. La bonne nouvelle : pas besoin d'un grand projet. La plupart des gains viennent de petites tâches précises, bien choisies et bien encadrées.</p>
+
+  <h2>1. Ce que l'IA fait bien</h2>
+  <p>Les outils d'IA générative sont bons avec le texte. Dans une PME, ça donne par exemple :</p>
+  <ul>
+    <li><strong>Rédiger un premier jet</strong> : réponse à une demande de soumission, courriel de suivi, description de produit.</li>
+    <li><strong>Résumer</strong> : un long courriel, des notes de réunion, un document reçu d'un client.</li>
+    <li><strong>Classer</strong> : trier les demandes qui arrivent (soumission, plainte, question, facture) et les envoyer à la bonne personne.</li>
+    <li><strong>Extraire</strong> : sortir un nom, une date, un montant ou une adresse d'un courriel ou d'un PDF pour les mettre dans un tableau.</li>
+    <li><strong>Répondre aux questions fréquentes</strong>, à partir de vos propres textes (heures, services, politique de retour).</li>
+  </ul>
+
+  <h2>2. Ce qu'elle fait mal</h2>
+  <ul>
+    <li><strong>Elle peut inventer.</strong> Un modèle d'IA peut donner une réponse fausse avec beaucoup d'assurance. Il ne connaît pas vos prix ni vos délais si vous ne les lui donnez pas.</li>
+    <li><strong>Les calculs exacts</strong> (taxes, paie, inventaire) se font mieux avec une formule ou votre logiciel comptable.</li>
+    <li><strong>Les décisions sensibles</strong> (embaucher, refuser un client, accorder un crédit) ne devraient pas lui être laissées seules.</li>
+  </ul>
+
+  <h2>3. Souvent, une simple règle suffit</h2>
+  <p>Avant de parler d'IA, demandez-vous si une règle fixe ferait le travail. « Quand un formulaire arrive, créer une fiche client et envoyer un accusé de réception » : aucune IA nécessaire. C'est plus simple, moins cher et plus prévisible. L'IA devient utile quand la tâche demande de comprendre un texte libre, par exemple lire un courriel et deviner ce que la personne veut. Notre <a href="/demo-tri-cv">démo de tri de CV</a> fonctionne d'ailleurs avec des règles, sans IA, et on le dit sur la page.</p>
+
+  <h2>4. Gardez un humain dans la boucle</h2>
+  <p>Le modèle le plus sûr pour commencer : l'IA prépare, un humain approuve. L'outil rédige la réponse, la met en brouillon, et quelqu'un de l'équipe la relit avant l'envoi. Vous gagnez le temps de rédaction sans perdre le contrôle. Une fois que les brouillons sont bons semaine après semaine, vous pouvez laisser partir seuls les messages les plus simples.</p>
+
+  <h2>5. Ce que la Loi 25 demande</h2>
+  <p>Dès que vous envoyez des renseignements personnels (noms, courriels, CV, dossiers clients) à un outil d'IA, la <a href="{LOI_FR}" rel="noopener">Loi sur la protection des renseignements personnels dans le secteur privé</a> s'applique. Trois points à retenir :</p>
+  <ul>
+    <li><strong>Nouveau système, évaluation.</strong> Un projet d'acquisition ou de développement d'un système qui traite des renseignements personnels demande une évaluation des facteurs relatifs à la vie privée (art. 3.3).</li>
+    <li><strong>Hors Québec, évaluation aussi.</strong> Plusieurs outils d'IA sont hébergés ailleurs. Avant de communiquer des renseignements à l'extérieur du Québec, il faut faire cette évaluation (art. 17).</li>
+    <li><strong>Décision automatisée, on informe.</strong> Si une décision est fondée exclusivement sur un traitement automatisé, vous devez en informer la personne au plus tard quand vous lui communiquez la décision (art. 12.1). Un humain qui révise vraiment la décision change la donne.</li>
+  </ul>
+  <p>Le plus simple : n'envoyer à l'outil que ce qui est nécessaire, et retirer les renseignements inutiles avant.</p>
+
+  <h2>6. Un premier projet en 5 étapes</h2>
+  <ol>
+    <li><strong>Choisir une seule tâche</strong>, fréquente et répétitive. Notre article <a href="/blog/quoi-automatiser-en-premier-pme">Quoi automatiser en premier</a> donne une grille pour ça.</li>
+    <li><strong>Écrire comment vous la faites aujourd'hui</strong>, étape par étape, avec quelques vrais exemples.</li>
+    <li><strong>Tester sans rien envoyer</strong> : l'outil prépare, vous comparez avec ce que vous auriez fait.</li>
+    <li><strong>Mettre en service avec approbation</strong> : brouillons relus par un humain.</li>
+    <li><strong>Revoir après quelques semaines</strong> : ce qui marche, ce qui accroche, ce qu'on peut laisser aller seul.</li>
+  </ol>
+
+  <h2>Où on peut aider</h2>
+  <p>C'est exactement le genre de petit projet par lequel nous commençons avec une PME : une tâche, bien encadrée, avec un humain qui garde le dernier mot. Voyez notre page <a href="/automatisation-pme">Automatisation IA pour PME au Québec</a>, nos <a href="/forfaits">forfaits</a>, ou les exemples par <a href="/secteurs/">secteur</a>.</p>
+</section>
+"""),
+    en=dict(
+        slug="ai-small-business-quebec",
+        title="Bringing AI into a Quebec small business: where to start | Rouages IA",
+        desc="What AI does well, what it does badly, when a simple rule is enough, where to keep a human and what Law 25 requires: a clear guide for small businesses.",
+        h1="Bringing AI into a Quebec small business: where to start",
+        lead="AI can save a small team time, as long as you give it the right tasks. Here is what it does well, what it does badly, where to keep a human, and what Law 25 requires before you send it personal information.",
+        card="What AI does well, what it does badly, where to keep a human and what Law 25 requires.",
+        sources=[("Act respecting the protection of personal information in the private sector (CQLR, c. P-39.1)", LOI_EN)],
+        body=f"""
+<section class="block prose">
+  <p>"We should really be using AI." Many small business owners say it without quite knowing where to start. The good news: you don't need a big project. Most of the gains come from small, specific tasks, well chosen and well supervised.</p>
+
+  <h2>1. What AI does well</h2>
+  <p>Generative AI tools are good with text. In a small business, that means for example:</p>
+  <ul>
+    <li><strong>Writing a first draft</strong>: a reply to a quote request, a follow-up email, a product description.</li>
+    <li><strong>Summarizing</strong>: a long email, meeting notes, a document received from a client.</li>
+    <li><strong>Sorting</strong>: classifying incoming requests (quote, complaint, question, invoice) and routing them to the right person.</li>
+    <li><strong>Extracting</strong>: pulling a name, date, amount or address out of an email or PDF into a spreadsheet.</li>
+    <li><strong>Answering frequent questions</strong>, based on your own texts (hours, services, return policy).</li>
+  </ul>
+
+  <h2>2. What it does badly</h2>
+  <ul>
+    <li><strong>It can make things up.</strong> An AI model can give a wrong answer with great confidence. It doesn't know your prices or timelines unless you give them to it.</li>
+    <li><strong>Exact calculations</strong> (taxes, payroll, inventory) are better done with a formula or your accounting software.</li>
+    <li><strong>Sensitive decisions</strong> (hiring, turning down a client, granting credit) shouldn't be left to it alone.</li>
+  </ul>
+
+  <h2>3. Often, a simple rule is enough</h2>
+  <p>Before talking about AI, ask whether a fixed rule would do the job. "When a form comes in, create a client record and send an acknowledgment": no AI needed. It's simpler, cheaper and more predictable. AI becomes useful when the task requires understanding free text, for example reading an email and figuring out what the person wants. Our <a href="/en/demo-resume-screening">resume screening demo</a> actually runs on rules, without AI, and the page says so.</p>
+
+  <h2>4. Keep a human in the loop</h2>
+  <p>The safest model to start with: AI prepares, a human approves. The tool writes the reply, saves it as a draft, and someone on the team reviews it before it goes out. You save the writing time without losing control. Once the drafts are good week after week, you can let the simplest messages go out on their own.</p>
+
+  <h2>5. What Law 25 requires</h2>
+  <p>As soon as you send personal information (names, emails, resumes, client files) to an AI tool, the <a href="{LOI_EN}" rel="noopener">Act respecting the protection of personal information in the private sector</a> applies. Three points to remember:</p>
+  <ul>
+    <li><strong>New system, assessment.</strong> A project to acquire or develop a system that processes personal information requires a privacy impact assessment (s. 3.3).</li>
+    <li><strong>Outside Quebec, assessment too.</strong> Many AI tools are hosted elsewhere. Before communicating information outside Quebec, that assessment must be done (s. 17).</li>
+    <li><strong>Automated decision, inform.</strong> If a decision is based exclusively on automated processing, you must inform the person no later than when you inform them of the decision (s. 12.1). A human who genuinely reviews the decision changes the picture.</li>
+  </ul>
+  <p>The simplest approach: send the tool only what is necessary, and remove unneeded information first.</p>
+
+  <h2>6. A first project in 5 steps</h2>
+  <ol>
+    <li><strong>Pick a single task</strong>, frequent and repetitive. Our article <a href="/en/blog/what-to-automate-first-small-business">What to automate first</a> gives a grid for that.</li>
+    <li><strong>Write down how you do it today</strong>, step by step, with a few real examples.</li>
+    <li><strong>Test without sending anything</strong>: the tool prepares, you compare with what you would have done.</li>
+    <li><strong>Go live with approval</strong>: drafts reviewed by a human.</li>
+    <li><strong>Review after a few weeks</strong>: what works, what sticks, what can run on its own.</li>
+  </ol>
+
+  <h2>Where we can help</h2>
+  <p>This is exactly the kind of small project we start with in a small business: one task, well supervised, with a human who has the final say. See our <a href="/en/business-automation">AI Automation for Quebec Small Businesses</a> page, our <a href="/en/pricing">pricing</a>, or examples by <a href="/en/industries/">industry</a>.</p>
+</section>
+"""),
+))
