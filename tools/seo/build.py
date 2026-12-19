@@ -105,6 +105,7 @@ PLUS_PAGES = {
     "s-immobilier": ("/secteurs/courtiers-immobiliers", "/en/industries/real-estate-brokers", "courtiers-immobiliers", "real-estate-brokers"),
     "s-construction": ("/secteurs/entrepreneurs-construction", "/en/industries/construction-contractors", "entrepreneurs-construction", "construction-contractors"),
     "s-commerces": ("/secteurs/commerces", "/en/industries/retail-shops", "commerces", "retail-shops"),
+    "demo-n8n":    ("/demo-n8n", "/en/n8n-demo", "demo-n8n", "n8n-demo"),
 }
 
 
@@ -169,8 +170,8 @@ EXISTING_META = {
 }
 
 BREAD = {"fr": "Accueil", "en": "Home"}
-FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23B8823D' d='M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z'/%3E%3Ccircle cx='32' cy='32' r='9.5' fill='%231B1D1F'/%3E%3C/svg%3E"
-GEAR_SVG = '<svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#B8823D" d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z"/><circle cx="32" cy="32" r="9.5" fill="#1B1D1F"/></svg>'
+FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23B8823D' d='M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z'/%3E%3Ccircle cx='32' cy='32' r='9.5' fill='%230B0B0C'/%3E%3C/svg%3E"
+GEAR_SVG = '<svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#C6F432" d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z"/><circle cx="32" cy="32" r="9.5" fill="#0B0B0C"/></svg>'
 
 
 def url(path):
@@ -317,6 +318,7 @@ def footer_links_html():
              ("/cas-usage", "Cas d'usage", "Use cases"),
              ("/forfaits", "Forfaits et prix", "Pricing"),
              ("/demo-tri-cv", "Démo tri de CV", "Resume screening demo"),
+             ("/demo-n8n", "Démo n8n", "n8n demo"),
              ("/secteurs/", "Secteurs", "Industries"),
              ("/faq", "FAQ", "FAQ"),
              ("/a-propos", "À propos", "About")]
@@ -520,6 +522,7 @@ def footer(lang):
     SERV_KEYS = ("services", "usecases", "pricing")
     labels = dict(NAV[lang])
     serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
+    serv += f'<li><a href="{r("demo-n8n", lang)}">{"Démo n8n (technique)" if lang == "fr" else "n8n demo (technical)"}</a></li>'
     serv += f'<li><a href="{r("waitlist", lang)}">{"Liste d’attente" if lang == "fr" else "Waitlist"}</a></li>'
     sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS + ("recruit",))
     recr = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("agent",) + RECRUIT_TASK_KEYS)
@@ -549,16 +552,16 @@ def head_common(lang):
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1B1D1F">
+<meta name="theme-color" content="#0B0B0C">
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
 <script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261217b">
+<link rel="stylesheet" href="/assets/site.css?v=20261219e">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
-Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#B8823D"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
+Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#C6F432"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
 
 def faq_html(items, lang):
@@ -733,19 +736,19 @@ def render_404():
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="theme-color" content="#CCC3AE">
+<meta name="theme-color" content="#0B0B0C">
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{height:100%;}
-body{background:#CCC3AE;color:#1B1D1F;font-family:'Karla',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased;}
+body{background:#0B0B0C;color:#F3F1EC;font-family:'Karla',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased;}
 main{max-width:560px;}
 .code{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:75%;font-size:clamp(96px,22vw,180px);line-height:.9;letter-spacing:-0.04em;}
 h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:18px;}
-p{font-size:17px;color:#4A4843;margin-top:12px;}
-a{display:inline-block;margin-top:28px;background:#1B1D1F;color:#EDEAE1;font-weight:700;padding:15px 24px;border-radius:12px;text-decoration:none;}
-a:hover{background:#B8823D;color:#1B1D1F;}
-a:focus-visible{outline:3px solid #B8823D;outline-offset:3px;}
+p{font-size:17px;color:#A3A09A;margin-top:12px;}
+a{display:inline-block;margin-top:28px;background:#C6F432;color:#0B0B0C;font-weight:700;padding:15px 24px;border-radius:12px;text-decoration:none;}
+a:hover{background:#F3F1EC;color:#0B0B0C;}
+a:focus-visible{outline:3px solid #C6F432;outline-offset:3px;}
 .en{margin-top:36px;font-size:15px;}
 </style>
 <script src="/assets/halftone-cursor.js?v=20261215e" defer></script>

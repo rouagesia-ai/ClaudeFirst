@@ -25,7 +25,7 @@
   }
   function frame(){
     ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.fillStyle = '#B8823D';
+    ctx.fillStyle = '#A3A09A';
     cells.forEach(function(v, k){
       var p = k.split(','), x = p[0] * CELL, y = p[1] * CELL;
       if (accueil){ ctx.beginPath(); ctx.arc(x, y, CELL * 0.48 * v, 0, 6.2832); ctx.fill(); }

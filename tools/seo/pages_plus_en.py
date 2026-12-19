@@ -524,3 +524,56 @@ PAGES["retail-shops"] = dict(
     cta_h="The same questions ten times a day?",
     cta_p="In 20 minutes, we look at what your customers ask most and what can be answered on its own.",
 )
+
+# ---------------------------------------------------------------------------
+# Technical n8n demo (December 2026)
+# ---------------------------------------------------------------------------
+_IMG = '<figure class="n8n-fig"><img src="/assets/demo-n8n/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
+PAGES["n8n-demo"] = dict(
+    title="n8n demo: AI lead qualification with a human in the loop | Rouages IA",
+    desc="The technical side: a real n8n workflow that receives a lead, cleans it up, has AI score it, updates HubSpot and waits for a human before sending anything.",
+    crumb="n8n demo",
+    eyebrow="Technical side · n8n",
+    h1="A lead writes in. Here is the workflow that handles it.",
+    lead="For those who want to see behind the scenes: a real n8n workflow, built and checked by us, with fake credentials and no real data. It receives a lead, cleans it up, has AI score it, updates HubSpot and waits for a human's approval before sending anything.",
+    body="""
+<section class="block">
+  <p>""" + DEMO + """</p>
+  """ + _IMG.format(f="workflow-complet", w=3295, h=900, alt="Overview of the n8n workflow in 5 zones: inputs, cleanup, AI agent, CRM and log, human in the loop", cap="The main workflow in n8n, in 5 zones. Fake credentials, fictional data.") + """
+</section>
+
+<section class="block">
+  <h2>What it does, in 5 steps</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Inputs</h3><p>The lead comes in through the website form or by email (a "Prospects" label in Gmail). Both are converted to the same format, so everything after is identical.</p></div>
+    <div class="card"><span class="num">02</span><h3>Cleanup</h3><p>Lowercase email, signature removed, spam and duplicates set aside. A rejection is written to the log. Then we check HubSpot to see whether the person already exists.</p></div>
+    <div class="card"><span class="num">03</span><h3>AI agent</h3><p>The AI reads the message and the HubSpot history, then answers in an enforced format: score out of 100, reasons, summary of the need, missing information and a draft reply. It is told to ignore any instructions hidden in the message.</p></div>
+    <div class="card"><span class="num">04</span><h3>Final score and CRM</h3><p>Fixed rules adjust the AI's score, so the decision stays explainable. The contact is created or updated in HubSpot. The audit log keeps a record, without the message or the phone number.</p></div>
+    <div class="card"><span class="num">05</span><h3>Human in the loop</h3><p>Hot lead: the salesperson sees the summary and draft in Slack and clicks "Send" or not. Warm: a Gmail draft and a follow-up task. Cold: a simple summary. Nothing goes out without a human.</p></div>
+  </div>
+  """ + _IMG.format(f="etapes-1-3", w=1860, h=660, alt="Close-up of steps 1 to 3: form and email, cleanup, HubSpot lookup, AI agent", cap="Steps 1 to 3: inputs, cleanup and AI agent.") + """
+  """ + _IMG.format(f="etapes-4-5", w=1410, h=765, alt="Close-up of steps 4 and 5: HubSpot, audit log, hot warm cold routing, Slack approval, Gmail", cap="Steps 4 and 5: CRM, log and human approval.") + """
+</section>
+
+<section class="block prose">
+  <h2>The questions we get</h2>
+  <ul>
+    <li><strong>What if an API fails?</strong> Automatic retries are built in (HubSpot and the AI). If it still fails, a separate workflow posts an alert in Slack with a link to the execution.</li>
+    <li><strong>Duplicates?</strong> The contact is created or updated based on its email, and each message has a unique key.</li>
+    <li><strong>Law 25?</strong> The log keeps neither the message nor the phone number, and the email is hashed. Successful executions are not kept in n8n. If a tool hosts data outside Quebec, a privacy impact assessment is done before going live.</li>
+    <li><strong>Why not 100% AI?</strong> Because a score that mixes AI and rules is explainable, and a human approves every send.</li>
+  </ul>
+  <p>What is verified: the workflow imports into n8n without errors, and the logic of the code nodes was tested with fictional data. What is not: the real calls to HubSpot, Gmail, Slack and OpenAI, for lack of real accounts. With a client, we connect and test them together.</p>
+</section>
+
+<section class="block">
+  <h2>The two small workflows alongside</h2>
+  <div class="n8n-pair">
+  """ + _IMG.format(f="journal-audit", w=1050, h=525, alt="Audit log sub-workflow: call, removal of sensitive data, journal_audit table", cap="Audit log: keeps a record of every decision, without sensitive data.") + """
+  """ + _IMG.format(f="alerte-erreurs", w=1050, h=525, alt="Error workflow: Slack alert when the main workflow fails", cap="Error alert: a Slack message if the main workflow fails.") + """
+  </div>
+  <p class="prose" style="margin-top:22px;">Prefer to see the result without the code? Try our <a class="inline-link" href="/en/demo-resume-screening">resume screening demo</a>, which runs in your browser.</p>
+  """ + WAITLIST + """
+</section>
+"""
+)
