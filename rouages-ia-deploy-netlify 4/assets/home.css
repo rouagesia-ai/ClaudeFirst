@@ -424,7 +424,7 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .ht-trame{position:absolute;pointer-events:none;background-repeat:no-repeat;}
 .hero > *:not(.ht-trame){position:relative;}
 .contact > *:not(.ht-trame):not(.contact-gear){position:relative;}
-.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261219d);background-position:right bottom;background-size:cover;}
+.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261219e);background-position:right bottom;background-size:cover;}
 .hero-flow .fc{box-shadow:6px 6px 0 var(--ink);}
 .flow-tag{background:var(--bg);padding:3px 8px;border:1.5px solid var(--steel);}
 .ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215f);background-size:contain;opacity:.5;}
@@ -522,17 +522,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--accent);box-shadow:0 0 0 6px var(--bg);}
 .menu-toggle .bar{background:var(--ink);}
 .sk-btn{color:var(--on-accent);} .faq-item.open .faq-icon::before,.faq-item.open .faq-icon::after{background:var(--on-accent);}
-/* Coulisses : capture du vrai workflow n8n (DÉMO) */
-.coulisses{border-top:1px solid var(--rule);}
-.coul-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,50px);}
-.coul-head .lead{margin-top:0;}
-.coul-shot{position:relative;display:block;border:1px solid rgba(243,241,236,.28);border-radius:var(--r-lg);overflow:hidden;background:#F3F1EC;transition:transform .3s var(--ease);}
-.coul-shot:hover{transform:translateY(-3px);}
-.coul-shot img{display:block;width:100%;height:auto;}
-.coul-tag{position:absolute;top:16px;left:16px;z-index:1;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:2px;transform:rotate(-1.5deg);}
-.coulisses .more{display:inline-block;margin-top:22px;}
-@media (max-width:860px){.coul-head{grid-template-columns:1fr;}}
-@media (prefers-reduced-motion:reduce){.coul-shot,.coul-shot:hover{transition:none;transform:none;}}
 .fc-row.new em{color:var(--on-accent);}
 /* Décor : petits agents IA en pixel art (sans noms), au bas du héros */
 .hero > .hero-agents{position:absolute;right:var(--pad);bottom:clamp(16px,3vh,34px);display:flex;align-items:flex-end;gap:14px;padding:0 6px 8px;border-bottom:2px dashed var(--accent);pointer-events:none;}
