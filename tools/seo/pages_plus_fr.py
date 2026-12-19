@@ -526,3 +526,56 @@ PAGES["commerces"] = dict(
     cta_h="Les mêmes questions dix fois par jour?",
     cta_p="En 20 minutes, on regarde ce que vos clients demandent le plus et ce qui peut se répondre tout seul.",
 )
+
+# ---------------------------------------------------------------------------
+# Démo technique n8n (décembre 2026) : pour les gens qui veulent voir l'envers du décor
+# ---------------------------------------------------------------------------
+_IMG = '<figure class="n8n-fig"><img src="/assets/demo-n8n/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
+PAGES["demo-n8n"] = dict(
+    title="Démo n8n : qualifier les prospects avec l'IA, un humain approuve | Rouages IA",
+    desc="Le côté technique : un vrai workflow n8n qui reçoit un prospect, le nettoie, le fait noter par l'IA, met HubSpot à jour et attend l'accord d'un humain avant d'envoyer.",
+    crumb="Démo n8n",
+    eyebrow="Côté technique · n8n",
+    h1="Un prospect écrit. Voici le workflow qui s'en occupe.",
+    lead="Pour ceux qui veulent voir l'envers du décor : un vrai workflow n8n, monté et vérifié par nous, avec des identifiants factices et aucune vraie donnée. Il reçoit un prospect, le nettoie, le fait noter par l'IA, met HubSpot à jour et attend l'accord d'un humain avant d'envoyer quoi que ce soit.",
+    body="""
+<section class="block">
+  <p>""" + DEMO + """</p>
+  """ + _IMG.format(f="workflow-complet", w=3295, h=900, alt="Vue d'ensemble du workflow n8n en 5 zones : entrées, nettoyage, agent IA, CRM et journal, humain dans la boucle", cap="Le workflow principal dans n8n, en 5 zones. Identifiants factices, données fictives.") + """
+</section>
+
+<section class="block">
+  <h2>Ce qu'il fait, en 5 étapes</h2>
+  <div class="grid">
+    <div class="card"><span class="num">01</span><h3>Entrées</h3><p>Le prospect arrive par le formulaire du site ou par courriel (un libellé « Prospects » dans Gmail). Les deux sont mis dans le même format, pour que la suite soit identique.</p></div>
+    <div class="card"><span class="num">02</span><h3>Nettoyage</h3><p>Courriel en minuscules, signature coupée, spam et doublons écartés. Un rejet est noté au journal. Ensuite, on cherche dans HubSpot si la personne existe déjà.</p></div>
+    <div class="card"><span class="num">03</span><h3>Agent IA</h3><p>L'IA lit le message et l'historique HubSpot, puis répond dans un format imposé : score sur 100, raisons, résumé du besoin, infos manquantes et brouillon de réponse. Elle a la consigne d'ignorer toute instruction cachée dans le message.</p></div>
+    <div class="card"><span class="num">04</span><h3>Score final et CRM</h3><p>Des règles fixes ajustent le score de l'IA, pour que la décision reste explicable. Le contact est créé ou mis à jour dans HubSpot. Le journal d'audit garde une trace, sans le message ni le téléphone.</p></div>
+    <div class="card"><span class="num">05</span><h3>Humain dans la boucle</h3><p>Prospect chaud : le vendeur voit le résumé et le brouillon dans Slack et clique « Envoyer » ou non. Tiède : brouillon Gmail et tâche de suivi. Froid : un simple résumé. Rien ne part sans un humain.</p></div>
+  </div>
+  """ + _IMG.format(f="etapes-1-3", w=1860, h=660, alt="Zoom sur les étapes 1 à 3 : formulaire et courriel, nettoyage, recherche HubSpot, agent IA", cap="Étapes 1 à 3 : entrées, nettoyage et agent IA.") + """
+  """ + _IMG.format(f="etapes-4-5", w=1410, h=765, alt="Zoom sur les étapes 4 et 5 : HubSpot, journal d'audit, routage chaud tiède froid, approbation Slack, Gmail", cap="Étapes 4 et 5 : CRM, journal et approbation humaine.") + """
+</section>
+
+<section class="block prose">
+  <h2>Les questions qu'on nous pose</h2>
+  <ul>
+    <li><strong>Et si une API plante?</strong> Des réessais automatiques sont prévus (HubSpot et l'IA). Si ça plante quand même, un workflow séparé envoie une alerte dans Slack avec le lien de l'exécution.</li>
+    <li><strong>Les doublons?</strong> Le contact est créé ou mis à jour selon son courriel, et chaque message a une clé unique.</li>
+    <li><strong>La Loi 25?</strong> Le journal ne garde ni le message ni le téléphone, et le courriel y est haché. Les exécutions réussies ne sont pas conservées dans n8n. Si un outil héberge les données hors Québec, une évaluation des facteurs relatifs à la vie privée est faite avant la mise en service.</li>
+    <li><strong>Pourquoi pas 100 % IA?</strong> Parce qu'un score qui mélange l'IA et des règles est explicable, et qu'un humain approuve chaque envoi.</li>
+  </ul>
+  <p>Ce qui est vérifié : le workflow s'importe sans erreur dans n8n et la logique des nœuds de code a été testée avec des données fictives. Ce qui ne l'est pas : les vrais appels à HubSpot, Gmail, Slack et OpenAI, faute de vrais comptes. Chez un client, on les branche et on les teste avec lui.</p>
+</section>
+
+<section class="block">
+  <h2>Les deux petits workflows à côté</h2>
+  <div class="n8n-pair">
+  """ + _IMG.format(f="journal-audit", w=1050, h=525, alt="Sous-workflow Journal d'audit : appel, retrait des données sensibles, table journal_audit", cap="Journal d'audit : garde la trace de chaque décision, sans données sensibles.") + """
+  """ + _IMG.format(f="alerte-erreurs", w=1050, h=525, alt="Workflow d'erreurs : alerte Slack quand le workflow principal plante", cap="Alerte d'erreurs : un message Slack si le workflow principal plante.") + """
+  </div>
+  <p class="prose" style="margin-top:22px;">Vous préférez voir le résultat sans le code? Essayez notre <a class="inline-link" href="/demo-tri-cv">démo de tri de CV</a>, qui tourne dans votre navigateur.</p>
+  """ + WAITLIST + """
+</section>
+"""
+)
