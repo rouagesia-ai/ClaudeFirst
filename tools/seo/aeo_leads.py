@@ -26,6 +26,10 @@ LEADS = {
         "fr": "Les rappels de rendez-vous, les confirmations et les soumissions demandées peuvent être automatisés sans consentement préalable, tant qu'ils restent informatifs. Dès qu'un message fait la promotion d'une offre, la Loi canadienne anti-pourriel exige un consentement, l'identification de l'expéditeur et un désabonnement traité en 10 jours ouvrables au plus.",
         "en": "Appointment reminders, confirmations and requested quotes can be automated without prior consent, as long as they stay informational. As soon as a message promotes an offer, Canada's anti-spam legislation requires consent, sender identification and an unsubscribe handled within 10 business days at most.",
     },
+    "post-ia-pme": {
+        "fr": "Pour intégrer l'IA dans une PME, commencez par une seule tâche de texte répétitive (rédiger, résumer, classer, extraire), gardez un humain qui approuve avant l'envoi, et faites une évaluation des facteurs relatifs à la vie privée si l'outil traite des renseignements personnels ou les héberge hors Québec. Voici ce que l'IA fait bien, ce qu'elle fait mal et un premier projet en 5 étapes.",
+        "en": "To bring AI into a small business, start with one repetitive text task (drafting, summarizing, sorting, extracting), keep a human who approves before anything goes out, and do a privacy impact assessment if the tool processes personal information or hosts it outside Quebec. Here is what AI does well, what it does badly, and a first project in 5 steps.",
+    },
     "post-quoi-automatiser": {
         "fr": "Automatisez en premier la tâche qui revient souvent, suit toujours les mêmes étapes, coûte cher quand on l'oublie, part de données déjà rangées quelque part et fait peu de dégâts si l'outil se trompe. Voici ces 5 questions, une grille à remplir avec votre équipe et les pièges à éviter.",
         "en": "Automate first the task that comes up often, always follows the same steps, costs a lot when forgotten, starts from data already stored somewhere, and does little harm if the tool gets it wrong. Here are those 5 questions, a grid to fill in with your team, and the pitfalls to avoid.",
