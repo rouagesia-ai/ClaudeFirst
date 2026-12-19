@@ -25,7 +25,7 @@ OUT = os.path.join(SITE, "assets", "halftone")
 INK = (27, 29, 31)
 PAPER = (218, 210, 193)  # --paper-2 : jamais de blanc
 BRASS = (217, 168, 92)   # --brass-hi, lisible sur l'encre
-BRASS_DARK = (184, 130, 61)  # --brass : trames sur fond noir (thème nuit)
+CHALK = (243, 241, 236)  # craie : trames sur fond noir (thème nuit)
 
 
 # ---------- trames : renvoient une valeur 0..1 par pixel ----------
@@ -108,7 +108,7 @@ def vague(dst, w=1800, h=1100, seed=7):
                      .filter(ImageFilter.GaussianBlur(6))) / 255.0
     d = np.clip(d * (0.55 + 0.9 * bruit), 0, 1)
     cov = screen(d, lambda x, y, c: s_dots(x, y, c, angle=20), 15, ss=1)
-    compose(cov, BRASS_DARK).save(dst, optimize=True)
+    compose(cov, CHALK).save(dst, optimize=True)
 
 
 def coin(dst, w=1000, h=620, seed=5):
@@ -122,7 +122,7 @@ def coin(dst, w=1000, h=620, seed=5):
     bruit = np.array(Image.fromarray((bruit * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
                      .filter(ImageFilter.GaussianBlur(5))) / 255.0
     d = np.clip(d * (0.6 + 0.8 * bruit), 0, 1)
-    compose(screen(d, s_waves, 9), BRASS_DARK).save(dst, optimize=True)
+    compose(screen(d, s_waves, 9), CHALK).save(dst, optimize=True)
 
 
 def engrenage_bandes(dst, size=1000):
@@ -148,7 +148,7 @@ def engrenage_bandes(dst, size=1000):
     yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
     shade = np.clip(0.25 + 0.75 * ((S - xx) * 0.4 + yy * 0.6) / S, 0, 1)
     dark = mask * shade
-    bandes(dark, cells=[11, 13, 11, 10, 14], gap=22, fg=BRASS).save(dst, optimize=True)
+    bandes(dark, cells=[11, 13, 11, 10, 14], gap=22, fg=CHALK).save(dst, optimize=True)
 
 
 if __name__ == "__main__":

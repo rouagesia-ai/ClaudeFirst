@@ -3,7 +3,7 @@
    Aucun effet lueur / verre / grille / pilule. Tout mouvement coupé par prefers-reduced-motion. */
 :root{
   --ink:#F3F1EC;--ink-2:#E4E1DA;--paper:#0B0B0C;--bg:#0B0B0C;--paper-2:#161618;--paper-3:#232326;--tint-steel:#111113;--tint-kraft:#111113;
-  --brass:#B8823D;--brass-hi:#D9A85C;--steel:#D9A85C;--steel-ink:#D9A85C;
+  --brass:#C6F432;--brass-hi:#C6F432;--steel:#A3A09A;--steel-ink:#A3A09A;
   --text:#F3F1EC;--muted:#A3A09A;--rule:rgba(243,241,236,0.14);
   --panel:#161618;--panel-2:#1C1C1F;--accent:#C6F432;--on-accent:#0B0B0C;
   --r-lg:28px;--r-md:18px;--r-sm:12px;
@@ -122,7 +122,7 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .fc-ok svg{width:18px;height:18px;fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
 .fc-team{top:79%;right:1%;width:68%;background:var(--panel);color:var(--ink);border-color:var(--ink);}
 .fc-team small{color:rgba(243,241,236,.7);}
-.fc-dot{flex-shrink:0;width:12px;height:12px;border-radius:50%;background:var(--brass-hi);box-shadow:0 0 0 5px rgba(217,168,92,.18);}
+.fc-dot{flex-shrink:0;width:12px;height:12px;border-radius:50%;background:var(--brass-hi);box-shadow:0 0 0 5px rgba(198,244,50,.18);}
 .js-anim .hero-flow .fc{opacity:0;transform:translateY(26px) rotateX(10deg) scale(.96);}
 .js-anim .hero-flow .fc.on{opacity:1;transform:none;}
 .js-anim .hero-flow .fc.on.fc-mail{transform:rotate(-1.5deg);}
@@ -360,7 +360,7 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 
 /* ===== Contact ===== */
 .contact{position:relative;overflow:hidden;background:var(--panel);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center;border-radius:var(--r-lg) var(--r-lg) 0 0;margin-top:40px;}
-.contact-gear{position:absolute;right:-12vw;top:-14vw;width:46vw;height:46vw;fill:none;stroke:rgba(217,168,92,.22);stroke-width:.35;pointer-events:none;}
+.contact-gear{position:absolute;right:-12vw;top:-14vw;width:46vw;height:46vw;fill:none;stroke:rgba(198,244,50,.22);stroke-width:.35;pointer-events:none;}
 .contact-copy{position:relative;}
 .contact-copy > p{font-size:clamp(18px,1.5vw,21px);color:rgba(243,241,236,.75);max-width:44ch;margin-top:20px;}
 .contact .btn-brass{background:var(--brass);color:var(--on-accent);}
@@ -424,7 +424,7 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .ht-trame{position:absolute;pointer-events:none;background-repeat:no-repeat;}
 .hero > *:not(.ht-trame){position:relative;}
 .contact > *:not(.ht-trame):not(.contact-gear){position:relative;}
-.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261219a);background-position:right bottom;background-size:cover;}
+.ht-hero{inset:0 0 0 auto;width:min(62%,1100px);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%);mask-image:linear-gradient(to right,transparent 0,#000 30%);background-image:url(/assets/halftone/vague.png?v=20261219b);background-position:right bottom;background-size:cover;}
 .hero-flow .fc{box-shadow:6px 6px 0 var(--ink);}
 .flow-tag{background:var(--bg);padding:3px 8px;border:1.5px solid var(--steel);}
 .ht-contact{right:-16vw;top:50%;transform:translateY(-50%);width:min(64vw,900px);aspect-ratio:1;background-image:url(/assets/halftone/engrenage-bandes.png?v=20261215f);background-size:contain;opacity:.5;}
@@ -480,8 +480,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
    Une seule couleur vive : lime, réservée à l'action principale et au bloc démo.
    Pas de lueur, pas de verre, pas de grille de fond. */
 ::selection{background:var(--brass);color:var(--on-accent);}
-.ht-hero{opacity:.5;}
-.ht-contact{opacity:.55;}
+.ht-hero{opacity:.32;}
+.ht-contact{opacity:.3;}
 .btn-brass,.contact .btn-brass,.calc-result .btn-brass,.contact-form .btn,.nav-cta{background:var(--accent);color:var(--on-accent);}
 .btn-brass:hover,.contact .btn-brass:hover,.calc-result .btn-brass:hover,.contact-form .btn:hover,.nav-cta:hover{background:var(--ink);color:var(--on-accent);}
 .btn-line{border-color:rgba(243,241,236,.55);}

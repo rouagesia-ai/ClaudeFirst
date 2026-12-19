@@ -1,7 +1,7 @@
 /* Rouages IA — styles partagés des pages de contenu (FR/EN) */
 :root{
-  --ink:#F3F1EC;--ink-2:#E4E1DA;--paper:#0B0B0C;--brass:#B8823D;--brass-hi:#D9A85C;--steel:#D9A85C;
-  --line:rgba(243,241,236,0.12);--muted:#A3A09A;--bg:#0B0B0C;--paper-2:#161618;--paper-3:#232326;--brass-dk:#D9A85C;
+  --ink:#F3F1EC;--ink-2:#E4E1DA;--paper:#0B0B0C;--brass:#C6F432;--brass-hi:#C6F432;--steel:#A3A09A;
+  --line:rgba(243,241,236,0.12);--muted:#A3A09A;--bg:#0B0B0C;--paper-2:#161618;--paper-3:#232326;--brass-dk:#C6F432;
   --panel:#161618;--panel-2:#1C1C1F;--accent:#C6F432;--on-accent:#0B0B0C;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -91,7 +91,7 @@ td{color:var(--muted);}
 
 /* Boutons */
 .btn-primary{display:inline-block;background:var(--brass);color:var(--on-accent);font-weight:600;font-size:14px;padding:15px 28px;border-radius:2px;text-decoration:none;border:none;cursor:pointer;}
-.btn-primary:hover{box-shadow:0 8px 24px rgba(184,130,61,0.35);}
+.btn-primary:hover{box-shadow:0 8px 24px rgba(198,244,50,0.35);}
 .btn-ghost{display:inline-block;border:1px solid rgba(243,241,236,0.3);font-size:14px;padding:15px 28px;border-radius:2px;text-decoration:none;}
 .btn-ghost:hover{border-color:var(--ink);}
 .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;}
@@ -164,7 +164,7 @@ td{color:var(--muted);}
 .dt-bar span{display:block;height:100%;background:var(--brass);transition:width .4s;}
 .dt-card h4{font-family:'Archivo',sans-serif;font-size:14px;color:var(--brass-dk);margin:14px 0 6px;font-weight:500;}
 .dt-sum{font-size:14px;color:var(--muted);}
-.dt-flag{font-size:13px;border-left:3px solid var(--brass);padding:6px 10px;background:rgba(184,130,61,0.1);color:var(--ink);}
+.dt-flag{font-size:13px;border-left:3px solid var(--brass);padding:6px 10px;background:rgba(198,244,50,0.1);color:var(--ink);}
 .dt-rows,.dt-q{list-style:none;font-size:13.5px;margin-top:12px;}
 .dt-rows li{padding:5px 0;border-bottom:1px solid var(--line);}
 .dt-rows li.ok .mono{color:var(--brass-dk);}
@@ -184,7 +184,7 @@ td{color:var(--muted);}
 /* Accès à la démo */
 .site-nav a.nav-demo{color:var(--brass-dk);}
 .demo-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:760px;margin:26px 0 6px;padding:28px 26px;background:var(--paper-2);border:1px solid var(--brass);border-radius:6px;text-decoration:none;transition:box-shadow .2s;}
-.demo-card:hover{box-shadow:0 8px 28px rgba(184,130,61,0.2);}
+.demo-card:hover{box-shadow:0 8px 28px rgba(198,244,50,0.2);}
 .demo-card .tag-demo{margin-bottom:0;}
 .demo-card-h{font-family:'Archivo',sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.2;}
 .demo-card-p{color:var(--muted);font-size:15px;}
@@ -366,7 +366,7 @@ th{color:var(--ink);font-weight:800;}
 /* Halftone des pages intérieures : lignes ondulées encre en haut à droite
    (image générée par tools/halftone/halftone.py). Décor seulement. */
 body{position:relative;}
-body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);height:min(520px,62vh);background:url(/assets/halftone/coin-pages.png?v=20261219a) right top/contain no-repeat;pointer-events:none;z-index:0;}
+body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);height:min(520px,62vh);background:url(/assets/halftone/coin-pages.png?v=20261219b) right top/contain no-repeat;pointer-events:none;z-index:0;}
 @media (max-width:860px){body::before{width:70vw;height:260px;opacity:.55;}}
 
 /* Zones tactiles 44 px sur mobile (audit ui-ux-pro-max) */
@@ -384,7 +384,7 @@ body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);he
    Fond noir, cartes #161618, texte craie, laiton pour liens et trames.
    Lime seulement pour l'action principale et la carte démo. */
 ::selection{background:var(--brass);color:var(--on-accent);}
-body::before{opacity:.6;}
+body::before{opacity:.35;}
 .nav-cta,.btn-primary{background:var(--accent);color:var(--on-accent);}
 .nav-cta:hover,.btn-primary:hover{background:var(--ink);color:var(--on-accent);box-shadow:none;}
 .btn-ghost{border-color:rgba(243,241,236,.55);}
