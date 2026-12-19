@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>DÉMO / CONCEPT · Assistant de messagerie pour Pack Ayoub</title>
+<style>
+  :root{--bg:#0b141a;--panel:#111b21;--me:#005c4b;--bot:#202c33;--txt:#e9edef;--mut:#8696a0;--acc:#25a884;--warn:#d9a85c}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#05090c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt)}
+  .app{max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+  .demo{background:var(--warn);color:#1b1d1f;font-size:12.5px;font-weight:700;text-align:center;padding:6px 10px;letter-spacing:.02em}
+  header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border-bottom:1px solid #222d34}
+  .av{width:40px;height:40px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+  .hn{font-weight:700;font-size:16px}.hs{font-size:12.5px;color:var(--mut)}
+  .info{margin-left:auto;background:none;border:1px solid #2a3942;color:var(--mut);border-radius:14px;padding:4px 10px;font-size:12px}
+  #chat{flex:1;overflow-y:auto;padding:12px 10px 6px;display:flex;flex-direction:column;gap:6px;
+    background-image:radial-gradient(#ffffff08 1px,transparent 1px);background-size:18px 18px}
+  .m{max-width:84%;padding:7px 10px 18px;border-radius:9px;font-size:15px;line-height:1.38;position:relative;white-space:pre-line;word-wrap:break-word}
+  .m.b{background:var(--bot);align-self:flex-start;border-top-left-radius:2px}
+  .m.u{background:var(--me);align-self:flex-end;border-top-right-radius:2px}
+  .m .t{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#ffffff80}
+  .m b{font-weight:700}
+  .sys{align-self:center;background:#182229;color:var(--mut);font-size:12px;padding:5px 10px;border-radius:7px;text-align:center;max-width:90%}
+  .typing{align-self:flex-start;background:var(--bot);border-radius:9px;padding:10px 14px}
+  .typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mut);animation:bl 1s infinite}
+  .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes bl{0%,80%,100%{opacity:.3}40%{opacity:1}}
+  .qr{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px;background:var(--bg)}
+  .qr button{background:#1f2c33;color:var(--acc);border:1px solid #2a3942;border-radius:16px;padding:7px 12px;font-size:14px;cursor:pointer}
+  .qr button:active{background:#2a3942}
+  form{display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--panel)}
+  input{flex:1;background:#2a3942;border:0;border-radius:20px;padding:11px 14px;color:var(--txt);font-size:16px;outline:none}
+  form button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:18px;cursor:pointer;flex:none}
+  dialog{max-width:420px;border:0;border-radius:12px;background:#1b1d1f;color:#ede9e1;padding:18px 18px 14px;font-size:14px;line-height:1.45}
+  dialog::backdrop{background:#000a}
+  dialog h2{margin:0 0 8px;font-size:17px;color:var(--warn)}
+  dialog button{margin-top:10px;background:var(--warn);border:0;border-radius:8px;padding:8px 14px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="demo">DÉMO / CONCEPT · pas le vrai service de Pack Ayoub</div>
+  <header>
+    <div class="av">PA</div>
+    <div><div class="hn">Pack Ayoub · Assistant</div><div class="hs">répond en quelques secondes</div></div>
+    <button class="info" onclick="document.getElementById('about').showModal()">À propos</button>
+  </header>
+  <div id="chat" aria-live="polite"></div>
+  <div class="qr" id="qr"></div>
+  <form id="f" autocomplete="off">
+    <input id="in" placeholder="Écrivez votre question…" aria-label="Votre message">
+    <button aria-label="Envoyer">➤</button>
+  </form>
+</div>
+
+<dialog id="about">
+  <h2>DÉMO / CONCEPT</h2>
+  <p>Prototype préparé par <b>Rouages IA</b> pour montrer à quoi pourrait ressembler un assistant de messagerie (WhatsApp, Messenger ou le site) pour Pack Ayoub.</p>
+  <p><b>Pas d'IA ici :</b> les réponses sont préparées d'avance et choisies selon des mots-clés. Une vraie version pourrait utiliser l'IA, toujours limitée aux infos validées par votre équipe.</p>
+  <p>Infos tirées de packayoub.com le 19 décembre 2026, à faire valider par votre équipe. Aucun message n'est envoyé ni enregistré : tout reste dans votre navigateur.</p>
+  <button onclick="this.closest('dialog').close()">OK</button>
+</dialog>
+
+<script>
+const chat=document.getElementById('chat'),qr=document.getElementById('qr'),inp=document.getElementById('in');
+const now=()=>new Date().toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'});
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+let state=null;
+
+function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html+'<span class="t">'+now()+'</span>';chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function buttons(list){qr.innerHTML='';list.forEach(l=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.onclick=()=>user(l);qr.appendChild(b)})}
+async function bot(msgs,btns){
+  qr.innerHTML='';
+  for(const m of [].concat(msgs)){
+    const t=document.createElement('div');t.className='typing';t.innerHTML='<span></span><span></span><span></span>';chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+    await new Promise(r=>setTimeout(r,Math.min(1300,450+m.length*6)));t.remove();add('b',fmt(m));
+  }
+  buttons(btns||MENU);
+}
+const MENU=['Voir les forfaits','Quel forfait choisir?','Vous m\'inscrivez au TCF?','Remboursement','Clé d\'activation','Parler à quelqu\'un'];
+
+const A={
+  forfaits:[`Voici nos 3 forfaits (prix en dollars américains) :
+
+**Express** : 14,99 $ pour 14 jours
+**Standard** : 24,99 $ pour 1 mois (le plus choisi)
+**Premium** : 39,99 $ pour 2 mois`,
+`Les 3 donnent accès à la même chose : compréhension écrite et orale illimitées, simulations d'expression écrite et orale, examens blancs avec estimation NCLC, correction par IA selon les critères du TCF et suivi de progression.
+
+La seule différence, c'est la **durée** d'accès.`],
+  choisir:`Bonne question! Ça dépend surtout du temps qu'il vous reste. Votre examen TCF Canada est dans combien de temps?`,
+  inscription:[`Non. Pack Ayoub n'est **pas un centre d'examen**. On vous aide à vous préparer aux 4 épreuves du TCF Canada.`,
+`L'inscription, les dates, les frais et les résultats officiels passent par un **centre agréé** du TCF Canada. C'est lui qu'il faut contacter pour ça.`],
+  rembourse:[`Une demande de remboursement se fait par courriel à **contact@packayoub.com**, dans les **24 heures** après la confirmation du paiement.`,
+`Indiquez le courriel utilisé pour l'achat, la date et le montant. Pour un double paiement ou un accès qui ne marche pas, écrivez à la même adresse : l'équipe va vérifier.`],
+  cle:`Si vous avez une **clé d'activation** d'un partenaire, il y a un chemin d'activation séparé du paiement direct, à partir de la page des forfaits. Si la clé ne marche pas, je peux vous passer à quelqu'un de l'équipe.`,
+  renouv:`Non, il n'y a **pas d'abonnement qui se renouvelle** tout seul. Vous payez une fois pour le nombre de jours choisi, et l'accès compte à partir de l'activation.`,
+  ia:[`La correction par IA vous montre ce qui manque (consigne oubliée, phrase pas claire, etc.) selon les critères du TCF.`,
+`Mais attention : c'est une **estimation**, pas une note officielle. Elle peut se tromper. Seul le centre d'examen donne les résultats officiels.`],
+  compte:`Oui, il faut un compte. Utilisez le **même courriel** pour le compte et pour le paiement, sinon l'accès ne se rattache pas au bon compte.`,
+  appareil:`Pack Ayoub fonctionne dans le **navigateur**, sur téléphone ou ordinateur. Pour l'expression orale, testez votre micro avant de commencer.`,
+  epreuves:`On couvre les **4 épreuves** du TCF Canada : compréhension écrite, compréhension orale, expression écrite et expression orale.`,
+  gratuit:`Certains articles et outils sont gratuits sur le site. Les exercices complets, les examens blancs et la correction par IA demandent un forfait.`,
+  merci:`Avec plaisir! Bonne préparation 💪`,
+  salut:`Bonjour! Je suis l'assistant de Pack Ayoub (version démo). Je peux vous aider à choisir un forfait ou répondre aux questions fréquentes.`,
+  inconnu:`Je ne suis pas certain de bien comprendre. Je peux répondre sur les forfaits, le choix d'un forfait, l'inscription au TCF, le remboursement ou les clés d'activation. Sinon, je vous passe à quelqu'un de l'équipe.`
+};
+
+const RULES=[
+  [/humain|quelqu.un|personne|agent|parler|appel|t[ée]l[ée]phone|plainte|probl[eè]me|bug|marche pas|fonctionne pas|bloqu|connexion|mot de passe/i,'humain'],
+  [/rembours|annul|argent|double|factur/i,'rembourse'],
+  [/cl[ée]|activation|code partenaire/i,'cle'],
+  [/inscri|centre|date d.examen|r[ée]sultat officiel|frais d.examen/i,'inscription'],
+  [/renouvel|abonnement|r[ée]current|automatique/i,'renouv'],
+  [/choisi|lequel|conseil|recommand|meilleur|quel forfait|quel pack/i,'choisir'],
+  [/prix|co[uû]t|combien|tarif|forfait|pack|express|standard|premium|\$/i,'forfaits'],
+  [/\bia\b|correction|note|score|nclc|fiable/i,'ia'],
+  [/compte|courriel|email|e-mail/i,'compte'],
+  [/t[ée]l[ée]phone|appli|app|ordi|navigateur|micro/i,'appareil'],
+  [/[ée]preuve|oral|[ée]crit|comprehension|compréhension|expression/i,'epreuves'],
+  [/gratuit|essai|free/i,'gratuit'],
+  [/merci|parfait|super|ok\b/i,'merci'],
+  [/^(bonjour|salut|allo|allô|hello|bonsoir|hi)\b/i,'salut']
+];
+
+function pickPlan(txt){
+  const n=parseInt((txt.match(/\d+/)||[])[0]);
+  const t=txt.toLowerCase();
+  let days=null;
+  if(/moins de 2 semaines|1 semaine|une semaine|quelques jours|bientôt|bientot/.test(t))days=7;
+  else if(/2 à 5|2-5|deux à cinq|3 semaines|un mois|1 mois/.test(t))days=28;
+  else if(/plus de 5|2 mois|deux mois|3 mois|longtemps|pas encore/.test(t))days=60;
+  else if(!isNaN(n)){days=/mois/.test(t)?n*30:/sem/.test(t)?n*7:n}
+  return days;
+}
+function recommend(days){
+  if(days<=14)return [`Avec moins de 2 semaines, je vous conseille **Express** (14,99 $, 14 jours). Concentrez-vous sur vos points faibles et faites au moins un examen blanc.`];
+  if(days<=35)return [`Pour 2 à 5 semaines, **Standard** (24,99 $, 1 mois) est le plus logique. C'est aussi le plus choisi.`];
+  return [`Avec plus de 5 semaines devant vous, **Premium** (39,99 $, 2 mois) vous donne le temps de pratiquer sans courir.`,`À noter : un forfait plus long donne plus de temps de pratique, pas un meilleur niveau. Le contenu est le même dans les 3.`];
+}
+
+async function user(text){
+  text=text.trim();if(!text)return;
+  add('u',esc(text));inp.value='';
+  if(text==='Retour au menu'){state=null;await bot('Que puis-je faire d\'autre pour vous?');return}
+  if(state==='date'){
+    const d=pickPlan(text);state=null;
+    if(d){await bot(recommend(d),['Voir les forfaits','Remboursement','Parler à quelqu\'un']);return}
+    state='date';await bot('Désolé, je n\'ai pas compris la durée. Choisissez une option :',['Moins de 2 semaines','2 à 5 semaines','Plus de 5 semaines']);return;
+  }
+  let key='inconnu';
+  for(const [re,k] of RULES){if(re.test(text)){key=k;break}}
+  if(key==='humain'){
+    await bot([`Je vous passe à un membre de l'équipe. 🙋`,`Pour aller plus vite, décrivez votre situation en une phrase. Ne partagez jamais votre mot de passe, un code temporaire ou votre numéro de carte.`],['Retour au menu']);
+    sys('DÉMO : ici, la conversation serait transférée à l\'équipe avec un résumé. Aucun message n\'est réellement envoyé.');
+    return;
+  }
+  if(key==='choisir'){state='date';await bot(A.choisir,['Moins de 2 semaines','2 à 5 semaines','Plus de 5 semaines']);return}
+  await bot(A[key]);
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();user(inp.value)};
+
+sys('DÉMO / CONCEPT · réponses préparées d\'avance, sans IA');
+bot([A.salut,'Que puis-je faire pour vous?']);
+</script>
+</body>
+</html>
