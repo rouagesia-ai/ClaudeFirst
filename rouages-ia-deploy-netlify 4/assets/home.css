@@ -532,3 +532,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes agBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
 @media (max-width:980px){.hero-agents{margin-bottom:24px;gap:12px;}.hero-agents svg{width:40px;}.hero-agents span{animation-duration:2.2s;}}
 @media (prefers-reduced-motion:reduce){.hero-agents span{animation:none;}}
+
+/* Bande des outils compatibles (défile, pause au survol) */
+.tools{padding:clamp(34px,5vw,60px) 0;border-top:1px solid rgba(243,241,236,.1);border-bottom:1px solid rgba(243,241,236,.1);overflow:hidden;}
+.tools-t{margin:0 var(--pad) 22px;color:var(--muted);font-size:15px;text-align:center;}
+.tools-n{margin:20px var(--pad) 0;color:var(--muted);font-size:12.5px;text-align:center;}
+.tools-rows{display:grid;gap:14px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.tools-row{display:flex;width:max-content;}
+.tools-track{display:flex;gap:12px;margin:0;padding:0 6px;list-style:none;animation:toolsGo 60s linear infinite;}
+.tools-row.r2 .tools-track{animation-direction:reverse;animation-duration:70s;}
+.tools-rows:hover .tools-track{animation-play-state:paused;}
+.tools-track li{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border:1px solid rgba(243,241,236,.12);border-radius:var(--r-sm);font-family:'Archivo',sans-serif;font-weight:700;font-stretch:85%;font-size:16px;color:var(--ink);white-space:nowrap;}
+.tools-track li::before{content:"";width:8px;height:8px;background:var(--accent);flex-shrink:0;}
+@keyframes toolsGo{to{transform:translateX(-100%);}}
+@media (max-width:760px){.tools-track li{font-size:14px;padding:8px 12px;}.tools-track{animation-duration:45s;}.tools-row.r2 .tools-track{animation-duration:52s;}}
+@media (prefers-reduced-motion:reduce){.tools-track{animation:none;}.tools-row{width:auto;flex-wrap:wrap;justify-content:center;}.tools-track[aria-hidden]{display:none;}.tools-track{flex-wrap:wrap;justify-content:center;}.tools-rows{-webkit-mask:none;mask:none;}}
