@@ -524,11 +524,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .sk-btn{color:var(--on-accent);} .faq-item.open .faq-icon::before,.faq-item.open .faq-icon::after{background:var(--on-accent);}
 .fc-row.new em{color:var(--on-accent);}
 /* Décor : petits agents IA en pixel art (sans noms), au bas du héros */
-.hero > .hero-agents{position:absolute;right:var(--pad);bottom:clamp(16px,3vh,34px);display:flex;align-items:flex-end;gap:14px;padding:0 6px 8px;border-bottom:2px dashed var(--accent);pointer-events:none;}
+.hero-agents{display:inline-flex;margin:0 0 28px;align-items:flex-end;gap:14px;padding:0 6px 8px;border-bottom:2px dashed var(--accent);pointer-events:none;}
 .hero-agents span{display:block;animation:agBob 2.8s var(--ease) infinite;}
 .hero-agents span:nth-child(2){animation-delay:.35s;}.hero-agents span:nth-child(3){animation-delay:.7s;}
 .hero-agents span:nth-child(4){animation-delay:1.05s;}.hero-agents span:nth-child(5){animation-delay:1.4s;}
 .hero-agents svg{display:block;width:42px;height:auto;image-rendering:pixelated;}
 @keyframes agBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
-@media (max-width:980px){.hero > .hero-agents{position:static;order:-1;justify-self:start;margin:0 0 26px;gap:12px;}.hero-agents svg{width:40px;}.hero-agents span{animation-duration:2.2s;}}
+@media (max-width:980px){.hero-agents{margin-bottom:24px;gap:12px;}.hero-agents svg{width:40px;}.hero-agents span{animation-duration:2.2s;}}
 @media (prefers-reduced-motion:reduce){.hero-agents span{animation:none;}}
