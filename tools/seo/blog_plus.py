@@ -68,6 +68,7 @@ POSTS_PLUS.append(dict(
 
   <h2>Où l'automatisation aide</h2>
   <p>La plupart de ces points se règlent une fois, au moment de bâtir ou de refaire le site. D'autres demandent de la constance : noter la date d'un consentement, rappeler qu'un dossier doit être détruit, alimenter le registre quand quelque chose arrive. C'est là qu'une petite automatisation évite les oublis. C'est d'ailleurs ce que nous avons fait sur notre propre site : les outils d'analyse ne se chargent qu'après votre accord.</p>
+  <p>Pour une vue d'ensemble, lisez <a href="/blog/loi-25-resume-pme">la Loi 25 résumée pour une PME</a>, avec un exemple de formulaire de consentement, et notre guide <a href="/blog/efvp-loi-25-pme">EFVP et Loi 25</a>.</p>
   <p>Vous êtes un cabinet de recrutement? Lisez aussi <a href="/blog/loi-25-cv-candidats">Loi 25 et CV</a>. Pour les autres secteurs, voyez nos pages <a href="/secteurs/">Autres secteurs</a>.</p>
 </section>
 """),
@@ -118,6 +119,7 @@ POSTS_PLUS.append(dict(
 
   <h2>Where automation helps</h2>
   <p>Most of these points are settled once, when building or redoing the website. Others require consistency: recording a consent date, remembering that a file must be destroyed, updating the register when something happens. That's where a small automation prevents oversights. It's also what we did on our own site: analytics tools only load after you agree.</p>
+  <p>For an overview, read <a href="/en/blog/law-25-summary-small-business">the Law 25 summary for small businesses</a>, with a consent form example, and our guide <a href="/en/blog/privacy-impact-assessment-law-25">PIAs and Law 25</a>.</p>
   <p>Are you a recruitment agency? Also read <a href="/en/blog/law-25-candidate-resumes">Law 25 and resumes</a>. For other industries, see our <a href="/en/industries/">Other industries</a> pages.</p>
 </section>
 """),
@@ -432,6 +434,260 @@ POSTS_PLUS.append(dict(
 
   <h2>Where we can help</h2>
   <p>This is exactly the kind of small project we start with in a small business: one task, well supervised, with a human who has the final say. See our <a href="/en/business-automation">AI Automation for Quebec Small Businesses</a> page, our <a href="/en/pricing">pricing</a>, or examples by <a href="/en/industries/">industry</a>.</p>
+</section>
+"""),
+))
+
+CAI_CONS = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/consentement-personnes-entreprises"
+CAI_CONS_LD = "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_Criteres_Validite_Consentement.pdf"
+CAI_SANCT = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/sanctions-entreprises-poursuites"
+CAI_RESP = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise"
+CAI_EFVP = "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_GU_EFVP.pdf"
+
+POSTS_PLUS.append(dict(
+    key="post-loi25-resume",
+    date="2026-12-20",
+    fr=dict(
+        slug="loi-25-resume-pme",
+        title="Loi 25 : résumé pour une PME, avec un exemple de formulaire de consentement | Rouages IA",
+        desc="La Loi 25 résumée pour une PME du Québec : responsable, consentement, témoins, incidents, EFVP, sanctions, et un exemple de texte de consentement à adapter.",
+        h1="Loi 25 : le résumé pour une PME, avec un exemple de formulaire de consentement",
+        lead="La Loi 25 s'applique à toutes les entreprises du Québec, même à une équipe de trois personnes. Voici ce qu'elle demande, en huit points, et un exemple de texte de consentement à adapter pour votre formulaire.",
+        card="Ce que la Loi 25 demande à une PME, en huit points, et un exemple de texte de consentement à adapter.",
+        sources=[
+            ("Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)", LOI_FR),
+            ("Commission d'accès à l'information : le consentement", CAI_CONS),
+            ("Commission d'accès à l'information : lignes directrices 2023-1 sur la validité du consentement (PDF)", CAI_CONS_LD),
+            ("Commission d'accès à l'information : sanctions", CAI_SANCT),
+        ],
+        body=f"""
+<section class="block prose">
+  <p>On appelle « Loi 25 » la loi adoptée en 2021 qui a modernisé la <a href="{LOI_FR}" rel="noopener">Loi sur la protection des renseignements personnels dans le secteur privé</a>. Ses obligations sont entrées en vigueur en trois temps : le 22 septembre 2022, le 22 septembre 2023 (la plus grosse partie) et le 22 septembre 2024. Elles visent toute personne qui exploite une entreprise au Québec, peu importe sa taille.</p>
+  <p>Un renseignement personnel, c'est tout renseignement qui concerne une personne et permet de l'identifier : nom, courriel, numéro de téléphone, adresse, CV, numéro de dossier client. Si votre PME a une liste de clients, elle est concernée.</p>
+
+  <h2>La Loi 25 en 8 points</h2>
+  <ol>
+    <li><strong>Un responsable.</strong> La personne qui a la plus haute autorité dans l'entreprise est responsable de la protection des renseignements personnels. Elle peut déléguer ce rôle par écrit. Son titre et ses coordonnées sont publiés sur votre site (art. 3.1).</li>
+    <li><strong>Des politiques claires.</strong> Vous établissez et appliquez des règles simples : qui a accès aux renseignements, combien de temps vous les gardez, comment vous les détruisez, comment vous traitez les plaintes. Des informations détaillées à leur sujet sont publiées sur votre site, en termes simples (art. 3.2).</li>
+    <li><strong>Informer au moment de la collecte.</strong> Vous dites à la personne pourquoi vous recueillez ses renseignements, comment, et quels sont ses droits (art. 8). Si vous recueillez par un moyen technologique, comme un formulaire en ligne, vous publiez aussi une politique de confidentialité (art. 8.2).</li>
+    <li><strong>Un vrai consentement.</strong> Pour utiliser ou communiquer des renseignements à d'autres fins que celles annoncées au départ, il faut un consentement qui respecte des critères précis (art. 12 et 14). On y revient plus bas, avec un exemple.</li>
+    <li><strong>Confidentialité par défaut et témoins.</strong> Les paramètres d'un produit ou d'un service technologique offrent par défaut le plus haut niveau de confidentialité (art. 9.1). Les outils qui permettent d'identifier, de localiser ou de profiler une personne doivent être désactivés par défaut et expliqués (art. 8.1). C'est la raison d'être des bandeaux de témoins.</li>
+    <li><strong>Les incidents.</strong> En cas de perte, de vol ou d'accès non autorisé, vous prenez des mesures pour réduire le risque. Si l'incident présente un risque de préjudice sérieux, vous avisez la Commission d'accès à l'information et les personnes concernées (art. 3.5). Vous tenez un registre de tous les incidents, même les petits (art. 3.8).</li>
+    <li><strong>L'évaluation des facteurs relatifs à la vie privée (EFVP).</strong> Elle est obligatoire avant certains projets, notamment un nouveau système qui traite des renseignements personnels (art. 3.3) ou une communication de renseignements à l'extérieur du Québec (art. 17). Voir notre guide <a href="/blog/efvp-loi-25-pme">EFVP et Loi 25</a>.</li>
+    <li><strong>Les droits des personnes.</strong> Accès, rectification, retrait du consentement, et depuis 2024, le droit d'obtenir ses renseignements informatisés dans un format technologique structuré et couramment utilisé (art. 27). Quand la fin est accomplie, vous détruisez ou anonymisez les renseignements (art. 23).</li>
+  </ol>
+
+  <h2>Les sanctions</h2>
+  <p>La Commission peut imposer des sanctions administratives pécuniaires qui vont jusqu'à 10 millions de dollars ou 2 % du chiffre d'affaires mondial. Les amendes pénales, elles, vont de 15 000 $ jusqu'au plus élevé de 25 millions de dollars ou 4 % du chiffre d'affaires mondial (<a href="{CAI_SANCT}" rel="noopener">source : CAI</a>). Ce sont des plafonds : le but, pour une PME, n'est pas d'avoir peur, mais d'avoir fait le minimum et de pouvoir le montrer.</p>
+
+  <h2>Le consentement : les critères de la Commission</h2>
+  <p>Selon les <a href="{CAI_CONS_LD}" rel="noopener">lignes directrices de la Commission</a>, un consentement valide est :</p>
+  <ul>
+    <li><strong>manifeste</strong> : il montre clairement la volonté de la personne;</li>
+    <li><strong>libre</strong> : donné sans contrainte ni pression;</li>
+    <li><strong>éclairé</strong> : la personne sait à quoi elle consent;</li>
+    <li><strong>spécifique</strong> : pour une fin précise;</li>
+    <li><strong>granulaire</strong> : demandé pour chaque fin, séparément;</li>
+    <li><strong>compréhensible</strong> : en termes simples et clairs;</li>
+    <li><strong>temporaire</strong> : valable le temps nécessaire à la fin visée;</li>
+    <li><strong>distinct</strong> : présenté à part de toute autre information quand la demande est écrite.</li>
+  </ul>
+  <p>Pour un renseignement sensible (santé, biométrie, ou autre renseignement intime), le consentement doit être exprès : une case à cocher ou une phrase claire, pas un silence. Pour un jeune de moins de 14 ans, c'est le parent ou le tuteur qui consent (art. 4.1).</p>
+
+  <h2>Exemple de formulaire de consentement</h2>
+  <p>Voici un exemple pour un formulaire de demande de soumission sur le site d'une PME. Il est à adapter : remplacez les éléments entre crochets et retirez ce qui ne s'applique pas.</p>
+  <div class="notice">
+    <p><strong>Vos renseignements</strong></p>
+    <p>[Nom de l'entreprise] recueille votre nom, votre courriel, votre numéro de téléphone et la description de votre projet pour répondre à votre demande de soumission et faire le suivi. Ces renseignements sont conservés dans [outil, par exemple Google Workspace], hébergé [lieu], et accessibles seulement à [qui]. Nous les gardons [durée], puis nous les détruisons.</p>
+    <p>Vous pouvez demander d'accéder à vos renseignements, de les corriger ou de retirer votre consentement en écrivant à [titre du responsable], [courriel]. Détails dans notre <a href="/confidentialite">politique de confidentialité</a>.</p>
+    <p>☐ J'accepte que [Nom de l'entreprise] utilise ces renseignements pour répondre à ma demande. <em>(obligatoire pour envoyer la demande)</em></p>
+    <p>☐ J'accepte de recevoir l'infolettre de [Nom de l'entreprise], environ [fréquence]. Je peux me désabonner en tout temps. <em>(facultatif, non cochée par défaut)</em></p>
+  </div>
+  <p>Trois détails comptent. Chaque fin a sa propre case (critère granulaire). La case facultative n'est jamais cochée d'avance. Et l'infolettre n'est pas une condition pour obtenir la soumission (critère libre). Pour l'infolettre, la <a href="/blog/loi-anti-pourriel-relances-rappels">loi anti-pourriel</a> s'applique aussi.</p>
+
+  <h2>Par où commencer cette semaine</h2>
+  <ol>
+    <li>Nommer le responsable et publier son titre et une adresse courriel sur le site.</li>
+    <li>Faire la liste des renseignements que vous recueillez, où ils sont rangés et qui y a accès.</li>
+    <li>Ajouter le texte d'information et les cases de consentement à vos formulaires.</li>
+    <li>Vérifier que les témoins d'analyse ne se chargent qu'après l'accord du visiteur.</li>
+    <li>Créer le registre des incidents (un simple tableau suffit pour commencer).</li>
+  </ol>
+  <p>Pour le détail de ce qui doit apparaître sur votre site, lisez <a href="/blog/loi-25-site-web-pme">Loi 25 et votre site web</a>.</p>
+
+  <h2>Où l'automatisation aide</h2>
+  <p>La Loi 25 demande surtout de la constance : noter la date et la portée d'un consentement, détruire un dossier quand le délai est passé, répondre à une demande d'accès dans les délais. Ce sont des tâches répétitives qu'une petite automatisation fait sans oublier, avec un humain qui garde le contrôle. Voyez nos <a href="/forfaits">forfaits</a> ou notre page <a href="/automatisation-pme">Automatisation IA pour PME au Québec</a>.</p>
+</section>
+"""),
+    en=dict(
+        slug="law-25-summary-small-business",
+        title="Quebec Law 25 summary for small businesses, with a consent form example | Rouages IA",
+        desc="Quebec's Law 25 summarized for small businesses: privacy officer, consent, cookies, incidents, PIAs, penalties, and a sample consent text to adapt.",
+        h1="Quebec Law 25: a summary for small businesses, with a consent form example",
+        lead="Law 25 applies to every business in Quebec, even a team of three. Here is what it requires, in eight points, and a sample consent text to adapt for your form.",
+        card="What Law 25 requires from a small business, in eight points, and a sample consent text to adapt.",
+        sources=[
+            ("Act respecting the protection of personal information in the private sector (CQLR, c. P-39.1)", LOI_EN),
+            ("Commission d'accès à l'information: consent (French)", CAI_CONS),
+            ("Commission d'accès à l'information: guidelines 2023-1 on valid consent (French, PDF)", CAI_CONS_LD),
+            ("Commission d'accès à l'information: penalties (French)", CAI_SANCT),
+        ],
+        body=f"""
+<section class="block prose">
+  <p>"Law 25" is the 2021 law that modernized Quebec's <a href="{LOI_EN}" rel="noopener">Act respecting the protection of personal information in the private sector</a>. Its obligations came into force in three stages: September 22, 2022, September 22, 2023 (the largest part) and September 22, 2024. They apply to anyone who carries on a business in Quebec, whatever its size.</p>
+  <p>Personal information is any information about a person that allows them to be identified: name, email, phone number, address, resume, client file number. If your business has a client list, it is concerned.</p>
+
+  <h2>Law 25 in 8 points</h2>
+  <ol>
+    <li><strong>A person in charge.</strong> The person with the highest authority in the business is responsible for the protection of personal information. They can delegate this role in writing. Their title and contact details are published on your website (s. 3.1).</li>
+    <li><strong>Clear policies.</strong> You set and apply simple rules: who has access, how long you keep information, how you destroy it, how you handle complaints. Detailed information about them is published on your website, in plain language (s. 3.2).</li>
+    <li><strong>Inform at collection.</strong> You tell people why you collect their information, how, and what their rights are (s. 8). If you collect through technological means, like an online form, you also publish a privacy policy (s. 8.2).</li>
+    <li><strong>Real consent.</strong> To use or share information for purposes other than those announced at the start, you need consent that meets specific criteria (ss. 12 and 14). More on that below, with an example.</li>
+    <li><strong>Privacy by default and cookies.</strong> The settings of a technological product or service offer the highest level of privacy by default (s. 9.1). Tools that can identify, locate or profile a person must be off by default and explained (s. 8.1). That is why cookie banners exist.</li>
+    <li><strong>Incidents.</strong> In case of loss, theft or unauthorized access, you take steps to reduce the risk. If the incident presents a risk of serious injury, you notify the Commission d'accès à l'information and the people concerned (s. 3.5). You keep a register of all incidents, even small ones (s. 3.8).</li>
+    <li><strong>Privacy impact assessment (PIA).</strong> It is mandatory before certain projects, including a new system that processes personal information (s. 3.3) or communicating information outside Quebec (s. 17). See our guide <a href="/en/blog/privacy-impact-assessment-law-25">PIAs and Law 25</a>.</li>
+    <li><strong>People's rights.</strong> Access, correction, withdrawing consent, and since 2024, the right to receive computerized information in a structured, commonly used technological format (s. 27). Once the purpose is achieved, you destroy or anonymize the information (s. 23).</li>
+  </ol>
+
+  <h2>Penalties</h2>
+  <p>The Commission can impose administrative monetary penalties of up to $10 million or 2% of worldwide turnover. Penal fines range from $15,000 up to the greater of $25 million or 4% of worldwide turnover (<a href="{CAI_SANCT}" rel="noopener">source: CAI</a>). These are ceilings: for a small business, the goal is not fear, but having done the minimum and being able to show it.</p>
+
+  <h2>Consent: the Commission's criteria</h2>
+  <p>According to the <a href="{CAI_CONS_LD}" rel="noopener">Commission's guidelines</a>, valid consent is:</p>
+  <ul>
+    <li><strong>manifest</strong>: it clearly shows the person's will;</li>
+    <li><strong>free</strong>: given without constraint or pressure;</li>
+    <li><strong>informed</strong>: the person knows what they are agreeing to;</li>
+    <li><strong>specific</strong>: for a precise purpose;</li>
+    <li><strong>granular</strong>: requested for each purpose, separately;</li>
+    <li><strong>understandable</strong>: in plain, clear terms;</li>
+    <li><strong>temporary</strong>: valid for the time needed for the purpose;</li>
+    <li><strong>distinct</strong>: presented separately from any other information when the request is in writing.</li>
+  </ul>
+  <p>For sensitive information (health, biometrics, or other intimate information), consent must be express: a checkbox or a clear statement, not silence. For a minor under 14, a parent or tutor gives consent (s. 4.1).</p>
+
+  <h2>Consent form example</h2>
+  <p>Here is an example for a quote request form on a small business website. Adapt it: replace the items in brackets and remove what does not apply.</p>
+  <div class="notice">
+    <p><strong>Your information</strong></p>
+    <p>[Business name] collects your name, email, phone number and project description to answer your quote request and follow up. This information is stored in [tool, e.g. Google Workspace], hosted in [location], and accessible only to [who]. We keep it for [period], then destroy it.</p>
+    <p>You can ask to access your information, correct it or withdraw your consent by writing to [title of the person in charge], [email]. Details in our <a href="/en/privacy">privacy policy</a>.</p>
+    <p>☐ I agree that [Business name] may use this information to answer my request. <em>(required to send the request)</em></p>
+    <p>☐ I agree to receive the [Business name] newsletter, about [frequency]. I can unsubscribe at any time. <em>(optional, unchecked by default)</em></p>
+  </div>
+  <p>Three details matter. Each purpose has its own box (granular). The optional box is never pre-checked. And the newsletter is not a condition for getting the quote (free). For the newsletter, <a href="/en/blog/anti-spam-law-follow-ups-reminders">anti-spam law</a> also applies.</p>
+
+  <h2>Where to start this week</h2>
+  <ol>
+    <li>Name the person in charge and publish their title and an email address on the website.</li>
+    <li>List the information you collect, where it is stored and who has access.</li>
+    <li>Add the information text and consent boxes to your forms.</li>
+    <li>Check that analytics cookies load only after the visitor agrees.</li>
+    <li>Create the incident register (a simple spreadsheet is enough to start).</li>
+  </ol>
+  <p>For the details of what must appear on your website, read <a href="/en/blog/law-25-small-business-website">Law 25 and your website</a>.</p>
+
+  <h2>Where automation helps</h2>
+  <p>Law 25 mostly requires consistency: recording the date and scope of a consent, destroying a file when the period is over, answering an access request on time. These are repetitive tasks a small automation does without forgetting, with a human staying in control. See our <a href="/en/pricing">pricing</a> or our <a href="/en/business-automation">AI Automation for Quebec Small Businesses</a> page.</p>
+</section>
+"""),
+))
+
+POSTS_PLUS.append(dict(
+    key="post-efvp",
+    date="2026-12-20",
+    fr=dict(
+        slug="efvp-loi-25-pme",
+        title="EFVP et Loi 25 : quand une PME doit en faire une, et comment | Rouages IA",
+        desc="L'évaluation des facteurs relatifs à la vie privée (EFVP) expliquée pour une PME : quand la Loi 25 l'exige, ce qu'elle contient et un plan simple en 6 étapes.",
+        h1="EFVP et Loi 25 : quand une PME doit en faire une, et comment",
+        lead="Un nouvel outil en ligne, un CRM hébergé aux États-Unis, une automatisation qui lit vos courriels : avant ce genre de projet, la Loi 25 demande souvent une évaluation des facteurs relatifs à la vie privée. Voici quand, et comment la faire à l'échelle d'une PME.",
+        card="Quand la Loi 25 exige une EFVP, ce qu'elle contient et un plan simple en 6 étapes pour une PME.",
+        sources=[
+            ("Loi sur la protection des renseignements personnels dans le secteur privé (RLRQ, c. P-39.1)", LOI_FR),
+            ("Commission d'accès à l'information : guide d'accompagnement pour réaliser une EFVP (PDF)", CAI_EFVP),
+        ],
+        body=f"""
+<section class="block prose">
+  <p>L'évaluation des facteurs relatifs à la vie privée, ou EFVP, est une démarche pour repérer les risques d'un projet pour les renseignements personnels, avant de le lancer, et prévoir des mesures pour les réduire. Le mot fait peur, mais pour une PME, une EFVP bien faite tient souvent en quelques pages.</p>
+
+  <h2>Quand la Loi 25 exige une EFVP</h2>
+  <p>La <a href="{LOI_FR}" rel="noopener">Loi sur la protection des renseignements personnels dans le secteur privé</a> la rend obligatoire dans trois situations principales :</p>
+  <ul>
+    <li><strong>Un nouveau système ou une refonte (art. 3.3).</strong> Tout projet d'acquisition, de développement ou de refonte d'un système d'information ou de prestation électronique de services qui recueille, utilise, communique, conserve ou détruit des renseignements personnels. Un nouveau CRM, un outil de prise de rendez-vous, un portail client ou une automatisation qui traite des dossiers clients en font partie.</li>
+    <li><strong>Une communication hors du Québec (art. 17).</strong> Avant de communiquer des renseignements personnels à l'extérieur du Québec, y compris quand ils sont simplement hébergés chez un fournisseur ailleurs. Beaucoup d'outils infonuagiques sont dans ce cas.</li>
+    <li><strong>Une communication à des fins de recherche (art. 21).</strong> Plus rare dans une PME.</li>
+  </ul>
+  <p>Pour la communication hors Québec, l'évaluation tient compte notamment de la sensibilité des renseignements, de la fin de leur utilisation, des mesures de protection (y compris celles prévues au contrat) et du régime juridique de l'endroit où ils vont. La communication peut se faire si l'évaluation conclut que les renseignements bénéficieraient d'une protection adéquate, et elle doit faire l'objet d'une entente écrite (art. 17).</p>
+
+  <h2>Proportionnée : pas besoin d'un rapport de 50 pages</h2>
+  <p>La loi précise que l'évaluation doit être proportionnée à la sensibilité des renseignements, à la finalité de leur utilisation, à leur quantité, à leur répartition et à leur support (art. 3.3). Un formulaire de contact qui recueille un nom et un courriel ne demande pas la même analyse qu'un système qui traite des dossiers de santé. Le responsable de la protection des renseignements personnels doit être consulté dès le début du projet (art. 3.3).</p>
+
+  <h2>Ce que contient une EFVP</h2>
+  <p>Le <a href="{CAI_EFVP}" rel="noopener">guide d'accompagnement de la Commission d'accès à l'information</a> propose de décrire le projet, d'évaluer les risques pour la vie privée, puis de prévoir des mesures pour les éviter ou les réduire, et de consigner le tout dans un rapport. Un modèle de rapport y est offert; il n'est pas obligatoire et s'adapte à chaque contexte.</p>
+
+  <h2>Un plan simple en 6 étapes</h2>
+  <ol>
+    <li><strong>Décrire le projet.</strong> Ce que fait l'outil, pourquoi vous l'adoptez, qui l'utilisera.</li>
+    <li><strong>Lister les renseignements.</strong> Quels renseignements, sur qui (clients, employés, candidats), combien, et lesquels sont sensibles.</li>
+    <li><strong>Suivre le trajet.</strong> D'où viennent les renseignements, où ils sont stockés (pays, fournisseur), qui y a accès, combien de temps ils restent et comment ils sont détruits.</li>
+    <li><strong>Repérer les risques.</strong> Accès trop large, renseignements inutiles recueillis, hébergement hors Québec, conservation trop longue, fournisseur qui réutilise les données, décision prise sans humain.</li>
+    <li><strong>Prévoir les mesures.</strong> Recueillir moins, limiter les accès, activer l'authentification à deux facteurs, signer une entente avec le fournisseur, fixer un délai de destruction, garder un humain qui approuve.</li>
+    <li><strong>Conclure et garder une trace.</strong> Le projet va de l'avant, avec quelles mesures, approuvé par le responsable, à quelle date. Rangez le rapport : il pourrait vous être demandé.</li>
+  </ol>
+
+  <h2>Exemple : un formulaire qui envoie les demandes dans un tableur en ligne</h2>
+  <p>Une PME veut que les demandes de soumission de son site arrivent dans un tableur infonuagique, avec un courriel de confirmation automatique. Renseignements : nom, courriel, téléphone, description du projet, rien de sensible. Le fournisseur héberge les données hors Québec, donc l'article 17 s'applique. Mesures retenues : seulement les champs nécessaires, accès limité au propriétaire et à une adjointe, authentification à deux facteurs, entente avec le fournisseur (ses conditions de service et son entente de traitement des données), suppression des demandes non retenues après un délai fixé. Une ou deux pages suffisent pour documenter ça.</p>
+
+  <h2>Où on peut aider</h2>
+  <p>Quand nous montons une automatisation pour une PME, nous documentons pour chaque outil où vont les renseignements, qui y a accès et combien de temps ils restent. C'est la matière première de votre EFVP, et ça vous évite de la reconstituer après coup. La décision et l'approbation restent les vôtres. Voyez nos <a href="/forfaits">forfaits</a>, et pour une vue d'ensemble, lisez <a href="/blog/loi-25-resume-pme">la Loi 25 résumée pour une PME</a>.</p>
+</section>
+"""),
+    en=dict(
+        slug="privacy-impact-assessment-law-25",
+        title="Privacy impact assessments and Law 25: when a small business needs one | Rouages IA",
+        desc="Quebec's privacy impact assessment (PIA) explained for small businesses: when Law 25 requires one, what it contains, and a simple 6-step plan.",
+        h1="Privacy impact assessments and Law 25: when a small business needs one, and how",
+        lead="A new online tool, a CRM hosted in the United States, an automation that reads your emails: before this kind of project, Law 25 often requires a privacy impact assessment. Here is when, and how to do one at small business scale.",
+        card="When Law 25 requires a PIA, what it contains, and a simple 6-step plan for a small business.",
+        sources=[
+            ("Act respecting the protection of personal information in the private sector (CQLR, c. P-39.1)", LOI_EN),
+            ("Commission d'accès à l'information: guide to conducting a PIA (French, PDF)", CAI_EFVP),
+        ],
+        body=f"""
+<section class="block prose">
+  <p>A privacy impact assessment (PIA, "EFVP" in French) is a process to identify the risks a project poses to personal information before launching it, and plan measures to reduce them. The term sounds heavy, but for a small business, a good PIA often fits in a few pages.</p>
+
+  <h2>When Law 25 requires a PIA</h2>
+  <p>The <a href="{LOI_EN}" rel="noopener">Act respecting the protection of personal information in the private sector</a> makes it mandatory in three main situations:</p>
+  <ul>
+    <li><strong>A new system or an overhaul (s. 3.3).</strong> Any project to acquire, develop or overhaul an information system or electronic service delivery system that collects, uses, communicates, keeps or destroys personal information. A new CRM, a booking tool, a client portal or an automation that processes client files all count.</li>
+    <li><strong>Communication outside Quebec (s. 17).</strong> Before communicating personal information outside Quebec, including when it is simply hosted by a provider elsewhere. Many cloud tools fall into this case.</li>
+    <li><strong>Communication for research purposes (s. 21).</strong> Rarer in a small business.</li>
+  </ul>
+  <p>For communication outside Quebec, the assessment considers in particular the sensitivity of the information, the purpose of its use, the protection measures (including contractual ones) and the legal framework where it is going. The communication can proceed if the assessment concludes the information would receive adequate protection, and it must be covered by a written agreement (s. 17).</p>
+
+  <h2>Proportionate: no need for a 50-page report</h2>
+  <p>The law specifies that the assessment must be proportionate to the sensitivity of the information, the purpose of its use, its quantity, distribution and medium (s. 3.3). A contact form collecting a name and email does not need the same analysis as a system that processes health records. The person in charge of protecting personal information must be consulted from the start of the project (s. 3.3).</p>
+
+  <h2>What a PIA contains</h2>
+  <p>The <a href="{CAI_EFVP}" rel="noopener">Commission d'accès à l'information's guide</a> suggests describing the project, assessing the privacy risks, then planning measures to avoid or reduce them, and recording it all in a report. A report template is provided; it is not mandatory and should be adapted to each context.</p>
+
+  <h2>A simple 6-step plan</h2>
+  <ol>
+    <li><strong>Describe the project.</strong> What the tool does, why you are adopting it, who will use it.</li>
+    <li><strong>List the information.</strong> Which information, about whom (clients, employees, candidates), how much, and which is sensitive.</li>
+    <li><strong>Follow the path.</strong> Where the information comes from, where it is stored (country, provider), who has access, how long it stays and how it is destroyed.</li>
+    <li><strong>Identify the risks.</strong> Access that is too broad, unnecessary information collected, hosting outside Quebec, keeping it too long, a provider reusing the data, decisions made without a human.</li>
+    <li><strong>Plan the measures.</strong> Collect less, limit access, turn on two-factor authentication, sign an agreement with the provider, set a destruction period, keep a human who approves.</li>
+    <li><strong>Conclude and keep a record.</strong> The project goes ahead, with which measures, approved by the person in charge, on what date. File the report: you may be asked for it.</li>
+  </ol>
+
+  <h2>Example: a form that sends requests to an online spreadsheet</h2>
+  <p>A small business wants the quote requests from its website to land in a cloud spreadsheet, with an automatic confirmation email. Information: name, email, phone, project description, nothing sensitive. The provider hosts the data outside Quebec, so section 17 applies. Measures chosen: only the necessary fields, access limited to the owner and one assistant, two-factor authentication, an agreement with the provider (its terms of service and data processing agreement), deletion of unsuccessful requests after a set period. One or two pages are enough to document this.</p>
+
+  <h2>Where we can help</h2>
+  <p>When we build an automation for a small business, we document for each tool where the information goes, who has access and how long it stays. That is the raw material for your PIA, and it saves you from piecing it together afterwards. The decision and approval remain yours. See our <a href="/en/pricing">pricing</a>, and for an overview, read <a href="/en/blog/law-25-summary-small-business">the Law 25 summary for small businesses</a>.</p>
 </section>
 """),
 ))
