@@ -410,8 +410,8 @@ main > section{padding:clamp(80px,11vw,150px) var(--pad);}
 .calc{background:var(--tint-steel);}
 .faq-band{background:var(--tint-kraft);}
 .founder-band{background:var(--paper-3);}
-.wordmark{display:inline-block;width:158px;height:35px;background:currentColor;-webkit-mask:url(/assets/logo-rouages-ia.svg) no-repeat left center/contain;mask:url(/assets/logo-rouages-ia.svg) no-repeat left center/contain;overflow:hidden;text-indent:200%;white-space:nowrap;font-size:16px;line-height:1;}
-@media (max-width:760px){.wordmark{width:140px;height:31px;}}
+.wordmark{display:inline-block;width:158px;height:42px;background:url(/assets/logo-rouages-ia-lime.svg?v=1) no-repeat left center/contain;overflow:hidden;text-indent:200%;white-space:nowrap;font-size:16px;line-height:1;}
+@media (max-width:760px){.wordmark{width:140px;height:37px;}}
 
 /* Petite roue devant le mot-symbole */
 .brand{gap:9px;}
