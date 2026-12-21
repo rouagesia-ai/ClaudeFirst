@@ -55,6 +55,15 @@ POSTS_PLUS.append(dict(
   <h2>7. Un registre des incidents, même vide</h2>
   <p>Ça ne s'affiche pas sur le site, mais ça va avec : toute entreprise doit tenir un registre des incidents de confidentialité (art. 3.8). Si un incident présente un risque de préjudice sérieux, il faut aviser la Commission d'accès à l'information et les personnes concernées (art. 3.5). Un simple document tenu à jour suffit pour commencer.</p>
 
+  <h2>Votre site est sur WordPress?</h2>
+  <p>Les mêmes règles s'appliquent, mais quelques endroits méritent un coup d'œil :</p>
+  <ul>
+    <li><strong>Les extensions de formulaire.</strong> Plusieurs gardent une copie de chaque envoi dans la base de données du site, en plus du courriel. Ces renseignements doivent avoir une durée de conservation, puis être détruits.</li>
+    <li><strong>Les extensions d'analyse et les pixels publicitaires.</strong> Ils se chargent souvent sur toutes les pages dès l'arrivée du visiteur. Avec la Loi 25, ils doivent attendre son accord (art. 8.1) : vérifiez que votre extension de consentement les bloque vraiment avant le clic sur « Accepter ».</li>
+    <li><strong>L'hébergeur.</strong> Si votre site ou ses sauvegardes sont hébergés hors du Québec et contiennent des renseignements personnels, l'évaluation de l'article 17 s'applique. Notre guide <a href="/blog/efvp-loi-25-pme">EFVP et Loi 25</a> explique comment la faire simplement.</li>
+    <li><strong>Les comptes administrateurs.</strong> Moins d'accès, mots de passe uniques et double authentification : ce sont des mesures de sécurité raisonnables au sens de la loi (art. 10).</li>
+  </ul>
+
   <h2>La liste courte</h2>
   <ul>
     <li>Titre et coordonnées du responsable de la protection des renseignements personnels, sur le site.</li>
@@ -105,6 +114,15 @@ POSTS_PLUS.append(dict(
 
   <h2>7. An incident register, even an empty one</h2>
   <p>It doesn't appear on the website, but it goes with it: every business must keep a register of confidentiality incidents (s. 3.8). If an incident presents a risk of serious injury, you must notify the Commission d'accès à l'information and the people concerned (s. 3.5). A simple, up-to-date document is enough to start.</p>
+
+  <h2>Is your site on WordPress?</h2>
+  <p>The same rules apply, but a few places deserve a look:</p>
+  <ul>
+    <li><strong>Form plugins.</strong> Many keep a copy of every submission in the site's database, on top of the email. That information needs a retention period, then destruction.</li>
+    <li><strong>Analytics plugins and ad pixels.</strong> They often load on every page as soon as the visitor arrives. Under Law 25, they must wait for consent (s. 8.1): check that your consent plugin actually blocks them before the click on "Accept".</li>
+    <li><strong>Your host.</strong> If your site or its backups are hosted outside Quebec and contain personal information, the section 17 assessment applies. Our guide <a href="/en/blog/privacy-impact-assessment-law-25">PIAs and Law 25</a> explains how to do it simply.</li>
+    <li><strong>Admin accounts.</strong> Fewer accounts, unique passwords and two-factor authentication: these are reasonable security measures under the law (s. 10).</li>
+  </ul>
 
   <h2>The short list</h2>
   <ul>
