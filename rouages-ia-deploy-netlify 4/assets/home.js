@@ -41,23 +41,7 @@
           list.style.transition = 'none'; idx = 0;
           list.style.transform = 'translateY(0)'; size();
         }, 750);
-      }, 2600);
+      }, 3200);
     }
   }
-
-  if (!hasIO) return;
-
-  /* ---------- Une seule fois à l'arrivée : barré, ligne du temps ---------- */
-  var onceIO = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (!e.isIntersecting) return;
-      var t = e.target;
-      t.classList.add('is-in');
-      if (t.classList.contains('tl')) {
-        t.querySelectorAll('li').forEach(function(li, k){ setTimeout(function(){ li.classList.add('on'); }, reduce ? 0 : 400 + k * 700); });
-      }
-      onceIO.unobserve(t);
-    });
-  }, {threshold:0.5});
-  document.querySelectorAll('.wont-list li, .tl').forEach(function(n){ onceIO.observe(n); });
 })();

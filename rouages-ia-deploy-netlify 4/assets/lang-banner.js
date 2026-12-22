@@ -16,7 +16,7 @@
       ? { msg: 'This page is available in English.', link: 'Read in English →', close: 'Close' }
       : { msg: 'Cette page existe en français.', link: 'Lire en français →', close: 'Fermer' };
     var css = document.createElement('style');
-    css.textContent = '.lang-banner{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:14px;background:#161618;color:#F3F1EC;border:1px solid #F3F1EC;border-radius:4px;padding:10px 14px;font:14px Karla,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 24px)}@media (max-width:600px){.lang-banner{left:12px;right:12px;transform:none;max-width:none;justify-content:space-between;font-size:13px}.lang-banner a{white-space:nowrap}}.lang-banner a{color:#F3F1EC;font-weight:600;text-decoration:none}.lang-banner button{background:none;border:none;color:rgba(237,234,225,.55);font-size:18px;cursor:pointer;line-height:1}';
+    css.textContent = '.lang-banner{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:200;display:flex;align-items:center;gap:14px;background:#161618;color:#F3F1EC;border:1px solid #F3F1EC;border-radius:4px;padding:10px 14px;font:14px "Funnel Sans",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 24px)}@media (max-width:600px){.lang-banner{left:12px;right:12px;transform:none;max-width:none;justify-content:space-between;font-size:13px}.lang-banner a{white-space:nowrap}}.lang-banner a{color:#F3F1EC;font-weight:600;text-decoration:none}.lang-banner button{background:none;border:none;color:rgba(237,234,225,.55);font-size:18px;cursor:pointer;line-height:1}';
     document.head.appendChild(css);
     var bar = document.createElement('div');
     bar.className = 'lang-banner';

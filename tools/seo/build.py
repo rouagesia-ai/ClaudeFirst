@@ -313,7 +313,7 @@ PRICE_LINES = [
     ('<div class="price-tag" data-fr="Automatisation Pro" data-en="Automation Pro">Automatisation Pro</div>', "dès 2 800 $", "from $2,800", "paiement unique", "one-time payment"),
     ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "dès 5 500 $", "from $5,500", "selon la portée", "depending on scope"),
 ]
-PRICE_STYLE = 'style="font-family:\'Archivo\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
+PRICE_STYLE = 'style="font-family:\'Funnel Display\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
 PRICE_SUB_STYLE = 'style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;"'
 
 FOOTER_LINKS_MARK = "<!-- seo:footer-links -->"
@@ -571,10 +571,10 @@ def head_common(lang):
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
-<link rel="preload" href="/assets/fonts/archivo-large-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261222t">
-<link rel="stylesheet" href="/assets/theme.css?v=20261222t">
+<link rel="stylesheet" href="/assets/site.css?v=20261222u">
+<link rel="stylesheet" href="/assets/theme.css?v=20261222u">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#F3F1EC"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
@@ -759,10 +759,10 @@ def render_404():
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{height:100%;}
-body{background:#0B0B0C;color:#F3F1EC;font-family:'Karla',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased;}
+body{background:#0B0B0C;color:#F3F1EC;font-family:'Funnel Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased;}
 main{max-width:560px;}
-.code{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:75%;font-size:clamp(96px,22vw,180px);line-height:.9;letter-spacing:-0.04em;}
-h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:18px;}
+.code{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(96px,22vw,180px);line-height:.9;letter-spacing:-0.04em;}
+h1{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:18px;}
 p{font-size:17px;color:#A3A09A;margin-top:12px;}
 a{display:inline-block;margin-top:28px;background:#F3F1EC;color:#0B0B0C;font-weight:700;padding:15px 24px;border-radius:12px;text-decoration:none;}
 a:hover{background:#F3F1EC;color:#0B0B0C;}
@@ -784,6 +784,9 @@ a:focus-visible{outline:3px solid #F3F1EC;outline-offset:3px;}
 
 
 def write(rel, content):
+    # Le deux-points et le point-virgule ne passent jamais seuls à la ligne dans un titre
+    content = re.sub(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)",
+                     lambda m: m.group(1) + re.sub(r" ([:;»])", "\u00a0\\1", m.group(2)) + m.group(3), content, flags=re.S)
     dest = os.path.join(SITE, rel)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf-8").write(content)
