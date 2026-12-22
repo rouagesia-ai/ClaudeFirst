@@ -439,21 +439,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .quiz.quiz-idle{display:none;}
 .quiz{scroll-margin-top:120px;}
 /* Machines à prix fixe : couleurs et textures d'Echo (texte noir partout) */
-.mc-bilan{--mc:#8DB8FF;--tex:url(/assets/machines/texture-bilan-ia.webp);}
-.mc-relances{--mc:#FF9CC6;--tex:url(/assets/machines/texture-je-vous-reviens.webp);}
-.mc-demandes{--mc:#74E0B2;--tex:url(/assets/machines/texture-aucune-demande-oubliee.webp);}
-.mc-entretien{--mc:#C3AEFF;--tex:url(/assets/machines/texture-entretien-mensuel.webp);}
-.mtex{background-color:var(--mc);background-image:var(--tex);background-size:520px auto;background-repeat:repeat;color:#111;}
+.mc-bilan{--mc:#8DB8FF;--tex:url(/assets/machines/texture-bilan-ia.webp);--page:url(/assets/machines/page-bilan-ia-1200.webp);--page2:url(/assets/machines/page-bilan-ia-2400.webp);}
+.mc-relances{--mc:#FF9CC6;--tex:url(/assets/machines/texture-je-vous-reviens.webp);--page:url(/assets/machines/page-je-vous-reviens-1200.webp);--page2:url(/assets/machines/page-je-vous-reviens-2400.webp);}
+.mc-demandes{--mc:#74E0B2;--tex:url(/assets/machines/texture-aucune-demande-oubliee.webp);--page:url(/assets/machines/page-aucune-demande-oubliee-1200.webp);--page2:url(/assets/machines/page-aucune-demande-oubliee-2400.webp);}
+.mc-entretien{--mc:#C3AEFF;--tex:url(/assets/machines/texture-entretien-mensuel.webp);--page:url(/assets/machines/page-entretien-mensuel-1200.webp);--page2:url(/assets/machines/page-entretien-mensuel-2400.webp);}
+.mtex{background-color:var(--mc);background-image:var(--tex);background-size:450px auto;background-repeat:repeat;color:#111;}
 
 .mcard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}
 .mcard-grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
-.mcard{position:relative;display:block;aspect-ratio:1/1;border-radius:26px;overflow:hidden;color:#111;text-decoration:none;border:3px solid #000;box-shadow:7px 7px 0 #000;background-color:var(--mc);background-image:var(--tex);background-size:520px auto;transition:transform .2s var(--ease,ease),box-shadow .2s var(--ease,ease);}
+.mcard{position:relative;display:block;aspect-ratio:1/1;border-radius:26px;overflow:hidden;color:#111;text-decoration:none;border:3px solid #000;box-shadow:7px 7px 0 #000;background-color:var(--mc);background-image:var(--tex);background-size:450px auto;transition:transform .2s var(--ease,ease),box-shadow .2s var(--ease,ease);}
 .mcard:hover,.mcard:focus-visible{transform:translate(-3px,-3px);box-shadow:10px 10px 0 #000;}
 .mcard:focus-visible{outline:3px solid var(--accent,#C6F432);outline-offset:4px;}
-.mcard-img{position:absolute;inset:0 0 auto auto;width:88%;height:auto;transition:transform .35s var(--ease,ease);}
+.mcard-img{position:absolute;inset:0;width:100%;height:auto;transition:transform .35s var(--ease,ease);}
 .mcard:hover .mcard-img{transform:rotate(-2deg) scale(1.03);}
 .mcard-price{position:absolute;top:18px;left:18px;background:#111;color:var(--mc);font-weight:800;font-size:17px;padding:8px 14px;border-radius:999px;}
-.mcard-body{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:linear-gradient(to top,var(--mc) 55%,transparent);}
+.mcard-body{position:absolute;left:0;right:0;bottom:0;padding:22px 24px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
 .mcard-who{font-size:14px;font-weight:700;opacity:.8;}
 .mcard-name{font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(28px,3vw,42px);line-height:.98;letter-spacing:-.01em;}
 .mcard-tag{font-size:16px;line-height:1.35;max-width:28ch;}
@@ -463,7 +463,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .mcard-grid-3 .mcard-tag{display:none;}
 
 /* Page d'une machine */
-.page-hero.mhero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:40px;align-items:start;margin-top:18px;padding:clamp(28px,4vw,56px);border-radius:30px;border:3px solid #000;box-shadow:8px 8px 0 #000;position:relative;overflow:hidden;background-color:var(--mc);background-image:var(--tex);background-size:520px auto;color:#111;}
+.page-hero.mhero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:40px;align-items:start;margin-top:18px;padding:clamp(28px,4vw,56px);border-radius:30px;border:3px solid #000;box-shadow:8px 8px 0 #000;position:relative;overflow:hidden;background-color:var(--mc);background-image:var(--tex);background-size:450px auto;color:#111;}
 .mhero>*{grid-column:1;position:relative;z-index:2;}
 .mhero .crumbs,.mhero .crumbs a,.mhero .crumbs span,.mhero .eyebrow,.mhero h1,.mhero .lead{color:#111;}
 .mhero .eyebrow::before{background:#111;}
@@ -492,7 +492,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .mp-scope ul{margin:12px 0 0;padding-left:20px;line-height:1.6;}
 .mp-scope li{margin-bottom:8px;}
 .mp-out li{color:var(--muted);}
-.mp-buy{border-radius:30px;border:3px solid #000;box-shadow:8px 8px 0 #000;padding:clamp(26px,4vw,48px);background-color:var(--mc);background-image:var(--tex);background-size:520px auto;color:#111;}
+.mp-buy{border-radius:30px;border:3px solid #000;box-shadow:8px 8px 0 #000;padding:clamp(26px,4vw,48px);background-color:var(--mc);background-image:var(--tex);background-size:450px auto;color:#111;}
 .mp-buy p{color:#111;max-width:62ch;}
 .mp-buy .machine-small{color:#111;opacity:.75;margin-top:14px;}
 .mp-buy-price{font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(48px,6vw,80px);line-height:1;}
@@ -548,9 +548,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .md-check li.done .md-dot{background:var(--mc);border-color:#000;color:#111;}
 .md-check li.warn .md-dot{background:#F3F1EC;color:#111;}
 /* Loupe du hibou */
-.mloupe{position:absolute;inset:0;z-index:1;pointer-events:none;--x:78%;--y:38%;-webkit-mask-image:radial-gradient(circle 110px at var(--x) var(--y),#000 98%,transparent 100%);mask-image:radial-gradient(circle 110px at var(--x) var(--y),#000 98%,transparent 100%);background:rgba(17,17,17,.88);}
-.mloupe span{position:absolute;color:var(--mc);font-weight:800;font-size:15px;white-space:nowrap;}
-.mloupe-ring{position:absolute;z-index:1;width:228px;height:228px;margin:-114px 0 0 -114px;border-radius:50%;border:6px solid #111;left:var(--x);top:var(--y);pointer-events:none;}
+.mloupe{position:absolute;inset:0;z-index:1;pointer-events:none;--x:-400px;--y:-400px;-webkit-mask-image:radial-gradient(circle 110px at var(--x) var(--y),#000 98%,transparent 100%);mask-image:radial-gradient(circle 110px at var(--x) var(--y),#000 98%,transparent 100%);background:rgba(243,241,236,.9);}
+.mloupe span{position:absolute;color:#111;font-weight:800;font-size:15px;white-space:nowrap;}
+.mloupe-ring{position:absolute;z-index:1;--x:-400px;--y:-400px;width:228px;height:228px;margin:-114px 0 0 -114px;border-radius:50%;border:6px solid #111;left:var(--x);top:var(--y);pointer-events:none;}
 /* Goutte d'huile du castor */
 .moil{position:fixed;right:18px;top:0;z-index:30;width:22px;height:30px;pointer-events:none;transform:translateY(var(--oy,90px));}
 .moil svg{width:100%;height:100%;}
@@ -558,3 +558,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media (max-width:860px){.page-hero.mhero{grid-template-columns:1fr;}.mhero-side{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between;margin-top:20px;}.mhero-img{max-width:52%;}.mp-steps,.md-grid,.mp-scope{grid-template-columns:1fr;}.mloupe,.mloupe-ring{display:none;}.moil{display:none;}}
 @media (max-width:640px){.mcard-grid{grid-template-columns:1fr;gap:24px;}.mcard-grid-3{grid-template-columns:1fr;}.mcard-grid-3 .mcard:last-child{display:block;}.md-arms{grid-template-columns:repeat(4,minmax(0,1fr));}}
 @media (prefers-reduced-motion:reduce){.mcard,.mcard-img,.md-stamp,.md-fly,.md-arm.full{transition:none;animation:none;}.md-fly{display:none;}}
+
+.mcard-grid>.mcard:nth-child(4n+1){transform:rotate(-1.4deg);}
+.mcard-grid>.mcard:nth-child(4n+2){transform:rotate(1.2deg);}
+.mcard-grid>.mcard:nth-child(4n+3){transform:rotate(.9deg);}
+.mcard-grid>.mcard:nth-child(4n+4){transform:rotate(-1deg);}
+.mcard-grid>.mcard:hover,.mcard-grid>.mcard:focus-visible{transform:rotate(0) translate(-3px,-3px);}
+.mcard-tag{display:none;}
+/* Grande image de page (personnage à droite) sur ordi */
+@media (min-width:861px){
+  .page-hero.mhero{background-image:var(--page),var(--tex);background-size:cover,450px auto;background-position:right center,0 0;background-repeat:no-repeat,repeat;min-height:clamp(520px,44vw,680px);grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);max-width:none;}
+  .mhero .mhero-img{display:none;}
+  .mhero-side{align-self:end;justify-self:end;}
+}
+@media (min-width:1300px){.page-hero.mhero{background-image:var(--page2),var(--tex);}}

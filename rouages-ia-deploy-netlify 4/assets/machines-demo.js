@@ -162,10 +162,11 @@
       var words = fr ? ['Relancer la soumission de mardi', 'Copier les factures', 'Confirmer les rendez-vous', 'Répondre au formulaire', 'Rappeler Mme Gagnon', 'Mettre à jour Excel', 'Trier la boîte courriel', 'Envoyer le rapport du vendredi']
         : ['Follow up Tuesday\'s quote', 'Copy the invoices', 'Confirm appointments', 'Answer the web form', 'Call Mrs. Gagnon back', 'Update Excel', 'Sort the inbox', 'Send the Friday report'];
       var lay = el('div', 'mloupe'); lay.setAttribute('aria-hidden', 'true');
-      var pos = [[62, 18], [74, 30], [58, 44], [80, 52], [66, 64], [52, 78], [84, 76], [70, 88]];
+      var pos = [[8, 14], [30, 24], [12, 40], [40, 46], [62, 20], [78, 36], [56, 70], [80, 82]];
       words.forEach(function (w, i) { var s = el('span', null, w); s.style.left = pos[i][0] + '%'; s.style.top = pos[i][1] + '%'; lay.appendChild(s); });
       var ring = el('div', 'mloupe-ring'); ring.setAttribute('aria-hidden', 'true');
       hero.appendChild(lay); hero.appendChild(ring);
+      hero.addEventListener('pointerleave', function () { [lay, ring].forEach(function (n) { n.style.setProperty('--x', '-400px'); n.style.setProperty('--y', '-400px'); }); });
       hero.addEventListener('pointermove', function (ev) {
         var r = hero.getBoundingClientRect(); var x = ev.clientX - r.left, y = ev.clientY - r.top;
         [lay, ring].forEach(function (n) { n.style.setProperty('--x', x + 'px'); n.style.setProperty('--y', y + 'px'); });
