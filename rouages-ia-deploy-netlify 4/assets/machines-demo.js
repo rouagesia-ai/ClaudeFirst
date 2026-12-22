@@ -8,7 +8,6 @@
   function t(a, b) { return fr ? a : b; }
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
   function btn(txt, cls) { var b = el('button', 'md-btn' + (cls ? ' ' + cls : ''), txt); b.type = 'button'; return b; }
-  function heroImg() { var i = document.querySelector('.mhero-img'); return i ? i.getAttribute('src') : null; }
 
   /* ---------- Je vous reviens ---------- */
   function relances() {
@@ -35,7 +34,9 @@
       rows.forEach(function (r) {
         var tr = el('tr');
         [r.c, r.p, r.s].forEach(function (v) { tr.appendChild(el('td', null, v)); });
-        var td = el('td'); td.appendChild(el('span', 'md-pill' + (r.st === 'sent' || r.st === 'replied' ? ' ok' : r.st === 'ready' ? ' warn' : ''), label[r.st])); tr.appendChild(td);
+        var td = el('td'); td.appendChild(el('span', 'md-pill' + (r.st === 'sent' || r.st === 'replied' ? ' ok' : r.st === 'ready' ? ' warn' : ''), label[r.st]));
+        if (r.st === 'sent') { var vu = el('span', 'md-vu'); vu.setAttribute('title', t('Vu, vu : le Revenant est passé', 'Seen, seen: the Revenant went back')); vu.appendChild(el('i', null, '✓')); vu.appendChild(el('i', null, '✓')); td.appendChild(vu); }
+        tr.appendChild(td);
         var td2 = el('td');
         if (r.st !== 'replied') {
           var b = btn(t('Le client a répondu', 'Customer replied'), 'md-btn-ghost');
@@ -61,8 +62,6 @@
       ok.addEventListener('click', function () {
         ok.disabled = true; no.disabled = true;
         m.appendChild(el('span', 'md-stamp', t('APPROUVÉ', 'APPROVED')));
-        var src = heroImg();
-        if (src && !RM) { var f = el('img', 'md-fly'); f.src = src; f.alt = ''; m.appendChild(f); }
         setTimeout(function () { r.st = 'sent'; queue.shift(); draw(); showMail(); }, RM ? 300 : 1300);
       });
       no.addEventListener('click', function () { queue.shift(); queue.push(r); showMail(); });
@@ -95,10 +94,11 @@
     var adv = btn(t('Avancer de 2 jours ouvrables', 'Move 2 business days ahead'), 'md-btn-ghost');
     var reset = btn(t('Recommencer', 'Start over'), 'md-btn-ghost');
     [send, adv, reset].forEach(function (b) { bar.appendChild(b); }); root.appendChild(bar);
-    root.appendChild(el('p', 'mp-demo-p', t('Les 8 bras de la pieuvre :', 'The octopus\'s 8 arms:')));
+    root.appendChild(el('p', 'mp-demo-p', t('Les 8 tours du Standardiste versent dans un seul bassin :', 'The Switchboard Operator\'s 8 towers pour into one basin:')));
     var arms = el('div', 'md-arms');
     for (var i = 0; i < 8; i++) arms.appendChild(el('span', 'md-arm', String(i + 1)));
     root.appendChild(arms);
+    var basin = el('div', 'md-basin', t('Bassin : 0 demande', 'Basin: 0 requests')); root.appendChild(basin);
     var g = el('div', 'md-grid');
     var o1 = el('div', 'md-out'), o2 = el('div', 'md-out'), o3 = el('div', 'md-out');
     o1.innerHTML = '<h3>' + t('1. Réponse au client', '1. Reply to the customer') + '</h3><p>' + t('En attente d\'une demande…', 'Waiting for a request…') + '</p>';
@@ -119,6 +119,7 @@
       var p = people[n]; var arm = arms.children[n];
       arm.classList.add('full'); arm.textContent = p[0].split(' ')[0];
       list.push({ who: p[0], what: p[1], late: false }); n++;
+      basin.textContent = t('Bassin : ' + n + ' demande' + (n > 1 ? 's' : '') + ', aucune à côté', 'Basin: ' + n + ' request' + (n > 1 ? 's' : '') + ', none missed'); basin.style.setProperty('--fill', (n / 8 * 100) + '%');
       o1.innerHTML = '<h3>' + t('1. Réponse au client', '1. Reply to the customer') + '</h3><p><strong>' + t('Envoyée en moins d\'une minute', 'Sent in under a minute') + '</strong></p><p>' + t('« Bonjour ' + p[0].split(' ')[0] + ', on a bien reçu votre demande. On vous revient d\'ici demain. »', '“Hi ' + p[0].split(' ')[0] + ', we got your request. We\'ll get back to you by tomorrow.”') + '</p>';
       o3.innerHTML = '<h3>' + t('3. Alerte pour vous', '3. Alert for you') + '</h3><p>' + t('Nouvelle demande de ', 'New request from ') + p[0] + ' : ' + p[1] + '</p>';
       drawList();
@@ -156,14 +157,14 @@
     });
     function sel(i) { bs.forEach(function (b, j) { b.setAttribute('aria-selected', i === j ? 'true' : 'false'); b.tabIndex = i === j ? 0 : -1; }); panel.innerHTML = tabs[i][1]; panel.setAttribute('aria-labelledby', 'md-tab-' + i); }
     root.appendChild(tl); root.appendChild(panel); sel(0);
-    // Loupe du hibou dans le haut de page
+    // Œil de L'Inspecteur : une lentille révèle les tâches cachées (une seule en lime : la première à automatiser)
     var hero = document.querySelector('.mhero');
     if (hero && window.matchMedia('(pointer:fine)').matches) {
-      var words = fr ? ['Relancer la soumission de mardi', 'Copier les factures', 'Confirmer les rendez-vous', 'Répondre au formulaire', 'Rappeler Mme Gagnon', 'Mettre à jour Excel', 'Trier la boîte courriel', 'Envoyer le rapport du vendredi']
-        : ['Follow up Tuesday\'s quote', 'Copy the invoices', 'Confirm appointments', 'Answer the web form', 'Call Mrs. Gagnon back', 'Update Excel', 'Sort the inbox', 'Send the Friday report'];
+      var words = fr ? ['Relancer les soumissions', 'Copier les factures', 'Confirmer les rendez-vous', 'Répondre au formulaire', 'Rappeler Mme Gagnon', 'Mettre à jour Excel', 'Trier la boîte courriel', 'Envoyer le rapport', 'Classer les reçus', 'Remplir le registre', 'Suivre les dépôts', 'Copier les adresses', 'Planifier la semaine', 'Écrire aux fournisseurs']
+        : ['Follow up on quotes', 'Copy the invoices', 'Confirm appointments', 'Answer the web form', 'Call Mrs. Gagnon back', 'Update Excel', 'Sort the inbox', 'Send the report', 'File the receipts', 'Fill in the log', 'Track deposits', 'Copy addresses', 'Plan the week', 'Email suppliers'];
       var lay = el('div', 'mloupe'); lay.setAttribute('aria-hidden', 'true');
-      var pos = [[8, 14], [30, 24], [12, 40], [40, 46], [62, 20], [78, 36], [56, 70], [80, 82]];
-      words.forEach(function (w, i) { var s = el('span', null, w); s.style.left = pos[i][0] + '%'; s.style.top = pos[i][1] + '%'; lay.appendChild(s); });
+      var pos = [[58, 36], [46, 14], [70, 12], [50, 26], [74, 24], [44, 40], [72, 44], [52, 52], [76, 58], [46, 66], [66, 70], [50, 80], [72, 84], [60, 92]];
+      words.forEach(function (w, i) { var s = el('span', i === 0 ? 'lime' : null, w); s.style.left = pos[i][0] + '%'; s.style.top = pos[i][1] + '%'; lay.appendChild(s); });
       var ring = el('div', 'mloupe-ring'); ring.setAttribute('aria-hidden', 'true');
       hero.appendChild(lay); hero.appendChild(ring);
       hero.addEventListener('pointerleave', function () { [lay, ring].forEach(function (n) { n.style.setProperty('--x', '-400px'); n.style.setProperty('--y', '-400px'); }); });
@@ -194,10 +195,10 @@
         }, RM ? 0 : 450 * (i + 1));
       });
     });
-    // Goutte d'huile qui descend avec le défilement
+    // Goutte du Soudeur qui descend avec le défilement
     if (!RM) {
       var d = el('div', 'moil'); d.setAttribute('aria-hidden', 'true');
-      d.innerHTML = '<svg viewBox="0 0 22 30"><path d="M11 1C11 1 2 13 2 19a9 9 0 0 0 18 0C20 13 11 1 11 1z" fill="#111" stroke="#F3F1EC" stroke-width="2"/></svg>';
+      d.innerHTML = '<svg viewBox="0 0 22 30"><path d="M11 1C11 1 2 13 2 19a9 9 0 0 0 18 0C20 13 11 1 11 1z" fill="#C6F432" stroke="#0B0B0C" stroke-width="2"/></svg>';
       document.body.appendChild(d);
       var tick = false;
       function place() { tick = false; var h = document.documentElement.scrollHeight - innerHeight; var p = h > 0 ? scrollY / h : 0; d.style.setProperty('--oy', (90 + p * (innerHeight - 160)) + 'px'); }
