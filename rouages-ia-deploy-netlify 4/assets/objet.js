@@ -10,6 +10,7 @@
   cv.setAttribute('aria-hidden', 'true');
   box.appendChild(cv);
 
+  // 0,34 s par lettre : ne pas aller plus vite (limite de 3 clignotements par seconde, WCAG 2.3.1)
   var N = 5, TENUE = .06, PASSAGE = .28;
   /* # plein, . vide, a b c d = un coin arrondi (haut gauche, haut droit, bas droit, bas gauche)
      puis la case du point rouge : colonne, ligne */
