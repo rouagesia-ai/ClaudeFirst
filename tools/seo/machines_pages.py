@@ -2,6 +2,7 @@
 
 Les portraits viennent d'Echo : assets/machines/<fichier>.webp. Une image absente
 est simplement omise (la carte garde sa couleur).
+L.Usine (haut de la boutique) : assets/machines/usine/ + usine_zones.json.
 """
 import html
 import json
