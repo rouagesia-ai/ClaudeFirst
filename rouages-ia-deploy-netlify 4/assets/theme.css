@@ -1,7 +1,7 @@
 /* Rouages IA : thème « craie et tissage » (22 décembre 2026).
    Chargé en dernier sur toutes les pages, après home.css, pages.css ou site.css.
    Noir, cartes gris anthracite, craie. Aucune couleur de marque vive : la couleur
-   vient des quatre images de machines (assets/theme/) et d'un seul fil bleu glacier (--fil),
+   vient des quatre images de machines (assets/theme/) et d'un seul fil rouge (--fil),
    celui du ruban de l'accueil : boutons principaux, traits de liens et flèches. */
 :root{
   --ink:#F3F1EC;--ink-2:#E4E1DA;--bg:#0B0B0C;--paper:#0B0B0C;--paper-2:#141416;--paper-3:#232326;
@@ -10,7 +10,7 @@
   --rule:rgba(243,241,236,.14);--line:rgba(243,241,236,.14);
   --tint-steel:transparent;--tint-kraft:transparent;
   --r-lg:6px;--r-md:4px;--r-sm:4px;
-  --fil:#8FC8DC;
+  --fil:#DB4A40;--fil-fond:#C23B33;
   --tissage:url(/assets/theme/fond-tissage-1280.webp);
 }
 @media (min-width:1000px){:root{--tissage:url(/assets/theme/fond-tissage-2560.webp);}}
@@ -80,7 +80,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 
 /* Affiche : le ruban tissé, une phrase, deux boutons */
-.hero{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:120px var(--pad) clamp(28px,5vh,60px)!important;overflow:hidden;}
+.hero{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:120px var(--pad) clamp(28px,5vh,60px)!important;overflow:hidden;background:radial-gradient(ellipse 46% 52% at 61% 50%,rgba(11,11,12,.72) 0,rgba(11,11,12,.6) 45%,rgba(11,11,12,0) 100%),linear-gradient(to bottom,rgba(11,11,12,.12) 0,rgba(11,11,12,.2) 60%,#0B0B0C 100%),var(--tissage) center/cover no-repeat;}
 .ruban{position:absolute;inset:0;}
 .ruban.fixe{background:url(/assets/theme/ruban.webp) center/cover no-repeat;}
 .ruban canvas{display:block;width:100%;height:100%;}
@@ -285,8 +285,8 @@ main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 @media (max-width:760px){.site-header.menu-open .site-nav a,.site-header.menu-open .site-nav a.nav-demo{font-size:26px;font-weight:500;color:var(--ink);}}
 
 /* ===== Le fil de couleur ===== */
-::selection{background:var(--fil);color:#0B0B0C;}
-.btn-brass,.btn-primary,.btn-ink,.contact .btn-brass,.contact-form .btn,.cta-band .btn-primary,.detail-sidebar .btn-primary,.demo-card .btn-primary,.page-simple button[type=submit]{background:var(--fil);border-color:var(--fil);color:#0B0B0C;}
+::selection{background:var(--fil-fond);color:#FFFDF8;}
+.btn-brass,.btn-primary,.btn-ink,.contact .btn-brass,.contact-form .btn,.cta-band .btn-primary,.detail-sidebar .btn-primary,.demo-card .btn-primary,.page-simple button[type=submit]{background:var(--fil-fond);border-color:var(--fil-fond);color:#FFFDF8;}
 .btn-brass:hover,.btn-primary:hover,.btn-ink:hover,.contact .btn-brass:hover,.contact-form .btn:hover,.cta-band .btn-primary:hover,.detail-sidebar .btn-primary:hover,.demo-card .btn-primary:hover{background:var(--ink);border-color:var(--ink);color:#0B0B0C;}
 .what-list .arr{stroke:var(--fil);}
 .way-l,.sign a,.prose a,.inline-link,.post-more,.crumbs a{text-decoration-color:var(--fil);}
@@ -301,5 +301,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .form-field input:focus,.form-field textarea:focus{border-color:var(--fil);}
 @media (prefers-reduced-motion:reduce){.what-list a::before{transition:none;}}
 /* Pages machines : le bouton reste craie, l'image apporte déjà sa couleur */
-.mhero .btn-ink,.mp-buy .btn-ink{background:var(--ink);border-color:var(--ink);}
+.mhero .btn-ink,.mp-buy .btn-ink{background:var(--ink);border-color:var(--ink);color:#0B0B0C;}
 .mhero .btn-ink:hover,.mp-buy .btn-ink:hover{background:#CFCCC5;border-color:#CFCCC5;}

@@ -52,8 +52,10 @@
     '  float lum=(.05+dif*dif*1.05+rim*.35)*tone*mix(.16,1.,fog);',
     '  fil=step(abs(j-(NV-1.)*.5),.5);',
     '  float pulse=.62+.38*sin(a.x*P*2.-t*1.1);',
-    '  vec3 bleu=vec3(.50,.76,.87);',
-    '  c=mix(vec3(.953,.945,.925)*lum,bleu*(.30+.85*dif+.25*rim)*mix(.35,1.,fog)*(.65+.5*pulse),fil);',
+    '  vec3 rouge=vec3(.95,.24,.20);',
+    /* lumière rouge rasante, venue de la droite */
+    '  float lr=pow(max(dot(n,normalize(vec3(.92,-.12,.22))),0.),2.2)*mix(.25,1.,fog);',
+    '  c=mix(vec3(.953,.945,.925)*lum+rouge*lr*(.16+.34*tone),rouge*(.30+.85*dif+.25*rim)*mix(.35,1.,fog)*(.65+.5*pulse),fil);',
     '  gl_PointSize=px*zoom/z*(1.+.45*fil);',
     '}'].join('\n').replace(/\bNU\b/g, NU + '.').replace(/\bNV\b/g, NV + '.');
   var FS = [
