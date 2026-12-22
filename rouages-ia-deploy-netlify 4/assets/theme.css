@@ -94,7 +94,7 @@ main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 .page-home #siteHeader:not(.scrolled):not(.menu-open){background:none;border-color:transparent;}
 .page-home #siteHeader:not(.scrolled) #siteNav a,.page-home #siteHeader:not(.scrolled) .lang-switch a,.page-home #siteHeader:not(.scrolled) .lang-sep{color:var(--ink);}
 /* Sur ordi, la phrase et la forme partagent le même axe */
-@media (min-width:761px){.hero{justify-content:center;padding-top:76px!important;padding-bottom:0!important;}.hero-foot{flex-direction:column;align-items:flex-start;gap:36px;max-width:50%;}.hero-title{font-size:clamp(42px,4.4vw,80px);}}
+@media (min-width:761px){.hero{justify-content:center;padding-top:76px!important;padding-bottom:0!important;}.hero-foot{flex-direction:column;align-items:flex-start;gap:36px;max-width:50%;}.hero-title{font-size:clamp(37px,4.4vw,80px);}}
 @media (max-width:760px){.hero-foot{flex-direction:column;align-items:stretch;}.hero-title{font-size:clamp(33px,10.4vw,60px);}}
 @media (max-width:480px){.hero-actions .btn{width:100%;justify-content:center;}}
 
