@@ -14,7 +14,7 @@
 <script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261222m">
+<link rel="stylesheet" href="/assets/site.css?v=20261222n">
 <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#C6F432"}},hideEventTypeDetails:false,layout:"month_view"});</script>
 <!-- seo:start (généré par tools/seo/build.py) -->
@@ -53,17 +53,25 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
   <button class="site-menu" type="button" aria-expanded="false" aria-label="Ouvrir le menu"><i></i><i></i></button>
 </header>
 <main id="contenu">
-<div class="page-hero mhub-hero">
+<div class="page-hero uhero">
   <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> / <span>Nos machines</span></nav>
   <div class="eyebrow">Nos machines à prix fixe</div>
   <h1>Bienvenue à L'Usine</h1>
-  <p class="lead">Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent, chacune à prix fixe.</p>
+  <p class="lead">Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent. Choisissez un atelier.</p>
+  <div class="usine">
+    <picture>
+      <source media="(min-width:1000px)" srcset="/assets/machines/usine/usine-large-1440x810.webp?v=3 1440w, /assets/machines/usine/usine-large-2400x1350.webp?v=3 2400w" sizes="min(100vw,1296px)">
+      <img src="/assets/machines/usine/usine-mobile-720x960.webp?v=3" srcset="/assets/machines/usine/usine-mobile-720x960.webp?v=3 720w, /assets/machines/usine/usine-mobile-1080x1440.webp?v=3 1080w" sizes="min(92vw,560px)" alt="L&#x27;Usine Rouages IA en coupe : quatre ateliers, un par machine, au-dessus d&#x27;un trou rempli de lettres oubliées." width="1080" height="1440" fetchpriority="high">
+    </picture>
+    <svg class="usine-z usine-z-large" viewBox="0 0 100 100" preserveAspectRatio="none"><a class="uz mc-bilan" href="/machines/bilan-ia" aria-label="L&#x27;Inspecteur, Bilan IA, 195 $"><polygon points="53.8 22.6, 69.5 22.6, 69.5 48.3, 53.8 48.3"/></a><a class="uz mc-demandes" href="/machines/aucune-demande-oubliee" aria-label="Le Standardiste, Aucune demande oubliée, 750 $"><polygon points="70.4 22.6, 86.1 22.6, 86.1 48.3, 70.4 48.3"/></a><a class="uz mc-entretien" href="/machines/entretien-mensuel" aria-label="Le Soudeur, Entretien mensuel, 150 $/mois"><polygon points="53.8 49.9, 69.5 49.9, 69.5 75.6, 53.8 75.6"/></a><a class="uz mc-relances" href="/machines/je-vous-reviens" aria-label="Le Revenant, Je vous reviens, 750 $"><polygon points="70.4 49.9, 86.1 49.9, 86.1 75.6, 70.4 75.6"/></a><a class="uz mc-test" href="/test-gratuit" aria-label="Ce qui tombe entre deux chaises : faire le test gratuit"><polygon points="58.9 82.6, 83.7 82.6, 83.7 95.1, 58.9 95.1"/></a></svg><svg class="usine-z usine-z-mobile" viewBox="0 0 100 100" preserveAspectRatio="none"><a class="uz mc-bilan" href="/machines/bilan-ia" aria-label="L&#x27;Inspecteur, Bilan IA, 195 $"><polygon points="12.7 23.0, 48.1 23.0, 48.1 47.5, 12.7 47.5"/></a><a class="uz mc-demandes" href="/machines/aucune-demande-oubliee" aria-label="Le Standardiste, Aucune demande oubliée, 750 $"><polygon points="50.1 23.0, 85.5 23.0, 85.5 47.5, 50.1 47.5"/></a><a class="uz mc-entretien" href="/machines/entretien-mensuel" aria-label="Le Soudeur, Entretien mensuel, 150 $/mois"><polygon points="12.7 48.9, 48.1 48.9, 48.1 73.4, 12.7 73.4"/></a><a class="uz mc-relances" href="/machines/je-vous-reviens" aria-label="Le Revenant, Je vous reviens, 750 $"><polygon points="50.1 48.9, 85.5 48.9, 85.5 73.4, 50.1 73.4"/></a><a class="uz mc-test" href="/test-gratuit" aria-label="Ce qui tombe entre deux chaises : faire le test gratuit"><polygon points="24.2 80.0, 80.2 80.0, 80.2 91.9, 24.2 91.9"/></a></svg>
+    <div class="utags" aria-hidden="true"><span class="utag mc-bilan" style="left:53.8%;top:48.3%">Bilan IA <b>195 $</b></span><span class="utag mc-demandes" style="left:70.4%;top:48.3%">Aucune demande oubliée <b>750 $</b></span><span class="utag mc-entretien" style="left:53.8%;top:75.6%">Entretien mensuel <b>150 $/mois</b></span><span class="utag mc-relances" style="left:70.4%;top:75.6%">Je vous reviens <b>750 $</b></span><span class="utag mc-test" style="left:58.9%;top:95.1%">Le test gratuit</span></div>
+  </div>
 </div>
 
 <section class="block mhub">
   <div class="mcard-grid">
     <a class="mcard mc-demandes" href="/machines/aucune-demande-oubliee">
-      <span class="mcard-art"><img src="/assets/machines/2d/aucune-demande-oubliee-480.webp?v=1" srcset="/assets/machines/2d/aucune-demande-oubliee-480.webp?v=1 480w, /assets/machines/2d/aucune-demande-oubliee-960.webp?v=1 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
+      <span class="mcard-art"><img src="/assets/machines/2d/aucune-demande-oubliee-480.webp?v=2" srcset="/assets/machines/2d/aucune-demande-oubliee-480.webp?v=2 480w, /assets/machines/2d/aucune-demande-oubliee-960.webp?v=2 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
       <span class="mcard-body">
         <span class="mcard-who">Le Standardiste</span>
         <span class="mcard-tag">Répond à chaque demande tout de suite</span>
@@ -71,7 +79,7 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       </span>
     </a>
     <a class="mcard mc-relances" href="/machines/je-vous-reviens">
-      <span class="mcard-art"><img src="/assets/machines/2d/je-vous-reviens-480.webp?v=1" srcset="/assets/machines/2d/je-vous-reviens-480.webp?v=1 480w, /assets/machines/2d/je-vous-reviens-960.webp?v=1 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
+      <span class="mcard-art"><img src="/assets/machines/2d/je-vous-reviens-480.webp?v=2" srcset="/assets/machines/2d/je-vous-reviens-480.webp?v=2 480w, /assets/machines/2d/je-vous-reviens-960.webp?v=2 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
       <span class="mcard-body">
         <span class="mcard-who">Le Revenant</span>
         <span class="mcard-tag">Relance vos soumissions sans réponse</span>
@@ -79,7 +87,7 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       </span>
     </a>
     <a class="mcard mc-bilan" href="/machines/bilan-ia">
-      <span class="mcard-art"><img src="/assets/machines/2d/bilan-ia-480.webp?v=1" srcset="/assets/machines/2d/bilan-ia-480.webp?v=1 480w, /assets/machines/2d/bilan-ia-960.webp?v=1 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
+      <span class="mcard-art"><img src="/assets/machines/2d/bilan-ia-480.webp?v=2" srcset="/assets/machines/2d/bilan-ia-480.webp?v=2 480w, /assets/machines/2d/bilan-ia-960.webp?v=2 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
       <span class="mcard-body">
         <span class="mcard-who">L'Inspecteur</span>
         <span class="mcard-tag">Savoir quoi automatiser en premier</span>
@@ -87,7 +95,7 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       </span>
     </a>
     <a class="mcard mc-entretien" href="/machines/entretien-mensuel">
-      <span class="mcard-art"><img src="/assets/machines/2d/entretien-mensuel-480.webp?v=1" srcset="/assets/machines/2d/entretien-mensuel-480.webp?v=1 480w, /assets/machines/2d/entretien-mensuel-960.webp?v=1 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
+      <span class="mcard-art"><img src="/assets/machines/2d/entretien-mensuel-480.webp?v=2" srcset="/assets/machines/2d/entretien-mensuel-480.webp?v=2 480w, /assets/machines/2d/entretien-mensuel-960.webp?v=2 960w" sizes="(max-width:640px) 46vw, (max-width:1100px) 360px, 310px" alt="" width="960" height="1280" loading="lazy" decoding="async"></span>
       <span class="mcard-body">
         <span class="mcard-who">Le Soudeur</span>
         <span class="mcard-tag">Garde votre machine en marche</span>
@@ -99,30 +107,13 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
 </section>
 
 <section class="block histoire" id="histoire">
-  <div class="histoire-art"><svg class="chaises" viewBox="0 -150 900 770" role="img" aria-label="Deux chaises au bord d&#x27;un trou où tombent des lettres, et une troisième chaise lime posée au milieu.">
-  <defs>
-    <pattern id="ch-dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6" cy="6" r="2.4" fill="#0B0B0C" opacity=".28"/></pattern>
-    <g id="ch"><path d="M0 0 22-6 30 176 8 180ZM112-14 134-8 128 168 106 172Z" fill="var(--c)"/><path d="M10 14 120 2 122 62 13 70ZM14 92 122 82 123 106 15 114Z" fill="var(--c)"/><path d="M-6 178 124 164 156 204 18 222Z" fill="var(--c)"/><path d="M18 222 156 204V222L18 242Z" fill="var(--d)"/><path d="M22 240 42 238 36 372 20 374ZM132 224 152 222 158 352 142 354ZM8 202 18 222 12 336-2 332Z" fill="var(--d)"/><path d="M42 288 138 276V290L41 302Z" fill="var(--d)"/></g>
-  </defs>
-  <path d="M0 402 352 390 392 420 410 520 384 620H0ZM900 402 566 390 520 424 500 516 524 620H900Z" fill="#232326"/>
-  <path d="M0 402 352 390 392 420 0 434ZM900 402 566 390 520 424 900 436Z" fill="#F3F1EC"/>
-  <path d="M0 402 352 390 392 420 410 520 384 620H0ZM900 402 566 390 520 424 500 516 524 620H900Z" fill="url(#ch-dots)"/>
-  <g transform="translate(96 -22) scale(1.15)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#E4E1DA;--d:#8F98A3"><use href="#ch"/></g>
-  <g transform="translate(812 -22) scale(-1.15 1.15)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#E4E1DA;--d:#8F98A3"><use href="#ch"/></g>
-  <g class="chute" stroke="#0B0B0C" stroke-width="5" stroke-linejoin="round">
-    <g transform="translate(426 250) rotate(-14)"><path d="M0 0H78V52H0Z" fill="#F3F1EC"/><path d="M0 0 39 30 78 0" fill="none"/></g>
-    <g transform="translate(446 404) rotate(18)"><path d="M0 0H66V44H0Z" fill="#E4E1DA"/><path d="M0 0 33 26 66 0" fill="none"/></g>
-    <g transform="translate(418 536) rotate(-26)"><path d="M0 0H58V40H0Z" fill="#8F98A3"/><path d="M0 0 29 23 58 0" fill="none"/></g>
-  </g>
-  <g class="chaise3" transform="translate(352 -128) scale(1.45)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#C6F432;--d:#8FB51C"><use href="#ch"/></g>
-</svg></div>
-  <div class="histoire-txt">
-    <h2>La Troisième Chaise</h2>
-    <p>Entre deux chaises, il y a un trou. C'est là que tombent la soumission restée sans réponse, le courriel lu trop vite, le client qui a dit « je vous reviens ». On appelle cet endroit l'Entre-deux.</p>
-    <p>Un soir, à l'Usine, le contremaître y a fait descendre quatre machines. L'une a tout compté. L'une a retrouvé le chemin des clients. L'une a répondu à toutes les voix. La dernière a réparé les trois autres pour qu'elles puissent remonter.</p>
-    <p class="histoire-fin">Puis il a posé une troisième chaise au milieu.</p>
-    <a class="btn-primary" href="/test-gratuit">Voir ce qui tombe chez vous</a>
-  </div>
+  <h2>La Troisième Chaise</h2>
+  <ol class="histoire-scenes">
+    <li><img src="/assets/machines/2d/histoire-1-480.webp?v=2" srcset="/assets/machines/2d/histoire-1-480.webp?v=2 480w, /assets/machines/2d/histoire-1-900.webp?v=2 900w" sizes="(max-width:760px) 92vw, 420px" alt="Des lettres tombent dans un trou entre deux chaises." width="900" height="1200" loading="lazy" decoding="async"><h3>Le trou</h3><p>Entre deux chaises, il y a un trou. C'est là que tombent la soumission restée sans réponse, le courriel lu trop vite, le client qui a dit « je vous reviens ».</p></li>
+    <li><img src="/assets/machines/2d/histoire-2-480.webp?v=2" srcset="/assets/machines/2d/histoire-2-480.webp?v=2 480w, /assets/machines/2d/histoire-2-900.webp?v=2 900w" sizes="(max-width:760px) 92vw, 420px" alt="Le Plus-Tard, une silhouette aux yeux pâles, assis derrière une montagne de lettres oubliées." width="900" height="1200" loading="lazy" decoding="async"><h3>L'Entre-deux</h3><p>En bas, tout s'empile. C'est là que vit le Plus-Tard. Il est très poli, et il se nourrit d'une seule phrase : « Je m'en occupe plus tard. »</p></li>
+    <li><img src="/assets/machines/2d/histoire-3-480.webp?v=2" srcset="/assets/machines/2d/histoire-3-480.webp?v=2 480w, /assets/machines/2d/histoire-3-900.webp?v=2 900w" sizes="(max-width:760px) 92vw, 420px" alt="Les quatre machines derrière trois chaises. Celle du milieu est blanche et posée sur un engrenage." width="900" height="1200" loading="lazy" decoding="async"><h3>Le retour</h3><p>Un soir, le contremaître de L'Usine a fait descendre quatre machines. Elles sont remontées avec ce qu'elles ont trouvé. Il a posé une chaise au milieu, et depuis, il y a quelqu'un.</p></li>
+  </ol>
+  <a class="btn-primary" href="/test-gratuit">Voir ce qui tombe chez vous</a>
 </section>
 
 <section class="block prose">

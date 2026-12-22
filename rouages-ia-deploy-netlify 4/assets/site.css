@@ -440,13 +440,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .quiz{scroll-margin-top:120px;}
 /* Machines à prix fixe : une couleur franche par machine, dessins 2D d'Echo, texte noir.
    Le lime reste réservé à la marque Rouages. */
-.mc-bilan{--mc:#4481FB;--page:url(/assets/machines/2d/bilan-ia-large-1400.webp?v=1);--page2:url(/assets/machines/2d/bilan-ia-large-2600.webp?v=1);}
-.mc-relances{--mc:#F2353A;--page:url(/assets/machines/2d/je-vous-reviens-large-1400.webp?v=1);--page2:url(/assets/machines/2d/je-vous-reviens-large-2600.webp?v=1);}
-.mc-demandes{--mc:#21C082;--page:url(/assets/machines/2d/aucune-demande-oubliee-large-1400.webp?v=1);--page2:url(/assets/machines/2d/aucune-demande-oubliee-large-2600.webp?v=1);}
-.mc-entretien{--mc:#B2C0CC;--page:url(/assets/machines/2d/entretien-mensuel-large-1400.webp?v=1);--page2:url(/assets/machines/2d/entretien-mensuel-large-2600.webp?v=1);}
+.mc-bilan{--mc:#E9DECD;--page:url(/assets/machines/2d/bilan-ia-large-1400.webp?v=2);--page2:url(/assets/machines/2d/bilan-ia-large-2600.webp?v=2);}
+.mc-relances{--mc:#F2353A;--page:url(/assets/machines/2d/je-vous-reviens-large-1400.webp?v=2);--page2:url(/assets/machines/2d/je-vous-reviens-large-2600.webp?v=2);}
+.mc-demandes{--mc:#21C082;--page:url(/assets/machines/2d/aucune-demande-oubliee-large-1400.webp?v=2);--page2:url(/assets/machines/2d/aucune-demande-oubliee-large-2600.webp?v=2);}
+.mc-entretien{--mc:#B2C0CC;--page:url(/assets/machines/2d/entretien-mensuel-large-1400.webp?v=2);--page2:url(/assets/machines/2d/entretien-mensuel-large-2600.webp?v=2);}
 
-.page-hero.mhub-hero{padding:clamp(48px,6vw,84px) 0 clamp(24px,3vw,36px);}
-.block.mhub{padding-top:0;border-top:0;}
+.block.mhub{padding-top:14px;border-top:0;}
 .mcard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
 .mcard-grid-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;}
 .mcard{display:flex;flex-direction:column;background:var(--mc);color:#0B0B0C;text-decoration:none;overflow:hidden;}
@@ -464,13 +463,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .mcard-price{flex:none;background:#0B0B0C;color:#F3F1EC;font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:22px;line-height:1;padding:8px 10px;white-space:nowrap;}
 
 /* L'histoire (boutique) */
-.histoire{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;}
-.chaises{display:block;width:100%;height:auto;}
-.chaise3{animation:chaise3 .7s var(--ease) .3s both;}
-@keyframes chaise3{from{transform:translate(352px,-190px) scale(1.45);opacity:0}to{transform:translate(352px,-128px) scale(1.45);opacity:1}}
-.histoire-txt p{color:var(--muted);max-width:56ch;margin:0 0 16px;}
-.histoire-txt h2{margin-bottom:20px;}
-.histoire-txt .histoire-fin{color:var(--ink);font-weight:700;margin-bottom:26px;}
+.histoire-scenes{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);}
+.histoire-scenes img{display:block;width:100%;height:auto;}
+.histoire-scenes h3{font-size:22px;margin:18px 0 8px;}
+.histoire-scenes p{color:var(--muted);margin:0;max-width:44ch;}
 
 /* Page d'une machine */
 .page-hero.mhero{position:relative;max-width:none;margin-top:18px;padding:clamp(24px,4vw,56px);overflow:hidden;background-color:var(--mc);color:#0B0B0C;}
@@ -583,14 +579,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .md-check li.warn .md-dot{background:#F3F1EC;border-color:#F3F1EC;color:#111;}
 /* Œil de L'Inspecteur : lentille qui suit la souris et révèle les tâches */
 .mloupe{position:absolute;inset:0;z-index:1;pointer-events:none;--x:-400px;--y:-400px;-webkit-mask-image:radial-gradient(circle 104px at var(--x) var(--y),#000 98%,transparent 100%);mask-image:radial-gradient(circle 104px at var(--x) var(--y),#000 98%,transparent 100%);background:#0B0B0C;}
-.mloupe span{position:absolute;color:#8FB4FF;font-weight:800;font-size:15px;white-space:nowrap;}
+.mloupe span{position:absolute;color:#E9DECD;font-weight:800;font-size:15px;white-space:nowrap;}
 .mloupe span.lime{color:#0B0B0C;background:#F3F1EC;padding:2px 8px;}
 .mloupe-ring{position:absolute;z-index:1;--x:-400px;--y:-400px;width:216px;height:216px;margin:-108px 0 0 -108px;border-radius:50%;border:6px solid #0B0B0C;left:var(--x);top:var(--y);pointer-events:none;}
 /* Goutte du Soudeur */
 .moil{position:fixed;right:18px;top:0;z-index:30;width:22px;height:30px;pointer-events:none;transform:translateY(var(--oy,90px));}
 .moil svg{width:100%;height:100%;}
 @media (max-width:1100px){.mcard-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;}.mcard-grid-3 .mcard:last-child{display:none;}}
-@media (max-width:860px){.histoire,.mrecit,.mp-steps,.md-grid,.mp-scope{grid-template-columns:1fr;}.mloupe,.mloupe-ring,.moil{display:none;}
+@media (max-width:860px){.mrecit,.mp-steps,.md-grid,.mp-scope{grid-template-columns:1fr;}.mloupe,.mloupe-ring,.moil{display:none;}
 }
 @media (max-width:1180px){
   .mloupe,.mloupe-ring{display:none;}
@@ -602,6 +598,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .mhero .eyebrow,.mhero h1,.mhero .lead,.mhero-actions,.mhero-price{order:2;}
 }
 @media (min-width:641px) and (max-width:1180px){.mhero-art{aspect-ratio:16/10;}.mhero-art img{object-position:50% 12%;}.mhero h1{max-width:18ch;}.mhero .lead{max-width:60ch;}}
+@media (max-width:760px){.histoire-scenes{grid-template-columns:1fr;gap:36px;}}
 @media (max-width:640px){.mcard-grid,.mcard-grid-3{gap:10px;}.mcard-body{padding:12px 12px 14px;}.mcard-tag{font-size:20px;}.mcard-foot{flex-direction:column;align-items:flex-start;gap:10px;}.md-arms{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px;}.mrecit dl div{grid-template-columns:1fr;gap:2px;}}
 @media (min-width:1181px){
   .page-hero.mhero{min-height:clamp(600px,50vw,740px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-right:46%;}
@@ -612,7 +609,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .mhero:not(.has-art) .mart-wait{padding:40px;align-items:flex-end;}
 }
 @media (min-width:1300px){.mhero.has-art{background-image:var(--page2);}}
-@media (prefers-reduced-motion:reduce){.mcard-art img,.md-stamp,.md-arm.full,.md-vu i,.chaise3{transition:none;animation:none;}}
+@media (prefers-reduced-motion:reduce){.mcard-art img,.md-stamp,.md-arm.full,.md-vu i{transition:none;animation:none;}}
 
 /* L'Usine : image cliquable en haut de la boutique */
 .page-hero.uhero{max-width:none;padding-bottom:24px;}
@@ -627,9 +624,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .usine-note{max-width:70ch;color:var(--muted);font-size:18px;line-height:1.6;margin:28px 0 0;}
 @media (min-width:1000px){
   .page-hero.uhero{position:relative;aspect-ratio:16/9;margin-top:28px;padding:0;display:flex;flex-direction:column;justify-content:center;}
-  .uhero>*{position:relative;z-index:1;max-width:40%;}
+  .uhero>*{position:relative;z-index:1;max-width:38%;margin-left:clamp(24px,3.5vw,52px);}
   .uhero h1{font-size:clamp(46px,4.8vw,70px);}
-  .usine img{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);}
   .uhero .lead{font-size:clamp(17px,1.4vw,20px);}
   .uhero>.usine{position:absolute;inset:0;z-index:0;max-width:none;margin:0;}
   .usine-z-large,.utags{display:block;}

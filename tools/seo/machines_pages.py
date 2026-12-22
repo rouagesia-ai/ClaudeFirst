@@ -3,8 +3,7 @@
 Dessins 2D d'Echo : assets/machines/2d/, préparés par machines_images.py. Tant qu'un
 dessin manque, sa place reste en couleur avec la mention « Dessin en cours » :
 ne pas publier dans cet état.
-L'Usine (haut de la boutique) : assets/machines/usine/ + usine_zones.json, affichée
-seulement quand USINE est à True (en attente de sa version 2D).
+L'Usine (haut de la boutique) : assets/machines/usine/ + usine_zones.json.
 """
 import html
 import json
@@ -13,8 +12,7 @@ import re
 
 SITE = os.path.join(os.path.dirname(__file__), "..", "..", "rouages-ia-deploy-netlify 4")
 CAL = "https://cal.com/rouagesia/appel-decouverte"
-IMG_V = "1"
-USINE = False
+IMG_V = "2"
 
 M = {
     "bilan": dict(
@@ -202,39 +200,29 @@ def card(mid, lang):
     </a>'''
 
 
-CHAISES = '''<svg class="chaises" viewBox="0 -150 900 770" role="img" aria-label="{alt}">
-  <defs>
-    <pattern id="ch-dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6" cy="6" r="2.4" fill="#0B0B0C" opacity=".28"/></pattern>
-    <g id="ch"><path d="M0 0 22-6 30 176 8 180ZM112-14 134-8 128 168 106 172Z" fill="var(--c)"/><path d="M10 14 120 2 122 62 13 70ZM14 92 122 82 123 106 15 114Z" fill="var(--c)"/><path d="M-6 178 124 164 156 204 18 222Z" fill="var(--c)"/><path d="M18 222 156 204V222L18 242Z" fill="var(--d)"/><path d="M22 240 42 238 36 372 20 374ZM132 224 152 222 158 352 142 354ZM8 202 18 222 12 336-2 332Z" fill="var(--d)"/><path d="M42 288 138 276V290L41 302Z" fill="var(--d)"/></g>
-  </defs>
-  <path d="M0 402 352 390 392 420 410 520 384 620H0ZM900 402 566 390 520 424 500 516 524 620H900Z" fill="#232326"/>
-  <path d="M0 402 352 390 392 420 0 434ZM900 402 566 390 520 424 900 436Z" fill="#F3F1EC"/>
-  <path d="M0 402 352 390 392 420 410 520 384 620H0ZM900 402 566 390 520 424 500 516 524 620H900Z" fill="url(#ch-dots)"/>
-  <g transform="translate(96 -22) scale(1.15)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#E4E1DA;--d:#8F98A3"><use href="#ch"/></g>
-  <g transform="translate(812 -22) scale(-1.15 1.15)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#E4E1DA;--d:#8F98A3"><use href="#ch"/></g>
-  <g class="chute" stroke="#0B0B0C" stroke-width="5" stroke-linejoin="round">
-    <g transform="translate(426 250) rotate(-14)"><path d="M0 0H78V52H0Z" fill="#F3F1EC"/><path d="M0 0 39 30 78 0" fill="none"/></g>
-    <g transform="translate(446 404) rotate(18)"><path d="M0 0H66V44H0Z" fill="#E4E1DA"/><path d="M0 0 33 26 66 0" fill="none"/></g>
-    <g transform="translate(418 536) rotate(-26)"><path d="M0 0H58V40H0Z" fill="#8F98A3"/><path d="M0 0 29 23 58 0" fill="none"/></g>
-  </g>
-  <g class="chaise3" transform="translate(352 -128) scale(1.45)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#C6F432;--d:#8FB51C"><use href="#ch"/></g>
-</svg>'''
-
-
 def story_hub(lang):
     fr = lang == "fr"
     L = (lambda a, b: a if fr else b)
-    alt = L("Deux chaises au bord d'un trou où tombent des lettres, et une troisième chaise lime posée au milieu.", "Two chairs beside a hole where letters are falling, and a third, lime chair placed in the middle.")
+    scenes = [
+        (L("Le trou", "The gap"),
+         L("Entre deux chaises, il y a un trou. C'est là que tombent la soumission restée sans réponse, le courriel lu trop vite, le client qui a dit « je vous reviens ».", "Between two chairs, there is a gap. That's where the unanswered quote goes, the email read too fast, the customer who said “I'll get back to you”."),
+         L("Des lettres tombent dans un trou entre deux chaises.", "Letters falling into a hole between two chairs.")),
+        (L("L'Entre-deux", "The In-Between"),
+         L("En bas, tout s'empile. C'est là que vit le Plus-Tard. Il est très poli, et il se nourrit d'une seule phrase : « Je m'en occupe plus tard. »", "Down there, everything piles up. That's where Later lives. He is very polite, and he feeds on a single sentence: “I'll deal with it later.”"),
+         L("Le Plus-Tard, une silhouette aux yeux pâles, assis derrière une montagne de lettres oubliées.", "Later, a pale-eyed figure sitting behind a mountain of forgotten letters.")),
+        (L("Le retour", "The way back"),
+         L("Un soir, le contremaître de L'Usine a fait descendre quatre machines. Elles sont remontées avec ce qu'elles ont trouvé. Il a posé une chaise au milieu, et depuis, il y a quelqu'un.", "One night, the foreman of The Factory sent four machines down. They came back up with what they had found. He placed a chair in the middle, and ever since, someone has been there."),
+         L("Les quatre machines derrière trois chaises. Celle du milieu est blanche et posée sur un engrenage.", "The four machines behind three chairs. The middle one is white and stands on a gear.")),
+    ]
+    u = "/assets/machines/2d/histoire-"
+    items = "".join(f'''
+    <li><img src="{u}{i}-480.webp?v={IMG_V}" srcset="{u}{i}-480.webp?v={IMG_V} 480w, {u}{i}-900.webp?v={IMG_V} 900w" sizes="(max-width:760px) 92vw, 420px" alt="{html.escape(alt)}" width="900" height="1200" loading="lazy" decoding="async"><h3>{e(t)}</h3><p>{e(p)}</p></li>''' for i, (t, p, alt) in enumerate(scenes, 1))
     return f'''
 <section class="block histoire" id="histoire">
-  <div class="histoire-art">{CHAISES.replace("{alt}", html.escape(alt))}</div>
-  <div class="histoire-txt">
-    <h2>{L("La Troisième Chaise", "The Third Chair")}</h2>
-    <p>{L("Entre deux chaises, il y a un trou. C'est là que tombent la soumission restée sans réponse, le courriel lu trop vite, le client qui a dit « je vous reviens ». On appelle cet endroit l'Entre-deux.", "Between two chairs, there is a gap. That's where the unanswered quote goes, the email read too fast, the customer who said “I'll get back to you”. We call that place the In-Between.")}</p>
-    <p>{L("Un soir, à l'Usine, le contremaître y a fait descendre quatre machines. L'une a tout compté. L'une a retrouvé le chemin des clients. L'une a répondu à toutes les voix. La dernière a réparé les trois autres pour qu'elles puissent remonter.", "One night, at the Factory, the foreman sent four machines down. One counted everything. One found the way back to the customers. One answered every voice. The last one repaired the other three so they could climb back up.")}</p>
-    <p class="histoire-fin">{L("Puis il a posé une troisième chaise au milieu.", "Then he placed a third chair in the middle.")}</p>
-    <a class="btn-primary" href="{L("/test-gratuit", "/en/free-check")}">{L("Voir ce qui tombe chez vous", "See what falls through at your place")}</a>
-  </div>
+  <h2>{L("La Troisième Chaise", "The Third Chair")}</h2>
+  <ol class="histoire-scenes">{items}
+  </ol>
+  <a class="btn-primary" href="{L("/test-gratuit", "/en/free-check")}">{L("Voir ce qui tombe chez vous", "See what falls through at your place")}</a>
 </section>
 '''
 
@@ -340,8 +328,8 @@ def usine(lang):
     return f'''
   <div class="usine">
     <picture>
-      <source media="(min-width:1000px)" srcset="{u}large-1440x810.webp?v=2 1440w, {u}large-2400x1350.webp?v=2 2400w" sizes="min(100vw,1296px)">
-      <img src="{u}mobile-720x960.webp?v=2" srcset="{u}mobile-720x960.webp?v=2 720w, {u}mobile-1080x1440.webp?v=2 1080w" sizes="min(92vw,560px)" alt="{html.escape(alt)}" width="1080" height="1440" fetchpriority="high">
+      <source media="(min-width:1000px)" srcset="{u}large-1440x810.webp?v=3 1440w, {u}large-2400x1350.webp?v=3 2400w" sizes="min(100vw,1296px)">
+      <img src="{u}mobile-720x960.webp?v=3" srcset="{u}mobile-720x960.webp?v=3 720w, {u}mobile-1080x1440.webp?v=3 1080w" sizes="min(92vw,560px)" alt="{html.escape(alt)}" width="1080" height="1440" fetchpriority="high">
     </picture>
     {layer("large")}{layer("mobile")}
     <div class="utags" aria-hidden="true">{tags}</div>
@@ -381,8 +369,8 @@ def hub(lang):
         crumb=L("Nos machines", "Our machines"),
         eyebrow=L("Nos machines à prix fixe", "Our fixed-price machines"),
         h1=L("Bienvenue à L'Usine", "Welcome to The Factory"),
-        lead=L("Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent, chacune à prix fixe.", "It is built above the place where everything a business forgets ends up. Four machines work here, each at a fixed price."),
-        hero_class="uhero" if USINE else "mhub-hero", hero_extra=usine(lang) if USINE else "",
+        lead=L("Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent. Choisissez un atelier.", "It is built above the place where everything a business forgets ends up. Four machines work here. Pick a workshop."),
+        hero_class="uhero", hero_extra=usine(lang),
         body=body)
 
 
