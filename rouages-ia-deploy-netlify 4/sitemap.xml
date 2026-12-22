@@ -347,6 +347,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/demo-n8n"/>
   </url>
   <url>
+    <loc>https://rouagesia.com/test-gratuit</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/test-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/free-check"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/test-gratuit"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/free-check</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/test-gratuit"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/free-check"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/test-gratuit"/>
+  </url>
+  <url>
     <loc>https://rouagesia.com/blog/loi-25-cv-candidats</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/loi-25-cv-candidats"/>

@@ -579,3 +579,20 @@ PAGES["demo-n8n"] = dict(
 </section>
 """
 )
+
+PAGES["test-gratuit"] = dict(
+    title="Test gratuit : qu'est-ce qui tombe entre deux chaises chez vous? | Rouages IA",
+    desc="7 questions, 2 minutes, sans courriel : un score de solidité et vos 3 priorités pour que plus rien ne tombe entre deux chaises dans votre PME.",
+    crumb="Test gratuit",
+    eyebrow="Test gratuit, 2 minutes",
+    h1="Qu'est-ce qui tombe entre deux chaises chez vous?",
+    lead="7 questions sur vos demandes, relances, rendez-vous, factures et dossiers clients. Vous obtenez un score de solidité et les 3 endroits où des clients ou de l'argent risquent de vous échapper. Sans courriel : rien n'est envoyé.",
+    body="""
+<section class="block">
+  <div class="quiz" id="quiz" aria-live="polite">
+    <noscript><p>Ce test fonctionne avec JavaScript. Vous pouvez aussi <a class="inline-link" href="https://cal.com/rouagesia/appel-decouverte">réserver un appel de 20 minutes</a> et on en parle de vive voix.</p></noscript>
+  </div>
+  <script src="/assets/test.js?v=2" defer></script>
+</section>
+""",
+)
