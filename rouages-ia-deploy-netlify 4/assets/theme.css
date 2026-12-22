@@ -320,7 +320,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .mhero .btn-ink:hover,.mp-buy .btn-ink:hover{background:#CFCCC5;border-color:#CFCCC5;}
 
 /* ===== Le grain : partout, sauf sur la photo de Yassine ===== */
-html::after{content:'';position:fixed;inset:0;z-index:45;pointer-events:none;background:url(/assets/theme/grain.webp) 0 0/192px;}
-#siteHeader,.site-header{background-image:url(/assets/theme/grain.webp);background-size:192px;}
+html::after{content:'';position:fixed;inset:0;z-index:45;pointer-events:none;background:url(/assets/theme/grain.webp?v=2) 0 0/192px;}
+#siteHeader,.site-header{background-image:url(/assets/theme/grain.webp?v=2);background-size:192px;}
 .founder-photo,.founder img{position:relative;z-index:46;}
 @media print{html::after{display:none;}}
