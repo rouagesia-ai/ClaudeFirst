@@ -278,3 +278,6 @@ main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 @media (prefers-reduced-motion:reduce){.what-list a,.way{transition:none;}}
 
 .nw{white-space:nowrap;}
+/* Menu du téléphone : liens en grand */
+@media (max-width:1080px){#siteHeader.menu-open #siteNav a,#siteHeader.menu-open #siteNav a.nav-demo{font-size:26px;font-weight:500;color:var(--ink);}}
+@media (max-width:760px){.site-header.menu-open .site-nav a,.site-header.menu-open .site-nav a.nav-demo{font-size:26px;font-weight:500;color:var(--ink);}}
