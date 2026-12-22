@@ -31,59 +31,19 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-large-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<style>
-  :root{
-    --ink:#1B1D1F; --ink-2:#26282B; --paper:#EDEAE1;
-    --brass:#C6F432; --brass-hi:#C6F432; --steel:#3E6E64;
-    --line:rgba(27,29,31,0.1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--paper);color:var(--ink);font-family:'Karla',sans-serif;}
-  h1,h2{font-family:'Archivo',sans-serif;}
-  a{color:#C6F432;}
-  header{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:26px 6vw;border-bottom:1px solid var(--line);
-  }
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo';font-size:19px;font-weight:700;text-decoration:none;color:var(--ink);}
-  .back{font-size:13px;color:rgba(27,29,31,0.6);text-decoration:none;}
-  .back:hover{color:#C6F432;}
-  main{max-width:760px;margin:0 auto;padding:80px 6vw 120px;}
-  .eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#C6F432;margin-bottom:16px;}
-  h1{font-size:clamp(32px,4.5vw,48px);margin-bottom:8px;}
-  .updated{font-family:'Karla';font-size:12px;color:rgba(27,29,31,0.45);margin-bottom:54px;}
-  h2{font-size:22px;margin:44px 0 14px;color:#C6F432;}
-  p, li{font-size:15px;line-height:1.75;color:rgba(27,29,31,0.75);margin-bottom:14px;}
-  ul{padding-left:22px;margin-bottom:14px;}
-  .notice{
-    background:#E6E1D5;border-left:2px solid var(--brass);
-    padding:18px 22px;font-size:13px;color:rgba(27,29,31,0.6);margin-bottom:50px;border-radius:0 4px 4px 0;
-  }
-  footer{border-top:1px solid var(--line);padding:40px 6vw;text-align:center;font-size:13px;color:rgba(27,29,31,0.4);}
-  body{background:#CCC3AE!important;}
-  h1{font-weight:800;font-stretch:75%;letter-spacing:-0.02em;font-size:clamp(44px,6vw,80px)!important;line-height:.98;}
-  h2{font-weight:800;letter-spacing:-0.015em;}
-  .eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;font-weight:700;color:#3E6E64!important;}
-  legend{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:700;color:#3E6E64!important;}
-  body > header{margin:12px clamp(20px,5vw,72px) 0;background:#E6E1D5;border:1px solid rgba(27,29,31,0.13)!important;border-radius:18px;padding:16px 22px!important;}
-  body > header .brand svg circle{fill:#F5F3EC;}
-  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C6F432;outline-offset:3px;}
-  button[type="submit"]{background:var(--ink)!important;color:var(--paper)!important;border-radius:12px!important;font-size:16px!important;font-weight:700!important;}
-  button[type="submit"]:hover{background:#C6F432!important;color:var(--ink)!important;transform:none!important;}
-  .wordmark{display:inline-block;width:158px;height:42px;background:url(/assets/logo-rouages-ia-lime.svg?v=1) no-repeat left center/contain;overflow:hidden;text-indent:200%;white-space:nowrap;}
-</style>
+<link rel="stylesheet" href="/assets/site.css?v=20261222t">
+<link rel="stylesheet" href="/assets/theme.css?v=20261222t">
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
-<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 </head>
-<body>
+<body class="page-simple">
 
 <header>
   <a href="/" class="brand"><span class="wordmark">rouages ia</span></a>
-  <a href="/" class="back">← Retour au site</a> <a href="/en/terms" class="back" hreflang="en" lang="en" style="margin-left:14px;">English</a>
+  <a href="/" class="back">Retour au site</a> <a href="/en/terms" class="back" hreflang="en" lang="en" style="margin-left:14px;">English</a>
 </header>
 
 <main>

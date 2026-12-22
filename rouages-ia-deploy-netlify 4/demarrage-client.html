@@ -5,72 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Démarrer votre projet — Rouages IA</title>
 <meta name="robots" content="noindex">
-<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-large-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-  :root{
-    --ink:#1B1D1F; --ink-2:#26282B; --paper:#EDEAE1;
-    --brass:#C6F432; --brass-hi:#C6F432; --steel:#3E6E64;
-    --line:rgba(27,29,31,0.1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--paper);color:var(--ink);font-family:'Karla',sans-serif;}
-  h1,h2{font-family:'Archivo',sans-serif;}
-  a{color:#C6F432;}
-  header{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:26px 6vw;border-bottom:1px solid var(--line);
-  }
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo';font-size:19px;font-weight:700;text-decoration:none;color:var(--ink);}
-  main{max-width:680px;margin:0 auto;padding:70px 6vw 120px;}
-  .eyebrow{font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#C6F432;margin-bottom:16px;}
-  h1{font-size:clamp(30px,4.5vw,44px);margin-bottom:14px;}
-  main > p.intro{font-size:15px;line-height:1.65;color:rgba(27,29,31,0.65);margin-bottom:50px;max-width:520px;}
-
-  form{display:flex;flex-direction:column;gap:26px;}
-  fieldset{border:none;padding:0;}
-  legend{
-    font-family:'Karla';font-size:12px;color:#C6F432;text-transform:uppercase;
-    letter-spacing:0.06em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line);width:100%;
-  }
-  .field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
-  .field label{font-size:14px;color:rgba(27,29,31,0.75);}
-  .field .hint{font-size:12px;color:rgba(27,29,31,0.4);}
-  .field input, .field textarea, .field select{
-    background:#E6E1D5;border:1px solid var(--line);border-radius:4px;
-    padding:13px 14px;color:var(--ink);font-family:'Karla';font-size:14px;
-    resize:vertical;transition:border-color .2s;
-  }
-  .field input:focus, .field textarea:focus, .field select:focus{outline:none;border-color:var(--brass);}
-  .field input[type="file"]{padding:10px;cursor:pointer;}
-  .radio-group{display:flex;gap:20px;flex-wrap:wrap;}
-  .radio-group label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;cursor:pointer;}
-  button[type="submit"]{
-    background:var(--brass);color:var(--ink);font-weight:600;font-size:14px;padding:16px 32px;
-    border:none;border-radius:2px;cursor:pointer;transition:.2s;align-self:flex-start;margin-top:10px;
-  }
-  button[type="submit"]:hover{background:var(--brass-hi);transform:translateY(-2px);}
-
-  footer{border-top:1px solid var(--line);padding:40px 6vw;text-align:center;font-size:13px;color:rgba(27,29,31,0.4);}
-  body{background:#CCC3AE!important;}
-  h1{font-weight:800;font-stretch:75%;letter-spacing:-0.02em;font-size:clamp(44px,6vw,80px)!important;line-height:.98;}
-  h2{font-weight:800;letter-spacing:-0.015em;}
-  .eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;font-weight:700;color:#3E6E64!important;}
-  legend{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:700;color:#3E6E64!important;}
-  body > header{margin:12px clamp(20px,5vw,72px) 0;background:#E6E1D5;border:1px solid rgba(27,29,31,0.13)!important;border-radius:18px;padding:16px 22px!important;}
-  body > header .brand svg circle{fill:#F5F3EC;}
-  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C6F432;outline-offset:3px;}
-  button[type="submit"]{background:var(--ink)!important;color:var(--paper)!important;border-radius:12px!important;font-size:16px!important;font-weight:700!important;}
-  button[type="submit"]:hover{background:#C6F432!important;color:var(--ink)!important;transform:none!important;}
-  .wordmark{display:inline-block;width:158px;height:42px;background:url(/assets/logo-rouages-ia-lime.svg?v=1) no-repeat left center/contain;overflow:hidden;text-indent:200%;white-space:nowrap;}
-</style>
-<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261222t">
+<link rel="stylesheet" href="/assets/theme.css?v=20261222t">
 </head>
-<body>
+<body class="page-simple">
 
 <header>
   <a href="index.html" class="brand"><span class="wordmark">rouages ia</span></a>

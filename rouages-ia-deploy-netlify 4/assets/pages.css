@@ -35,11 +35,8 @@ body > footer a{color:rgba(243,241,236,.75)!important;text-decoration:none;}
 body > footer a:hover{color:var(--brass-hi)!important;}
 body > footer p{margin-top:8px;}
 
-/* Halftone des pages intérieures : lignes ondulées encre en haut à droite
-   (image générée par tools/halftone/halftone.py). Décor seulement. */
 body{position:relative;}
-body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);height:min(520px,62vh);background:url(/assets/halftone/coin-pages.png?v=20261219e) right top/contain no-repeat;pointer-events:none;z-index:0;}
-@media (max-width:860px){body::before{width:70vw;height:260px;opacity:.55;}}
+
 /* Sections ajoutées aux forfaits (SEO, 17 déc. 2026) */
 .detail-more{padding:0 var(--pad) clamp(80px,10vw,130px);max-width:1200px;}
 .detail-more h2{font-family:'Archivo',sans-serif;font-stretch:75%;font-weight:800;font-size:clamp(30px,3.6vw,46px);line-height:1;letter-spacing:-0.01em;margin:56px 0 22px;}
@@ -47,7 +44,7 @@ body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);he
 .detail-for a,.detail-faq a{color:inherit;text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px;}
 .detail-steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);}
 .detail-steps li{counter-increment:st;border-top:1px solid var(--rule);padding-top:18px;}
-.detail-steps li::before{content:counter(st);font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;color:var(--brass-dk,#C6F432);display:block;margin-bottom:8px;}
+.detail-steps li::before{content:counter(st);font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;color:var(--brass-dk,#F3F1EC);display:block;margin-bottom:8px;}
 .detail-steps h3{font-size:19px;font-weight:700;margin-bottom:8px;}
 .detail-steps p{color:var(--muted);font-size:16px;}
 .detail-faq{max-width:820px;border-top:2px solid var(--ink);}
@@ -72,4 +69,3 @@ body::before{content:'';position:absolute;top:0;right:0;width:min(44vw,760px);he
 body > footer{background:var(--panel);}
 .detail-sidebar .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
 .detail-sidebar .btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--on-accent);}
-body::before{opacity:.35;}
