@@ -359,6 +359,66 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/test-gratuit"/>
   </url>
   <url>
+    <loc>https://rouagesia.com/machines/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/machines/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/machines/bilan-ia</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/bilan-ia"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/ai-review"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/bilan-ia"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/machines/ai-review</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/bilan-ia"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/ai-review"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/bilan-ia"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/machines/aucune-demande-oubliee</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/aucune-demande-oubliee"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/no-request-forgotten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/aucune-demande-oubliee"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/machines/no-request-forgotten</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/aucune-demande-oubliee"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/no-request-forgotten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/aucune-demande-oubliee"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/machines/je-vous-reviens</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/je-vous-reviens"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/ill-get-back-to-you"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/je-vous-reviens"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/machines/ill-get-back-to-you</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/je-vous-reviens"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/ill-get-back-to-you"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/je-vous-reviens"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/machines/entretien-mensuel</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/entretien-mensuel"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/monthly-maintenance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/entretien-mensuel"/>
+  </url>
+  <url>
+    <loc>https://rouagesia.com/en/machines/monthly-maintenance</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/machines/entretien-mensuel"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://rouagesia.com/en/machines/monthly-maintenance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rouagesia.com/machines/entretien-mensuel"/>
+  </url>
+  <url>
     <loc>https://rouagesia.com/blog/loi-25-cv-candidats</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://rouagesia.com/blog/loi-25-cv-candidats"/>

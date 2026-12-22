@@ -594,3 +594,7 @@ PAGES["free-check"] = dict(
 </section>
 """,
 )
+
+# Machines à prix fixe : voir machines_pages.py
+from machines_pages import pages as _machine_pages  # noqa: E402
+PAGES.update(_machine_pages("en"))
