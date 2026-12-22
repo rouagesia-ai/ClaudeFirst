@@ -115,17 +115,27 @@
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function focusH(h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); var r = root.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight * 0.4) root.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 
-  function go() { var hb = document.querySelector('.quiz-hero-start'); if (hb) hb.remove(); step = 0; render(); }
+  function go() {
+    var hb = document.querySelector('.quiz-hero-start'); if (hb) hb.remove();
+    var wasIdle = root.classList.contains('quiz-idle');
+    root.classList.remove('quiz-idle'); step = 0; render();
+    if (wasIdle) { var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; root.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); }
+  }
   function intro() {
     root.innerHTML = '';
+    var hero = document.querySelector('.page-hero');
+    if (hero) {
+      // Un seul bouton « Commencer » (dans le haut); la boîte du test reste cachée jusqu'au clic.
+      root.classList.add('quiz-idle');
+      if (!hero.querySelector('.quiz-hero-start')) {
+        var w = el('div', 'quiz-hero-start'), hb2 = el('button', 'btn-primary quiz-start', T.start); hb2.type = 'button';
+        hb2.addEventListener('click', go); w.appendChild(hb2); hero.appendChild(w);
+      }
+      return;
+    }
     var b = el('button', 'btn-primary quiz-start', T.start); b.type = 'button';
     b.addEventListener('click', go);
     root.appendChild(b);
-    var hero = document.querySelector('.page-hero');
-    if (hero && !hero.querySelector('.quiz-hero-start')) {
-      var w = el('div', 'quiz-hero-start'), hb2 = el('button', 'btn-primary quiz-start', T.start); hb2.type = 'button';
-      hb2.addEventListener('click', go); w.appendChild(hb2); hero.appendChild(w);
-    }
   }
 
   function render() {

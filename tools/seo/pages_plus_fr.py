@@ -592,7 +592,7 @@ PAGES["test-gratuit"] = dict(
   <div class="quiz" id="quiz" aria-live="polite">
     <noscript><p>Ce test fonctionne avec JavaScript. Vous pouvez aussi <a class="inline-link" href="https://cal.com/rouagesia/appel-decouverte">réserver un appel de 20 minutes</a> et on en parle de vive voix.</p></noscript>
   </div>
-  <script src="/assets/test.js?v=2" defer></script>
+  <script src="/assets/test.js?v=3" defer></script>
 </section>
 """,
 )
