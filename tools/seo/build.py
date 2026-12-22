@@ -33,6 +33,7 @@ import pages_plus_fr  # noqa: E402
 import pages_plus_en  # noqa: E402
 from meta_overrides import META as META_OVERRIDES  # noqa: E402
 import aeo_leads  # noqa: E402
+import details
 
 blog.POSTS.extend(blog_plus.POSTS_PLUS)
 pages_fr.PAGES.update(pages_plus_fr.PAGES)
@@ -372,6 +373,14 @@ def patch_fr_existing(key):
             src = re.sub(re.escape(FOOTER_LINKS_MARK) + r"\n\s*<p class=\"footer-links\".*?</p>\n\s*", lambda m: footer_links_html(), src, count=1, flags=re.S)
         else:
             src = src.replace("<p>© 2026 Rouages IA", footer_links_html() + "<p>© 2026 Rouages IA", 1)
+    if key in PACKAGE_PRICES:
+        # Symbole et journal, entre repères pour rester idempotent
+        src = re.sub(r"\n?<!-- det:\w+ -->.*?<!-- /det -->", "", src, flags=re.S)
+        mark = lambda n, h: f"\n<!-- det:{n} -->{h}<!-- /det -->"
+        i = src.index("</a>", src.index('class="back"')) + 4
+        src = src[:i] + mark("art", details.hero(details.HERO[key]).strip()) + src[i:]
+        i = src.index("</p>", src.index('class="detail-for"')) + 4
+        src = src[:i] + mark("journal", details.journal_bilingual(key)) + src[i:]
     if typ_is_legal(key):
         back = '<a href="/" class="back">Retour au site</a>'
         en_link = f' <a href="{ROUTES[key][1]}" class="back" hreflang="en" lang="en" style="margin-left:14px;">English</a>'
@@ -574,7 +583,7 @@ def head_common(lang):
 <link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2">
 <link rel="stylesheet" href="/assets/site.css?v=20261222w">
-<link rel="stylesheet" href="/assets/theme.css?v=20261223f">
+<link rel="stylesheet" href="/assets/theme.css?v=20261223g">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#F3F1EC"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
@@ -613,7 +622,12 @@ def render_page(key, lang, p):
     if key == "about":
         jsonld.append(org_jsonld())
     body = p["body"]
-    if p.get("faq") and key in PLUS_PAGES:
+    rich = not (key == "machines" or key.startswith("m-") or key in LEGAL_KEYS)
+    if rich:
+        body = details.insert_journal(key, details.cards(key, body), lang)
+    if key == "faq":
+        body = details.faq_grouped(p["faq"], lang) + body
+    elif p.get("faq") and key in PLUS_PAGES:
         faq_h = "Questions fréquentes" if lang == "fr" else "Frequently asked questions"
         body = body + faq_html(p["faq"], lang).replace('<section class="block faq">', f'<section class="block faq">\n<h2>{faq_h}</h2>', 1)
     elif p.get("faq"):
@@ -623,6 +637,11 @@ def render_page(key, lang, p):
     if key in ("m-bilan", "m-demandes", "m-relances", "m-entretien"):
         hub = f'<a href="{r("machines", lang)}">{"Nos machines" if lang == "fr" else "Our machines"}</a> / '
     hero_cls = (" " + p["hero_class"]) if p.get("hero_class") else ""
+    art = facts = ""
+    if rich and key in details.HERO:
+        art, hero_cls = details.hero(details.HERO[key]), hero_cls + " ph"
+        facts = details.facts(key, lang)
+        body += details.next_block(key, lang, r)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -636,8 +655,8 @@ def render_page(key, lang, p):
   <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}"><a href="{r('home', lang)}">{BREAD[lang]}</a> / {hub}<span>{html.escape(p['crumb'], quote=False)}</span></nav>
   <div class="eyebrow">{html.escape(p['eyebrow'], quote=False)}</div>
   <h1>{html.escape(p['h1'], quote=False)}</h1>
-  <p class="lead">{html.escape(p['lead'], quote=False)}</p>{updated_html}{p.get('hero_extra', '')}
-</div>
+  <p class="lead">{html.escape(p['lead'], quote=False)}</p>{updated_html}{p.get('hero_extra', '')}{art}
+</div>{facts}
 {body}
 {cta_html(p, lang)}
 </main>
@@ -659,7 +678,7 @@ def fmt_date(d, lang):
     return f"{months_en[int(m) - 1]} {int(day)}, {y}"
 
 
-def page_shell(lang, key, current, title, desc, jsonld, crumbs, eyebrow, h1, lead, body, cta=None, og_type="website"):
+def page_shell(lang, key, current, title, desc, jsonld, crumbs, eyebrow, h1, lead, body, cta=None, og_type="website", art="page"):
     e = lambda t: html.escape(t, quote=False)
     crumb_html = " / ".join(f'<a href="{h}">{e(n)}</a>' if h else f"<span>{e(n)}</span>" for n, h in crumbs)
     seo = seo_block(key, lang, title, desc, jsonld)
@@ -674,11 +693,11 @@ def page_shell(lang, key, current, title, desc, jsonld, crumbs, eyebrow, h1, lea
 <body>
 {header(lang, key, current)}
 <main id="contenu">
-<div class="page-hero">
+<div class="page-hero ph">
   <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}">{crumb_html}</nav>
   <div class="eyebrow">{e(eyebrow)}</div>
   <h1>{e(h1)}</h1>
-  <p class="lead">{e(lead)}</p>
+  <p class="lead">{e(lead)}</p>{details.hero(art)}
 </div>
 {body}
 {cta_html(cta, lang) if cta else ""}
@@ -696,7 +715,8 @@ def render_blog_index(lang):
     for p in posts:
         c = p[lang]
         cards.append(f"""<article class="post-card">
-  <p class="post-meta"><time datetime="{p['date']}">{fmt_date(p['date'], lang)}</time></p>
+  <p class="post-meta"><time datetime="{p['date']}">{fmt_date(p['date'], lang)}</time><span>{details.minutes(c['body'])} {details.T[lang]['min']}</span></p>
+  {details.glyph(details.post_glyph(p['fr']['slug']))}
   <h2><a href="{r(p['key'], lang)}">{html.escape(c['h1'], quote=False)}</a></h2>
   <p>{html.escape(c['card'], quote=False)}</p>
   <a class="post-more" href="{r(p['key'], lang)}">{u['read']}</a>
@@ -737,10 +757,19 @@ def render_post(p, lang):
     src = "".join(f'<li><a href="{h}" rel="noopener">{html.escape(t, quote=False)}</a></li>' for t, h in c.get("sources", []))
     sources = f'<section class="block prose"><h2>{u["sources"]}</h2><ul>{src}</ul></section>' if src else ""
     legal = f'<div class="notice">{html.escape(c.get("legal", u["legal"]), quote=False)}</div>' if c.get("sources") else ""
-    body = f'<div class="block">{meta}{legal}</div>\n<div class="post-body">{c["body"]}</div>\n{sources}'
+    text, toc = details.toc(c["body"], lang)
+    meta = meta.replace("</p>", f' · {details.minutes(c["body"])} {details.T[lang]["min"]}</p>')
+    order = sorted(blog.POSTS, key=lambda x: x["date"], reverse=True)
+    at = order.index(p)
+    after = [order[(at + n) % len(order)] for n in (1, 2, 3)]
+    more = details.related([(r(q["key"], lang), q[lang]["h1"], q[lang]["card"], details.post_glyph(q["fr"]["slug"])) for q in after])
+    more = f'<section class="block next"><h2>{details.T[lang]["next"]}</h2><ul class="next-list">{more}</ul></section>'
+    body = (f'<div class="block post-top">{meta}{legal}</div>\n<div class="post-cols">{toc}<div class="post-body">{text}</div></div>\n'
+            f'{sources}\n{more}')
     crumbs = [(BREAD[lang], r("home", lang)), (u["crumb"], r("blog", lang)), (c["h1"], None)]
     return page_shell(lang, key, "blog", c["title"], c["desc"], jsonld, crumbs, u["eyebrow"], c["h1"], c["lead"],
-                      body, dict(cta_h=u["cta_h"], cta_p=u["cta_p"]), og_type="article")
+                      body, dict(cta_h=u["cta_h"], cta_p=u["cta_p"]), og_type="article",
+                      art=details.post_glyph(p["fr"]["slug"]))
 
 
 def render_404():
