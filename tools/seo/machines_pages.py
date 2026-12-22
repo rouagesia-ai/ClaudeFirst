@@ -238,8 +238,10 @@ def machine(mid, lang):
     others = "".join(card(k, lang, small=True) for k in ORDER if k != mid)
     cmd = L("Commander l'entretien", "Order maintenance") if mid == "entretien" else L("Commander cette machine", "Order this machine")
     hero_extra = f'''
-  <div class="mhero-art mt-{FILE[mid]}">{img(mid, "100vw", True)}</div>
+  <div class="mhero-fond" aria-hidden="true" style="background-image:url(/assets/theme/{FILE[mid]}-flou.webp)"></div>
+  <div class="mhero-art mt-{FILE[mid]}">{img(mid, "(max-width:760px) 160vw, 1100px", True)}<span class="mhero-logo" aria-hidden="true"></span></div>
   <div class="mhero-buy">
+    <img class="mhero-icone" src="/assets/theme/{FILE[mid]}-icone.webp" alt="" width="192" height="192">
     <p class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></p>
     <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a><a class="btn-ghost" href="#demo">{L("Voir la démo", "See the demo")}</a></div>
   </div>'''
