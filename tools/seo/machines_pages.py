@@ -243,8 +243,8 @@ def usine(lang):
     return f'''
   <div class="usine">
     <picture>
-      <source media="(min-width:1000px)" srcset="{u}large-1440x810.webp 1440w, {u}large-2400x1350.webp 2400w" sizes="min(100vw,1296px)">
-      <img src="{u}mobile-720x960.webp" srcset="{u}mobile-720x960.webp 720w, {u}mobile-1080x1440.webp 1080w" sizes="min(92vw,560px)" alt="{html.escape(alt)}" width="1080" height="1440" fetchpriority="high">
+      <source media="(min-width:1000px)" srcset="{u}large-1440x810.webp?v=2 1440w, {u}large-2400x1350.webp?v=2 2400w" sizes="min(100vw,1296px)">
+      <img src="{u}mobile-720x960.webp?v=2" srcset="{u}mobile-720x960.webp?v=2 720w, {u}mobile-1080x1440.webp?v=2 1080w" sizes="min(92vw,560px)" alt="{html.escape(alt)}" width="1080" height="1440" fetchpriority="high">
     </picture>
     {layer("large")}{layer("mobile")}
     <div class="utags" aria-hidden="true">{tags}</div>
