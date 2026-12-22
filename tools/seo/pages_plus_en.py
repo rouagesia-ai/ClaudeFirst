@@ -577,3 +577,20 @@ PAGES["n8n-demo"] = dict(
 </section>
 """
 )
+
+PAGES["free-check"] = dict(
+    title="Free check: what is slipping through the cracks in your business? | Rouages IA",
+    desc="7 questions, 2 minutes, no email: a solidity score and your 3 priorities so nothing slips through the cracks in your small business.",
+    crumb="Free check",
+    eyebrow="Free check, 2 minutes",
+    h1="What is slipping through the cracks in your business?",
+    lead="7 questions about your requests, follow-ups, appointments, invoices and client files. You get a solidity score and the 3 places where clients or money may be slipping away. No email: nothing is sent.",
+    body="""
+<section class="block">
+  <div class="quiz" id="quiz" aria-live="polite">
+    <noscript><p>This check needs JavaScript. You can also <a class="inline-link" href="https://cal.com/rouagesia/appel-decouverte">book a 20-minute call</a> and we will talk it through.</p></noscript>
+  </div>
+  <script src="/assets/test.js?v=2" defer></script>
+</section>
+""",
+)
