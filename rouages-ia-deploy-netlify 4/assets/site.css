@@ -436,3 +436,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .quiz-note{color:var(--muted);font-size:13.5px;margin:18px 0 0;}
 @media (prefers-reduced-motion:reduce){.quiz-choice,.quiz-bar span{transition:none;}.quiz-choice:hover{transform:none;}}
 .quiz-hero-start{margin-top:26px;}
+.quiz.quiz-idle{display:none;}
+.quiz{scroll-margin-top:120px;}

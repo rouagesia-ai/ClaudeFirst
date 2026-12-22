@@ -590,7 +590,7 @@ PAGES["free-check"] = dict(
   <div class="quiz" id="quiz" aria-live="polite">
     <noscript><p>This check needs JavaScript. You can also <a class="inline-link" href="https://cal.com/rouagesia/appel-decouverte">book a 20-minute call</a> and we will talk it through.</p></noscript>
   </div>
-  <script src="/assets/test.js?v=2" defer></script>
+  <script src="/assets/test.js?v=3" defer></script>
 </section>
 """,
 )
