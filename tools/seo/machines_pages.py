@@ -1,8 +1,10 @@
 """Machines à prix fixe : boutique (/machines/) et une page par machine.
 
-Les portraits viennent d'Echo : assets/machines/<fichier>.webp. Une image absente
-est simplement omise (la carte garde sa couleur).
-L'Usine (haut de la boutique) : assets/machines/usine/ + usine_zones.json.
+Dessins 2D d'Echo : assets/machines/2d/, préparés par machines_images.py. Tant qu'un
+dessin manque, sa place reste en couleur avec la mention « Dessin en cours » :
+ne pas publier dans cet état.
+L'Usine (haut de la boutique) : assets/machines/usine/ + usine_zones.json, affichée
+seulement quand USINE est à True (en attente de sa version 2D).
 """
 import html
 import json
@@ -11,7 +13,8 @@ import re
 
 SITE = os.path.join(os.path.dirname(__file__), "..", "..", "rouages-ia-deploy-netlify 4")
 CAL = "https://cal.com/rouagesia/appel-decouverte"
-IMG_V = "4"
+IMG_V = "1"
+USINE = False
 
 M = {
     "bilan": dict(
@@ -121,6 +124,36 @@ M = {
         demo_p={"fr": "Lancez la tournée et regardez le Soudeur vérifier une machine.", "en": "Start the round and watch the Welder check a machine."},
     ),
 }
+STORY = {
+    "bilan": dict(
+        fr=("Il est descendu le premier, avec un phare sur la tête pour voir le fond. Il a trouvé une montagne de tâches et l'a coupée en deux pour regarder dedans. Elle était pleine de rouages. Il les a tous examinés, puis il en a marqué un seul : celui par lequel il faut commencer.",
+            "Je vous dis aussi ce qui ne vaut pas la peine.", "Curieux, patient, franc", "Il pose encore une question quand vous pensiez avoir fini",
+            "C'est nous, en personne, qui passons 45 minutes sur votre semaine avec vous."),
+        en=("He went down first, with a headlamp to see the bottom. He found a mountain of tasks and cut it in half to look inside. It was full of gears. He examined every one of them, then marked just one: the one to start with.",
+            "I'll also tell you what isn't worth it.", "Curious, patient, frank", "He asks one more question when you thought you were done",
+            "It's us, in person, spending 45 minutes on your week with you.")),
+    "relances": dict(
+        fr=("En bas, il a trouvé une route qui tournait en rond. Dessus roulaient toutes les soumissions envoyées, vues, puis laissées là. « Vu, vu » s'est gravé dans sa visière. Il a appris la route par cœur, et il sait maintenant ramener une soumission jusqu'à la porte du client.",
+            "J'y retourne une seule fois, et seulement si vous dites oui.", "Poli, tenace, discret", "Il compte les jours, et il ne sait compter que jusqu'à deux",
+            "2 jours ouvrables après une soumission sans réponse, la machine prépare une relance. Vous approuvez, elle part."),
+        en=("Down there, he found a road that went in circles. On it rolled every quote that was sent, seen, then left behind. “Seen, seen” got etched into his visor. He learned the road by heart, and now he knows how to bring a quote back to the customer's door.",
+            "I go back once, and only if you say yes.", "Polite, persistent, discreet", "He counts the days, and he can only count to two",
+            "2 business days after an unanswered quote, the machine drafts a follow-up. You approve it, and it goes out.")),
+    "demandes": dict(
+        fr=("Il est tombé dans une ville où toutes les tours parlaient en même temps, sans que personne ne réponde. Il a creusé un bassin au centre pour que chaque message y coule. À la première voix, il a dit deux mots : « Bien reçu. »",
+            "Je réponds avec vos mots, jamais avec les miens.", "Rapide, calme, bien organisé", "Il vous avertit même quand vous êtes à table",
+            "Chaque demande reçoit tout de suite une réponse au texte approuvé par vous, puis s'inscrit dans votre liste."),
+        en=("He landed in a city where every tower was talking at once and nobody answered. He dug a basin in the middle so every message would flow into it. To the first voice, he said two words: “Got it.”",
+            "I reply in your words, never in mine.", "Quick, calm, well organized", "He alerts you even when you're having dinner",
+            "Every request gets an immediate reply with the text you approved, then goes into your list.")),
+    "entretien": dict(
+        fr=("Il est descendu le dernier, parce que les trois autres ne remontaient plus. Au fond, il a trouvé un village posé sur des engrenages, où tout le monde dormait bien et où personne ne savait pourquoi. Il l'a su en voyant la goutte d'huile. Il a réparé les trois autres, et il est resté celui qui passe.",
+            "Si je fais bien mon travail, vous oubliez que j'existe.", "Bourru, fidèle, ponctuel", "Il entend grincer des choses que personne n'entend",
+            "C'est nous qui vérifions votre machine chaque mois, et qui la réparons si quelque chose bloque."),
+        en=("He went down last, because the other three weren't coming back up. At the bottom, he found a village resting on gears, where everyone slept well and nobody knew why. He understood when he saw the drop of oil. He repaired the other three, and he became the one who drops by.",
+            "If I do my job well, you forget I exist.", "Gruff, loyal, punctual", "He hears squeaks nobody else can hear",
+            "It's us checking your machine every month, and fixing it if something breaks.")),
+}
 ORDER = ("demandes", "relances", "bilan", "entretien")
 ARROW = '<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>'
 
@@ -132,13 +165,19 @@ def e(s):
 FILE = {"bilan": "bilan-ia", "demandes": "aucune-demande-oubliee", "relances": "je-vous-reviens", "entretien": "entretien-mensuel"}
 
 
-def img(mid, cls, eager=False):
-    f = FILE[mid]
-    for ext in ("webp", "png"):
-        if os.path.exists(os.path.join(SITE, "assets", "machines", f"{f}.{ext}")):
-            load = "eager" if eager else "lazy"
-            return f'<img class="{cls}" src="/assets/machines/{f}.{ext}?v={IMG_V}" alt="" width="1200" height="1200" loading="{load}" decoding="async">'
-    return ""
+def has_art(mid):
+    return os.path.exists(os.path.join(SITE, "assets", "machines", "2d", f"{FILE[mid]}-960.webp"))
+
+
+def img(mid, lang, eager=False):
+    """Portrait 3:4, ou sa place en couleur tant que le dessin n'est pas arrivé."""
+    if not has_art(mid):
+        txt = "Dessin en cours" if lang == "fr" else "Drawing in progress"
+        return f'<span class="mart-wait"><b>{M[mid]["num"]}</b><small>{txt}</small></span>'
+    u = f"/assets/machines/2d/{FILE[mid]}"
+    sizes = "(max-width:860px) 92vw, 560px" if eager else "(max-width:640px) 46vw, (max-width:1100px) 360px, 310px"
+    return (f'<img src="{u}-480.webp?v={IMG_V}" srcset="{u}-480.webp?v={IMG_V} 480w, {u}-960.webp?v={IMG_V} 960w" sizes="{sizes}" '
+            f'alt="" width="960" height="1280" loading="{"eager" if eager else "lazy"}" decoding="async">')
 
 
 def hub_url(lang):
@@ -154,15 +193,73 @@ def card(mid, lang):
     m = M[mid]
     fr = lang == "fr"
     return f'''    <a class="mcard mc-{mid}" href="{m["url"][lang]}">
-      <span class="mcard-art">{img(mid, "mcard-img")}</span>
+      <span class="mcard-art">{img(mid, lang)}</span>
       <span class="mcard-body">
-        <span class="mcard-top"><span class="mcard-who">{e(m["who"][lang])}</span><span class="mcard-num">{m["num"]} {"sur" if fr else "of"} 4</span></span>
+        <span class="mcard-who">{e(m["who"][lang])}</span>
         <span class="mcard-tag">{e(m["tag"][lang])}</span>
-        <span class="mcard-row"><span>Machine</span><span class="mcard-name">{e(m["name"][lang])}</span></span>
-        <span class="mcard-row"><span>{"Prix" if fr else "Price"}</span><span class="mcard-price">{m["price"][lang]}</span></span>
-        <span class="mcard-go">{"Voir la machine" if fr else "See the machine"}{ARROW}</span>
+        <span class="mcard-foot"><span class="mcard-name">{e(m["name"][lang])}</span><span class="mcard-price">{m["price"][lang]}</span></span>
       </span>
     </a>'''
+
+
+CHAISES = '''<svg class="chaises" viewBox="0 -150 900 770" role="img" aria-label="{alt}">
+  <defs>
+    <pattern id="ch-dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="6" cy="6" r="2.4" fill="#0B0B0C" opacity=".28"/></pattern>
+    <g id="ch"><path d="M0 0 22-6 30 176 8 180ZM112-14 134-8 128 168 106 172Z" fill="var(--c)"/><path d="M10 14 120 2 122 62 13 70ZM14 92 122 82 123 106 15 114Z" fill="var(--c)"/><path d="M-6 178 124 164 156 204 18 222Z" fill="var(--c)"/><path d="M18 222 156 204V222L18 242Z" fill="var(--d)"/><path d="M22 240 42 238 36 372 20 374ZM132 224 152 222 158 352 142 354ZM8 202 18 222 12 336-2 332Z" fill="var(--d)"/><path d="M42 288 138 276V290L41 302Z" fill="var(--d)"/></g>
+  </defs>
+  <path d="M0 402 352 390 392 420 410 520 384 620H0ZM900 402 566 390 520 424 500 516 524 620H900Z" fill="#232326"/>
+  <path d="M0 402 352 390 392 420 0 434ZM900 402 566 390 520 424 900 436Z" fill="#F3F1EC"/>
+  <path d="M0 402 352 390 392 420 410 520 384 620H0ZM900 402 566 390 520 424 500 516 524 620H900Z" fill="url(#ch-dots)"/>
+  <g transform="translate(96 -22) scale(1.15)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#E4E1DA;--d:#8F98A3"><use href="#ch"/></g>
+  <g transform="translate(812 -22) scale(-1.15 1.15)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#E4E1DA;--d:#8F98A3"><use href="#ch"/></g>
+  <g class="chute" stroke="#0B0B0C" stroke-width="5" stroke-linejoin="round">
+    <g transform="translate(426 250) rotate(-14)"><path d="M0 0H78V52H0Z" fill="#F3F1EC"/><path d="M0 0 39 30 78 0" fill="none"/></g>
+    <g transform="translate(446 404) rotate(18)"><path d="M0 0H66V44H0Z" fill="#E4E1DA"/><path d="M0 0 33 26 66 0" fill="none"/></g>
+    <g transform="translate(418 536) rotate(-26)"><path d="M0 0H58V40H0Z" fill="#8F98A3"/><path d="M0 0 29 23 58 0" fill="none"/></g>
+  </g>
+  <g class="chaise3" transform="translate(352 -128) scale(1.45)" stroke="#0B0B0C" stroke-width="6" stroke-linejoin="round" style="--c:#C6F432;--d:#8FB51C"><use href="#ch"/></g>
+</svg>'''
+
+
+def story_hub(lang):
+    fr = lang == "fr"
+    L = (lambda a, b: a if fr else b)
+    alt = L("Deux chaises au bord d'un trou où tombent des lettres, et une troisième chaise lime posée au milieu.", "Two chairs beside a hole where letters are falling, and a third, lime chair placed in the middle.")
+    return f'''
+<section class="block histoire" id="histoire">
+  <div class="histoire-art">{CHAISES.replace("{alt}", html.escape(alt))}</div>
+  <div class="histoire-txt">
+    <h2>{L("La Troisième Chaise", "The Third Chair")}</h2>
+    <p>{L("Entre deux chaises, il y a un trou. C'est là que tombent la soumission restée sans réponse, le courriel lu trop vite, le client qui a dit « je vous reviens ». On appelle cet endroit l'Entre-deux.", "Between two chairs, there is a gap. That's where the unanswered quote goes, the email read too fast, the customer who said “I'll get back to you”. We call that place the In-Between.")}</p>
+    <p>{L("Un soir, à l'Usine, le contremaître y a fait descendre quatre machines. L'une a tout compté. L'une a retrouvé le chemin des clients. L'une a répondu à toutes les voix. La dernière a réparé les trois autres pour qu'elles puissent remonter.", "One night, at the Factory, the foreman sent four machines down. One counted everything. One found the way back to the customers. One answered every voice. The last one repaired the other three so they could climb back up.")}</p>
+    <p class="histoire-fin">{L("Puis il a posé une troisième chaise au milieu.", "Then he placed a third chair in the middle.")}</p>
+    <a class="btn-primary" href="{L("/test-gratuit", "/en/free-check")}">{L("Voir ce qui tombe chez vous", "See what falls through at your place")}</a>
+  </div>
+</section>
+'''
+
+
+def story_machine(mid, lang):
+    m = M[mid]
+    fr = lang == "fr"
+    L = (lambda a, b: a if fr else b)
+    recit, serment, car, defaut, vrai = STORY[mid][lang]
+    q = ("« ", " »") if fr else ("“", "”")
+    return f'''
+<section class="mrecit mc-{mid}">
+  <blockquote>{q[0]}{e(serment)}{q[1]}</blockquote>
+  <div class="mrecit-txt">
+    <h2>{L("Son histoire", "His story")}</h2>
+    <p>{e(recit)}</p>
+    <dl>
+      <div><dt>{L("Caractère", "Character")}</dt><dd>{e(car)}</dd></div>
+      <div><dt>{L("Défaut", "Flaw")}</dt><dd>{e(defaut)}</dd></div>
+      <div><dt>{L("Dans la vraie vie", "In real life")}</dt><dd>{e(vrai)}</dd></div>
+    </dl>
+    <a class="inline-link" href="{hub_url(lang)}#histoire">{L("Lire « La Troisième Chaise »", "Read “The Third Chair”")}</a>
+  </div>
+</section>
+'''
 
 
 def order_form(lang):
@@ -255,14 +352,15 @@ def hub(lang):
     fr = lang == "fr"
     L = (lambda a, b: a if fr else b)
     cards = "\n".join(card(k, lang) for k in ORDER)
+    note = f'''
+  <p class="usine-note">{L("Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.", "Each machine does one thing, well. Same scope, same price and same timeline for every business. You order, we check that your tools are compatible, then you pay and we install.")}</p>'''
     body = f'''
-<section class="block">
-  <p class="usine-note">{L("Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.", "Each machine does one thing, well. Same scope, same price and same timeline for every business. You order, we check that your tools are compatible, then you pay and we install.")}</p>
+<section class="block mhub">
   <div class="mcard-grid">
 {cards}
-  </div>
+  </div>{note}
 </section>
-
+{story_hub(lang)}
 <section class="block prose">
   <h2>{L("Comment on commande", "How ordering works")}</h2>
   <ol>
@@ -283,8 +381,8 @@ def hub(lang):
         crumb=L("Nos machines", "Our machines"),
         eyebrow=L("Nos machines à prix fixe", "Our fixed-price machines"),
         h1=L("Bienvenue à L'Usine", "Welcome to The Factory"),
-        lead=L("Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent. Choisissez un atelier.", "It is built above the place where everything a business forgets ends up. Four machines work here. Pick a workshop."),
-        hero_class="uhero", hero_extra=usine(lang),
+        lead=L("Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent, chacune à prix fixe.", "It is built above the place where everything a business forgets ends up. Four machines work here, each at a fixed price."),
+        hero_class="uhero" if USINE else "mhub-hero", hero_extra=usine(lang) if USINE else "",
         body=body)
 
 
@@ -298,9 +396,9 @@ def machine(mid, lang):
     others = "".join(card(k, lang) for k in ORDER if k != mid)
     cmd = L("Commander l'entretien", "Order maintenance") if mid == "entretien" else L("Commander cette machine", "Order this machine")
     hero_extra = f'''
-  <p class="mhero-hook">{e(m["hook"][lang])}</p>
-  <div class="mhero-side">{img(mid, "mhero-img", True)}<span class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></span><span class="mhero-who">{e(m["who"][lang])}, {m["num"]} {L("sur", "of")} 4</span></div>
-  <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a><a class="mhero-demo" href="#demo">{L("Voir la démo", "See the demo")}</a></div>'''
+  <div class="mhero-art">{img(mid, lang, True)}</div>
+  <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a><a class="mhero-demo" href="#demo">{L("Voir la démo", "See the demo")}</a></div>
+  <p class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></p>'''
     body = f'''
 <section class="block mp-steps-wrap">
   <h2>{L("Comment elle marche", "How it works")}</h2>
@@ -311,9 +409,10 @@ def machine(mid, lang):
   <div class="mp-demo-head"><h2>{e(m["demo_h"][lang])}</h2><span class="stamp-demo">{L("DÉMO / CONCEPT", "DEMO / CONCEPT")}</span></div>
   <p class="mp-demo-p">{e(m["demo_p"][lang])} {L("Les noms et les données sont fictifs.", "Names and data are fictional.")}</p>
   <div class="mdemo mc-{mid}" data-demo="{mid}" data-lang="{lang}" aria-live="polite"><noscript><p>{L("La démo fonctionne avec JavaScript.", "The demo needs JavaScript.")}</p></noscript></div>
-  <script src="/assets/machines-demo.js?v=5" defer></script>
+  <script src="/assets/machines-demo.js?v=6" defer></script>
 </section>
 
+{story_machine(mid, lang)}
 <section class="block mp-scope">
   <div><h2>{L("Inclus", "Included")}</h2><ul class="mp-in">{incl}</ul></div>
   <div><h2>{L("Pas inclus", "Not included")}</h2><ul class="mp-out">{excl}</ul></div>
@@ -334,8 +433,8 @@ def machine(mid, lang):
 '''
     L = (lambda a, b: a if fr else b)
     return dict(title=m["title"][lang], desc=m["desc"][lang], crumb=m["name"][lang],
-                eyebrow=L("Machine « " + m["name"][lang] + " »", "The “" + m["name"][lang] + "” machine"), h1=m["tag"][lang],
-                lead=m["lead"][lang], body=body, hero_class=f"mhero mc-{mid}", hero_extra=hero_extra)
+                eyebrow=m["who"][lang] + (", machine « " if fr else ", the “") + m["name"][lang] + (" »" if fr else "” machine"), h1=m["tag"][lang],
+                lead=m["lead"][lang], body=body, hero_class=f"mhero mc-{mid}" + (" has-art" if has_art(mid) else ""), hero_extra=hero_extra)
 
 
 def pages(lang):
