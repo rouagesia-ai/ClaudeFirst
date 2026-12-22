@@ -4,7 +4,9 @@ Les portraits viennent d'Echo : assets/machines/<fichier>.webp. Une image absent
 est simplement omise (la carte garde sa couleur).
 """
 import html
+import json
 import os
+import re
 
 SITE = os.path.join(os.path.dirname(__file__), "..", "..", "rouages-ia-deploy-netlify 4")
 CAL = "https://cal.com/rouagesia/appel-decouverte"
@@ -203,12 +205,58 @@ def order_form(lang):
 </section>'''
 
 
+USINE_ZONES = os.path.join(os.path.dirname(__file__), "usine_zones.json")
+
+
+def usine(lang):
+    """L'Usine : image cliquable en haut de la boutique, une zone par atelier."""
+    fr = lang == "fr"
+    zones = json.load(open(USINE_ZONES, encoding="utf-8"))
+    ids = {f: mid for mid, f in FILE.items()}
+    test = ("/test-gratuit", "Ce qui tombe entre deux chaises : faire le test gratuit", "Le test gratuit") if fr else (
+        "/en/free-check", "What falls through the cracks: take the free check", "The free check")
+
+    def info(z):
+        if z == "entre-deux":
+            return "test", test[0], test[1], test[2], ""
+        m = M[ids[z]]
+        return ids[z], m["url"][lang], f'{m["who"][lang]}, {m["name"][lang]}, {m["price"][lang]}', m["name"][lang], m["price"][lang]
+
+    def layer(fmt):
+        out = ""
+        for z, d in zones[fmt].items():
+            mid, url, label, _, _ = info(z)
+            pts = re.sub(r"polygon\(|\)|%", "", d["polygon"])
+            out += f'<a class="uz mc-{mid}" href="{url}" aria-label="{html.escape(label)}"><polygon points="{pts}"/></a>'
+        return f'<svg class="usine-z usine-z-{fmt}" viewBox="0 0 100 100" preserveAspectRatio="none">{out}</svg>'
+
+    tags = ""
+    for z, d in zones["large"].items():
+        mid, _, _, name, price = info(z)
+        pts = [tuple(map(float, c.split())) for c in re.sub(r"polygon\(|\)|%", "", d["polygon"]).split(",")]
+        x, y = min(a for a, _ in pts), max(b for _, b in pts)
+        tags += f'<span class="utag mc-{mid}" style="left:{x}%;top:{y}%">{e(name)}{f" <b>{price}</b>" if price else ""}</span>'
+    u = "/assets/machines/usine/usine-"
+    alt = ("L'Usine Rouages IA en coupe : quatre ateliers, un par machine, au-dessus d'un trou rempli de lettres oubliées." if fr else
+           "Cutaway of the Rouages IA factory: four workshops, one per machine, above a pit full of forgotten letters.")
+    return f'''
+  <div class="usine">
+    <picture>
+      <source media="(min-width:1000px)" srcset="{u}large-1440x810.webp 1440w, {u}large-2400x1350.webp 2400w" sizes="min(100vw,1296px)">
+      <img src="{u}mobile-720x960.webp" srcset="{u}mobile-720x960.webp 720w, {u}mobile-1080x1440.webp 1080w" sizes="min(92vw,560px)" alt="{html.escape(alt)}" width="1080" height="1440" fetchpriority="high">
+    </picture>
+    {layer("large")}{layer("mobile")}
+    <div class="utags" aria-hidden="true">{tags}</div>
+  </div>'''
+
+
 def hub(lang):
     fr = lang == "fr"
     L = (lambda a, b: a if fr else b)
     cards = "\n".join(card(k, lang) for k in ORDER)
     body = f'''
 <section class="block">
+  <p class="usine-note">{L("Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.", "Each machine does one thing, well. Same scope, same price and same timeline for every business. You order, we check that your tools are compatible, then you pay and we install.")}</p>
   <div class="mcard-grid">
 {cards}
   </div>
@@ -232,9 +280,10 @@ def hub(lang):
         title=L("Nos machines à prix fixe : Bilan IA, demandes, relances | Rouages IA", "Our fixed-price machines: AI Review, requests, follow-ups | Rouages IA"),
         desc=L("Des automatisations prêtes à installer, au même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » 750 $, « Je vous reviens » 750 $.", "Ready-to-install automations at the same price for everyone: AI Review $195, “No request forgotten” $750, “I'll get back to you” $750."),
         crumb=L("Nos machines", "Our machines"),
-        eyebrow=L("Prix fixes, même chose pour tout le monde", "Fixed prices, the same for everyone"),
-        h1=L("Nos machines", "Our machines"),
-        lead=L("Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.", "Each machine does one thing, well. Same scope, same price and same timeline for every business. You order, we check that your tools are compatible, then you pay and we install."),
+        eyebrow=L("Nos machines à prix fixe", "Our fixed-price machines"),
+        h1=L("Bienvenue à L'Usine", "Welcome to The Factory"),
+        lead=L("Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent. Choisissez un atelier.", "It is built above the place where everything a business forgets ends up. Four machines work here. Pick a workshop."),
+        hero_class="uhero", hero_extra=usine(lang),
         body=body)
 
 

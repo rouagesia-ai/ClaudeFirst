@@ -14,7 +14,7 @@
 <script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261222k">
+<link rel="stylesheet" href="/assets/site.css?v=20261222l">
 <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#C6F432"}},hideEventTypeDetails:false,layout:"month_view"});</script>
 <!-- seo:start (généré par tools/seo/build.py) -->
@@ -53,14 +53,23 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
   <button class="site-menu" type="button" aria-expanded="false" aria-label="Ouvrir le menu"><i></i><i></i></button>
 </header>
 <main id="contenu">
-<div class="page-hero">
+<div class="page-hero uhero">
   <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> / <span>Nos machines</span></nav>
-  <div class="eyebrow">Prix fixes, même chose pour tout le monde</div>
-  <h1>Nos machines</h1>
-  <p class="lead">Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.</p>
+  <div class="eyebrow">Nos machines à prix fixe</div>
+  <h1>Bienvenue à L'Usine</h1>
+  <p class="lead">Elle est construite au-dessus de l'endroit où tombe tout ce qu'une entreprise oublie. Quatre machines y travaillent. Choisissez un atelier.</p>
+  <div class="usine">
+    <picture>
+      <source media="(min-width:1000px)" srcset="/assets/machines/usine/usine-large-1440x810.webp 1440w, /assets/machines/usine/usine-large-2400x1350.webp 2400w" sizes="min(100vw,1296px)">
+      <img src="/assets/machines/usine/usine-mobile-720x960.webp" srcset="/assets/machines/usine/usine-mobile-720x960.webp 720w, /assets/machines/usine/usine-mobile-1080x1440.webp 1080w" sizes="min(92vw,560px)" alt="L&#x27;Usine Rouages IA en coupe : quatre ateliers, un par machine, au-dessus d&#x27;un trou rempli de lettres oubliées." width="1080" height="1440" fetchpriority="high">
+    </picture>
+    <svg class="usine-z usine-z-large" viewBox="0 0 100 100" preserveAspectRatio="none"><a class="uz mc-bilan" href="/machines/bilan-ia" aria-label="L&#x27;Inspecteur, Bilan IA, 195 $"><polygon points="54.1 30.1, 65.2 29.4, 64.9 48.3, 54.0 49.5"/></a><a class="uz mc-demandes" href="/machines/aucune-demande-oubliee" aria-label="Le Standardiste, Aucune demande oubliée, 750 $"><polygon points="70.9 29.0, 81.1 28.3, 80.6 46.4, 70.6 47.6"/></a><a class="uz mc-entretien" href="/machines/entretien-mensuel" aria-label="Le Soudeur, Entretien mensuel, 150 $/mois"><polygon points="54.0 50.8, 64.9 49.5, 64.7 67.3, 53.9 69.1"/></a><a class="uz mc-relances" href="/machines/je-vous-reviens" aria-label="Le Revenant, Je vous reviens, 750 $"><polygon points="70.6 48.8, 80.6 47.6, 80.1 64.8, 70.2 66.4"/></a><a class="uz mc-test" href="/test-gratuit" aria-label="Ce qui tombe entre deux chaises : faire le test gratuit"><polygon points="61.4 78.8, 79.4 75.3, 79.1 87.3, 61.2 91.3"/></a></svg><svg class="usine-z usine-z-mobile" viewBox="0 0 100 100" preserveAspectRatio="none"><a class="uz mc-bilan" href="/machines/bilan-ia" aria-label="L&#x27;Inspecteur, Bilan IA, 195 $"><polygon points="19.3 31.4, 47.2 30.6, 47.2 49.7, 19.9 51.0"/></a><a class="uz mc-demandes" href="/machines/aucune-demande-oubliee" aria-label="Le Standardiste, Aucune demande oubliée, 750 $"><polygon points="61.6 30.2, 87.1 29.4, 86.5 47.8, 61.4 49.0"/></a><a class="uz mc-entretien" href="/machines/entretien-mensuel" aria-label="Le Soudeur, Entretien mensuel, 150 $/mois"><polygon points="19.9 52.4, 47.2 51.0, 47.3 69.0, 20.4 70.9"/></a><a class="uz mc-relances" href="/machines/je-vous-reviens" aria-label="Le Revenant, Je vous reviens, 750 $"><polygon points="61.4 50.3, 86.5 49.0, 85.9 66.4, 61.2 68.1"/></a><a class="uz mc-test" href="/test-gratuit" aria-label="Ce qui tombe entre deux chaises : faire le test gratuit"><polygon points="37.4 80.8, 82.6 77.1, 82.2 89.3, 37.6 93.5"/></a></svg>
+    <div class="utags" aria-hidden="true"><span class="utag mc-bilan" style="left:54.0%;top:49.5%">Bilan IA <b>195 $</b></span><span class="utag mc-demandes" style="left:70.6%;top:47.6%">Aucune demande oubliée <b>750 $</b></span><span class="utag mc-entretien" style="left:53.9%;top:69.1%">Entretien mensuel <b>150 $/mois</b></span><span class="utag mc-relances" style="left:70.2%;top:66.4%">Je vous reviens <b>750 $</b></span><span class="utag mc-test" style="left:61.2%;top:91.3%">Le test gratuit</span></div>
+  </div>
 </div>
 
 <section class="block">
+  <p class="usine-note">Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.</p>
   <div class="mcard-grid">
     <a class="mcard mc-demandes" href="/machines/aucune-demande-oubliee">
       <span class="mcard-art"><img class="mcard-img" src="/assets/machines/aucune-demande-oubliee.webp?v=4" alt="" width="1200" height="1200" loading="lazy" decoding="async"></span>
