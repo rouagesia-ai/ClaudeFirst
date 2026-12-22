@@ -80,6 +80,7 @@ main > section{padding:clamp(72px,8.5vw,132px) var(--pad);}
 .hero-row .hero-lead{margin-top:0;max-width:52ch;}
 .hero-row .hello{margin:0;max-width:none;}
 @media (max-width:980px){.hero-row{grid-template-columns:1fr;}}
+@media (max-width:480px){.hero-title{font-size:8.9vw;}}
 @media (max-width:760px){.hero{min-height:min(100svh,820px);padding-top:130px!important;}}
 .hero-place{margin-bottom:18px;}
 .hero-lead{margin-top:24px;max-width:46ch;}
