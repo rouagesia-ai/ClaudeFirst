@@ -45,8 +45,8 @@
   const CAL_LINK = "rouagesia/appel-decouverte";
 </script>
 <link rel="stylesheet" href="/assets/home.css?v=20261222w">
-<link rel="stylesheet" href="/assets/theme.css?v=20261222w">
-<script src="/assets/ruban.js?v=2" defer></script>
+<link rel="stylesheet" href="/assets/theme.css?v=20261222y">
+<script src="/assets/objet.js?v=2" defer></script>
 <script src="/assets/home.js?v=20261222w" defer></script>
 </head>
 <body class="page-home">
@@ -75,7 +75,7 @@
 <main>
 <!-- ============ AFFICHE ============ -->
 <section class="hero">
-  <div class="ruban" aria-hidden="true"></div>
+  <div class="objet" aria-hidden="true"></div>
   <div class="hero-foot">
     <h1 class="hero-title">
       <span class="l1"><span class="ln" data-fr="Vos" data-en="Your">Vos</span>
@@ -93,10 +93,10 @@
 <section id="services" class="what">
   <h2 class="small-t" data-fr="Automatisation et IA pour les PME du Québec." data-en="Automation and AI for Quebec small businesses.">Automatisation et IA pour les PME du Québec.</h2>
   <ul class="what-list">
-    <li><a href="/automatisation-pme"><strong data-fr="Les relances" data-en="Follow-ups">Les relances</strong><span data-fr="Soumissions et factures sans réponse, relancées poliment." data-en="Unanswered quotes and invoices, politely followed up.">Soumissions et factures sans réponse, relancées poliment.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
-    <li><a href="/automatisation-pme"><strong data-fr="Les rendez-vous" data-en="Appointments">Les rendez-vous</strong><span data-fr="Réservés, confirmés et rappelés la veille." data-en="Booked, confirmed and reminded the day before.">Réservés, confirmés et rappelés la veille.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
-    <li><a href="/cas-usage"><strong data-fr="Les demandes" data-en="Requests">Les demandes</strong><span data-fr="Lues, résumées et classées dans vos outils." data-en="Read, summarized and filed in your tools.">Lues, résumées et classées dans vos outils.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
-    <li><a href="/forfait-site"><strong data-fr="Votre site web" data-en="Your website">Votre site web</strong><span data-fr="Simple, rapide, à votre nom." data-en="Simple, fast, under your name.">Simple, rapide, à votre nom.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
+    <li><a href="/automatisation-pme"><img src="/assets/theme/f-relances.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Les relances" data-en="Follow-ups">Les relances</strong><span data-fr="Soumissions et factures sans réponse, relancées poliment." data-en="Unanswered quotes and invoices, politely followed up.">Soumissions et factures sans réponse, relancées poliment.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
+    <li><a href="/automatisation-pme"><img src="/assets/theme/f-rdv.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Les rendez-vous" data-en="Appointments">Les rendez-vous</strong><span data-fr="Réservés, confirmés et rappelés la veille." data-en="Booked, confirmed and reminded the day before.">Réservés, confirmés et rappelés la veille.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
+    <li><a href="/cas-usage"><img src="/assets/theme/f-demandes.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Les demandes" data-en="Requests">Les demandes</strong><span data-fr="Lues, résumées et classées dans vos outils." data-en="Read, summarized and filed in your tools.">Lues, résumées et classées dans vos outils.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
+    <li><a href="/forfait-site"><img src="/assets/theme/f-site.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Votre site web" data-en="Your website">Votre site web</strong><span data-fr="Simple, rapide, à votre nom." data-en="Simple, fast, under your name.">Simple, rapide, à votre nom.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
   </ul>
 </section>
 
@@ -105,11 +105,23 @@
   <a class="way" href="/machines/">
     <h2 data-fr="Une machine à prix fixe" data-en="A fixed-price machine">Une machine à prix fixe</h2>
     <p class="way-p"><small data-fr="dès" data-en="from">dès</small> <b data-fr="195 $" data-en="$195">195 $</b></p>
+    <ul class="way-t">
+      <li><span data-fr="Bilan IA" data-en="AI Review">Bilan IA</span> <span data-fr="195 $" data-en="$195">195 $</span></li>
+      <li><span data-fr="Aucune demande oubliée" data-en="No request forgotten">Aucune demande oubliée</span> <span data-fr="750 $" data-en="$750">750 $</span></li>
+      <li><span data-fr="Je vous reviens" data-en="I’ll get back to you">Je vous reviens</span> <span data-fr="750 $" data-en="$750">750 $</span></li>
+      <li><span data-fr="Entretien mensuel" data-en="Monthly maintenance">Entretien mensuel</span> <span data-fr="150 $/mois" data-en="$150/mo">150 $/mois</span></li>
+    </ul>
     <span class="way-l" data-fr="Voir les machines" data-en="See the machines">Voir les machines</span>
   </a>
   <a class="way" href="/forfaits">
     <h2 data-fr="Un projet sur mesure" data-en="A custom project">Un projet sur mesure</h2>
     <p class="way-p"><small data-fr="dès" data-en="from">dès</small> <b data-fr="750 $" data-en="$750">750 $</b></p>
+    <ul class="way-t">
+      <li><span data-fr="Première automatisation" data-en="First Automation">Première automatisation</span> <span data-fr="dès 750 $" data-en="from $750">dès 750 $</span></li>
+      <li><span data-fr="Site" data-en="Website">Site</span> <span data-fr="dès 1 500 $" data-en="from $1,500">dès 1 500 $</span></li>
+      <li><span data-fr="Automatisation Pro" data-en="Automation Pro">Automatisation Pro</span> <span data-fr="dès 2 800 $" data-en="from $2,800">dès 2 800 $</span></li>
+      <li><span data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</span> <span data-fr="dès 5 500 $" data-en="from $5,500">dès 5 500 $</span></li>
+    </ul>
     <span class="way-l" data-fr="Voir les forfaits" data-en="See pricing">Voir les forfaits</span>
   </a>
 </section>
