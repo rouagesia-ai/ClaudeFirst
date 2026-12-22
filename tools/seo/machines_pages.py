@@ -8,7 +8,7 @@ import os
 
 SITE = os.path.join(os.path.dirname(__file__), "..", "..", "rouages-ia-deploy-netlify 4")
 CAL = "https://cal.com/rouagesia/appel-decouverte"
-IMG_V = "1"
+IMG_V = "2"
 
 M = {
     "bilan": dict(
@@ -241,10 +241,11 @@ def machine(mid, lang):
     incl = "".join(f"<li>{e(x)}</li>" for x in m["incl"][lang])
     excl = "".join(f"<li>{e(x)}</li>" for x in m["excl"][lang])
     others = "".join(card(k, lang) for k in ORDER if k != mid)
+    cmd = L("Commander l'entretien", "Order maintenance") if mid == "entretien" else L("Commander cette machine", "Order this machine")
     hero_extra = f'''
   <p class="mhero-hook">{e(m["hook"][lang])}</p>
   <div class="mhero-side">{img(mid, "mhero-img", True)}<span class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></span></div>
-  <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{L("Commander cette machine", "Order this machine")}{ARROW}</a><a class="mhero-demo" href="#demo">{L("Voir la démo", "See the demo")}</a></div>'''
+  <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a><a class="mhero-demo" href="#demo">{L("Voir la démo", "See the demo")}</a></div>'''
     body = f'''
 <section class="block mp-steps-wrap">
   <h2>{L("Comment elle marche", "How it works")}</h2>
@@ -255,7 +256,7 @@ def machine(mid, lang):
   <div class="mp-demo-head"><h2>{e(m["demo_h"][lang])}</h2><span class="stamp-demo">{L("DÉMO / CONCEPT", "DEMO / CONCEPT")}</span></div>
   <p class="mp-demo-p">{e(m["demo_p"][lang])} {L("Les noms et les données sont fictifs.", "Names and data are fictional.")}</p>
   <div class="mdemo mc-{mid}" data-demo="{mid}" data-lang="{lang}" aria-live="polite"><noscript><p>{L("La démo fonctionne avec JavaScript.", "The demo needs JavaScript.")}</p></noscript></div>
-  <script src="/assets/machines-demo.js?v=1" defer></script>
+  <script src="/assets/machines-demo.js?v=2" defer></script>
 </section>
 
 <section class="block mp-scope">
@@ -266,7 +267,7 @@ def machine(mid, lang):
 <section class="block mp-buy mc-{mid}">
   <div class="mp-buy-price">{m["price"][lang]}<small>{L("prix fixe, taxes en sus si applicables", "fixed price, plus applicable taxes")}</small></div>
   <p>{m["note"][lang]}</p>
-  <div class="mp-buy-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{L("Commander cette machine", "Order this machine")}{ARROW}</a>
+  <div class="mp-buy-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a>
   <a class="mp-buy-cal" href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>{L("Une question? Appel de 20 min", "A question? 20-min call")}</a></div>
   <p class="machine-small">{L("Aucun paiement à la commande. On vérifie d'abord que vos outils sont compatibles.", "No payment when you order. We first check that your tools are compatible.")}</p>
 </section>

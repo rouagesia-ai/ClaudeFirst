@@ -197,7 +197,7 @@
     // Goutte d'huile qui descend avec le défilement
     if (!RM) {
       var d = el('div', 'moil'); d.setAttribute('aria-hidden', 'true');
-      d.innerHTML = '<svg viewBox="0 0 22 30"><path d="M11 1C11 1 2 13 2 19a9 9 0 0 0 18 0C20 13 11 1 11 1z" fill="#C6F432" stroke="#111" stroke-width="2"/></svg>';
+      d.innerHTML = '<svg viewBox="0 0 22 30"><path d="M11 1C11 1 2 13 2 19a9 9 0 0 0 18 0C20 13 11 1 11 1z" fill="#111" stroke="#F3F1EC" stroke-width="2"/></svg>';
       document.body.appendChild(d);
       var tick = false;
       function place() { tick = false; var h = document.documentElement.scrollHeight - innerHeight; var p = h > 0 ? scrollY / h : 0; d.style.setProperty('--oy', (90 + p * (innerHeight - 160)) + 'px'); }
