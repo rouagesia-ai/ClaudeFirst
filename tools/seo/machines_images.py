@@ -6,6 +6,9 @@
   <machine>-{480,960}.webp        portrait 3:4 (cartes, téléphone)
   <machine>-large-{1400,2600}.webp  haut de page sur ordi : le fond du dessin est
                                     prolongé vers la gauche, sous le titre
+
+Après un nouveau dessin : augmenter IMG_V (machines_pages.py) et les ?v= des fonds
+--page / --page2 (site.css), et accorder --mc avec le fond moyen affiché.
 """
 import os
 import sys
