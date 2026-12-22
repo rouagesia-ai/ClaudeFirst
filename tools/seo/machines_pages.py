@@ -8,7 +8,7 @@ import os
 
 SITE = os.path.join(os.path.dirname(__file__), "..", "..", "rouages-ia-deploy-netlify 4")
 CAL = "https://cal.com/rouagesia/appel-decouverte"
-IMG_V = "3"
+IMG_V = "4"
 
 M = {
     "bilan": dict(
@@ -261,7 +261,7 @@ def machine(mid, lang):
   <div class="mp-demo-head"><h2>{e(m["demo_h"][lang])}</h2><span class="stamp-demo">{L("DÉMO / CONCEPT", "DEMO / CONCEPT")}</span></div>
   <p class="mp-demo-p">{e(m["demo_p"][lang])} {L("Les noms et les données sont fictifs.", "Names and data are fictional.")}</p>
   <div class="mdemo mc-{mid}" data-demo="{mid}" data-lang="{lang}" aria-live="polite"><noscript><p>{L("La démo fonctionne avec JavaScript.", "The demo needs JavaScript.")}</p></noscript></div>
-  <script src="/assets/machines-demo.js?v=4" defer></script>
+  <script src="/assets/machines-demo.js?v=5" defer></script>
 </section>
 
 <section class="block mp-scope">

@@ -439,10 +439,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .quiz.quiz-idle{display:none;}
 .quiz{scroll-margin-top:120px;}
 /* Machines à prix fixe : portraits d'Echo sur fond noir, un accent par machine */
-.mc-bilan{--mc:#5FD0FF;--tex:url(/assets/machines/texture-bilan-ia.webp?v=3);--page:url(/assets/machines/page-bilan-ia-1200.webp?v=3);--page2:url(/assets/machines/page-bilan-ia-2400.webp?v=3);}
-.mc-relances{--mc:#FF4A3D;--tex:url(/assets/machines/texture-je-vous-reviens.webp?v=3);--page:url(/assets/machines/page-je-vous-reviens-1200.webp?v=3);--page2:url(/assets/machines/page-je-vous-reviens-2400.webp?v=3);}
-.mc-demandes{--mc:#2FE08A;--tex:url(/assets/machines/texture-aucune-demande-oubliee.webp?v=3);--page:url(/assets/machines/page-aucune-demande-oubliee-1200.webp?v=3);--page2:url(/assets/machines/page-aucune-demande-oubliee-2400.webp?v=3);}
-.mc-entretien{--mc:#C6F432;--tex:url(/assets/machines/texture-entretien-mensuel.webp?v=3);--page:url(/assets/machines/page-entretien-mensuel-1200.webp?v=3);--page2:url(/assets/machines/page-entretien-mensuel-2400.webp?v=3);}
+.mc-bilan{--mc:#5FD0FF;--tex:url(/assets/machines/texture-bilan-ia.webp?v=4);--page:url(/assets/machines/page-bilan-ia-1200.webp?v=4);--page2:url(/assets/machines/page-bilan-ia-2400.webp?v=4);}
+.mc-relances{--mc:#FF4A3D;--tex:url(/assets/machines/texture-je-vous-reviens.webp?v=4);--page:url(/assets/machines/page-je-vous-reviens-1200.webp?v=4);--page2:url(/assets/machines/page-je-vous-reviens-2400.webp?v=4);}
+.mc-demandes{--mc:#2FE08A;--tex:url(/assets/machines/texture-aucune-demande-oubliee.webp?v=4);--page:url(/assets/machines/page-aucune-demande-oubliee-1200.webp?v=4);--page2:url(/assets/machines/page-aucune-demande-oubliee-2400.webp?v=4);}
+.mc-entretien{--mc:#C6F432;--tex:url(/assets/machines/texture-entretien-mensuel.webp?v=4);--page:url(/assets/machines/page-entretien-mensuel-1200.webp?v=4);--page2:url(/assets/machines/page-entretien-mensuel-2400.webp?v=4);}
 
 .mcard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;}
 .mcard-grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
