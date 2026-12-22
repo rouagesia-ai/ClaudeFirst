@@ -547,3 +547,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes toolsGo{to{transform:translateX(-100%);}}
 @media (max-width:760px){.tools-track li{font-size:14px;padding:8px 12px;}.tools-track{animation-duration:45s;}.tools-row.r2 .tools-track{animation-duration:52s;}}
 @media (prefers-reduced-motion:reduce){.tools-track{animation:none;}.tools-row{width:auto;flex-wrap:wrap;justify-content:center;}.tools-track[aria-hidden]{display:none;}.tools-track{flex-wrap:wrap;justify-content:center;}.tools-rows{-webkit-mask:none;mask:none;}}
+
+/* Mascotte qui pointe le bouton du test gratuit */
+.test-cta{position:relative;display:inline-flex;}
+.test-pointer{position:absolute;left:100%;top:50%;margin:-34px 0 0 10px;display:block;pointer-events:none;animation:tpPoint 1.6s var(--ease) infinite;transform-origin:50% 100%;}
+.test-pointer svg{display:block;width:72px;height:auto;image-rendering:pixelated;}
+@keyframes tpPoint{0%,100%{transform:translateX(0) rotate(0)}30%{transform:translateX(-7px) rotate(-4deg)}45%{transform:translateX(-3px) rotate(0)}60%{transform:translateX(-7px) rotate(-3deg)}}
+.test-cta:hover .test-pointer{animation-duration:.8s;}
+@media (prefers-reduced-motion:reduce){.test-pointer{animation:none;}}
+@media (max-width:400px){.test-pointer svg{width:56px;}.test-pointer{margin:-27px 0 0 6px;}}
