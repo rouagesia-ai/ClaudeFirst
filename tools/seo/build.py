@@ -106,6 +106,13 @@ PLUS_PAGES = {
     "s-construction": ("/secteurs/entrepreneurs-construction", "/en/industries/construction-contractors", "entrepreneurs-construction", "construction-contractors"),
     "s-commerces": ("/secteurs/commerces", "/en/industries/retail-shops", "commerces", "retail-shops"),
     "demo-n8n":    ("/demo-n8n", "/en/n8n-demo", "demo-n8n", "n8n-demo"),
+    "test-gratuit": ("/test-gratuit", "/en/free-check", "test-gratuit", "free-check"),
+    "machines":    ("/machines/", "/en/machines/", "machines", "machines"),
+    "m-bilan":     ("/machines/bilan-ia", "/en/machines/ai-review", "m-bilan", "m-bilan"),
+    "m-demandes":  ("/machines/aucune-demande-oubliee", "/en/machines/no-request-forgotten", "m-demandes", "m-demandes"),
+    "m-relances":  ("/machines/je-vous-reviens", "/en/machines/ill-get-back-to-you", "m-relances", "m-relances"),
+    "m-entretien": ("/machines/entretien-mensuel", "/en/machines/monthly-maintenance", "m-entretien", "m-entretien"),
+    "commande-merci": ("/commande-merci", "/en/order-thanks", "commande-merci", "order-thanks"),
 }
 
 
@@ -118,7 +125,7 @@ for _k, (_fr, _en, _sfr, _sen) in PLUS_PAGES.items():
 RECRUIT_TASK_KEYS = ("r-entrevues", "r-relances", "r-loi25", "r-rapports")
 SECTOR_KEYS = ("s-cliniques", "s-comptables", "s-immobilier", "s-construction", "s-commerces")
 # Pages exclues du sitemap et marquées noindex (confirmation de formulaire)
-NOINDEX = {"waitlist-ok"}
+NOINDEX = {"waitlist-ok", "commande-merci"}
 # Articles du blog (tools/seo/blog.py)
 for _p in blog.POSTS:
     ROUTES[_p["key"]] = ("/blog/" + _p["fr"]["slug"], "/en/blog/" + _p["en"]["slug"],
@@ -317,8 +324,10 @@ def footer_links_html():
              ("/automatisation-recrutement", "Recrutement", "Recruitment"),
              ("/cas-usage", "Cas d'usage", "Use cases"),
              ("/forfaits", "Forfaits et prix", "Pricing"),
+             ("/machines/", "Machines à prix fixe", "Fixed-price machines"),
              ("/demo-tri-cv", "Démo tri de CV", "Resume screening demo"),
              ("/demo-n8n", "Démo n8n", "n8n demo"),
+             ("/test-gratuit", "Test gratuit", "Free check"),
              ("/secteurs/", "Secteurs", "Industries"),
              ("/faq", "FAQ", "FAQ"),
              ("/a-propos", "À propos", "About")]
@@ -468,9 +477,9 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
+    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("machines", "Machines"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("services", "Services"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
+    "en": [("services", "Services"), ("sectors", "Industries"), ("machines", "Machines"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
@@ -503,6 +512,8 @@ def r(key, lang):
 
 def header(lang, key, current=None):
     current = current or key
+    if current.startswith("m-") or current in ("commande-merci", "order-thanks"):
+        current = "machines"
     nav = "".join(
         f'<li><a href="{r(k, lang)}"{" class=\"nav-demo\"" if k == "demo" else ""}{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
         for k, label in NAV[lang])
@@ -522,12 +533,14 @@ def footer(lang):
     SERV_KEYS = ("services", "usecases", "pricing")
     labels = dict(NAV[lang])
     serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
+    serv += f'<li><a href="{r("machines", lang)}">{"Machines à prix fixe" if lang == "fr" else "Fixed-price machines"}</a></li>'
+    serv += f'<li><a href="{r("test-gratuit", lang)}">{"Test gratuit (2 min)" if lang == "fr" else "Free check (2 min)"}</a></li>'
     serv += f'<li><a href="{r("demo-n8n", lang)}">{"Démo n8n (technique)" if lang == "fr" else "n8n demo (technical)"}</a></li>'
     serv += f'<li><a href="{r("waitlist", lang)}">{"Liste d’attente" if lang == "fr" else "Waitlist"}</a></li>'
     sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS + ("recruit",))
     recr = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("agent",) + RECRUIT_TASK_KEYS)
     recr += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors"))
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors", "machines"))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
@@ -559,7 +572,7 @@ def head_common(lang):
 <script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 <link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261219e">
+<link rel="stylesheet" href="/assets/site.css?v=20261222k">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#C6F432"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
@@ -605,6 +618,9 @@ def render_page(key, lang, p):
         body = faq_html(p["faq"], lang) + body
     in_sector = key in SECTOR_KEYS + ("recruit",)
     hub = (f'<a href="{r("sectors", lang)}">{"Secteurs" if lang == "fr" else "Industries"}</a> / ') if in_sector else ""
+    if key in ("m-bilan", "m-demandes", "m-relances", "m-entretien"):
+        hub = f'<a href="{r("machines", lang)}">{"Nos machines" if lang == "fr" else "Our machines"}</a> / '
+    hero_cls = (" " + p["hero_class"]) if p.get("hero_class") else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -614,11 +630,11 @@ def render_page(key, lang, p):
 <body>
 {header(lang, key, "sectors" if in_sector else key)}
 <main id="contenu">
-<div class="page-hero">
+<div class="page-hero{hero_cls}">
   <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}"><a href="{r('home', lang)}">{BREAD[lang]}</a> / {hub}<span>{html.escape(p['crumb'], quote=False)}</span></nav>
   <div class="eyebrow">{html.escape(p['eyebrow'], quote=False)}</div>
   <h1>{html.escape(p['h1'], quote=False)}</h1>
-  <p class="lead">{html.escape(p['lead'], quote=False)}</p>{updated_html}
+  <p class="lead">{html.escape(p['lead'], quote=False)}</p>{updated_html}{p.get('hero_extra', '')}
 </div>
 {body}
 {cta_html(p, lang)}

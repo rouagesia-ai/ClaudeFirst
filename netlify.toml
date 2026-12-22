@@ -2,5 +2,9 @@
 # (son nom contient une espace) et annule alors les aperçus de PR avec
 # « Canceled build due to no content change ». On force donc chaque build.
 # Le dossier publié reste celui défini dans l'interface Netlify.
+#
+# Aperçus de PR : Netlify construit la référence de fusion de GitHub
+# (pull/N/merge), qui peut être mise à jour juste après le début du build.
+# L'aperçu montre alors le commit précédent. Si c'est le cas : Retry deploy.
 [build]
   ignore = "exit 1"

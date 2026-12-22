@@ -1,0 +1,308 @@
+"""Machines à prix fixe : boutique (/machines/) et une page par machine.
+
+Les portraits viennent d'Echo : assets/machines/<fichier>.webp. Une image absente
+est simplement omise (la carte garde sa couleur).
+"""
+import html
+import os
+
+SITE = os.path.join(os.path.dirname(__file__), "..", "..", "rouages-ia-deploy-netlify 4")
+CAL = "https://cal.com/rouagesia/appel-decouverte"
+IMG_V = "4"
+
+M = {
+    "bilan": dict(
+        key="m-bilan", who={"fr": "L'Inspecteur", "en": "The Inspector"}, num=1, hook={"fr": "Il regarde tout. Il vous dit par où commencer.", "en": "He looks at everything. He tells you where to start."}, order="Bilan IA", price={"fr": "195 $", "en": "$195"},
+        name={"fr": "Bilan IA", "en": "AI Review"},
+        url={"fr": "/machines/bilan-ia", "en": "/en/machines/ai-review"},
+        tag={"fr": "Savoir quoi automatiser en premier", "en": "Know what to automate first"},
+        title={"fr": "Bilan IA, 195 $ : savoir quoi automatiser en premier | Rouages IA",
+               "en": "AI Review, $195: know what to automate first | Rouages IA"},
+        desc={"fr": "Séance de 45 min, rapport écrit en 5 jours ouvrables et revue de 30 min. 195 $ prix fixe, crédité si vous nous confiez un mandat dans les 30 jours.",
+              "en": "45-min session, written report within 5 business days and a 30-min review. $195 fixed price, credited if you hire us within 30 days."},
+        lead={"fr": "On passe votre semaine de travail en revue avec vous. Vous recevez ensuite un rapport des tâches qui valent la peine d'être automatisées, avec les outils que vous avez déjà.",
+              "en": "We go through your work week with you. Then you get a report of the tasks worth automating in your business, using the tools you already have."},
+        steps={"fr": [("Avant", "3 questions par courriel : ce qui vous fait perdre du temps, vos logiciels, ce qui vous fâche."),
+                      ("La séance", "45 minutes ensemble sur votre semaine, tâche par tâche, en visio ou en personne à Québec."),
+                      ("Le rapport", "En 5 jours ouvrables : 3 à 5 recommandations classées, puis une revue de 30 min ensemble.")],
+               "en": [("Before", "3 questions by email: what wastes your time, your software, what annoys you most."),
+                      ("The session", "45 minutes together on your week, task by task, by video or in person in Quebec City."),
+                      ("The report", "Within 5 business days: 3 to 5 ranked recommendations, then a 30-min review together.")]},
+        incl={"fr": ["3 questions par courriel avant la séance", "Séance de 45 min (visio, ou en personne à Québec)", "Rapport écrit en 5 jours ouvrables : 3 à 5 recommandations classées", "Revue du rapport ensemble, 30 min", "Le rapport est à vous : réalisez-le avec nous, seul ou avec quelqu'un d'autre"],
+              "en": ["3 questions by email before the session", "45-min session (video, or in person in Quebec City)", "Written report within 5 business days: 3 to 5 ranked recommendations", "30-min review of the report together", "The report is yours: carry it out with us, on your own or with someone else"]},
+        excl={"fr": ["L'installation des automatisations", "Un avis juridique (on indique les précautions Loi 25, sans plus)", "Des chiffres d'économie inventés : les temps viennent de vous"],
+              "en": ["Installing the automations", "Legal advice (we flag Law 25 precautions, nothing more)", "Made-up savings figures: the times come from you"]},
+        note={"fr": "<strong>Crédité au complet</strong> si vous nous confiez un mandat dans les 30 jours. Paiement avant la séance. Séances à partir de janvier.",
+              "en": "<strong>Fully credited</strong> if you hire us for a project within 30 days. Payment before the session. Sessions from January."},
+        demo_h={"fr": "Un extrait de rapport", "en": "A report excerpt"},
+        demo_p={"fr": "Voici à quoi ressemble un Bilan IA, pour une entreprise fictive.", "en": "Here is what an AI Review looks like, for a fictional business."},
+    ),
+    "demandes": dict(
+        key="m-demandes", who={"fr": "Le Standardiste", "en": "The Switchboard Operator"}, num=3, hook={"fr": "Tout arrive au même endroit. Rien ne tombe à côté.", "en": "Everything lands in one place. Nothing falls through."}, order="Aucune demande oubliée", price={"fr": "750 $", "en": "$750"},
+        name={"fr": "Aucune demande oubliée", "en": "No request forgotten"},
+        url={"fr": "/machines/aucune-demande-oubliee", "en": "/en/machines/no-request-forgotten"},
+        tag={"fr": "Répond à chaque demande tout de suite", "en": "Replies to every request right away"},
+        title={"fr": "Aucune demande oubliée, 750 $ : réponse immédiate aux demandes | Rouages IA",
+               "en": "No request forgotten, $750: instant reply to every request | Rouages IA"},
+        desc={"fr": "Réponse immédiate à chaque demande, une seule liste, une alerte et un rappel après 2 jours ouvrables. 750 $ prix fixe, installée en 7 jours.",
+              "en": "Instant reply to every request, one list, an alert and a reminder after 2 business days. $750 fixed price, installed in 7 days."},
+        lead={"fr": "Un client vous écrit pendant que vous êtes sur un chantier ou avec quelqu'un. La machine lui répond tout de suite, note sa demande dans une seule liste et vous avertit. Si personne n'a fait de suivi après 2 jours ouvrables, vous recevez un rappel.",
+              "en": "A customer writes while you're on a job or with someone. The machine replies right away, logs the request in a single list and alerts you. If nobody has followed up after 2 business days, you get a reminder."},
+        steps={"fr": [("La demande arrive", "Par le formulaire de votre site ou dans votre boîte courriel."),
+                      ("Réponse et liste", "Le client reçoit dans la minute un courriel à votre nom. La demande s'inscrit dans votre liste."),
+                      ("Vous êtes averti", "Une alerte à chaque demande, et un rappel si personne n'a fait de suivi après 2 jours ouvrables.")],
+               "en": [("A request comes in", "Through your website form or in your inbox."),
+                      ("Reply and list", "The customer gets an email in your name within a minute. The request goes into your list."),
+                      ("You get alerted", "An alert for every request, and a reminder if nobody followed up after 2 business days.")]},
+        incl={"fr": ["1 source de demandes : le formulaire de votre site ou une boîte courriel", "Réponse immédiate à votre nom, avec votre lien de rendez-vous si vous en avez un", "Liste des demandes dans Google Sheets ou Excel en ligne", "Alerte par courriel à chaque nouvelle demande", "Rappel après 2 jours ouvrables sans suivi", "Gmail / Google Workspace ou Outlook / Microsoft 365", "Textes rédigés avec vous, en français", "30 min de formation, un guide d'une page, ajustements gratuits pendant 30 jours"],
+              "en": ["1 source of requests: your website form or one inbox", "Instant reply in your name, with your booking link if you have one", "Request list in Google Sheets or Excel online", "Email alert for every new request", "Reminder after 2 business days without follow-up", "Gmail / Google Workspace or Outlook / Microsoft 365", "Texts written with you, in French or English", "30-min training, a one-page guide, free adjustments for 30 days"]},
+        excl={"fr": ["Refaire votre site web", "Brancher un CRM ou un logiciel métier (devis séparé)", "Des réponses rédigées par l'IA à chaque client", "Une 2e source de demandes"],
+              "en": ["Rebuilding your website", "Connecting a CRM or industry software (separate quote)", "AI-written replies to each customer", "A second source of requests"]},
+        note={"fr": "Installée en 7 jours après la réception des accès et du 1er versement (50 % au départ, 50 % à la livraison). Disponible dès janvier.",
+              "en": "Installed within 7 days of receiving access and the first payment (50% upfront, 50% on delivery). Available from January."},
+        demo_h={"fr": "Essayez-la", "en": "Try it"},
+        demo_p={"fr": "Envoyez une fausse demande et regardez ce qui se passe.", "en": "Send a fake request and watch what happens."},
+    ),
+    "relances": dict(
+        key="m-relances", who={"fr": "Le Revenant", "en": "The Revenant"}, num=2, hook={"fr": "Votre client a dit qu'il revenait. Lui, il y retourne.", "en": "Your customer said he'd get back to you. He goes back."}, order="Je vous reviens", price={"fr": "750 $", "en": "$750"},
+        name={"fr": "Je vous reviens", "en": "I'll get back to you"},
+        url={"fr": "/machines/je-vous-reviens", "en": "/en/machines/ill-get-back-to-you"},
+        tag={"fr": "Relance vos soumissions sans réponse", "en": "Follows up on your unanswered quotes"},
+        title={"fr": "Je vous reviens, 750 $ : relancer les soumissions sans réponse | Rouages IA",
+               "en": "I'll get back to you, $750: follow up on unanswered quotes | Rouages IA"},
+        desc={"fr": "Après 2 jours ouvrables sans réponse, la machine prépare une relance polie et attend votre approbation. 750 $ prix fixe, installée en 7 jours.",
+              "en": "After 2 business days without a reply, the machine drafts a polite follow-up and waits for your approval. $750 fixed price, installed in 7 days."},
+        lead={"fr": "Vous avez envoyé une soumission et le client ne répond pas. Après 2 jours ouvrables, la machine prépare une relance polie et vous demande votre accord. Vous approuvez d'un clic, elle l'envoie et note « relancé » dans votre liste.",
+              "en": "You sent a quote and the customer went quiet. After 2 business days, the machine drafts a polite follow-up and asks for your OK. You approve with one click, it sends it and marks “followed up” in your list."},
+        steps={"fr": [("Vous envoyez la soumission", "Elle est notée dans votre liste, avec la date d'envoi."),
+                      ("2 jours ouvrables plus tard", "Pas de réponse notée? La machine prépare la relance et vous l'envoie pour approbation."),
+                      ("Vous approuvez", "Un clic, la relance part. Quand vous notez que le client a répondu, elle arrête.")],
+               "en": [("You send the quote", "It goes into your list with the date it was sent."),
+                      ("2 business days later", "No reply marked? The machine drafts the follow-up and sends it to you for approval."),
+                      ("You approve", "One click and it goes out. Once you mark that the customer replied, it stops.")]},
+        incl={"fr": ["Votre liste de soumissions dans Google Sheets ou Excel en ligne", "1 relance, 2 jours ouvrables après l'envoi de la soumission", "Rien ne part sans votre approbation", "Quand vous notez qu'un client a répondu, la machine arrête de le relancer", "Gmail / Google Workspace ou Outlook / Microsoft 365", "Texte de relance rédigé avec vous, en français", "30 min de formation, un guide d'une page, ajustements gratuits pendant 30 jours"],
+              "en": ["Your quote list in Google Sheets or Excel online", "1 follow-up, 2 business days after the quote was sent", "Nothing goes out without your approval", "Once you mark that a customer replied, the machine stops following up", "Gmail / Google Workspace or Outlook / Microsoft 365", "Follow-up text written with you", "30-min training, a one-page guide, free adjustments for 30 days"]},
+        excl={"fr": ["La lecture automatique des réponses de vos clients (vous la notez dans la liste)", "Plus d'une relance par soumission", "Brancher un CRM ou un logiciel de soumission (devis séparé)", "Des relances rédigées par l'IA"],
+              "en": ["Automatically reading your customers' replies (you mark them in the list)", "More than one follow-up per quote", "Connecting a CRM or quoting software (separate quote)", "AI-written follow-ups"]},
+        note={"fr": "Installée en 7 jours après la réception des accès et du 1er versement (50 % au départ, 50 % à la livraison). Disponible dès janvier.",
+              "en": "Installed within 7 days of receiving access and the first payment (50% upfront, 50% on delivery). Available from January."},
+        demo_h={"fr": "Essayez-la", "en": "Try it"},
+        demo_p={"fr": "Faites avancer le temps, puis approuvez la relance.", "en": "Move time forward, then approve the follow-up."},
+    ),
+    "entretien": dict(
+        key="m-entretien", order="Entretien mensuel", price={"fr": "150 $/mois", "en": "$150/mo"},
+        name={"fr": "Entretien mensuel", "en": "Monthly maintenance"},
+        who={"fr": "Le Soudeur", "en": "The Welder"}, num=4,
+        hook={"fr": "Il passe avant que ça grince.", "en": "He drops by before it squeaks."},
+        url={"fr": "/machines/entretien-mensuel", "en": "/en/machines/monthly-maintenance"},
+        tag={"fr": "Garde votre machine en marche", "en": "Keeps your machine running"},
+        title={"fr": "Entretien mensuel, 150 $/mois : votre machine surveillée | Rouages IA",
+               "en": "Monthly maintenance, $150/mo: your machine monitored | Rouages IA"},
+        desc={"fr": "Pour une machine installée par Rouages IA : surveillance, réparation si un outil change ou bloque, petits ajustements. 150 $ par mois, sans engagement.",
+              "en": "For a machine installed by Rouages IA: monitoring, fixes if a tool changes or breaks, small adjustments. $150 a month, no commitment."},
+        lead={"fr": "Les outils changent : Google modifie un réglage, un mot de passe expire, un formulaire bouge. Chaque mois, on vérifie que votre machine tourne, on la répare si quelque chose bloque et on fait les petits ajustements.",
+              "en": "Tools change: Google tweaks a setting, a password expires, a form moves. Every month we check that your machine runs, fix it if something breaks and make small adjustments."},
+        steps={"fr": [("On surveille", "On vérifie chaque mois que votre machine tourne et que rien n'est resté coincé."),
+                      ("On répare", "Si un outil change ou bloque, on corrige, sans vous facturer en plus."),
+                      ("On ajuste", "Un texte à changer, une adresse à ajouter : les petits ajustements sont compris.")],
+               "en": [("We monitor", "Every month we check that your machine runs and that nothing got stuck."),
+                      ("We fix", "If a tool changes or breaks, we fix it at no extra charge."),
+                      ("We adjust", "A text to change, an address to add: small adjustments are included.")]},
+        incl={"fr": ["Pour une machine installée par Rouages IA", "Vérification chaque mois", "Réparation si un outil change ou bloque", "Petits ajustements (un texte, une adresse, un délai)", "Sans engagement : vous arrêtez quand vous voulez"],
+              "en": ["For one machine installed by Rouages IA", "Monthly check", "Fixes if a tool changes or breaks", "Small adjustments (a text, an address, a delay)", "No commitment: stop anytime"]},
+        excl={"fr": ["Une nouvelle machine ou une nouvelle fonction (devis séparé)", "Les automatisations installées par quelqu'un d'autre", "Les frais de vos propres outils (Google, Microsoft, etc.)"],
+              "en": ["A new machine or a new feature (separate quote)", "Automations installed by someone else", "The cost of your own tools (Google, Microsoft, etc.)"]},
+        note={"fr": "Facturé au mois, jamais obligatoire. Il commence quand votre machine est livrée.",
+              "en": "Billed monthly, never required. It starts once your machine is delivered."},
+        demo_h={"fr": "La tournée du mois", "en": "The monthly round"},
+        demo_p={"fr": "Lancez la tournée et regardez le Soudeur vérifier une machine.", "en": "Start the round and watch the Welder check a machine."},
+    ),
+}
+ORDER = ("demandes", "relances", "bilan", "entretien")
+ARROW = '<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>'
+
+
+def e(s):
+    return html.escape(s, quote=False)
+
+
+FILE = {"bilan": "bilan-ia", "demandes": "aucune-demande-oubliee", "relances": "je-vous-reviens", "entretien": "entretien-mensuel"}
+
+
+def img(mid, cls, eager=False):
+    f = FILE[mid]
+    for ext in ("webp", "png"):
+        if os.path.exists(os.path.join(SITE, "assets", "machines", f"{f}.{ext}")):
+            load = "eager" if eager else "lazy"
+            return f'<img class="{cls}" src="/assets/machines/{f}.{ext}?v={IMG_V}" alt="" width="1200" height="1200" loading="{load}" decoding="async">'
+    return ""
+
+
+def hub_url(lang):
+    return "/machines/" if lang == "fr" else "/en/machines/"
+
+
+def order_href(mid, lang):
+    from urllib.parse import quote
+    return f'{hub_url(lang)}?machine={quote(M[mid]["order"])}#commander'
+
+
+def card(mid, lang):
+    m = M[mid]
+    fr = lang == "fr"
+    return f'''    <a class="mcard mc-{mid}" href="{m["url"][lang]}">
+      <span class="mcard-art">{img(mid, "mcard-img")}</span>
+      <span class="mcard-body">
+        <span class="mcard-top"><span class="mcard-who">{e(m["who"][lang])}</span><span class="mcard-num">{m["num"]} {"sur" if fr else "of"} 4</span></span>
+        <span class="mcard-tag">{e(m["tag"][lang])}</span>
+        <span class="mcard-row"><span>Machine</span><span class="mcard-name">{e(m["name"][lang])}</span></span>
+        <span class="mcard-row"><span>{"Prix" if fr else "Price"}</span><span class="mcard-price">{m["price"][lang]}</span></span>
+        <span class="mcard-go">{"Voir la machine" if fr else "See the machine"}{ARROW}</span>
+      </span>
+    </a>'''
+
+
+def order_form(lang):
+    fr = lang == "fr"
+    opts = "".join(f'<option value="{html.escape(M[k]["order"])}">{e(M[k]["name"][lang])} ({M[k]["price"][lang]})</option>' for k in ("bilan", "demandes", "relances", "entretien"))
+    L = (lambda a, b: a if fr else b)
+    return f'''<section class="block" id="commander">
+  <h2 class="machine-form-h">{L("Commander une machine", "Order a machine")}</h2>
+  <form class="wl-form" name="commande-machine" method="POST" action="{L("/commande-merci", "/en/order-thanks")}" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="commande-machine">
+    <input type="hidden" name="langue" value="{lang}">
+    <p class="wl-hp"><label>{L("Ne pas remplir ce champ :", "Leave this field empty:")} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="wl-field">
+      <label for="mc-machine">Machine</label>
+      <select id="mc-machine" name="machine" required><option value="">{L("Choisir…", "Choose…")}</option>{opts}</select>
+    </div>
+    <div class="wl-row">
+      <div class="wl-field"><label for="mc-nom">{L("Nom", "Name")}</label><input id="mc-nom" type="text" name="nom" autocomplete="name" required maxlength="120"></div>
+      <div class="wl-field"><label for="mc-courriel">{L("Courriel", "Email")}</label><input id="mc-courriel" type="email" name="courriel" autocomplete="email" required maxlength="160"></div>
+    </div>
+    <div class="wl-field"><label for="mc-entreprise">{L("Entreprise", "Business")}</label><input id="mc-entreprise" type="text" name="entreprise" autocomplete="organization" required maxlength="160"></div>
+    <div class="wl-row">
+      <div class="wl-field">
+        <label for="mc-courrielpro">{L("Votre courriel d'entreprise", "Your business email")}</label>
+        <select id="mc-courrielpro" name="outil_courriel"><option value="">{L("Je ne sais pas", "Not sure")}</option><option>Gmail / Google Workspace</option><option>Outlook / Microsoft 365</option><option>{L("Autre", "Other")}</option></select>
+      </div>
+      <div class="wl-field">
+        <label for="mc-tableau">{L("Votre tableur", "Your spreadsheet")}</label>
+        <select id="mc-tableau" name="outil_tableau"><option value="">{L("Je ne sais pas", "Not sure")}</option><option>Google Sheets</option><option>Excel</option><option>{L("Aucun", "None")}</option><option>{L("Autre", "Other")}</option></select>
+      </div>
+    </div>
+    <div class="wl-field"><label for="mc-message">{L("Un mot sur votre situation", "A word about your situation")} <span class="wl-opt">({L("facultatif", "optional")})</span></label><textarea id="mc-message" name="message" rows="4" maxlength="1500"></textarea></div>
+    <label class="wl-consent">
+      <input type="checkbox" name="consentement" value="oui" required>
+      <span>{L("J'accepte que Rouages IA conserve ces renseignements pour traiter ma commande et me répondre. Je peux me retirer en tout temps en écrivant à", "I agree that Rouages IA keeps this information to process my order and reply to me. I can withdraw at any time by writing to")} <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. {L("Détails dans la", "Details in the")} <a href="{L("/confidentialite", "/en/privacy")}">{L("politique de confidentialité", "privacy policy")}</a>.</span>
+    </label>
+    <button type="submit" class="btn-primary">{L("Envoyer ma commande", "Send my order")}</button>
+    <p class="machine-small">{L("Aucun paiement maintenant. On vous répond en 2 jours ouvrables.", "No payment now. We reply within 2 business days.")}</p>
+  </form>
+  <script src="/assets/machines.js?v=2" defer></script>
+</section>'''
+
+
+def hub(lang):
+    fr = lang == "fr"
+    L = (lambda a, b: a if fr else b)
+    cards = "\n".join(card(k, lang) for k in ORDER)
+    body = f'''
+<section class="block">
+  <div class="mcard-grid">
+{cards}
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>{L("Comment on commande", "How ordering works")}</h2>
+  <ol>
+    <li><strong>{L("Vous commandez", "You order")}</strong> {L("avec le formulaire plus bas. Vous ne payez rien à cette étape.", "with the form below. You pay nothing at this step.")}</li>
+    <li><strong>{L("On vérifie vos outils", "We check your tools")}</strong> {L("et on vous répond en 2 jours ouvrables. Si votre situation ne tient pas dans la machine, on vous le dit, sans frais.", "and reply within 2 business days. If your situation doesn't fit the machine, we tell you, at no cost.")}</li>
+    <li><strong>{L("Vous payez", "You pay")}</strong> {L("par virement Interac ou bancaire, avec une facture.", "by Interac e-Transfer or bank transfer, with an invoice.")}</li>
+    <li><strong>{L("On installe", "We install it")}</strong>{L(", puis on vous montre comment ça marche.", ", then show you how it works.")}</li>
+  </ol>
+  <p>{L("Vos données restent dans vos comptes Google ou Microsoft. On signe avec vous une entente sur les renseignements personnels (Loi 25).", "Your data stays in your own Google or Microsoft accounts. We sign a personal information agreement with you (Quebec Law 25).")}</p>
+  <p>{L("Votre besoin sort du cadre? Les", "Need something outside these machines? Our")} <a class="inline-link" href="{L("/forfaits", "/en/pricing")}">{L("forfaits sur mesure", "custom packages")}</a> {L("partent de 750 $, avec un prix exact après un appel de 20 minutes.", "start at $750, with an exact price after a 20-minute call.")}</p>
+</section>
+
+{order_form(lang)}
+'''
+    return dict(
+        title=L("Nos machines à prix fixe : Bilan IA, demandes, relances | Rouages IA", "Our fixed-price machines: AI Review, requests, follow-ups | Rouages IA"),
+        desc=L("Des automatisations prêtes à installer, au même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » 750 $, « Je vous reviens » 750 $.", "Ready-to-install automations at the same price for everyone: AI Review $195, “No request forgotten” $750, “I'll get back to you” $750."),
+        crumb=L("Nos machines", "Our machines"),
+        eyebrow=L("Prix fixes, même chose pour tout le monde", "Fixed prices, the same for everyone"),
+        h1=L("Nos machines", "Our machines"),
+        lead=L("Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.", "Each machine does one thing, well. Same scope, same price and same timeline for every business. You order, we check that your tools are compatible, then you pay and we install."),
+        body=body)
+
+
+def machine(mid, lang):
+    m = M[mid]
+    fr = lang == "fr"
+    L = (lambda a, b: a if fr else b)
+    steps = "".join(f'<li><span class="mp-n">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(m["steps"][lang], 1))
+    incl = "".join(f"<li>{e(x)}</li>" for x in m["incl"][lang])
+    excl = "".join(f"<li>{e(x)}</li>" for x in m["excl"][lang])
+    others = "".join(card(k, lang) for k in ORDER if k != mid)
+    cmd = L("Commander l'entretien", "Order maintenance") if mid == "entretien" else L("Commander cette machine", "Order this machine")
+    hero_extra = f'''
+  <p class="mhero-hook">{e(m["hook"][lang])}</p>
+  <div class="mhero-side">{img(mid, "mhero-img", True)}<span class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></span><span class="mhero-who">{e(m["who"][lang])}, {m["num"]} {L("sur", "of")} 4</span></div>
+  <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a><a class="mhero-demo" href="#demo">{L("Voir la démo", "See the demo")}</a></div>'''
+    body = f'''
+<section class="block mp-steps-wrap">
+  <h2>{L("Comment elle marche", "How it works")}</h2>
+  <ol class="mp-steps mc-{mid}">{steps}</ol>
+</section>
+
+<section class="block mp-demo-wrap" id="demo">
+  <div class="mp-demo-head"><h2>{e(m["demo_h"][lang])}</h2><span class="stamp-demo">{L("DÉMO / CONCEPT", "DEMO / CONCEPT")}</span></div>
+  <p class="mp-demo-p">{e(m["demo_p"][lang])} {L("Les noms et les données sont fictifs.", "Names and data are fictional.")}</p>
+  <div class="mdemo mc-{mid}" data-demo="{mid}" data-lang="{lang}" aria-live="polite"><noscript><p>{L("La démo fonctionne avec JavaScript.", "The demo needs JavaScript.")}</p></noscript></div>
+  <script src="/assets/machines-demo.js?v=5" defer></script>
+</section>
+
+<section class="block mp-scope">
+  <div><h2>{L("Inclus", "Included")}</h2><ul class="mp-in">{incl}</ul></div>
+  <div><h2>{L("Pas inclus", "Not included")}</h2><ul class="mp-out">{excl}</ul></div>
+</section>
+
+<section class="block mp-buy mc-{mid}">
+  <div class="mp-buy-price">{m["price"][lang]}<small>{L("prix fixe, taxes en sus si applicables", "fixed price, plus applicable taxes")}</small></div>
+  <p>{m["note"][lang]}</p>
+  <div class="mp-buy-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a>
+  <a class="mp-buy-cal" href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>{L("Une question? Appel de 20 min", "A question? 20-min call")}</a></div>
+  <p class="machine-small">{L("Aucun paiement à la commande. On vérifie d'abord que vos outils sont compatibles.", "No payment when you order. We first check that your tools are compatible.")}</p>
+</section>
+
+<section class="block">
+  <h2>{L("Les autres machines", "The other machines")}</h2>
+  <div class="mcard-grid mcard-grid-3">{others}</div>
+</section>
+'''
+    L = (lambda a, b: a if fr else b)
+    return dict(title=m["title"][lang], desc=m["desc"][lang], crumb=m["name"][lang],
+                eyebrow=L("Machine « " + m["name"][lang] + " »", "The “" + m["name"][lang] + "” machine"), h1=m["tag"][lang],
+                lead=m["lead"][lang], body=body, hero_class=f"mhero mc-{mid}", hero_extra=hero_extra)
+
+
+def pages(lang):
+    fr = lang == "fr"
+    out = {"machines": hub(lang)}
+    for mid in ORDER:
+        out[M[mid]["key"]] = machine(mid, lang)
+    if fr:
+        out["commande-merci"] = dict(
+            title="Commande reçue | Rouages IA", desc="Votre commande est bien reçue. On vérifie vos outils et on vous répond en 2 jours ouvrables.",
+            crumb="Commande reçue", eyebrow="Merci", h1="Commande reçue",
+            lead="On vérifie que vos outils sont compatibles et on vous répond en 2 jours ouvrables, à l'adresse que vous avez donnée. Vous n'avez rien à payer pour l'instant.",
+            body='\n<section class="block prose">\n  <p><a class="inline-link" href="/machines/">Retour aux machines</a></p>\n  <p><a class="inline-link" href="/">Retour à l\'accueil</a></p>\n</section>\n')
+    else:
+        out["order-thanks"] = dict(
+            title="Order received | Rouages IA", desc="Your order was received. We check your tools and reply within 2 business days.",
+            crumb="Order received", eyebrow="Thank you", h1="Order received",
+            lead="We check that your tools are compatible and reply within 2 business days, at the address you gave. You have nothing to pay for now.",
+            body='\n<section class="block prose">\n  <p><a class="inline-link" href="/en/machines/">Back to the machines</a></p>\n  <p><a class="inline-link" href="/en/">Back to the home page</a></p>\n</section>\n')
+    return out
