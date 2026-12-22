@@ -477,9 +477,9 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
+    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("machines", "Machines"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("services", "Services"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
+    "en": [("services", "Services"), ("sectors", "Industries"), ("machines", "Machines"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 UI = {
@@ -512,6 +512,8 @@ def r(key, lang):
 
 def header(lang, key, current=None):
     current = current or key
+    if current.startswith("m-") or current in ("commande-merci", "order-thanks"):
+        current = "machines"
     nav = "".join(
         f'<li><a href="{r(k, lang)}"{" class=\"nav-demo\"" if k == "demo" else ""}{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
         for k, label in NAV[lang])
@@ -538,7 +540,7 @@ def footer(lang):
     sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS + ("recruit",))
     recr = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("agent",) + RECRUIT_TASK_KEYS)
     recr += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors"))
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors", "machines"))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
