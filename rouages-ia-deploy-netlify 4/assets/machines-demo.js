@@ -157,7 +157,7 @@
     });
     function sel(i) { bs.forEach(function (b, j) { b.setAttribute('aria-selected', i === j ? 'true' : 'false'); b.tabIndex = i === j ? 0 : -1; }); panel.innerHTML = tabs[i][1]; panel.setAttribute('aria-labelledby', 'md-tab-' + i); }
     root.appendChild(tl); root.appendChild(panel); sel(0);
-    // Œil de L'Inspecteur : une lentille révèle les tâches cachées (une seule en lime : la première à automatiser)
+    // Œil de L'Inspecteur : une lentille révèle les tâches cachées (une seule mise en évidence : la première à automatiser)
     var hero = document.querySelector('.mhero');
     if (hero && window.matchMedia('(pointer:fine)').matches) {
       var words = fr ? ['Relancer les soumissions', 'Copier les factures', 'Confirmer les rendez-vous', 'Répondre au formulaire', 'Rappeler Mme Gagnon', 'Mettre à jour Excel', 'Trier la boîte courriel', 'Envoyer le rapport', 'Classer les reçus', 'Remplir le registre', 'Suivre les dépôts', 'Copier les adresses', 'Planifier la semaine', 'Écrire aux fournisseurs']
@@ -198,7 +198,7 @@
     // Goutte du Soudeur qui descend avec le défilement
     if (!RM) {
       var d = el('div', 'moil'); d.setAttribute('aria-hidden', 'true');
-      d.innerHTML = '<svg viewBox="0 0 22 30"><path d="M11 1C11 1 2 13 2 19a9 9 0 0 0 18 0C20 13 11 1 11 1z" fill="#C6F432" stroke="#0B0B0C" stroke-width="2"/></svg>';
+      d.innerHTML = '<svg viewBox="0 0 22 30"><path d="M11 1C11 1 2 13 2 19a9 9 0 0 0 18 0C20 13 11 1 11 1z" fill="#B2C0CC" stroke="#0B0B0C" stroke-width="2"/></svg>';
       document.body.appendChild(d);
       var tick = false;
       function place() { tick = false; var h = document.documentElement.scrollHeight - innerHeight; var p = h > 0 ? scrollY / h : 0; d.style.setProperty('--oy', (90 + p * (innerHeight - 160)) + 'px'); }
