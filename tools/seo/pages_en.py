@@ -179,6 +179,7 @@ PAGES["pricing"] = dict(
 
 <section class="block">
   <h2>To start small, or after delivery</h2>
+  <p class="machine-link">Prefer a fixed price, no call needed? Our <a class="inline-link" href="/en/machines">ready-to-install machines</a> cost the same for everyone: AI Review $195, “No request forgotten” and “I'll get back to you” $750 each.</p>
   <div class="price-grid price-grid-2">
     <div class="price-card">
       <div class="for">Entry point</div><h3>First Automation</h3>

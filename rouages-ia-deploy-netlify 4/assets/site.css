@@ -438,3 +438,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .quiz-hero-start{margin-top:26px;}
 .quiz.quiz-idle{display:none;}
 .quiz{scroll-margin-top:120px;}
+/* Machines à prix fixe */
+.machine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;}
+.machine-card{display:flex;flex-direction:column;gap:6px;}
+.machine-card .btn-primary{margin-top:auto;align-self:flex-start;}
+.machine-h{font-size:clamp(26px,2.4vw,32px);margin:4px 0 6px;}
+.machine-what{margin:14px 0 4px;color:var(--ink);line-height:1.6;}
+.machine-sub{font-size:15px;margin:16px 0 4px;color:var(--ink);}
+.machine-out li{color:var(--muted);}
+.machine-note{font-size:15px;color:var(--muted);margin:16px 0 20px;line-height:1.55;}
+.machine-img{margin:0 0 14px;border-radius:12px;overflow:hidden;background:var(--paper-2,#161618);aspect-ratio:4/3;}
+.machine-img img{display:block;width:100%;height:100%;object-fit:cover;}
+.machine-addon{margin-top:28px;padding:26px 28px;border:1px dashed rgba(243,241,236,.3);border-radius:14px;}
+.machine-addon h2{font-size:clamp(22px,2vw,26px);margin:0 0 8px;}
+.machine-addon p{margin:0;color:var(--muted);}
+.machine-form-h{margin-bottom:20px;}
+.machine-small{font-size:14px;color:var(--muted);margin:0;}
+.machine-link{margin:0 0 20px;color:var(--muted);}
+#commander,#order{scroll-margin-top:110px;}
+.wl-form textarea{font:inherit;}
+@media (max-width:1100px){.machine-grid{grid-template-columns:1fr;max-width:640px;}}
+.wl-field textarea{background:var(--paper-2);border:2px solid var(--line);border-radius:var(--r-sm,10px);padding:13px 14px;color:var(--ink);width:100%;font-size:15px;resize:vertical;}
+.wl-field textarea:focus{outline:none;border-color:var(--ink);}

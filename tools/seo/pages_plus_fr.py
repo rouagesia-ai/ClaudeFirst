@@ -596,3 +596,129 @@ PAGES["test-gratuit"] = dict(
 </section>
 """,
 )
+
+# ---------------------------------------------------------------------------
+# Machines à prix fixe (même produit, même prix pour tout le monde)
+# ---------------------------------------------------------------------------
+PAGES["machines"] = dict(
+    title="Nos machines à prix fixe : Bilan IA, relances, demandes | Rouages IA",
+    desc="Des automatisations prêtes à installer, au même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » 750 $, « Je vous reviens » 750 $. Ce qui est inclus, ce qui ne l'est pas.",
+    crumb="Nos machines",
+    eyebrow="Prix fixes, même chose pour tout le monde",
+    h1="Nos machines : un prix fixe, un résultat précis",
+    lead="Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.",
+    body="""
+<section class="block">
+  <div class="price-grid machine-grid">
+    <article class="price-card machine-card" id="bilan-ia">
+      <div class="for">Pour savoir par où commencer</div><h2 class="machine-h">Bilan IA</h2>
+      <div class="amount">195 $</div><div class="sub">prix fixe, taxes en sus si applicables</div>
+      <p class="machine-what">On passe votre semaine de travail en revue avec vous, puis vous recevez un rapport des tâches qui valent la peine d'être automatisées, avec les outils que vous avez déjà.</p>
+      <h3 class="machine-sub">Inclus</h3>
+      <ul><li>3 questions par courriel avant la séance</li><li>Séance de 45 min (visio, ou en personne à Québec)</li><li>Rapport écrit en 5 jours ouvrables : 3 à 5 recommandations classées</li><li>Revue du rapport ensemble, 30 min</li><li>Le rapport est à vous : réalisez-le avec nous, seul ou avec quelqu'un d'autre</li></ul>
+      <h3 class="machine-sub">Pas inclus</h3>
+      <ul class="machine-out"><li>L'installation des automatisations</li><li>Un avis juridique (on indique les précautions Loi 25, sans plus)</li><li>Des chiffres d'économie inventés</li></ul>
+      <p class="machine-note"><strong>Crédité au complet</strong> si vous nous confiez un mandat dans les 30 jours. Paiement avant la séance. Séances à partir de janvier.</p>
+      <a class="btn-primary" href="#commander" data-machine="Bilan IA">Commander le Bilan IA</a>
+    </article>
+
+    <article class="price-card machine-card" id="aucune-demande-oubliee">
+      <div class="for">Pour ne plus perdre de demandes</div><h2 class="machine-h">Aucune demande oubliée</h2>
+      <div class="amount">750 $</div><div class="sub">prix fixe, taxes en sus si applicables</div>
+      <p class="machine-what">Chaque nouvelle demande de soumission ou de rendez-vous reçoit une réponse tout de suite, s'inscrit dans une seule liste, et vous êtes averti. Si personne n'a fait de suivi après 2 jours ouvrables, vous recevez un rappel.</p>
+      <h3 class="machine-sub">Inclus</h3>
+      <ul><li>1 source de demandes : le formulaire de votre site ou une boîte courriel</li><li>Réponse immédiate à votre nom, avec votre lien de rendez-vous si vous en avez un</li><li>Liste des demandes dans Google Sheets ou Excel en ligne</li><li>Alerte par courriel à chaque nouvelle demande</li><li>Rappel après 2 jours ouvrables sans suivi</li><li>Gmail / Google Workspace ou Outlook / Microsoft 365</li><li>Textes rédigés avec vous, en français</li><li>30 min de formation, un guide d'une page, ajustements gratuits pendant 30 jours</li></ul>
+      <h3 class="machine-sub">Pas inclus</h3>
+      <ul class="machine-out"><li>Refaire votre site web</li><li>Brancher un CRM ou un logiciel métier (devis séparé)</li><li>Des réponses rédigées par l'IA à chaque client</li><li>Une 2e source de demandes</li></ul>
+      <p class="machine-note">Installée en 7 jours après la réception des accès et du 1er versement (50 % au départ, 50 % à la livraison). Disponible dès janvier.</p>
+      <a class="btn-primary" href="#commander" data-machine="Aucune demande oubliée">Commander cette machine</a>
+    </article>
+
+    <article class="price-card machine-card" id="je-vous-reviens">
+      <div class="for">Pour relancer les soumissions</div><h2 class="machine-h">Je vous reviens</h2>
+      <div class="amount">750 $</div><div class="sub">prix fixe, taxes en sus si applicables</div>
+      <p class="machine-what">Vous avez envoyé une soumission et le client ne répond pas. Après 2 jours ouvrables, la machine prépare une relance polie et vous demande votre accord. Vous approuvez d'un clic, elle l'envoie et note « relancé » dans votre liste.</p>
+      <h3 class="machine-sub">Inclus</h3>
+      <ul><li>Votre liste de soumissions dans Google Sheets ou Excel en ligne</li><li>1 relance, 2 jours ouvrables après l'envoi de la soumission</li><li>Rien ne part sans votre approbation</li><li>Quand vous notez qu'un client a répondu, la machine arrête de le relancer</li><li>Gmail / Google Workspace ou Outlook / Microsoft 365</li><li>Texte de relance rédigé avec vous, en français</li><li>30 min de formation, un guide d'une page, ajustements gratuits pendant 30 jours</li></ul>
+      <h3 class="machine-sub">Pas inclus</h3>
+      <ul class="machine-out"><li>La lecture automatique des réponses de vos clients (vous la notez dans la liste)</li><li>Plus d'une relance par soumission</li><li>Brancher un CRM ou un logiciel de soumission (devis séparé)</li><li>Des relances rédigées par l'IA</li></ul>
+      <p class="machine-note">Installée en 7 jours après la réception des accès et du 1er versement (50 % au départ, 50 % à la livraison). Disponible dès janvier.</p>
+      <a class="btn-primary" href="#commander" data-machine="Je vous reviens">Commander cette machine</a>
+    </article>
+  </div>
+
+  <div class="machine-addon">
+    <h2>En option : l'entretien, 150 $ par mois</h2>
+    <p>Pour une machine installée : on la surveille, on la répare si un outil change ou bloque, et on fait les petits ajustements. Sans engagement, vous arrêtez quand vous voulez. Jamais obligatoire.</p>
+  </div>
+</section>
+
+<section class="block prose">
+  <h2>Comment on commande</h2>
+  <ol>
+    <li><strong>Vous commandez</strong> avec le formulaire plus bas. Vous ne payez rien à cette étape.</li>
+    <li><strong>On vérifie vos outils</strong> et on vous répond en 2 jours ouvrables. Si votre situation ne tient pas dans la machine, on vous le dit, sans frais.</li>
+    <li><strong>Vous payez</strong> par virement Interac ou bancaire, avec une facture.</li>
+    <li><strong>On installe</strong>, puis on vous montre comment ça marche.</li>
+  </ol>
+  <p>Vos données restent dans vos comptes Google ou Microsoft. On signe avec vous une entente sur les renseignements personnels (Loi 25).</p>
+  <p>Votre besoin sort du cadre? Les <a class="inline-link" href="/forfaits">forfaits sur mesure</a> partent de 750 $, avec un prix exact après un appel de 20 minutes.</p>
+</section>
+
+<section class="block" id="commander">
+  <h2 class="machine-form-h">Commander une machine</h2>
+  <form class="wl-form" name="commande-machine" method="POST" action="/commande-merci" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="commande-machine">
+    <input type="hidden" name="langue" value="fr">
+    <p class="wl-hp"><label>Ne pas remplir ce champ : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="wl-field">
+      <label for="mc-machine">Machine</label>
+      <select id="mc-machine" name="machine" required>
+        <option value="">Choisir…</option>
+        <option value="Bilan IA">Bilan IA (195 $)</option>
+        <option value="Aucune demande oubliée">Aucune demande oubliée (750 $)</option>
+        <option value="Je vous reviens">Je vous reviens (750 $)</option>
+      </select>
+    </div>
+    <div class="wl-row">
+      <div class="wl-field"><label for="mc-nom">Nom</label><input id="mc-nom" type="text" name="nom" autocomplete="name" required maxlength="120"></div>
+      <div class="wl-field"><label for="mc-courriel">Courriel</label><input id="mc-courriel" type="email" name="courriel" autocomplete="email" required maxlength="160"></div>
+    </div>
+    <div class="wl-field"><label for="mc-entreprise">Entreprise</label><input id="mc-entreprise" type="text" name="entreprise" autocomplete="organization" required maxlength="160"></div>
+    <div class="wl-row">
+      <div class="wl-field">
+        <label for="mc-courrielpro">Votre courriel d'entreprise</label>
+        <select id="mc-courrielpro" name="outil_courriel"><option value="">Je ne sais pas</option><option>Gmail / Google Workspace</option><option>Outlook / Microsoft 365</option><option>Autre</option></select>
+      </div>
+      <div class="wl-field">
+        <label for="mc-tableau">Votre tableur</label>
+        <select id="mc-tableau" name="outil_tableau"><option value="">Je ne sais pas</option><option>Google Sheets</option><option>Excel</option><option>Aucun</option><option>Autre</option></select>
+      </div>
+    </div>
+    <div class="wl-field"><label for="mc-message">Un mot sur votre situation <span class="wl-opt">(facultatif)</span></label><textarea id="mc-message" name="message" rows="4" maxlength="1500"></textarea></div>
+    <label class="wl-consent">
+      <input type="checkbox" name="consentement" value="oui" required>
+      <span>J'accepte que Rouages IA conserve ces renseignements pour traiter ma commande et me répondre. Je peux me retirer en tout temps en écrivant à <a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a>. Détails dans la <a href="/confidentialite">politique de confidentialité</a>.</span>
+    </label>
+    <button type="submit" class="btn-primary">Envoyer ma commande</button>
+    <p class="machine-small">Aucun paiement maintenant. On vous répond en 2 jours ouvrables.</p>
+  </form>
+  <script src="/assets/machines.js?v=1" defer></script>
+</section>
+""",
+)
+
+PAGES["commande-merci"] = dict(
+    title="Commande reçue | Rouages IA",
+    desc="Votre commande est bien reçue. On vérifie vos outils et on vous répond en 2 jours ouvrables.",
+    crumb="Commande reçue",
+    eyebrow="Merci",
+    h1="Commande reçue",
+    lead="On vérifie que vos outils sont compatibles et on vous répond en 2 jours ouvrables, à l'adresse que vous avez donnée. Vous n'avez rien à payer pour l'instant.",
+    body="""
+<section class="block prose">
+  <p><a class="inline-link" href="/machines">Retour aux machines</a></p>
+  <p><a class="inline-link" href="/">Retour à l'accueil</a></p>
+</section>
+""",
+)
