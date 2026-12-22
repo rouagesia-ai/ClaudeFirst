@@ -1,7 +1,8 @@
 /* Rouages IA : thème « craie et tissage » (22 décembre 2026).
    Chargé en dernier sur toutes les pages, après home.css, pages.css ou site.css.
    Noir, cartes gris anthracite, craie. Aucune couleur de marque vive : la couleur
-   vient seulement des quatre images de machines (assets/theme/). */
+   vient des quatre images de machines (assets/theme/) et d'un seul fil bleu glacier (--fil),
+   celui du ruban de l'accueil : boutons principaux, traits de liens et flèches. */
 :root{
   --ink:#F3F1EC;--ink-2:#E4E1DA;--bg:#0B0B0C;--paper:#0B0B0C;--paper-2:#141416;--paper-3:#232326;
   --panel:#141416;--panel-2:#1C1C1F;--muted:#A3A09A;--steel:#A3A09A;
@@ -9,6 +10,7 @@
   --rule:rgba(243,241,236,.14);--line:rgba(243,241,236,.14);
   --tint-steel:transparent;--tint-kraft:transparent;
   --r-lg:6px;--r-md:4px;--r-sm:4px;
+  --fil:#8FC8DC;
   --tissage:url(/assets/theme/fond-tissage-1280.webp);
 }
 @media (min-width:1000px){:root{--tissage:url(/assets/theme/fond-tissage-2560.webp);}}
@@ -77,19 +79,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* ===== Accueil : très peu de texte, de la place, le tissage ===== */
 main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 
-/* Affiche : le logo en grand, une phrase, deux boutons */
-.hero{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:48px;min-height:100vh;min-height:100svh;padding:0 var(--pad) clamp(28px,5vh,60px)!important;background:linear-gradient(to bottom,rgba(11,11,12,.3) 0,rgba(11,11,12,.12) 45%,rgba(11,11,12,.86) 100%),var(--tissage) center/cover no-repeat;}
-.hero-logo{width:100%;height:auto;margin:auto 0;padding-top:76px;}
-.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap;}
-.hero-title{font-size:clamp(33px,3.7vw,66px);line-height:1.02;letter-spacing:-.045em;}
+/* Affiche : le ruban tissé, une phrase, deux boutons */
+.hero{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:120px var(--pad) clamp(28px,5vh,60px)!important;overflow:hidden;}
+.ruban{position:absolute;inset:0;}
+.ruban.fixe{background:url(/assets/theme/ruban.webp) center/cover no-repeat;}
+.ruban canvas{display:block;width:100%;height:100%;}
+.hero-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap;}
+.hero-title{font-size:clamp(33px,4.4vw,80px);line-height:1;letter-spacing:-.05em;}
 .hero-actions{margin:0;gap:12px;}
-/* La barre du haut laisse la place à l'affiche, puis redevient pleine */
+/* La barre du haut se pose sur l'affiche, puis devient pleine */
 .page-home #siteHeader{transition:background .25s,border-color .25s;}
 .page-home #siteHeader:not(.scrolled):not(.menu-open){background:none;border-color:transparent;}
-.page-home #siteHeader .wordmark{transition:opacity .25s;}
-.page-home #siteHeader:not(.scrolled):not(.menu-open) .wordmark{opacity:0;}
 .page-home #siteHeader:not(.scrolled) #siteNav a,.page-home #siteHeader:not(.scrolled) .lang-switch a,.page-home #siteHeader:not(.scrolled) .lang-sep{color:var(--ink);}
-@media (max-width:760px){.hero-logo{width:calc(100% + var(--pad));max-width:none;margin-left:calc(var(--pad) * -.5);}.hero-foot{flex-direction:column;align-items:stretch;}.hero-title{font-size:clamp(33px,10.4vw,60px);}}
+@media (max-width:760px){.hero-foot{flex-direction:column;align-items:stretch;}.hero-title{font-size:clamp(33px,10.4vw,60px);}}
 @media (max-width:480px){.hero-actions .btn{width:100%;justify-content:center;}}
 
 /* Ce qu'on automatise : quatre lignes */
@@ -281,3 +283,23 @@ main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 /* Menu du téléphone : liens en grand */
 @media (max-width:1080px){#siteHeader.menu-open #siteNav a,#siteHeader.menu-open #siteNav a.nav-demo{font-size:26px;font-weight:500;color:var(--ink);}}
 @media (max-width:760px){.site-header.menu-open .site-nav a,.site-header.menu-open .site-nav a.nav-demo{font-size:26px;font-weight:500;color:var(--ink);}}
+
+/* ===== Le fil de couleur ===== */
+::selection{background:var(--fil);color:#0B0B0C;}
+.btn-brass,.btn-primary,.btn-ink,.contact .btn-brass,.contact-form .btn,.cta-band .btn-primary,.detail-sidebar .btn-primary,.demo-card .btn-primary,.page-simple button[type=submit]{background:var(--fil);border-color:var(--fil);color:#0B0B0C;}
+.btn-brass:hover,.btn-primary:hover,.btn-ink:hover,.contact .btn-brass:hover,.contact-form .btn:hover,.cta-band .btn-primary:hover,.detail-sidebar .btn-primary:hover,.demo-card .btn-primary:hover{background:var(--ink);border-color:var(--ink);color:#0B0B0C;}
+.what-list .arr{stroke:var(--fil);}
+.way-l,.sign a,.prose a,.inline-link,.post-more,.crumbs a{text-decoration-color:var(--fil);}
+.what-list a{position:relative;}
+.what-list a::before{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--fil);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);}
+.what-list a:hover::before,.what-list a:focus-visible::before{transform:none;}
+.site-nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--fil);text-decoration-thickness:2px;text-underline-offset:8px;}
+.notice{border-left-color:var(--fil);}
+.detail-features li::before{border-color:var(--fil);}
+.price-card li::before{background:var(--fil);}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline-color:var(--fil);}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--fil);}
+@media (prefers-reduced-motion:reduce){.what-list a::before{transition:none;}}
+/* Pages machines : le bouton reste craie, l'image apporte déjà sa couleur */
+.mhero .btn-ink,.mp-buy .btn-ink{background:var(--ink);border-color:var(--ink);}
+.mhero .btn-ink:hover,.mp-buy .btn-ink:hover{background:#CFCCC5;border-color:#CFCCC5;}

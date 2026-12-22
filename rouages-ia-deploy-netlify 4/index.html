@@ -37,16 +37,17 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
 <link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/fonts.css?v=2">
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", {origin:"https://cal.com"});
   Cal("ui", {styles:{branding:{brandColor:"#F3F1EC"}}, hideEventTypeDetails:false, layout:"month_view"});
   const CAL_LINK = "rouagesia/appel-decouverte";
 </script>
-<link rel="stylesheet" href="/assets/home.css?v=20261222u">
-<link rel="stylesheet" href="/assets/theme.css?v=20261222u">
-<script src="/assets/home.js?v=20261222u" defer></script>
+<link rel="stylesheet" href="/assets/home.css?v=20261222v">
+<link rel="stylesheet" href="/assets/theme.css?v=20261222v">
+<script src="/assets/ruban.js?v=1" defer></script>
+<script src="/assets/home.js?v=20261222v" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#services" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
@@ -74,7 +75,7 @@
 <main>
 <!-- ============ AFFICHE ============ -->
 <section class="hero">
-  <img class="hero-logo" src="/assets/logo-rouages-ia-craie.svg?v=1" alt="Rouages IA" width="1600" height="356" fetchpriority="high">
+  <div class="ruban" aria-hidden="true"></div>
   <div class="hero-foot">
     <h1 class="hero-title">
       <span class="l1"><span class="ln" data-fr="Vos" data-en="Your">Vos</span>
