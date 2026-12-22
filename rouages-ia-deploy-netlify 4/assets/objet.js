@@ -10,7 +10,7 @@
   cv.setAttribute('aria-hidden', 'true');
   box.appendChild(cv);
 
-  var N = 5, TENUE = .22, PASSAGE = .48;
+  var N = 5, TENUE = .06, PASSAGE = .28;
   /* # plein, . vide, a b c d = un coin arrondi (haut gauche, haut droit, bas droit, bas gauche)
      puis la case du point rouge : colonne, ligne */
   var FORMES = {
