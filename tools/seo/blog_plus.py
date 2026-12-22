@@ -293,7 +293,7 @@ POSTS_PLUS.append(dict(
 
   <h2>Un exercice pour cette semaine</h2>
   <p>Faites un tableau à cinq colonnes, une par question. Listez les dix tâches répétitives de votre équipe et donnez une note simple à chacune. Celle qui revient souvent, suit toujours les mêmes étapes, coûte cher quand on l'oublie, a déjà ses données quelque part et pardonne les erreurs : c'est votre première automatisation.</p>
-  <p>Vous voulez un deuxième avis? C'est exactement ce qu'on fait pendant l'appel de 20 minutes. Selon votre secteur, voyez aussi nos pages pour les <a href="/automatisation-recrutement">cabinets de recrutement</a> et pour les <a href="/secteurs/">autres secteurs</a>.</p>
+  <p>Vous voulez un deuxième avis? C'est exactement ce qu'on fait pendant l'appel de 20 minutes. Pour aller plus loin, le <a href="/machines/bilan-ia">Bilan IA</a> (195 $) passe votre semaine en revue avec vous et vous laisse un rapport écrit des tâches à automatiser, classées. Selon votre secteur, voyez aussi nos pages pour les <a href="/automatisation-recrutement">cabinets de recrutement</a> et pour les <a href="/secteurs/">autres secteurs</a>.</p>
 </section>
 """),
     en=dict(
@@ -332,7 +332,7 @@ POSTS_PLUS.append(dict(
 
   <h2>An exercise for this week</h2>
   <p>Make a five-column table, one per question. List your team's ten repetitive tasks and give each a simple score. The one that comes up often, always follows the same steps, is costly when forgotten, already has its data somewhere and forgives mistakes: that's your first automation.</p>
-  <p>Want a second opinion? That's exactly what we do in the 20-minute call. Depending on your industry, also see our pages for <a href="/en/recruitment-automation">recruitment agencies</a> and for <a href="/en/industries/">other industries</a>.</p>
+  <p>Want a second opinion? That's exactly what we do in the 20-minute call. To go further, the <a href="/en/machines/ai-review">AI Review</a> ($195) goes through your week with you and leaves you a written, ranked report of the tasks to automate. Depending on your industry, also see our pages for <a href="/en/recruitment-automation">recruitment agencies</a> and for <a href="/en/industries/">other industries</a>.</p>
 </section>
 """),
 ))
