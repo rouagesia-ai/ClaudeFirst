@@ -10,7 +10,7 @@
   cv.setAttribute('aria-hidden', 'true');
   box.appendChild(cv);
 
-  var N = 5, TENUE = .45, PASSAGE = .7;
+  var N = 5, TENUE = .22, PASSAGE = .48;
   /* # plein, . vide, a b c d = un coin arrondi (haut gauche, haut droit, bas droit, bas gauche)
      puis la case du point rouge : colonne, ligne */
   var FORMES = {
@@ -36,9 +36,9 @@
     var foot = document.querySelector('.hero-foot'), haut = foot ? foot.offsetTop : h * .8;
     if (w > 760) {
       /* même axe que la phrase */
-      s = Math.min((h - 76) * .62, w * .33); ox = w * .93 - s - w * .04; oy = (foot ? haut + foot.offsetHeight / 2 : h / 2) - s / 2;
+      s = Math.min((h - 76) * .42, w * .22); ox = w * .74 - s / 2; oy = (foot ? haut + foot.offsetHeight / 2 : h / 2) - s / 2;
     } else {
-      s = Math.min(haut - 140, w * .6); ox = (w - s) / 2; oy = 84 + (haut - 120 - s) / 2;
+      s = Math.min(haut - 160, w * .42); ox = (w - s) / 2; oy = 84 + (haut - 120 - s) / 2;
     }
   }
   function ease(x){ x = x < 0 ? 0 : x > 1 ? 1 : x; return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
