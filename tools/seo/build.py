@@ -28,6 +28,7 @@ sys.path.insert(0, HERE)
 import pages_fr  # noqa: E402
 import pages_en  # noqa: E402
 import blog  # noqa: E402
+import agents_pages
 import blog_plus  # noqa: E402
 import pages_plus_fr  # noqa: E402
 import pages_plus_en  # noqa: E402
@@ -89,6 +90,7 @@ ROUTES = {
     "p-suite":    ("/forfait-suite-ia", "/en/ai-suite-package", "forfait-suite-ia.html", "en/ai-suite-package.html", "existing"),
     "terms":      ("/conditions", "/en/terms", "conditions.html", "en/terms.html", "legal"),
     "privacy":    ("/confidentialite", "/en/privacy", "confidentialite.html", "en/privacy.html", "legal"),
+    "agents":     ("/agents-ia", "/en/ai-agents", "agents-ia.html", "en/ai-agents.html", "agents"),
     "blog":       ("/blog/", "/en/blog/", "blog/index.html", "en/blog/index.html", "blog"),
     "waitlist":   ("/liste-attente", "/en/waitlist", "liste-attente.html", "en/waitlist.html", "content"),
     "waitlist-ok": ("/liste-attente-merci", "/en/waitlist-thanks", "liste-attente-merci.html", "en/waitlist-thanks.html", "content"),
@@ -486,9 +488,9 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("machines", "Machines"), ("services", "Services"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
+    "fr": [("machines", "Machines"), ("agents", "Agents"), ("services", "Services"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("machines", "Machines"), ("services", "Services"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
+    "en": [("machines", "Machines"), ("agents", "Agents"), ("services", "Services"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 # Pages accessibles par le pied de page, pas dans le menu du haut
@@ -545,13 +547,14 @@ def footer(lang):
     labels = dict(NAV[lang])
     serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
     serv += f'<li><a href="{r("machines", lang)}">{"Machines à prix fixe" if lang == "fr" else "Fixed-price machines"}</a></li>'
+    serv += f'<li><a href="{r("agents", lang)}">{"Agents IA" if lang == "fr" else "AI agents"}</a></li>'
     serv += f'<li><a href="{r("test-gratuit", lang)}">{"Test gratuit (2 min)" if lang == "fr" else "Free check (2 min)"}</a></li>'
     serv += f'<li><a href="{r("demo-n8n", lang)}">{"Démo n8n (technique)" if lang == "fr" else "n8n demo (technical)"}</a></li>'
     serv += f'<li><a href="{r("waitlist", lang)}">{"Liste d’attente" if lang == "fr" else "Waitlist"}</a></li>'
     sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS + ("recruit",))
     recr = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("agent",) + RECRUIT_TASK_KEYS)
     recr += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors", "machines"))
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors", "machines", "agents"))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
@@ -669,6 +672,24 @@ def render_page(key, lang, p):
 # ---------------------------------------------------------------------------
 # Blog
 # ---------------------------------------------------------------------------
+def render_agents(lang):
+    title, desc = agents_pages.META[lang]
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+{head_common(lang)}
+<link rel="stylesheet" href="/assets/agents.css?v={agents_pages.CSS_V}">
+{seo_block("agents", lang, title, desc, [breadcrumb_jsonld(lang, "agents", "Agents IA" if lang == "fr" else "AI agents")])}
+</head>
+<body>
+{header(lang, "agents")}
+{agents_pages.main_html(lang, r("machines", lang))}
+{footer(lang)}
+</body>
+</html>
+"""
+
+
 def fmt_date(d, lang):
     y, m, day = d.split("-")
     mois_fr = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
@@ -859,6 +880,9 @@ def main():
             write(ROUTES[key][3], render_page(key, "en", pages_en.PAGES[LEGAL_KEYS[key]]))
         elif typ in ("blog", "post"):
             continue  # générés plus bas
+        elif typ == "agents":
+            for i, lang in enumerate(("fr", "en")):
+                write(ROUTES[key][2 + i], render_agents(lang))
         elif typ == "content":
             fr_slug, en_slug = CONTENT_KEYS[key]
             write(ROUTES[key][2], render_page(key, "fr", pages_fr.PAGES[fr_slug]))
