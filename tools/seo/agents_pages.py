@@ -8,7 +8,7 @@ Les agents ne sont pas encore bâtis : pas de paiement, pas de date promise.
 import html
 import re
 
-CSS_V = "20261223f"
+CSS_V = "20261223g"
 MONTHLY = {"fr": "150 $", "en": "$150"}
 
 AGENTS = [
@@ -102,7 +102,7 @@ def card(a, lang, first=False):
     return (f'<li data-a="{a["id"]}"><a href="#{a["id"]}" data-open draggable="false">'
             f'<img src="/assets/agents/{a["id"]}-p.webp" width="1080" height="1350" alt="" draggable="false" decoding="async">'
             f'<span class="ag-c"><strong>{e(a["name"][lang])}</strong><span>{e(a["line"][lang])}</span>'
-            f'<span class="ag-more"><b>{e(a["price"][lang])}</b> <u>{more}</u></span></span></a></li>')
+            f'<span class="ag-more"><b>{e(a["price"][lang])} + {e(MONTHLY[lang])}{"/mois" if lang == "fr" else "/month"}</b> <u>{more}</u></span></span></a></li>')
 
 
 def close_btn(lang):
