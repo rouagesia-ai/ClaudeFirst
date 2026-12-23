@@ -1,18 +1,15 @@
 """Machines à prix fixe : boutique (/machines/) et une page par machine.
 
-Les portraits viennent d'Echo : assets/machines/<fichier>.webp. Une image absente
-est simplement omise (la carte garde sa couleur).
+Une image par machine dans assets/theme/ (direction « touches », décembre 2026),
+en 800 et 1600 px. Styles : fin de assets/theme.css.
 """
 import html
-import os
 
-SITE = os.path.join(os.path.dirname(__file__), "..", "..", "rouages-ia-deploy-netlify 4")
 CAL = "https://cal.com/rouagesia/appel-decouverte"
-IMG_V = "4"
 
 M = {
     "bilan": dict(
-        key="m-bilan", who={"fr": "L'Inspecteur", "en": "The Inspector"}, num=1, hook={"fr": "Il regarde tout. Il vous dit par où commencer.", "en": "He looks at everything. He tells you where to start."}, order="Bilan IA", price={"fr": "195 $", "en": "$195"},
+        key="m-bilan", order="Bilan IA", price={"fr": "195 $", "en": "$195"},
         name={"fr": "Bilan IA", "en": "AI Review"},
         url={"fr": "/machines/bilan-ia", "en": "/en/machines/ai-review"},
         tag={"fr": "Savoir quoi automatiser en premier", "en": "Know what to automate first"},
@@ -38,7 +35,7 @@ M = {
         demo_p={"fr": "Voici à quoi ressemble un Bilan IA, pour une entreprise fictive.", "en": "Here is what an AI Review looks like, for a fictional business."},
     ),
     "demandes": dict(
-        key="m-demandes", who={"fr": "Le Standardiste", "en": "The Switchboard Operator"}, num=3, hook={"fr": "Tout arrive au même endroit. Rien ne tombe à côté.", "en": "Everything lands in one place. Nothing falls through."}, order="Aucune demande oubliée", price={"fr": "750 $", "en": "$750"},
+        key="m-demandes", order="Aucune demande oubliée", price={"fr": "750 $", "en": "$750"},
         name={"fr": "Aucune demande oubliée", "en": "No request forgotten"},
         url={"fr": "/machines/aucune-demande-oubliee", "en": "/en/machines/no-request-forgotten"},
         tag={"fr": "Répond à chaque demande tout de suite", "en": "Replies to every request right away"},
@@ -64,7 +61,7 @@ M = {
         demo_p={"fr": "Envoyez une fausse demande et regardez ce qui se passe.", "en": "Send a fake request and watch what happens."},
     ),
     "relances": dict(
-        key="m-relances", who={"fr": "Le Revenant", "en": "The Revenant"}, num=2, hook={"fr": "Votre client a dit qu'il revenait. Lui, il y retourne.", "en": "Your customer said he'd get back to you. He goes back."}, order="Je vous reviens", price={"fr": "750 $", "en": "$750"},
+        key="m-relances", order="Je vous reviens", price={"fr": "750 $", "en": "$750"},
         name={"fr": "Je vous reviens", "en": "I'll get back to you"},
         url={"fr": "/machines/je-vous-reviens", "en": "/en/machines/ill-get-back-to-you"},
         tag={"fr": "Relance vos soumissions sans réponse", "en": "Follows up on your unanswered quotes"},
@@ -92,8 +89,8 @@ M = {
     "entretien": dict(
         key="m-entretien", order="Entretien mensuel", price={"fr": "150 $/mois", "en": "$150/mo"},
         name={"fr": "Entretien mensuel", "en": "Monthly maintenance"},
-        who={"fr": "Le Soudeur", "en": "The Welder"}, num=4,
-        hook={"fr": "Il passe avant que ça grince.", "en": "He drops by before it squeaks."},
+       
+       
         url={"fr": "/machines/entretien-mensuel", "en": "/en/machines/monthly-maintenance"},
         tag={"fr": "Garde votre machine en marche", "en": "Keeps your machine running"},
         title={"fr": "Entretien mensuel, 150 $/mois : votre machine surveillée | Rouages IA",
@@ -115,10 +112,10 @@ M = {
         note={"fr": "Facturé au mois, jamais obligatoire. Il commence quand votre machine est livrée.",
               "en": "Billed monthly, never required. It starts once your machine is delivered."},
         demo_h={"fr": "La tournée du mois", "en": "The monthly round"},
-        demo_p={"fr": "Lancez la tournée et regardez le Soudeur vérifier une machine.", "en": "Start the round and watch the Welder check a machine."},
+        demo_p={"fr": "Lancez la tournée et regardez la vérification d'une machine.", "en": "Start the round and watch a machine being checked."},
     ),
 }
-ORDER = ("demandes", "relances", "bilan", "entretien")
+ORDER = ("bilan", "relances", "demandes", "entretien")
 ARROW = '<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>'
 
 
@@ -129,13 +126,10 @@ def e(s):
 FILE = {"bilan": "bilan-ia", "demandes": "aucune-demande-oubliee", "relances": "je-vous-reviens", "entretien": "entretien-mensuel"}
 
 
-def img(mid, cls, eager=False):
-    f = FILE[mid]
-    for ext in ("webp", "png"):
-        if os.path.exists(os.path.join(SITE, "assets", "machines", f"{f}.{ext}")):
-            load = "eager" if eager else "lazy"
-            return f'<img class="{cls}" src="/assets/machines/{f}.{ext}?v={IMG_V}" alt="" width="1200" height="1200" loading="{load}" decoding="async">'
-    return ""
+def img(mid, sizes, eager=False):
+    u = f"/assets/theme/{FILE[mid]}"
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img src="{u}-800.webp" srcset="{u}-800.webp 800w, {u}-1600.webp 1600w" sizes="{sizes}" alt="" width="1600" height="1000" {load}>'
 
 
 def hub_url(lang):
@@ -147,18 +141,13 @@ def order_href(mid, lang):
     return f'{hub_url(lang)}?machine={quote(M[mid]["order"])}#commander'
 
 
-def card(mid, lang):
+def card(mid, lang, small=False, eager=False):
     m = M[mid]
-    fr = lang == "fr"
-    return f'''    <a class="mcard mc-{mid}" href="{m["url"][lang]}">
-      <span class="mcard-art">{img(mid, "mcard-img")}</span>
-      <span class="mcard-body">
-        <span class="mcard-top"><span class="mcard-who">{e(m["who"][lang])}</span><span class="mcard-num">{m["num"]} {"sur" if fr else "of"} 4</span></span>
-        <span class="mcard-tag">{e(m["tag"][lang])}</span>
-        <span class="mcard-row"><span>Machine</span><span class="mcard-name">{e(m["name"][lang])}</span></span>
-        <span class="mcard-row"><span>{"Prix" if fr else "Price"}</span><span class="mcard-price">{m["price"][lang]}</span></span>
-        <span class="mcard-go">{"Voir la machine" if fr else "See the machine"}{ARROW}</span>
-      </span>
+    tag = "" if small else f'<span class="mtile-tag">{e(m["tag"][lang])}</span>'
+    sizes = "(max-width:980px) 60vw, 420px" if small else "(max-width:700px) 92vw, 50vw"
+    return f'''    <a class="mtile mt-{FILE[mid]}" href="{m["url"][lang]}">
+      {img(mid, sizes, eager)}
+      <span class="mtile-txt"><b>{e(m["name"][lang])}</b>{tag}<span class="mtile-price">{m["price"][lang]}</span></span>
     </a>'''
 
 
@@ -206,14 +195,15 @@ def order_form(lang):
 def hub(lang):
     fr = lang == "fr"
     L = (lambda a, b: a if fr else b)
-    cards = "\n".join(card(k, lang) for k in ORDER)
+    cards = "\n".join(card(k, lang, eager=i < 2) for i, k in enumerate(ORDER))
+    note = f'''
+  <p class="mnote">{L("Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.", "Same scope, same price and same timeline for every business. You order, we check that your tools are compatible, then you pay and we install.")}</p>'''
     body = f'''
-<section class="block">
-  <div class="mcard-grid">
+<section class="block mhub">
+  <div class="mgrid">
 {cards}
-  </div>
+  </div>{note}
 </section>
-
 <section class="block prose">
   <h2>{L("Comment on commande", "How ordering works")}</h2>
   <ol>
@@ -232,9 +222,9 @@ def hub(lang):
         title=L("Nos machines à prix fixe : Bilan IA, demandes, relances | Rouages IA", "Our fixed-price machines: AI Review, requests, follow-ups | Rouages IA"),
         desc=L("Des automatisations prêtes à installer, au même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » 750 $, « Je vous reviens » 750 $.", "Ready-to-install automations at the same price for everyone: AI Review $195, “No request forgotten” $750, “I'll get back to you” $750."),
         crumb=L("Nos machines", "Our machines"),
-        eyebrow=L("Prix fixes, même chose pour tout le monde", "Fixed prices, the same for everyone"),
-        h1=L("Nos machines", "Our machines"),
-        lead=L("Chaque machine fait une seule chose, bien. Même contenu, même prix et même délai pour toutes les entreprises. Vous commandez, on vérifie que vos outils sont compatibles, puis vous payez et on installe.", "Each machine does one thing, well. Same scope, same price and same timeline for every business. You order, we check that your tools are compatible, then you pay and we install."),
+        eyebrow=L("Nos machines à prix fixe", "Our fixed-price machines"),
+        h1=L("Quatre machines, un prix fixe chacune", "Four machines, one fixed price each"),
+        lead=L("Des automatisations prêtes à installer dans les outils que vous avez déjà. Chaque machine fait une seule chose, et elle la fait bien.", "Ready-to-install automations that run in the tools you already have. Each machine does one thing, and does it well."),
         body=body)
 
 
@@ -245,12 +235,16 @@ def machine(mid, lang):
     steps = "".join(f'<li><span class="mp-n">{i}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, (t, d) in enumerate(m["steps"][lang], 1))
     incl = "".join(f"<li>{e(x)}</li>" for x in m["incl"][lang])
     excl = "".join(f"<li>{e(x)}</li>" for x in m["excl"][lang])
-    others = "".join(card(k, lang) for k in ORDER if k != mid)
+    others = "".join(card(k, lang, small=True) for k in ORDER if k != mid)
     cmd = L("Commander l'entretien", "Order maintenance") if mid == "entretien" else L("Commander cette machine", "Order this machine")
     hero_extra = f'''
-  <p class="mhero-hook">{e(m["hook"][lang])}</p>
-  <div class="mhero-side">{img(mid, "mhero-img", True)}<span class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></span><span class="mhero-who">{e(m["who"][lang])}, {m["num"]} {L("sur", "of")} 4</span></div>
-  <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a><a class="mhero-demo" href="#demo">{L("Voir la démo", "See the demo")}</a></div>'''
+  <div class="mhero-fond" aria-hidden="true" style="background-image:url(/assets/theme/{FILE[mid]}-flou.webp)"></div>
+  <div class="mhero-art mt-{FILE[mid]}">{img(mid, "(max-width:760px) 160vw, 1100px", True)}<span class="mhero-logo" aria-hidden="true"></span></div>
+  <div class="mhero-buy">
+    <img class="mhero-icone" src="/assets/theme/{FILE[mid]}-icone.webp" alt="" width="192" height="192">
+    <p class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></p>
+    <div class="mhero-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a><a class="btn-ghost" href="#demo">{L("Voir la démo", "See the demo")}</a></div>
+  </div>'''
     body = f'''
 <section class="block mp-steps-wrap">
   <h2>{L("Comment elle marche", "How it works")}</h2>
@@ -261,7 +255,7 @@ def machine(mid, lang):
   <div class="mp-demo-head"><h2>{e(m["demo_h"][lang])}</h2><span class="stamp-demo">{L("DÉMO / CONCEPT", "DEMO / CONCEPT")}</span></div>
   <p class="mp-demo-p">{e(m["demo_p"][lang])} {L("Les noms et les données sont fictifs.", "Names and data are fictional.")}</p>
   <div class="mdemo mc-{mid}" data-demo="{mid}" data-lang="{lang}" aria-live="polite"><noscript><p>{L("La démo fonctionne avec JavaScript.", "The demo needs JavaScript.")}</p></noscript></div>
-  <script src="/assets/machines-demo.js?v=5" defer></script>
+  <script src="/assets/machines-demo.js?v=7" defer></script>
 </section>
 
 <section class="block mp-scope">
@@ -269,22 +263,24 @@ def machine(mid, lang):
   <div><h2>{L("Pas inclus", "Not included")}</h2><ul class="mp-out">{excl}</ul></div>
 </section>
 
-<section class="block mp-buy mc-{mid}">
+<section class="mp-buy">
+  <div class="mp-buy-in">
   <div class="mp-buy-price">{m["price"][lang]}<small>{L("prix fixe, taxes en sus si applicables", "fixed price, plus applicable taxes")}</small></div>
   <p>{m["note"][lang]}</p>
   <div class="mp-buy-actions"><a class="btn-ink" href="{order_href(mid, lang)}">{e(cmd)}{ARROW}</a>
   <a class="mp-buy-cal" href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>{L("Une question? Appel de 20 min", "A question? 20-min call")}</a></div>
   <p class="machine-small">{L("Aucun paiement à la commande. On vérifie d'abord que vos outils sont compatibles.", "No payment when you order. We first check that your tools are compatible.")}</p>
+  </div>
+  <div class="mp-buy-art mt-{FILE[mid]}">{img(mid, "(max-width:980px) 92vw, 45vw")}</div>
 </section>
 
 <section class="block">
   <h2>{L("Les autres machines", "The other machines")}</h2>
-  <div class="mcard-grid mcard-grid-3">{others}</div>
+  <div class="mgrid mgrid-3">{others}</div>
 </section>
 '''
-    L = (lambda a, b: a if fr else b)
     return dict(title=m["title"][lang], desc=m["desc"][lang], crumb=m["name"][lang],
-                eyebrow=L("Machine « " + m["name"][lang] + " »", "The “" + m["name"][lang] + "” machine"), h1=m["tag"][lang],
+                eyebrow=m["name"][lang], h1=m["tag"][lang],
                 lead=m["lead"][lang], body=body, hero_class=f"mhero mc-{mid}", hero_extra=hero_extra)
 
 

@@ -37,17 +37,17 @@
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script data-ga="G-9M5EVNJFSD" defer="" src="/assets/consent.js"></script>
-<link as="font" crossorigin="" href="/assets/fonts/archivo-latin-1.woff2" rel="preload" type="font/woff2"/>
-<link href="/assets/fonts.css" rel="stylesheet"/>
+<link as="font" crossorigin="" href="/assets/fonts/funnel-display-latin.woff2" rel="preload" type="font/woff2"/>
+<link href="/assets/fonts.css?v=2" rel="stylesheet"/>
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", {origin:"https://cal.com"});
-  Cal("ui", {styles:{branding:{brandColor:"#C6F432"}}, hideEventTypeDetails:false, layout:"month_view"});
+  Cal("ui", {styles:{branding:{brandColor:"#F3F1EC"}}, hideEventTypeDetails:false, layout:"month_view"});
   const CAL_LINK = "rouagesia/appel-decouverte";
 </script>
-<link href="/assets/home.css?v=20261222a" rel="stylesheet"/>
-<link href="/assets/pages.css?v=20261219e" rel="stylesheet"/>
-<script defer="" src="/assets/halftone-cursor.js?v=20261215e"></script>
+<link href="/assets/home.css?v=20261222w" rel="stylesheet"/>
+<link href="/assets/pages.css?v=20261222w" rel="stylesheet"/>
+<link href="/assets/theme.css?v=20261223g" rel="stylesheet"/>
 </head>
 <body>
 <header id="siteHeader">
@@ -55,10 +55,8 @@
 <nav id="siteNav"><ul>
 <li><a data-en="Services" data-fr="Services" href="/en/business-automation">Services</a></li>
 <li><a data-en="Industries" data-fr="Secteurs" href="/en/industries/">Industries</a></li><li><a data-en="Machines" data-fr="Machines" href="/en/machines/">Machines</a></li>
-<li><a data-en="Use cases" data-fr="Cas d'usage" href="/en/use-cases">Use cases</a></li>
 <li><a class="nav-demo" data-en="Demo" data-fr="Démo" href="/en/demo-resume-screening">Demo</a></li>
 <li><a aria-current="page" data-en="Pricing" data-fr="Forfaits" href="/en/pricing">Pricing</a></li>
-<li><a data-en="FAQ" data-fr="FAQ" href="/en/faq">FAQ</a></li>
 <li><a data-en="About" data-fr="À propos" href="/en/about">About</a></li>
 <li><a data-en="Blog" data-fr="Blog" href="/en/blog/">Blog</a></li>
 </ul></nav>
@@ -73,6 +71,7 @@
 <main id="contenu">
 <section class="detail-hero">
 <a class="back" href="/en/pricing">← <span data-en="Back to pricing" data-fr="Retour aux forfaits">Back to pricing</span></a>
+<!-- det:art --><div class="ph-art"><svg aria-hidden="true" class="gl" focusable="false" viewbox="-.05 -.05 7.1 7.1"><path class="gl-d" d="M0.5 0.5h0M2.5 0.5h0M4.5 0.5h0M6.5 0.5h0M0.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M6.5 2.5h0M2.5 3.5h0M4.5 3.5h0M0.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M6.5 4.5h0M0.5 6.5h0M2.5 6.5h0M4.5 6.5h0M6.5 6.5h0"></path><path class="gl-f" d="M1 0h1v1h-1zM3 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1z"></path><circle class="gl-o" cx="3.5" cy="3.5" r=".36"></circle></svg></div><!-- /det -->
 <div class="detail-tag" data-en="Custom projects" data-fr="Projets sur mesure">Custom projects</div>
 <h1 data-en="Complete AI Suite" data-fr="Suite IA Complète">Complete AI Suite</h1>
 <div class="detail-amount"><span class="from" data-en="From" data-fr="À partir de">From</span>$5,500<span data-en="depending on project scope" data-fr="selon la portée du projet">depending on project scope</span></div>
@@ -99,6 +98,11 @@
 </section>
 <section class="detail-more">
 <p class="detail-for" data-en-html='Who is it for? A small business with several things to connect: multiple automations, a CRM, an AI agent that answers your customers. The exact scope is set with you before we start. See &lt;a href="/cas-usage"&gt;examples (DEMO / CONCEPT)&lt;/a&gt;.' data-fr-html='Pour qui? Une PME qui a plusieurs choses à brancher ensemble : plusieurs automatisations, un CRM, un agent IA qui répond à vos clients. La portée exacte est établie avec vous avant de commencer. Voyez des &lt;a href="/cas-usage"&gt;exemples (DÉMO / CONCEPT)&lt;/a&gt;.'>Who is it for? A small business with several things to connect: multiple automations, a CRM, an AI agent that answers your customers. The exact scope is set with you before we start. See <a href="/en/use-cases">examples (DEMO / CONCEPT)</a>.</p>
+<!-- det:journal --><section class="journal">
+<div class="jr-head"><h2 data-en="A conversation on a Sunday evening" data-fr="Une conversation un dimanche soir">A conversation on a Sunday evening</h2><p data-en="Example of a candidate writing on an agency's website." data-fr="Exemple d'un candidat qui écrit sur le site d'un cabinet.">Example of a candidate writing on an agency's website.</p><span class="tag-demo" data-en="DEMO / CONCEPT" data-fr="DÉMO / CONCEPT">DEMO / CONCEPT</span></div>
+<ol class="jr"><li><span class="jr-t" data-en="Sunday, 8:12 pm" data-fr="Dimanche, 20 h 12">Sunday, 8:12 pm</span><p data-en="“Is the job in Laval still open?” The agent says it is an AI assistant and answers from your job postings." data-fr="« Le poste à Laval est-il encore ouvert? » L'agent se présente comme un assistant IA et répond à partir de vos postes.">“Is the job in Laval still open?” The agent says it is an AI assistant and answers from your job postings.</p><span class="jr-w" data-en="Automatic" data-fr="Automatique">Automatic</span></li><li><span class="jr-t" data-en="8:14 pm" data-fr="20 h 14">8:14 pm</span><p data-en="It asks the questions you chose: schedule, licences, availability." data-fr="Il pose les questions que vous avez choisies : horaire, permis, disponibilité.">It asks the questions you chose: schedule, licences, availability.</p><span class="jr-w" data-en="Automatic" data-fr="Automatique">Automatic</span></li><li><span class="jr-t" data-en="8:17 pm" data-fr="20 h 17">8:17 pm</span><p data-en="The candidate asks for the exact salary. It is not in your information: the agent says so and passes the question on." data-fr="On lui demande le salaire exact. Ce n'est pas dans vos informations : il le dit et transmet la question.">The candidate asks for the exact salary. It is not in your information: the agent says so and passes the question on.</p><span class="jr-w" data-en="Automatic" data-fr="Automatique">Automatic</span></li><li><span class="jr-t" data-en="8:18 pm" data-fr="20 h 18">8:18 pm</span><p data-en="It offers three open slots and books a call on Monday." data-fr="Il propose trois plages libres et réserve un appel lundi.">It offers three open slots and books a call on Monday.</p><span class="jr-w" data-en="Automatic" data-fr="Automatique">Automatic</span></li><li class="is-you"><span class="jr-t" data-en="Monday, 8:30 am" data-fr="Lundi, 8 h 30">Monday, 8:30 am</span><p data-en="The recruiter reads the summary and answers the salary question." data-fr="Le recruteur lit le résumé et répond à la question du salaire.">The recruiter reads the summary and answers the salary question.</p><span class="jr-w" data-en="Your team" data-fr="Votre équipe">Your team</span></li></ol>
+<p class="jr-note" data-en="Illustrative scenario, not a real client." data-fr="Scénario illustratif, pas un client réel.">Illustrative scenario, not a real client.</p>
+</section><!-- /det -->
 <h2 data-en="How it works" data-fr="Comment ça se passe">How it works</h2>
 <ol class="detail-steps"><li><h3 data-en="We talk for 20 minutes." data-fr="On se parle 20 minutes.">We talk for 20 minutes.</h3><p data-en-html="You explain how things work for you today and what wastes your time." data-fr-html="Vous nous expliquez comment ça fonctionne chez vous aujourd'hui et ce qui vous fait perdre du temps.">You explain how things work for you today and what wastes your time.</p></li><li><h3 data-en="You get a written proposal." data-fr="Vous recevez une proposition écrite.">You get a written proposal.</h3><p data-en-html="What we would do, with which tools, the timeline and the exact price. Nothing is paid before you accept it." data-fr-html="Ce qu'on ferait, avec quels outils, le délai et le prix exact. Rien n'est payé avant que vous l'acceptiez.">What we would do, with which tools, the timeline and the exact price. Nothing is paid before you accept it.</p></li><li><h3 data-en="We build it and test it with you." data-fr="On le monte et on le teste avec vous.">We build it and test it with you.</h3><p data-en-html="On real cases, then we adjust based on what gets stuck." data-fr-html="Sur de vrais dossiers, puis on ajuste selon ce qui accroche.">On real cases, then we adjust based on what gets stuck.</p></li></ol>
 <h2 data-en="Questions about this plan" data-fr="Questions sur ce forfait">Questions about this plan</h2>

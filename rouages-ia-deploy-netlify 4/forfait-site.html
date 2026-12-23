@@ -36,18 +36,18 @@
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
-<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=2">
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", {origin:"https://cal.com"});
-  Cal("ui", {styles:{branding:{brandColor:"#C6F432"}}, hideEventTypeDetails:false, layout:"month_view"});
+  Cal("ui", {styles:{branding:{brandColor:"#F3F1EC"}}, hideEventTypeDetails:false, layout:"month_view"});
   const CAL_LINK = "rouagesia/appel-decouverte";
 </script>
 
-<link rel="stylesheet" href="/assets/home.css?v=20261222a">
-<link rel="stylesheet" href="/assets/pages.css?v=20261219e">
-<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
+<link rel="stylesheet" href="/assets/home.css?v=20261222w">
+<link rel="stylesheet" href="/assets/pages.css?v=20261222w">
+<link rel="stylesheet" href="/assets/theme.css?v=20261223g">
 </head>
 <body>
 <header id="siteHeader">
@@ -55,10 +55,8 @@
   <nav id="siteNav"><ul>
     <li><a href="/automatisation-pme" data-fr="Services" data-en="Services">Services</a></li>
     <li><a href="/secteurs/" data-fr="Secteurs" data-en="Industries">Secteurs</a></li><li><a href="/machines/" data-fr="Machines" data-en="Machines">Machines</a></li>
-    <li><a href="/cas-usage" data-fr="Cas d'usage" data-en="Use cases">Cas d'usage</a></li>
     <li><a href="/demo-tri-cv" class="nav-demo" data-fr="Démo" data-en="Demo">Démo</a></li>
     <li><a href="/forfaits" aria-current="page" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
-    <li><a href="/faq" data-fr="FAQ" data-en="FAQ">FAQ</a></li>
     <li><a href="/a-propos" data-fr="À propos" data-en="About">À propos</a></li>
     <li><a href="/blog/" data-fr="Blog" data-en="Blog">Blog</a></li>
   </ul></nav>
@@ -76,6 +74,7 @@
 <main id="contenu">
 <section class="detail-hero">
   <a href="/forfaits" class="back">&larr; <span data-fr="Retour aux forfaits" data-en="Back to pricing">Retour aux forfaits</span></a>
+<!-- det:art --><div class="ph-art"><svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 2.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M1.5 3.5h0M2.5 3.5h0M1.5 4.5h0M2.5 4.5h0M1.5 5.5h0M2.5 5.5h0M2.5 6.5h0"/><path class="gl-f" d="M0 1a1 1 0 0 1 1-1v1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0a1 1 0 0 1 1 1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 7a1 1 0 0 1-1-1h1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM7 6a1 1 0 0 1-1 1v-1z"/><circle class="gl-o" cx="1.5" cy="1.5" r=".36"/></svg></div><!-- /det -->
   <div class="detail-tag" data-fr="Site web" data-en="Website">Site web</div>
   <h1 data-fr="Forfait Site" data-en="Website Plan">Forfait Site</h1>
   <div class="detail-amount"><span class="from" data-fr="À partir de" data-en="From">À partir de</span>1 500 $<span data-fr="paiement unique" data-en="one-time payment">paiement unique</span></div>
@@ -105,6 +104,11 @@
 
 <section class="detail-more">
   <p class="detail-for" data-fr-html="Pour qui? Une PME qui n&#x27;a pas encore de site, ou dont le site date et ne lui amène plus de demandes. Vous voulez aussi automatiser des tâches? Regardez le forfait &lt;a href=&quot;/forfait-site-automatisation&quot;&gt;Site + Automatisation&lt;/a&gt;." data-en-html="Who is it for? A small business without a website yet, or whose site is outdated and no longer brings in requests. Want to automate tasks too? See the &lt;a href=&quot;/forfait-site-automatisation&quot;&gt;Website + Automation&lt;/a&gt; plan.">Pour qui? Une PME qui n'a pas encore de site, ou dont le site date et ne lui amène plus de demandes. Vous voulez aussi automatiser des tâches? Regardez le forfait <a href="/forfait-site-automatisation">Site + Automatisation</a>.</p>
+<!-- det:journal --><section class="journal">
+  <div class="jr-head"><h2 data-fr="De l&#x27;appel à la mise en ligne" data-en="From first call to launch">De l'appel à la mise en ligne</h2><p data-fr="Exemple d&#x27;un site vitrine de cinq pages, livré en 5 à 10 jours ouvrables." data-en="Example of a five-page website, delivered in 5 to 10 business days.">Exemple d'un site vitrine de cinq pages, livré en 5 à 10 jours ouvrables.</p><span class="tag-demo" data-fr="DÉMO / CONCEPT" data-en="DEMO / CONCEPT">DÉMO / CONCEPT</span></div>
+  <ol class="jr"><li class="is-you"><span class="jr-t" data-fr="L&#x27;appel" data-en="The call">L'appel</span><p data-fr="Vous expliquez votre entreprise, vos clients et ce que le site doit faire." data-en="You explain your business, your customers and what the website should do.">Vous expliquez votre entreprise, vos clients et ce que le site doit faire.</p><span class="jr-w" data-fr="Vous" data-en="You">Vous</span></li><li><span class="jr-t" data-fr="La proposition" data-en="The proposal">La proposition</span><p data-fr="Vous recevez les pages prévues, le délai et le prix exact, par écrit." data-en="You get the planned pages, the timeline and the exact price, in writing.">Vous recevez les pages prévues, le délai et le prix exact, par écrit.</p><span class="jr-w" data-fr="Rouages IA" data-en="Rouages IA">Rouages IA</span></li><li><span class="jr-t" data-fr="La première version" data-en="The first version">La première version</span><p data-fr="Vous voyez le site sur un lien privé, sur téléphone et sur ordinateur." data-en="You see the website on a private link, on phone and computer.">Vous voyez le site sur un lien privé, sur téléphone et sur ordinateur.</p><span class="jr-w" data-fr="Rouages IA" data-en="Rouages IA">Rouages IA</span></li><li class="is-you"><span class="jr-t" data-fr="Vos commentaires" data-en="Your comments">Vos commentaires</span><p data-fr="Vous dites ce qui doit changer. On ajuste." data-en="You say what needs to change. We adjust.">Vous dites ce qui doit changer. On ajuste.</p><span class="jr-w" data-fr="Vous" data-en="You">Vous</span></li><li><span class="jr-t" data-fr="La mise en ligne" data-en="The launch">La mise en ligne</span><p data-fr="Le site est publié. Les ajustements mineurs sont inclus pendant 30 jours." data-en="The website goes live. Minor adjustments are included for 30 days.">Le site est publié. Les ajustements mineurs sont inclus pendant 30 jours.</p><span class="jr-w" data-fr="Rouages IA" data-en="Rouages IA">Rouages IA</span></li></ol>
+  <p class="jr-note" data-fr="Scénario illustratif, pas un client réel." data-en="Illustrative scenario, not a real client.">Scénario illustratif, pas un client réel.</p>
+</section><!-- /det -->
   <h2 data-fr="Comment ça se passe" data-en="How it works">Comment ça se passe</h2>
   <ol class="detail-steps"><li><h3 data-fr="On se parle 20 minutes." data-en="We talk for 20 minutes.">On se parle 20 minutes.</h3><p data-fr-html="Vous nous expliquez comment ça fonctionne chez vous aujourd&#x27;hui et ce qui vous fait perdre du temps." data-en-html="You explain how things work for you today and what wastes your time.">Vous nous expliquez comment ça fonctionne chez vous aujourd'hui et ce qui vous fait perdre du temps.</p></li><li><h3 data-fr="Vous recevez une proposition écrite." data-en="You get a written proposal.">Vous recevez une proposition écrite.</h3><p data-fr-html="Ce qu&#x27;on ferait, avec quels outils, le délai et le prix exact. Rien n&#x27;est payé avant que vous l&#x27;acceptiez." data-en-html="What we would do, with which tools, the timeline and the exact price. Nothing is paid before you accept it.">Ce qu'on ferait, avec quels outils, le délai et le prix exact. Rien n'est payé avant que vous l'acceptiez.</p></li><li><h3 data-fr="On le monte et on le teste avec vous." data-en="We build it and test it with you.">On le monte et on le teste avec vous.</h3><p data-fr-html="Sur de vrais dossiers, puis on ajuste selon ce qui accroche." data-en-html="On real cases, then we adjust based on what gets stuck.">Sur de vrais dossiers, puis on ajuste selon ce qui accroche.</p></li></ol>
   <h2 data-fr="Questions sur ce forfait" data-en="Questions about this plan">Questions sur ce forfait</h2>
