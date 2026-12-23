@@ -1,10 +1,9 @@
-/* Page Agents IA : photos aux couleurs de film, gros grain, noms en Gasoek One (OFL).
+/* Page Agents IA : photos aux couleurs de film, gros grain, noms en Funnel Sans.
    Chargée après theme.css, seulement sur /agents-ia et /en/ai-agents. */
-@font-face{font-family:'Gasoek One';font-weight:400;font-display:swap;src:url(/assets/fonts/gasoek-one-latin.woff2) format('woff2');}
 [data-a=factures]{--c:#C9C08A;}[data-a=comptes]{--c:#F0B9A6;}[data-a=avis]{--c:#A9C8DE;}[data-a=rendez-vous]{--c:#F0A07E;}
 body::before{display:none;}
 .ag-page{padding:0;}
-.ag-page h1,.ag-page h2,.ag-slats span{font-family:'Gasoek One','Funnel Display',sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1;text-wrap:balance;}
+.ag-page h1,.ag-page h2,.ag-slats span{font-family:'Funnel Sans',sans-serif;font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:balance;}
 
 /* Haut : quatre bandes qui s'ouvrent */
 .ag-hero{display:flex;flex-direction:column;min-height:100svh;padding:clamp(104px,15vh,150px) 0 0;}
@@ -28,9 +27,8 @@ body::before{display:none;}
 .ag-photo img{width:100%;height:100%;object-fit:cover;display:block;}
 .ag-photo::before{background:linear-gradient(to top,rgba(11,11,12,.8),rgba(11,11,12,.12) 60%,rgba(11,11,12,0));}
 .ag-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:48px;align-items:end;width:100%;padding:72px var(--pad) 56px;}
-.ag-title h2{font-size:min(calc(13vw - 72px),7.4vw,142px);line-height:.94;margin:0;color:#F3F1EC;}
+.ag-title h2{font-size:min(calc(15vw - 80px),8.4vw,160px);line-height:.96;margin:0;color:#F3F1EC;}
 .ag-title #t-rendez-vous{white-space:nowrap;}
-:lang(en) .ag-title #t-rendez-vous{letter-spacing:-.03em;zoom:.88;}
 .ag-title p{max-width:34ch;margin-top:22px;font-size:clamp(18px,1.5vw,25px);line-height:1.4;color:#F3F1EC;}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
   .ag-photo img{animation:ag-lent linear both;animation-timeline:view();}
@@ -80,7 +78,7 @@ body::before{display:none;}
   .ag-slats span{left:var(--pad);bottom:18px;font-size:25px;}
   .ag-slats a::before{background:linear-gradient(to top,rgba(11,11,12,.6),rgba(11,11,12,.05));}
   .ag-in{grid-template-columns:minmax(0,1fr);gap:30px;padding:46vw var(--pad) 28px;}
-  .ag-title h2{font-size:clamp(34px,12.2vw,84px);}
+  .ag-title h2{font-size:clamp(38px,14vw,96px);}
   .ag-photo img{object-position:top;}
   .ag-photo::before{background:linear-gradient(to bottom,rgba(11,11,12,0) 60px,rgba(11,11,12,.5) 58vw,rgba(11,11,12,.62) 96vw,rgba(11,11,12,.8));}
   .ag-demo{padding:22px 20px 18px;}
