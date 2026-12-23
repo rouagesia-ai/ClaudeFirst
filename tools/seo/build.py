@@ -149,10 +149,10 @@ LEGAL_KEYS = {"terms": "terms", "privacy": "privacy"}
 # Titres et descriptions des pages existantes
 EXISTING_META = {
     "home": dict(
-        fr=("Rouages IA | Automatisation pour PME au Québec, à prix fixe",
-            "Quatre machines d'automatisation à prix fixe pour les PME du Québec : Bilan IA 195 $, relance des soumissions 750 $, réponse aux demandes 750 $, entretien 150 $/mois."),
-        en=("Rouages IA | Fixed-Price Automation for Quebec Businesses",
-            "Four fixed-price automation machines for Quebec small businesses: AI Review $195, quote follow-ups $750, request replies $750, maintenance $150/month.")),
+        fr=("Rouages IA | Automatisation et IA pour PME au Québec",
+            "Automatisations n8n, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes et documents. Prix à partir de 750 $. Appel de 20 minutes."),
+        en=("Rouages IA | Automation and AI for Quebec Small Businesses",
+            "n8n automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests and documents. Starting prices from $1,500. 20-minute call.")),
     "p-site": dict(
         fr=("Forfait Site web sur mesure dès 1 500 $ | Rouages IA",
             "Site vitrine sur mesure jusqu'à 5 pages, formulaire avec notification, mise en ligne incluse. Livré en 5 à 10 jours ouvrables. Dès 1 500 $."),
@@ -488,9 +488,9 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("machines", "Machines"), ("agents", "Agents"), ("services", "Services"), ("sectors", "Secteurs"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
+    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("machines", "Machines"), ("agents", "Agents"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("machines", "Machines"), ("agents", "Agents"), ("services", "Services"), ("sectors", "Industries"), ("usecases", "Use cases"), ("demo", "Demo"),
+    "en": [("services", "Services"), ("sectors", "Industries"), ("machines", "Machines"), ("agents", "Agents"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
 # Pages accessibles par le pied de page, pas dans le menu du haut
@@ -586,7 +586,7 @@ def head_common(lang):
 <link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2">
 <link rel="stylesheet" href="/assets/site.css?v=20261222w">
-<link rel="stylesheet" href="/assets/theme.css?v=20261223h">
+<link rel="stylesheet" href="/assets/theme.css?v=20261223g">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#F3F1EC"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
