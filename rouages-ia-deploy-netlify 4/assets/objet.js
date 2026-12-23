@@ -34,13 +34,8 @@
   function size(){
     w = box.clientWidth; h = box.clientHeight; k = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(w * k); cv.height = Math.round(h * k);
-    var foot = document.querySelector('.hero-foot'), haut = foot ? foot.offsetTop : h * .8;
-    if (w > 760) {
-      /* même axe que la phrase */
-      s = Math.min((h - 76) * .42, w * .22); ox = w * .74 - s / 2; oy = (foot ? haut + foot.offsetHeight / 2 : h / 2) - s / 2;
-    } else {
-      s = Math.min(haut - 160, w * .42); ox = (w - s) / 2; oy = 84 + (haut - 120 - s) / 2;
-    }
+    /* place partagée avec le passage entre les pages (passage.js) */
+    var p = placeLettre(box); s = p.s; ox = p.x; oy = p.y;
   }
   function ease(x){ x = x < 0 ? 0 : x > 1 ? 1 : x; return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function module(x, y, u, m){
@@ -85,6 +80,8 @@
   }
   function go(){ if (!raf) raf = requestAnimationFrame(loop); }
   window.addEventListener('resize', size);
+  /* la lettre du passage est un R : reprendre au même endroit */
+  window.addEventListener('passage-fini', function(){ t = 0; draw(0); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen = e[0].isIntersecting; if (seen) go(); }).observe(box);
   document.addEventListener('visibilitychange', go);
   go();

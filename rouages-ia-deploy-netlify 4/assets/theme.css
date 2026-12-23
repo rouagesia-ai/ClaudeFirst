@@ -431,3 +431,33 @@ html::after{content:'';position:fixed;inset:0;z-index:45;pointer-events:none;bac
 .toc a{display:block;padding:8px 0;color:#BDBAB3;text-decoration:none;font-size:16px;line-height:1.4;}
 .toc a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--fil);text-underline-offset:4px;}
 .post-body h2[id]{scroll-margin-top:110px;}
+
+/* ===== Passage d'une page à l'autre (assets/passage.js) =====
+   Le point rouge part du clic, le dessin de la page se monte, puis se pose à sa place. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto;}}
+.passage-point,.passage-dessin{position:fixed;z-index:200;pointer-events:none;}
+.passage-point{border-radius:50%;background:var(--fil);view-transition-name:passage-point;}
+.passage-dessin{view-transition-name:passage-dessin;}
+.passage-dessin svg{display:block;width:100%;height:100%;overflow:visible;fill:#F3F1EC;stroke:#F3F1EC;stroke-width:.03;}
+.passage-dessin path{transform-box:fill-box;transform-origin:center;animation:passage-module .22s cubic-bezier(.2,.8,.2,1) both;}
+.passe #siteHeader,.passe .site-header{view-transition-name:entete;}
+.passe::view-transition{pointer-events:none;}
+.passe::view-transition-old(root),.passe::view-transition-new(root){animation-duration:.2s;}
+/* pendant le passage, le vrai dessin attend que l'autre se pose */
+.passe-pose .ph-art .gl-f,.passe-pose .ph-art .gl-o,.passe-pose .objet canvas{visibility:hidden;}
+.dessin-pose .ph-art .gl-f,.dessin-pose .ph-art .gl-o{animation:none;}
+.passe-dessin::view-transition-old(root){animation:passage-sort .22s ease-out both;}
+.passe-dessin::view-transition-new(root){animation:passage-entre .3s .54s cubic-bezier(.2,.7,.2,1) both;}
+.passe-pose::view-transition-new(root){animation-delay:.4s;}
+.passe-dessin::view-transition-image-pair(root){isolation:auto;}
+.passe-dessin::view-transition-group(passage-point){z-index:2;animation-duration:.3s;animation-timing-function:cubic-bezier(.5,0,.1,1);}
+.passe-dessin::view-transition-old(passage-point){display:none;}
+.passe-dessin::view-transition-new(passage-point),.passe-dessin::view-transition-new(passage-dessin){mix-blend-mode:normal;animation:passage-part .16s .42s ease-in both;}
+.passe-pose::view-transition-new(passage-point),.passe-pose::view-transition-new(passage-dessin){transform-origin:0 0;animation:passage-pose .38s .38s cubic-bezier(.6,0,.1,1) both;}
+.passe-pose::view-transition-new(passage-point){transform-origin:50% 50%;animation-name:passage-pose-point;}
+@keyframes passage-module{from{transform:scale(0);}}
+@keyframes passage-sort{to{opacity:0;}}
+@keyframes passage-entre{from{opacity:0;transform:translateY(18px);}}
+@keyframes passage-part{from{opacity:1;}to{opacity:0;transform:scale(.7);}}
+@keyframes passage-pose{from{opacity:1;}to{opacity:1;transform:translate(var(--px),var(--py)) scale(var(--pk));}}
+@keyframes passage-pose-point{from{opacity:1;}to{opacity:1;transform:translate(var(--qx),var(--qy)) scale(var(--pk));}}

@@ -186,4 +186,4 @@ def main_html(lang, machines_url):
 {"".join(detail(k, lang, machines_url) for k in range(len(AGENTS)))}
 {form(lang)}
 </main>
-<script src="/assets/agents.js?v=3" defer></script>"""
+<script src="/assets/agents.js?v=4" defer></script>"""

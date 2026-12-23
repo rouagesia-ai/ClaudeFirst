@@ -72,7 +72,9 @@
     }
     if (!document.startViewTransition || calm.matches) { back = null; swap(); return; }
     if (card) card.style.viewTransitionName = "ag-photo";
-    document.startViewTransition(swap).finished.then(function () { if (back) back.style.viewTransitionName = ""; });
+    var vt = document.startViewTransition(swap);
+    vt.ready.catch(function () {}); /* passage encore en cours : la fiche s'ouvre sans animation */
+    vt.finished.then(function () { if (back) back.style.viewTransitionName = ""; });
   }
   function sync() { show(location.hash.slice(1)); }
   function close() {
