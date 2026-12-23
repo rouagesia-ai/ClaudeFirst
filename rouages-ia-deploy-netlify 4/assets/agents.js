@@ -55,8 +55,8 @@
     var next = id && document.getElementById(id), now = current();
     if (next && !next.matches("dialog.ag-d")) next = null;
     if (next === now) return;
-    var card = !now && next && rail.querySelector('[data-a="' + id + '"] img');
-    var back = !next && now && rail.querySelector('[data-a="' + now.id + '"] img');
+    var card = !now && next && rail.querySelector('[data-a="' + id + '"] .ag-p');
+    var back = !next && now && rail.querySelector('[data-a="' + now.id + '"] .ag-p');
     function swap() {
       if (card) card.style.viewTransitionName = "";
       if (now) { now.close(); }
