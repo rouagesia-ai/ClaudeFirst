@@ -8,7 +8,7 @@ Les agents ne sont pas encore bâtis : pas de paiement, pas de date promise.
 import html
 import re
 
-CSS_V = "20261223h"
+CSS_V = "20261223i"
 MONTHLY = {"fr": "150 $", "en": "$150"}
 
 AGENTS = [
