@@ -324,7 +324,7 @@ LINK = {
     "demo": ("Démo de tri de CV", "Réglez les critères et essayez vous-même", "Resume screening demo", "Set the criteria and try it yourself"),
     "demo-n8n": ("Démo n8n", "Un flux complet, vu de l'intérieur", "n8n demo", "A complete workflow, seen from the inside"),
     "test-gratuit": ("Test gratuit", "Sept questions, deux minutes, rien n'est envoyé", "Free check", "Seven questions, two minutes, nothing is sent"),
-    "machines": ("Machines à prix fixe", "Quatre automatisations prêtes à installer", "Fixed-price machines", "Four automations ready to install"),
+    "machines": ("Machines à prix fixe", "Quatre automatisations, prix affichés d'avance", "Fixed-price machines", "Four automations, prices posted up front"),
     "recruit": ("Cabinets de recrutement", "Vue d'ensemble des automatisations", "Recruitment agencies", "Overview of the automations"),
     "r-entrevues": ("Planification d'entrevues", "Du lien de réservation au rappel", "Interview scheduling", "From booking link to reminder"),
     "r-relances": ("Relances de candidats", "Deux messages au plus, puis on arrête", "Candidate follow-ups", "Two messages at most, then we stop"),
