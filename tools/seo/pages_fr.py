@@ -174,7 +174,7 @@ PAGES["forfaits"] = dict(
 
 <section class="block">
   <h2>Pour commencer petit, ou après la livraison</h2>
-  <p class="machine-link">Vous voulez un prix fixe, sans appel? Nos <a class="inline-link" href="/machines/">machines prêtes à installer</a> ont le même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » et « Je vous reviens » 750 $ chacune.</p>
+  <p class="machine-link">Vous voulez un prix fixe, sans appel? Nos <a class="inline-link" href="/machines/">machines à prix fixe</a> ont le même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » et « Je vous reviens » 750 $ chacune.</p>
   <div class="price-grid price-grid-2">
     <div class="price-card">
       <div class="for">Porte d'entrée</div><h3>Première automatisation</h3>
@@ -613,6 +613,7 @@ PAGES["automatisation-pme"] = dict(
 <section class="block prose">
   <h2>Prix</h2>
   <p>Nos <a href="/forfaits">forfaits</a> ont des prix de départ affichés, en paiement unique : <a href="/forfait-site">Site</a> dès 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> dès 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> dès 2 800 $ et <a href="/forfait-suite-ia">Suite IA Complète</a> dès 5 500 $. Le prix exact est fixé après un appel de 20 minutes. Pour commencer petit : une <a href="/forfaits">Première automatisation</a> à partir de 750 $, une seule tâche, livrée en environ une semaine. Les outils tiers (abonnement n8n, Zapier ou Make, frais d'un modèle d'IA) sont listés avec vous avant de commencer.</p>
+  <p>Votre besoin est courant? Nos <a href="/machines/">machines</a> ont un prix fixe, affiché d'avance : <a href="/machines/aucune-demande-oubliee">répondre tout de suite à chaque demande</a> (750&nbsp;$), <a href="/machines/je-vous-reviens">relancer les soumissions sans réponse</a> (750&nbsp;$) ou <a href="/machines/bilan-ia">savoir quoi automatiser en premier</a> (Bilan IA, 195&nbsp;$).</p>
   <p><strong>Nouveaux mandats à partir de janvier.</strong> <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Réservez un appel de 20 minutes</a> pour en parler, sans engagement.</p>
 </section>
 """,

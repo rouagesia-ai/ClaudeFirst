@@ -220,11 +220,11 @@ def hub(lang):
 '''
     return dict(
         title=L("Nos machines à prix fixe : Bilan IA, demandes, relances | Rouages IA", "Our fixed-price machines: AI Review, requests, follow-ups | Rouages IA"),
-        desc=L("Des automatisations prêtes à installer, au même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » 750 $, « Je vous reviens » 750 $.", "Ready-to-install automations at the same price for everyone: AI Review $195, “No request forgotten” $750, “I'll get back to you” $750."),
+        desc=L("Des automatisations à prix fixe, au même prix pour tout le monde : Bilan IA 195 $, « Aucune demande oubliée » 750 $, « Je vous reviens » 750 $.", "Fixed-price automations, the same price for everyone: AI Review $195, “No request forgotten” $750, “I'll get back to you” $750."),
         crumb=L("Nos machines", "Our machines"),
         eyebrow=L("Nos machines à prix fixe", "Our fixed-price machines"),
         h1=L("Quatre machines, un prix fixe chacune", "Four machines, one fixed price each"),
-        lead=L("Des automatisations prêtes à installer dans les outils que vous avez déjà. Chaque machine fait une seule chose, et elle la fait bien.", "Ready-to-install automations that run in the tools you already have. Each machine does one thing, and does it well."),
+        lead=L("Des automatisations à prix fixe, dans les outils que vous avez déjà. Chaque machine fait une seule chose, et elle la fait bien.", "Fixed-price automations that run in the tools you already have. Each machine does one thing, and does it well."),
         body=body)
 
 
