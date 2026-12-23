@@ -179,7 +179,7 @@ PAGES["pricing"] = dict(
 
 <section class="block">
   <h2>To start small, or after delivery</h2>
-  <p class="machine-link">Prefer a fixed price, no call needed? Our <a class="inline-link" href="/en/machines/">ready-to-install machines</a> cost the same for everyone: AI Review $195, “No request forgotten” and “I'll get back to you” $750 each.</p>
+  <p class="machine-link">Prefer a fixed price, no call needed? Our <a class="inline-link" href="/en/machines/">fixed-price machines</a> cost the same for everyone: AI Review $195, “No request forgotten” and “I'll get back to you” $750 each.</p>
   <div class="price-grid price-grid-2">
     <div class="price-card">
       <div class="for">Entry point</div><h3>First Automation</h3>
@@ -719,7 +719,7 @@ PAGES["business-automation"] = dict(
 <section class="block prose">
   <h2>Pricing</h2>
   <p>Our <a href="/en/pricing">packages</a> have published starting prices, as one-time payments: <a href="/en/website-package">Website</a> from $1,500, <a href="/en/website-automation-package">Website + Automation</a> from $3,200, <a href="/en/automation-pro-package">Automation Pro</a> from $2,800 and <a href="/en/ai-suite-package">Complete AI Suite</a> from $5,500. The exact price is set after a 20-minute call. To start small: a <a href="/en/pricing">First Automation</a> from $750, a single task, delivered in about one week. Third-party tools (n8n, Zapier or Make subscription, AI model usage fees) are listed with you before we start.</p>
-  <p>Is your need a common one? Our <a href="/en/machines/">fixed-price machines</a> are ready to install: <a href="/en/machines/no-request-forgotten">reply to every request right away</a> ($750), <a href="/en/machines/ill-get-back-to-you">follow up on unanswered quotes</a> ($750) or <a href="/en/machines/ai-review">find out what to automate first</a> (AI Review, $195).</p>
+  <p>Is your need a common one? Our <a href="/en/machines/">machines</a> have a fixed price, posted up front: <a href="/en/machines/no-request-forgotten">reply to every request right away</a> ($750), <a href="/en/machines/ill-get-back-to-you">follow up on unanswered quotes</a> ($750) or <a href="/en/machines/ai-review">find out what to automate first</a> (AI Review, $195).</p>
   <p><strong>Taking on new projects starting in January.</strong> <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Book a 20-minute call</a> to talk it over, with no commitment.</p>
 </section>
 """,

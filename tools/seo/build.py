@@ -28,11 +28,13 @@ sys.path.insert(0, HERE)
 import pages_fr  # noqa: E402
 import pages_en  # noqa: E402
 import blog  # noqa: E402
+import agents_pages
 import blog_plus  # noqa: E402
 import pages_plus_fr  # noqa: E402
 import pages_plus_en  # noqa: E402
 from meta_overrides import META as META_OVERRIDES  # noqa: E402
 import aeo_leads  # noqa: E402
+import details
 
 blog.POSTS.extend(blog_plus.POSTS_PLUS)
 pages_fr.PAGES.update(pages_plus_fr.PAGES)
@@ -88,6 +90,7 @@ ROUTES = {
     "p-suite":    ("/forfait-suite-ia", "/en/ai-suite-package", "forfait-suite-ia.html", "en/ai-suite-package.html", "existing"),
     "terms":      ("/conditions", "/en/terms", "conditions.html", "en/terms.html", "legal"),
     "privacy":    ("/confidentialite", "/en/privacy", "confidentialite.html", "en/privacy.html", "legal"),
+    "agents":     ("/agents-ia", "/en/ai-agents", "agents-ia.html", "en/ai-agents.html", "agents"),
     "blog":       ("/blog/", "/en/blog/", "blog/index.html", "en/blog/index.html", "blog"),
     "waitlist":   ("/liste-attente", "/en/waitlist", "liste-attente.html", "en/waitlist.html", "content"),
     "waitlist-ok": ("/liste-attente-merci", "/en/waitlist-thanks", "liste-attente-merci.html", "en/waitlist-thanks.html", "content"),
@@ -178,7 +181,7 @@ EXISTING_META = {
 
 BREAD = {"fr": "Accueil", "en": "Home"}
 FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23B8823D' d='M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z'/%3E%3Ccircle cx='32' cy='32' r='9.5' fill='%230B0B0C'/%3E%3C/svg%3E"
-GEAR_SVG = '<svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#C6F432" d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z"/><circle cx="32" cy="32" r="9.5" fill="#0B0B0C"/></svg>'
+GEAR_SVG = '<svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path fill="#F3F1EC" d="M 52.00 32.00 L 55.63 36.20 L 54.83 39.42 L 49.65 41.41 L 48.18 43.76 L 48.65 49.29 L 46.11 51.42 L 40.74 49.99 L 38.18 51.02 L 35.31 55.77 L 32.00 56.00 L 28.50 51.69 L 25.82 51.02 L 20.70 53.17 L 17.89 51.42 L 17.59 45.87 L 15.82 43.76 L 10.41 42.49 L 9.17 39.42 L 12.19 34.76 L 12.00 32.00 L 8.37 27.80 L 9.17 24.58 L 14.35 22.59 L 15.82 20.24 L 15.35 14.71 L 17.89 12.58 L 23.26 14.01 L 25.82 12.98 L 28.69 8.23 L 32.00 8.00 L 35.50 12.31 L 38.18 12.98 L 43.30 10.83 L 46.11 12.58 L 46.41 18.13 L 48.18 20.24 L 53.59 21.51 L 54.83 24.58 L 51.81 29.24 Z"/><circle cx="32" cy="32" r="9.5" fill="#0B0B0C"/></svg>'
 
 
 def url(path):
@@ -313,7 +316,7 @@ PRICE_LINES = [
     ('<div class="price-tag" data-fr="Automatisation Pro" data-en="Automation Pro">Automatisation Pro</div>', "dès 2 800 $", "from $2,800", "paiement unique", "one-time payment"),
     ('<div class="price-tag" data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</div>', "dès 5 500 $", "from $5,500", "selon la portée", "depending on scope"),
 ]
-PRICE_STYLE = 'style="font-family:\'Archivo\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
+PRICE_STYLE = 'style="font-family:\'Funnel Display\',sans-serif;font-size:30px;font-weight:700;margin:6px 0 2px;"'
 PRICE_SUB_STYLE = 'style="font-size:12px;color:rgba(237,234,225,0.5);margin-bottom:16px;"'
 
 FOOTER_LINKS_MARK = "<!-- seo:footer-links -->"
@@ -372,8 +375,16 @@ def patch_fr_existing(key):
             src = re.sub(re.escape(FOOTER_LINKS_MARK) + r"\n\s*<p class=\"footer-links\".*?</p>\n\s*", lambda m: footer_links_html(), src, count=1, flags=re.S)
         else:
             src = src.replace("<p>© 2026 Rouages IA", footer_links_html() + "<p>© 2026 Rouages IA", 1)
+    if key in PACKAGE_PRICES:
+        # Symbole et journal, entre repères pour rester idempotent
+        src = re.sub(r"\n?<!-- det:\w+ -->.*?<!-- /det -->", "", src, flags=re.S)
+        mark = lambda n, h: f"\n<!-- det:{n} -->{h}<!-- /det -->"
+        i = src.index("</a>", src.index('class="back"')) + 4
+        src = src[:i] + mark("art", details.hero(details.HERO[key]).strip()) + src[i:]
+        i = src.index("</p>", src.index('class="detail-for"')) + 4
+        src = src[:i] + mark("journal", details.journal_bilingual(key)) + src[i:]
     if typ_is_legal(key):
-        back = '<a href="/" class="back">← Retour au site</a>'
+        back = '<a href="/" class="back">Retour au site</a>'
         en_link = f' <a href="{ROUTES[key][1]}" class="back" hreflang="en" lang="en" style="margin-left:14px;">English</a>'
         if back in src and back + en_link not in src:
             src = src.replace(back, back + en_link, 1)
@@ -477,11 +488,13 @@ def translate_existing(key, fr_src):
 # 3. Nouvelles pages de contenu
 # ---------------------------------------------------------------------------
 NAV = {
-    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("machines", "Machines"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
+    "fr": [("services", "Services"), ("sectors", "Secteurs"), ("machines", "Machines"), ("agents", "Agents"), ("usecases", "Cas d'usage"), ("demo", "Démo"),
            ("pricing", "Forfaits"), ("faq", "FAQ"), ("about", "À propos"), ("blog", "Blog")],
-    "en": [("services", "Services"), ("sectors", "Industries"), ("machines", "Machines"), ("usecases", "Use cases"), ("demo", "Demo"),
+    "en": [("services", "Services"), ("sectors", "Industries"), ("machines", "Machines"), ("agents", "Agents"), ("usecases", "Use cases"), ("demo", "Demo"),
            ("pricing", "Pricing"), ("faq", "FAQ"), ("about", "About"), ("blog", "Blog")],
 }
+# Pages accessibles par le pied de page, pas dans le menu du haut
+FOOTER_ONLY = ("usecases", "faq")
 UI = {
     "fr": dict(cta="Réserver un appel", book="Réserver un appel de 20 min", see_pricing="Voir les forfaits",
                write="ou écrire à", foot_tag="Automatisation et IA pour les PME du Québec, tous secteurs.",
@@ -516,7 +529,7 @@ def header(lang, key, current=None):
         current = "machines"
     nav = "".join(
         f'<li><a href="{r(k, lang)}"{" class=\"nav-demo\"" if k == "demo" else ""}{" aria-current=\"page\"" if k == current else ""}>{html.escape(label, quote=False)}</a></li>'
-        for k, label in NAV[lang])
+        for k, label in NAV[lang] if k not in FOOTER_ONLY)
     return f"""<header class="site-header">
   <a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a>
   <nav class="site-nav" aria-label="{'Navigation principale' if lang == 'fr' else 'Main navigation'}"><ul>{nav}</ul></nav>
@@ -534,19 +547,20 @@ def footer(lang):
     labels = dict(NAV[lang])
     serv = "".join(f'<li><a href="{r(k, lang)}">{html.escape(labels[k], quote=False)}</a></li>' for k in SERV_KEYS)
     serv += f'<li><a href="{r("machines", lang)}">{"Machines à prix fixe" if lang == "fr" else "Fixed-price machines"}</a></li>'
+    serv += f'<li><a href="{r("agents", lang)}">{"Agents IA" if lang == "fr" else "AI agents"}</a></li>'
     serv += f'<li><a href="{r("test-gratuit", lang)}">{"Test gratuit (2 min)" if lang == "fr" else "Free check (2 min)"}</a></li>'
     serv += f'<li><a href="{r("demo-n8n", lang)}">{"Démo n8n (technique)" if lang == "fr" else "n8n demo (technical)"}</a></li>'
     serv += f'<li><a href="{r("waitlist", lang)}">{"Liste d’attente" if lang == "fr" else "Waitlist"}</a></li>'
     sect = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("sectors",) + SECTOR_KEYS + ("recruit",))
     recr = "".join(f'<li><a href="{r(k, lang)}">{html.escape(FOOT_LABELS[lang][k], quote=False)}</a></li>' for k in ("agent",) + RECRUIT_TASK_KEYS)
     recr += f'<li><a href="{r("demo", lang)}">{"Démo tri de CV" if lang == "fr" else "Resume screening demo"}</a></li>'
-    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors", "machines"))
+    comp = "".join(f'<li><a href="{r(k, lang)}">{html.escape(l, quote=False)}</a></li>' for k, l in NAV[lang] if k not in SERV_KEYS + ("demo", "sectors", "machines", "agents"))
     comp += f'<li><a href="{r("home", lang)}#contact">{u["home_contact"]}</a></li>'
     legal = f'<li><a href="{r("terms", lang)}">{u["terms"]}</a></li><li><a href="{r("privacy", lang)}">{u["privacy"]}</a></li>'
     legal += f'<li><a href="#preferences-cookies" data-consent-open>{u["cookies"]}</a></li>'
     return f"""<footer class="site-footer">
   <div class="footer-cols">
-    <div><a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> · <a href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
+    <div><a class="brand" href="{r('home', lang)}"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">{u['foot_tag']}</p><p style="margin-top:8px;"><a href="mailto:{EMAIL}">{EMAIL}</a></p><p style="margin-top:8px;"><a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a> <a style="margin-left:14px;" href="{INSTAGRAM}" rel="me noopener" target="_blank">Instagram</a></p></div>
     <div><h2 class="ft-h">{u['services']}</h2><ul>{serv}</ul></div>
     <div><h2 class="ft-h">{u['sectors']}</h2><ul>{sect}</ul></div>
     <div><h2 class="ft-h">{u['recruiting']}</h2><ul>{recr}</ul></div>
@@ -569,12 +583,12 @@ def head_common(lang):
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}});</script>
 <script src="/assets/consent.js" data-ga="{GA_ID}" defer></script>
-<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
-<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261222k">
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=20261222w">
+<link rel="stylesheet" href="/assets/theme.css?v=20261223g">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
-Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#C6F432"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
+Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#F3F1EC"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 
 
 def faq_html(items, lang):
@@ -611,7 +625,12 @@ def render_page(key, lang, p):
     if key == "about":
         jsonld.append(org_jsonld())
     body = p["body"]
-    if p.get("faq") and key in PLUS_PAGES:
+    rich = not (key == "machines" or key.startswith("m-") or key in LEGAL_KEYS)
+    if rich:
+        body = details.insert_journal(key, details.cards(key, body), lang)
+    if key == "faq":
+        body = details.faq_grouped(p["faq"], lang) + body
+    elif p.get("faq") and key in PLUS_PAGES:
         faq_h = "Questions fréquentes" if lang == "fr" else "Frequently asked questions"
         body = body + faq_html(p["faq"], lang).replace('<section class="block faq">', f'<section class="block faq">\n<h2>{faq_h}</h2>', 1)
     elif p.get("faq"):
@@ -621,6 +640,11 @@ def render_page(key, lang, p):
     if key in ("m-bilan", "m-demandes", "m-relances", "m-entretien"):
         hub = f'<a href="{r("machines", lang)}">{"Nos machines" if lang == "fr" else "Our machines"}</a> / '
     hero_cls = (" " + p["hero_class"]) if p.get("hero_class") else ""
+    art = facts = ""
+    if rich and key in details.HERO:
+        art, hero_cls = details.hero(details.HERO[key]), hero_cls + " ph"
+        facts = details.facts(key, lang)
+        body += details.next_block(key, lang, r)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -634,8 +658,8 @@ def render_page(key, lang, p):
   <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}"><a href="{r('home', lang)}">{BREAD[lang]}</a> / {hub}<span>{html.escape(p['crumb'], quote=False)}</span></nav>
   <div class="eyebrow">{html.escape(p['eyebrow'], quote=False)}</div>
   <h1>{html.escape(p['h1'], quote=False)}</h1>
-  <p class="lead">{html.escape(p['lead'], quote=False)}</p>{updated_html}{p.get('hero_extra', '')}
-</div>
+  <p class="lead">{html.escape(p['lead'], quote=False)}</p>{updated_html}{p.get('hero_extra', '')}{art}
+</div>{facts}
 {body}
 {cta_html(p, lang)}
 </main>
@@ -648,6 +672,24 @@ def render_page(key, lang, p):
 # ---------------------------------------------------------------------------
 # Blog
 # ---------------------------------------------------------------------------
+def render_agents(lang):
+    title, desc = agents_pages.META[lang]
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+{head_common(lang)}
+<link rel="stylesheet" href="/assets/agents.css?v={agents_pages.CSS_V}">
+{seo_block("agents", lang, title, desc, [breadcrumb_jsonld(lang, "agents", "Agents IA" if lang == "fr" else "AI agents")])}
+</head>
+<body>
+{header(lang, "agents")}
+{agents_pages.main_html(lang, r("machines", lang))}
+{footer(lang)}
+</body>
+</html>
+"""
+
+
 def fmt_date(d, lang):
     y, m, day = d.split("-")
     mois_fr = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
@@ -657,7 +699,7 @@ def fmt_date(d, lang):
     return f"{months_en[int(m) - 1]} {int(day)}, {y}"
 
 
-def page_shell(lang, key, current, title, desc, jsonld, crumbs, eyebrow, h1, lead, body, cta=None, og_type="website"):
+def page_shell(lang, key, current, title, desc, jsonld, crumbs, eyebrow, h1, lead, body, cta=None, og_type="website", art="page"):
     e = lambda t: html.escape(t, quote=False)
     crumb_html = " / ".join(f'<a href="{h}">{e(n)}</a>' if h else f"<span>{e(n)}</span>" for n, h in crumbs)
     seo = seo_block(key, lang, title, desc, jsonld)
@@ -672,11 +714,11 @@ def page_shell(lang, key, current, title, desc, jsonld, crumbs, eyebrow, h1, lea
 <body>
 {header(lang, key, current)}
 <main id="contenu">
-<div class="page-hero">
+<div class="page-hero ph">
   <nav class="crumbs" aria-label="{'Fil d’Ariane' if lang == 'fr' else 'Breadcrumb'}">{crumb_html}</nav>
   <div class="eyebrow">{e(eyebrow)}</div>
   <h1>{e(h1)}</h1>
-  <p class="lead">{e(lead)}</p>
+  <p class="lead">{e(lead)}</p>{details.hero(art)}
 </div>
 {body}
 {cta_html(cta, lang) if cta else ""}
@@ -694,7 +736,8 @@ def render_blog_index(lang):
     for p in posts:
         c = p[lang]
         cards.append(f"""<article class="post-card">
-  <p class="post-meta"><time datetime="{p['date']}">{fmt_date(p['date'], lang)}</time></p>
+  <p class="post-meta"><time datetime="{p['date']}">{fmt_date(p['date'], lang)}</time><span>{details.minutes(c['body'])} {details.T[lang]['min']}</span></p>
+  {details.glyph(details.post_glyph(p['fr']['slug']))}
   <h2><a href="{r(p['key'], lang)}">{html.escape(c['h1'], quote=False)}</a></h2>
   <p>{html.escape(c['card'], quote=False)}</p>
   <a class="post-more" href="{r(p['key'], lang)}">{u['read']}</a>
@@ -735,10 +778,19 @@ def render_post(p, lang):
     src = "".join(f'<li><a href="{h}" rel="noopener">{html.escape(t, quote=False)}</a></li>' for t, h in c.get("sources", []))
     sources = f'<section class="block prose"><h2>{u["sources"]}</h2><ul>{src}</ul></section>' if src else ""
     legal = f'<div class="notice">{html.escape(c.get("legal", u["legal"]), quote=False)}</div>' if c.get("sources") else ""
-    body = f'<div class="block">{meta}{legal}</div>\n<div class="post-body">{c["body"]}</div>\n{sources}'
+    text, toc = details.toc(c["body"], lang)
+    meta = meta.replace("</p>", f' · {details.minutes(c["body"])} {details.T[lang]["min"]}</p>')
+    order = sorted(blog.POSTS, key=lambda x: x["date"], reverse=True)
+    at = order.index(p)
+    after = [order[(at + n) % len(order)] for n in (1, 2, 3)]
+    more = details.related([(r(q["key"], lang), q[lang]["h1"], q[lang]["card"], details.post_glyph(q["fr"]["slug"])) for q in after])
+    more = f'<section class="block next"><h2>{details.T[lang]["next"]}</h2><ul class="next-list">{more}</ul></section>'
+    body = (f'<div class="block post-top">{meta}{legal}</div>\n<div class="post-cols">{toc}<div class="post-body">{text}</div></div>\n'
+            f'{sources}\n{more}')
     crumbs = [(BREAD[lang], r("home", lang)), (u["crumb"], r("blog", lang)), (c["h1"], None)]
     return page_shell(lang, key, "blog", c["title"], c["desc"], jsonld, crumbs, u["eyebrow"], c["h1"], c["lead"],
-                      body, dict(cta_h=u["cta_h"], cta_p=u["cta_p"]), og_type="article")
+                      body, dict(cta_h=u["cta_h"], cta_p=u["cta_p"]), og_type="article",
+                      art=details.post_glyph(p["fr"]["slug"]))
 
 
 def render_404():
@@ -753,21 +805,20 @@ def render_404():
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#0B0B0C">
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/fonts.css?v=2">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{height:100%;}
-body{background:#0B0B0C;color:#F3F1EC;font-family:'Karla',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased;}
+body{background:#0B0B0C;color:#F3F1EC;font-family:'Funnel Sans',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;-webkit-font-smoothing:antialiased;}
 main{max-width:560px;}
-.code{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:75%;font-size:clamp(96px,22vw,180px);line-height:.9;letter-spacing:-0.04em;}
-h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:18px;}
+.code{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(96px,22vw,180px);line-height:.9;letter-spacing:-0.04em;}
+h1{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:18px;}
 p{font-size:17px;color:#A3A09A;margin-top:12px;}
-a{display:inline-block;margin-top:28px;background:#C6F432;color:#0B0B0C;font-weight:700;padding:15px 24px;border-radius:12px;text-decoration:none;}
+a{display:inline-block;margin-top:28px;background:#F3F1EC;color:#0B0B0C;font-weight:700;padding:15px 24px;border-radius:12px;text-decoration:none;}
 a:hover{background:#F3F1EC;color:#0B0B0C;}
-a:focus-visible{outline:3px solid #C6F432;outline-offset:3px;}
+a:focus-visible{outline:3px solid #F3F1EC;outline-offset:3px;}
 .en{margin-top:36px;font-size:15px;}
 </style>
-<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
 </head>
 <body>
 <main>
@@ -783,6 +834,9 @@ a:focus-visible{outline:3px solid #C6F432;outline-offset:3px;}
 
 
 def write(rel, content):
+    # Le deux-points et le point-virgule ne passent jamais seuls à la ligne dans un titre
+    content = re.sub(r"(<h[1-3][^>]*>)(.*?)(</h[1-3]>)",
+                     lambda m: m.group(1) + re.sub(r" ([:;»])", "\u00a0\\1", m.group(2)) + m.group(3), content, flags=re.S)
     dest = os.path.join(SITE, rel)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf-8").write(content)
@@ -826,6 +880,9 @@ def main():
             write(ROUTES[key][3], render_page(key, "en", pages_en.PAGES[LEGAL_KEYS[key]]))
         elif typ in ("blog", "post"):
             continue  # générés plus bas
+        elif typ == "agents":
+            for i, lang in enumerate(("fr", "en")):
+                write(ROUTES[key][2 + i], render_agents(lang))
         elif typ == "content":
             fr_slug, en_slug = CONTENT_KEYS[key]
             write(ROUTES[key][2], render_page(key, "fr", pages_fr.PAGES[fr_slug]))

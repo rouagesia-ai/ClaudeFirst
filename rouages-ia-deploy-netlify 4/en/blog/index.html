@@ -11,12 +11,12 @@
 <!-- Google Analytics : chargé seulement après consentement (Loi 25, Consent Mode v2) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
 <script src="/assets/consent.js" data-ga="G-9M5EVNJFSD" defer></script>
-<script src="/assets/halftone-cursor.js?v=20261215e" defer></script>
-<link rel="preload" href="/assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261222k">
+<link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=20261222w">
+<link rel="stylesheet" href="/assets/theme.css?v=20261223g">
 <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
-Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#C6F432"}},hideEventTypeDetails:false,layout:"month_view"});</script>
+Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#F3F1EC"}},hideEventTypeDetails:false,layout:"month_view"});</script>
 <!-- seo:start (généré par tools/seo/build.py) -->
 <title>Blog: Automation and Law 25 for Small Businesses</title>
 <meta name="description" content="Practical articles for Quebec small businesses: Law 25, anti-spam law, AI in candidate screening, follow-ups and automation.">
@@ -46,7 +46,7 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
 <body>
 <header class="site-header">
   <a class="brand" href="/en/"><span class="wordmark">rouages ia</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><ul><li><a href="/en/business-automation">Services</a></li><li><a href="/en/industries/">Industries</a></li><li><a href="/en/machines/">Machines</a></li><li><a href="/en/use-cases">Use cases</a></li><li><a href="/en/demo-resume-screening" class="nav-demo">Demo</a></li><li><a href="/en/pricing">Pricing</a></li><li><a href="/en/faq">FAQ</a></li><li><a href="/en/about">About</a></li><li><a href="/en/blog/" aria-current="page">Blog</a></li></ul></nav>
+  <nav class="site-nav" aria-label="Main navigation"><ul><li><a href="/en/business-automation">Services</a></li><li><a href="/en/industries/">Industries</a></li><li><a href="/en/machines/">Machines</a></li><li><a href="/en/ai-agents">Agents</a></li><li><a href="/en/demo-resume-screening" class="nav-demo">Demo</a></li><li><a href="/en/pricing">Pricing</a></li><li><a href="/en/about">About</a></li><li><a href="/en/blog/" aria-current="page">Blog</a></li></ul></nav>
   <div class="lang-switch">
     <a class="" href="/blog/" hreflang="fr" lang="fr">FR</a><span class="lang-sep">/</span><a class="active" href="/en/blog/" hreflang="en" lang="en">EN</a>
   </div>
@@ -54,66 +54,76 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
   <button class="site-menu" type="button" aria-expanded="false" aria-label="Open menu"><i></i><i></i></button>
 </header>
 <main id="contenu">
-<div class="page-hero">
+<div class="page-hero ph">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> / <span>Blog</span></nav>
   <div class="eyebrow">Blog</div>
   <h1>The Rouages IA blog</h1>
   <p class="lead">Practical articles for Quebec small businesses, including recruitment agencies: what the law requires, what can be automated, and what should stay human.</p>
+  <div class="ph-art"><svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M5.5 0.5h0M6.5 0.5h0M6.5 1.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M1.5 5.5h0M2.5 5.5h0M3.5 5.5h0M5.5 5.5h0"/><path class="gl-f" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0l1 1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1l1 1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/><circle class="gl-o" cx="4.5" cy="5.5" r=".36"/></svg></div>
 </div>
 <section class="block post-list">
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-20">December 20, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-20">December 20, 2026</time><span>5 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 5.5h0M6.5 5.5h0M0.5 6.5h0M1.5 6.5h0M5.5 6.5h0M6.5 6.5h0"/><path class="gl-f" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1l-1 1zM1 5h1v1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1l-1 1zM2 6h1v1zM3 6h1v1h-1zM4 6h1l-1 1z"/><circle class="gl-o" cx="3.5" cy="2.5" r=".36"/></svg>
   <h2><a href="/en/blog/law-25-summary-small-business">Quebec Law 25: a summary for small businesses, with a consent form example</a></h2>
   <p>What Law 25 requires from a small business, in eight points, and a sample consent text to adapt.</p>
-  <a class="post-more" href="/en/blog/law-25-summary-small-business">Read the article →</a>
+  <a class="post-more" href="/en/blog/law-25-summary-small-business">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-20">December 20, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-20">December 20, 2026</time><span>3 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 5.5h0M6.5 5.5h0M0.5 6.5h0M1.5 6.5h0M5.5 6.5h0M6.5 6.5h0"/><path class="gl-f" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1l-1 1zM1 5h1v1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1l-1 1zM2 6h1v1zM3 6h1v1h-1zM4 6h1l-1 1z"/><circle class="gl-o" cx="3.5" cy="2.5" r=".36"/></svg>
   <h2><a href="/en/blog/privacy-impact-assessment-law-25">Privacy impact assessments and Law 25: when a small business needs one, and how</a></h2>
   <p>When Law 25 requires a PIA, what it contains, and a simple 6-step plan for a small business.</p>
-  <a class="post-more" href="/en/blog/privacy-impact-assessment-law-25">Read the article →</a>
+  <a class="post-more" href="/en/blog/privacy-impact-assessment-law-25">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-18">December 18, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-18">December 18, 2026</time><span>3 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 0.5h0M2.5 0.5h0M4.5 0.5h0M6.5 0.5h0M0.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M6.5 2.5h0M2.5 3.5h0M4.5 3.5h0M0.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M6.5 4.5h0M0.5 6.5h0M2.5 6.5h0M4.5 6.5h0M6.5 6.5h0"/><path class="gl-f" d="M1 0h1v1h-1zM3 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1z"/><circle class="gl-o" cx="3.5" cy="3.5" r=".36"/></svg>
   <h2><a href="/en/blog/ai-small-business-quebec">Bringing AI into a Quebec small business: where to start</a></h2>
   <p>What AI does well, what it does badly, where to keep a human and what Law 25 requires.</p>
-  <a class="post-more" href="/en/blog/ai-small-business-quebec">Read the article →</a>
+  <a class="post-more" href="/en/blog/ai-small-business-quebec">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time><span>4 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 2.5h0M1.5 2.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M5.5 2.5h0M6.5 2.5h0M1.5 3.5h0M2.5 3.5h0M1.5 4.5h0M2.5 4.5h0M1.5 5.5h0M2.5 5.5h0M2.5 6.5h0"/><path class="gl-f" d="M0 1a1 1 0 0 1 1-1v1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0a1 1 0 0 1 1 1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 7a1 1 0 0 1-1-1h1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM7 6a1 1 0 0 1-1 1v-1z"/><circle class="gl-o" cx="1.5" cy="1.5" r=".36"/></svg>
   <h2><a href="/en/blog/law-25-small-business-website">Law 25 and your website: what every Quebec small business must display</a></h2>
   <p>Person in charge, privacy policy, forms, cookies, hosting outside Quebec: the list of what the law requires on your website.</p>
-  <a class="post-more" href="/en/blog/law-25-small-business-website">Read the article →</a>
+  <a class="post-more" href="/en/blog/law-25-small-business-website">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time><span>2 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M1.5 1.5h0M5.5 1.5h0M2.5 2.5h0M3.5 2.5h0M4.5 2.5h0M3.5 3.5h0"/><path class="gl-f" d="M0 0h1v1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1l-1 1zM0 1l1 1h-1zM2 1h1v1zM3 1h1v1h-1zM4 1h1l-1 1zM7 1v1h-1zM0 2h1v1h-1zM1 2l1 1h-1zM6 2v1h-1zM6 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM2 3l1 1h-1zM5 3v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 7a1 1 0 0 1-1-1h1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM7 6a1 1 0 0 1-1 1v-1z"/><circle class="gl-o" cx="3.5" cy="4.5" r=".36"/></svg>
   <h2><a href="/en/blog/anti-spam-law-follow-ups-reminders">Follow-ups, reminders and newsletters: what Canada's anti-spam law lets you automate</a></h2>
   <p>Commercial or not, consent, unsubscribe, texts: what to know before automating your messages.</p>
-  <a class="post-more" href="/en/blog/anti-spam-law-follow-ups-reminders">Read the article →</a>
+  <a class="post-more" href="/en/blog/anti-spam-law-follow-ups-reminders">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time><span>3 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 0.5h0M1.5 0.5h0M3.5 0.5h0M5.5 0.5h0M6.5 0.5h0M0.5 1.5h0M6.5 1.5h0M3.5 2.5h0M0.5 3.5h0M2.5 3.5h0M4.5 3.5h0M6.5 3.5h0M3.5 4.5h0M0.5 5.5h0M6.5 5.5h0M0.5 6.5h0M1.5 6.5h0M3.5 6.5h0M5.5 6.5h0M6.5 6.5h0"/><path class="gl-f" d="M2 0h1v1h-1zM4 0h1v1h-1zM1 2a1 1 0 0 1 1-1v1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1a1 1 0 0 1 1 1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM2 6a1 1 0 0 1-1-1h1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM6 5a1 1 0 0 1-1 1v-1zM2 6h1v1h-1zM4 6h1v1h-1z"/><circle class="gl-o" cx="3.5" cy="3.5" r=".36"/></svg>
   <h2><a href="/en/blog/what-to-automate-first-small-business">What to automate first in a small business: a simple 5-question method</a></h2>
   <p>Five questions to choose the first task to automate, and the pitfalls that make projects fail.</p>
-  <a class="post-more" href="/en/blog/what-to-automate-first-small-business">Read the article →</a>
+  <a class="post-more" href="/en/blog/what-to-automate-first-small-business">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time><span>4 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 0.5h0M1.5 0.5h0M5.5 0.5h0M6.5 0.5h0M0.5 1.5h0M1.5 1.5h0M5.5 1.5h0M6.5 1.5h0M0.5 2.5h0M1.5 2.5h0M5.5 2.5h0M6.5 2.5h0M0.5 3.5h0M1.5 3.5h0M2.5 3.5h0M3.5 3.5h0M4.5 3.5h0M5.5 3.5h0M0.5 4.5h0M6.5 4.5h0"/><path class="gl-f" d="M2 1a1 1 0 0 1 1-1v1zM3 0h1v1h-1zM4 0a1 1 0 0 1 1 1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM3 3a1 1 0 0 1-1-1h1zM3 2h1v1h-1zM5 2a1 1 0 0 1-1 1v-1zM1 5a1 1 0 0 1 1-1v1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4a1 1 0 0 1 1 1h-1zM0 6a1 1 0 0 1 1-1v1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5a1 1 0 0 1 1 1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/><circle class="gl-o" cx="6.5" cy="3.5" r=".36"/></svg>
   <h2><a href="/en/blog/law-25-candidate-resumes">Law 25 and resumes: what your recruitment agency must do with applications</a></h2>
   <p>Informing, sending a resume to a client, keeping a talent pool, destroying files: what the law requires at each step.</p>
-  <a class="post-more" href="/en/blog/law-25-candidate-resumes">Read the article →</a>
+  <a class="post-more" href="/en/blog/law-25-candidate-resumes">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time><span>4 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 2.5h0M6.5 2.5h0M0.5 3.5h0M1.5 3.5h0M5.5 3.5h0M6.5 3.5h0M0.5 4.5h0M1.5 4.5h0M5.5 4.5h0M6.5 4.5h0M0.5 5.5h0M1.5 5.5h0M5.5 5.5h0M6.5 5.5h0M0.5 6.5h0M1.5 6.5h0M2.5 6.5h0M4.5 6.5h0M5.5 6.5h0M6.5 6.5h0"/><path class="gl-f" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1l-1 1zM1 2h1v1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1l-1 1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1zM3 5h1v1h-1zM4 5h1v1h-1z"/><circle class="gl-o" cx="3.5" cy="6.5" r=".36"/></svg>
   <h2><a href="/en/blog/ai-candidate-screening-law-25">Screening applications with AI: what Law 25 requires you to tell candidates</a></h2>
   <p>Automated decisions, assessment before adopting a tool, resumes sent to an AI provider: what to know before screening resumes with AI.</p>
-  <a class="post-more" href="/en/blog/ai-candidate-screening-law-25">Read the article →</a>
+  <a class="post-more" href="/en/blog/ai-candidate-screening-law-25">Read the article</a>
 </article>
 <article class="post-card">
-  <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+  <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time><span>3 min read</span></p>
+  <svg class="gl" viewBox="-.05 -.05 7.1 7.1" aria-hidden="true" focusable="false"><path class="gl-d" d="M0.5 0.5h0M3.5 0.5h0M4.5 0.5h0M5.5 0.5h0M6.5 0.5h0M0.5 3.5h0M3.5 3.5h0M4.5 3.5h0M0.5 4.5h0M1.5 4.5h0M2.5 4.5h0M3.5 4.5h0M4.5 4.5h0M0.5 5.5h0M2.5 5.5h0M3.5 5.5h0M4.5 5.5h0M0.5 6.5h0M6.5 6.5h0"/><path class="gl-f" d="M2 0v1h-1zM2 0h1v1h-1zM1 1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1a1 1 0 0 1 1 1h-1zM0 2h1v1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1zM2 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6a1 1 0 0 1-1 1v-1z"/><circle class="gl-o" cx="1.5" cy="5.5" r=".36"/></svg>
   <h2><a href="/en/blog/candidate-follow-up-automation">Following up with candidates without spending your days on it: what to automate, what to keep human</a></h2>
   <p>What you can automate in follow-ups without sounding robotic, what should stay human, and the pitfalls to avoid.</p>
-  <a class="post-more" href="/en/blog/candidate-follow-up-automation">Read the article →</a>
+  <a class="post-more" href="/en/blog/candidate-follow-up-automation">Read the article</a>
 </article>
 </section>
 <section class="cta-band">
@@ -127,8 +137,8 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
 </main>
 <footer class="site-footer">
   <div class="footer-cols">
-    <div><a class="brand" href="/en/"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">Automation and AI for Quebec small businesses, in any industry.</p><p style="margin-top:8px;"><a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a></p><p style="margin-top:8px;"><a href="https://www.linkedin.com/company/rouagesia/" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://www.instagram.com/rouages.ia/" rel="me noopener" target="_blank">Instagram</a></p></div>
-    <div><h2 class="ft-h">Services</h2><ul><li><a href="/en/business-automation">Services</a></li><li><a href="/en/use-cases">Use cases</a></li><li><a href="/en/pricing">Pricing</a></li><li><a href="/en/machines/">Fixed-price machines</a></li><li><a href="/en/free-check">Free check (2 min)</a></li><li><a href="/en/n8n-demo">n8n demo (technical)</a></li><li><a href="/en/waitlist">Waitlist</a></li></ul></div>
+    <div><a class="brand" href="/en/"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">Automation and AI for Quebec small businesses, in any industry.</p><p style="margin-top:8px;"><a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a></p><p style="margin-top:8px;"><a href="https://www.linkedin.com/company/rouagesia/" rel="me noopener" target="_blank">LinkedIn</a> <a style="margin-left:14px;" href="https://www.instagram.com/rouages.ia/" rel="me noopener" target="_blank">Instagram</a></p></div>
+    <div><h2 class="ft-h">Services</h2><ul><li><a href="/en/business-automation">Services</a></li><li><a href="/en/use-cases">Use cases</a></li><li><a href="/en/pricing">Pricing</a></li><li><a href="/en/machines/">Fixed-price machines</a></li><li><a href="/en/ai-agents">AI agents</a></li><li><a href="/en/free-check">Free check (2 min)</a></li><li><a href="/en/n8n-demo">n8n demo (technical)</a></li><li><a href="/en/waitlist">Waitlist</a></li></ul></div>
     <div><h2 class="ft-h">Industries</h2><ul><li><a href="/en/industries/">All industries</a></li><li><a href="/en/industries/clinics">Clinics</a></li><li><a href="/en/industries/accounting-firms">Accounting firms</a></li><li><a href="/en/industries/real-estate-brokers">Real estate brokers</a></li><li><a href="/en/industries/construction-contractors">Construction contractors</a></li><li><a href="/en/industries/retail-shops">Retail shops</a></li><li><a href="/en/recruitment-automation">Recruitment agencies</a></li></ul></div>
     <div><h2 class="ft-h">Recruitment</h2><ul><li><a href="/en/ai-agent-recruiting">AI agent for recruiting</a></li><li><a href="/en/interview-scheduling-automation">Interview scheduling</a></li><li><a href="/en/automated-candidate-follow-ups">Automated follow-ups</a></li><li><a href="/en/law-25-recruitment-agencies">Law 25 and recruiting</a></li><li><a href="/en/client-reporting-recruitment">Client reports</a></li><li><a href="/en/demo-resume-screening">Resume screening demo</a></li></ul></div>
     <div><h2 class="ft-h">Rouages IA</h2><ul><li><a href="/en/faq">FAQ</a></li><li><a href="/en/about">About</a></li><li><a href="/en/blog/">Blog</a></li><li><a href="/en/#contact">Contact</a></li></ul></div>
