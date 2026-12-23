@@ -45,19 +45,19 @@
   const CAL_LINK = "rouagesia/appel-decouverte";
 </script>
 <link rel="stylesheet" href="/assets/home.css?v=20261222w">
-<link rel="stylesheet" href="/assets/theme.css?v=20261223g">
+<link rel="stylesheet" href="/assets/theme.css?v=20261223h">
 <script src="/assets/objet.js?v=8" defer></script>
 <script src="/assets/home.js?v=20261222w" defer></script>
 </head>
 <body class="page-home">
-<a class="skip" href="#services" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
+<a class="skip" href="#machines" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 
 <header id="siteHeader">
   <a class="brand" href="/" aria-label="Rouages IA, accueil" data-fr-aria="Rouages IA, accueil" data-en-aria="Rouages IA, home"><span class="wordmark">rouages ia</span></a>
   <nav id="siteNav" aria-label="Navigation principale" data-fr-aria="Navigation principale" data-en-aria="Main navigation"><ul>
+    <li><a href="/machines/" data-fr="Machines" data-en="Machines">Machines</a></li>
     <li><a href="/automatisation-pme" data-fr="Services" data-en="Services">Services</a></li>
     <li><a href="/secteurs/" data-fr="Secteurs" data-en="Industries">Secteurs</a></li>
-    <li><a href="/machines/" data-fr="Machines" data-en="Machines">Machines</a></li>
     <li><a href="/demo-tri-cv" class="nav-demo" data-fr="Démo" data-en="Demo">Démo</a></li>
     <li><a href="/forfaits" data-fr="Forfaits" data-en="Pricing">Forfaits</a></li>
     <li><a href="/a-propos" data-fr="À propos" data-en="About">À propos</a></li>
@@ -77,53 +77,63 @@
 <section class="hero">
   <div class="objet" aria-hidden="true"></div>
   <div class="hero-foot">
-    <h1 class="hero-title">
-      <span class="l1"><span class="ln" data-fr="Vos" data-en="Your">Vos</span>
-      <span class="rot" data-words-fr="relances|rendez-vous|soumissions|factures|suivis" data-words-en="follow-ups|appointments|quotes|invoices|reminders"><span class="rot-w" data-fr="relances" data-en="follow-ups">relances</span></span></span>
-      <span class="ln ln-b" data-fr="roulent sans vous." data-en="run without you.">roulent sans vous.</span>
-    </h1>
+    <h1 class="hero-title" data-fr="Quatre machines pour ne rien oublier." data-en="Four machines so nothing gets forgotten.">Quatre machines pour ne rien oublier.</h1>
+    <p class="hero-sub" data-fr="À prix fixe, dès 195 $, avec les outils que vous avez déjà." data-en="Fixed prices, from $195, with the tools you already have.">À prix fixe, dès 195 $, avec les outils que vous avez déjà.</p>
     <div class="hero-actions">
-      <a href="#" class="btn btn-brass" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{"layout":"month_view"}'><span data-fr="Réserver un appel" data-en="Book a call">Réserver un appel</span></a>
+      <a href="#machines" class="btn btn-brass" data-fr="Voir les machines" data-en="See the machines">Voir les machines</a>
       <a href="/test-gratuit" class="btn btn-line" data-fr="Faire le test gratuit" data-en="Take the free check">Faire le test gratuit</a>
     </div>
   </div>
 </section>
 
-<!-- ============ CE QU'ON AUTOMATISE ============ -->
-<section id="services" class="what">
-  <h2 class="small-t" data-fr="Automatisation et IA pour les PME du Québec." data-en="Automation and AI for Quebec small businesses.">Automatisation et IA pour les PME du Québec.</h2>
-  <ul class="what-list">
-    <li><a href="/automatisation-pme"><img src="/assets/theme/f-relances.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Les relances" data-en="Follow-ups">Les relances</strong><span data-fr="Soumissions et factures sans réponse, relancées poliment." data-en="Unanswered quotes and invoices, politely followed up.">Soumissions et factures sans réponse, relancées poliment.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
-    <li><a href="/automatisation-pme"><img src="/assets/theme/f-rdv.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Les rendez-vous" data-en="Appointments">Les rendez-vous</strong><span data-fr="Réservés, confirmés et rappelés la veille." data-en="Booked, confirmed and reminded the day before.">Réservés, confirmés et rappelés la veille.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
-    <li><a href="/cas-usage"><img src="/assets/theme/f-demandes.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Les demandes" data-en="Requests">Les demandes</strong><span data-fr="Lues, résumées et classées dans vos outils." data-en="Read, summarized and filed in your tools.">Lues, résumées et classées dans vos outils.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
-    <li><a href="/forfait-site"><img src="/assets/theme/f-site.webp" alt="" width="320" height="320" loading="lazy"><strong data-fr="Votre site web" data-en="Your website">Votre site web</strong><span data-fr="Simple, rapide, à votre nom." data-en="Simple, fast, under your name.">Simple, rapide, à votre nom.</span><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a></li>
+<!-- ============ LES QUATRE MACHINES ============ -->
+<section id="machines" class="pms">
+  <h2 class="sr-only" data-fr="Les quatre machines" data-en="The four machines">Les quatre machines</h2>
+  <ul class="pm-list">
+    <li class="pm pm-bilan">
+      <svg class="pm-s" viewBox="0 0 7 7.25" aria-hidden="true"><path fill-rule="evenodd" d="M0 1H4A3 3 0 0 1 7 4V6H3A3 3 0 0 1 0 3ZM3.5 2A1.5 1.5 0 0 0 3.5 5A1.5 1.5 0 0 0 3.5 2Z"/><circle cx="3.5" cy="3.5" r=".86" fill="#F0712A"/></svg>
+      <div class="pm-t">
+        <h3><a href="/machines/bilan-ia" data-fr="Bilan IA" data-en="AI Review">Bilan IA</a></h3>
+        <p data-fr="Vous dit quoi automatiser en premier, dans un rapport clair." data-en="Tells you what to automate first, in a clear report.">Vous dit quoi automatiser en premier, dans un rapport clair.</p>
+        <div class="pm-b"><span class="pm-p"><b data-fr="195 $" data-en="$195">195 $</b> <small data-fr="prix fixe" data-en="fixed price">prix fixe</small></span>
+        <a class="btn btn-line" href="/machines/?machine=Bilan%20IA#commander" data-fr-aria="Commander : Bilan IA" data-en-aria="Order: AI Review" aria-label="Commander : Bilan IA"><span data-fr="Commander" data-en="Order">Commander</span></a></div>
+      </div>
+    </li>
+    <li class="pm pm-relances">
+      <svg class="pm-s" viewBox="0 0 7 7.25" aria-hidden="true"><g transform="translate(0 .25)"><path fill-rule="evenodd" d="M0 2L2.25 -.25V1H4A3 3 0 0 1 4 7H3V5H4A1 1 0 0 0 4 3H2.25V4.25Z"/><circle cx="1.4" cy="6" r="1" fill="#EE2A1C"/></g></svg>
+      <div class="pm-t">
+        <h3><a href="/machines/je-vous-reviens" data-fr="Je vous reviens" data-en="I’ll get back to you">Je vous reviens</a></h3>
+        <p data-fr="Relance vos soumissions sans réponse, avec votre accord." data-en="Follows up on your unanswered quotes, with your approval.">Relance vos soumissions sans réponse, avec votre accord.</p>
+        <div class="pm-b"><span class="pm-p"><b data-fr="750 $" data-en="$750">750 $</b> <small data-fr="prix fixe" data-en="fixed price">prix fixe</small></span>
+        <a class="btn btn-line" href="/machines/?machine=Je%20vous%20reviens#commander" data-fr-aria="Commander : Je vous reviens" data-en-aria="Order: I’ll get back to you" aria-label="Commander : Je vous reviens"><span data-fr="Commander" data-en="Order">Commander</span></a></div>
+      </div>
+    </li>
+    <li class="pm pm-demandes">
+      <svg class="pm-s" viewBox="0 0 7 7.25" aria-hidden="true"><path fill-rule="evenodd" d="M0 3.1H2A1.5 1.5 0 0 0 5 3.1H7A3.5 3.5 0 0 1 3.5 6.6A3.5 3.5 0 0 1 0 3.1Z"/><circle cx="3.5" cy="1.5" r="1" fill="#8DB255"/></svg>
+      <div class="pm-t">
+        <h3><a href="/machines/aucune-demande-oubliee" data-fr="Aucune demande oubliée" data-en="No request forgotten">Aucune demande oubliée</a></h3>
+        <p data-fr="Répond tout de suite à chaque demande et vous avertit." data-en="Replies to every request right away and alerts you.">Répond tout de suite à chaque demande et vous avertit.</p>
+        <div class="pm-b"><span class="pm-p"><b data-fr="750 $" data-en="$750">750 $</b> <small data-fr="prix fixe" data-en="fixed price">prix fixe</small></span>
+        <a class="btn btn-line" href="/machines/?machine=Aucune%20demande%20oubli%C3%A9e#commander" data-fr-aria="Commander : Aucune demande oubliée" data-en-aria="Order: No request forgotten" aria-label="Commander : Aucune demande oubliée"><span data-fr="Commander" data-en="Order">Commander</span></a></div>
+      </div>
+    </li>
+    <li class="pm pm-entretien">
+      <svg class="pm-s" viewBox="0 0 7 7.25" aria-hidden="true"><path fill-rule="evenodd" d="M3.2 0A3.2 3.2 0 0 0 3.2 6.4V4.6A1.4 1.4 0 0 1 3.2 1.8ZM3.8 .6A3.2 3.2 0 0 1 3.8 7V5.2A1.4 1.4 0 0 0 3.8 2.4Z"/><circle cx="3.5" cy="3.5" r=".86" fill="#8A4FE0"/></svg>
+      <div class="pm-t">
+        <h3><a href="/machines/entretien-mensuel" data-fr="Entretien mensuel" data-en="Monthly maintenance">Entretien mensuel</a></h3>
+        <p data-fr="Surveille et répare votre machine chaque mois." data-en="Watches over and fixes your machine every month.">Surveille et répare votre machine chaque mois.</p>
+        <div class="pm-b"><span class="pm-p"><b data-fr="150 $" data-en="$150">150 $</b> <small data-fr="par mois" data-en="a month">par mois</small></span>
+        <a class="btn btn-line" href="/machines/?machine=Entretien%20mensuel#commander" data-fr-aria="Commander : Entretien mensuel" data-en-aria="Order: Monthly maintenance" aria-label="Commander : Entretien mensuel"><span data-fr="Commander" data-en="Order">Commander</span></a></div>
+      </div>
+    </li>
   </ul>
 </section>
 
-<!-- ============ PRIX ============ -->
-<section id="forfaits" class="ways">
-  <a class="way" href="/machines/">
-    <h2 data-fr="Une machine à prix fixe" data-en="A fixed-price machine">Une machine à prix fixe</h2>
-    <p class="way-p"><small data-fr="dès" data-en="from">dès</small> <b data-fr="195 $" data-en="$195">195 $</b></p>
-    <ul class="way-t">
-      <li><span data-fr="Bilan IA" data-en="AI Review">Bilan IA</span> <span data-fr="195 $" data-en="$195">195 $</span></li>
-      <li><span data-fr="Aucune demande oubliée" data-en="No request forgotten">Aucune demande oubliée</span> <span data-fr="750 $" data-en="$750">750 $</span></li>
-      <li><span data-fr="Je vous reviens" data-en="I’ll get back to you">Je vous reviens</span> <span data-fr="750 $" data-en="$750">750 $</span></li>
-      <li><span data-fr="Entretien mensuel" data-en="Monthly maintenance">Entretien mensuel</span> <span data-fr="150 $/mois" data-en="$150/mo">150 $/mois</span></li>
-    </ul>
-    <span class="way-l" data-fr="Voir les machines" data-en="See the machines">Voir les machines</span>
-  </a>
-  <a class="way" href="/forfaits">
-    <h2 data-fr="Un projet sur mesure" data-en="A custom project">Un projet sur mesure</h2>
-    <p class="way-p"><small data-fr="dès" data-en="from">dès</small> <b data-fr="750 $" data-en="$750">750 $</b></p>
-    <ul class="way-t">
-      <li><span data-fr="Première automatisation" data-en="First Automation">Première automatisation</span> <span data-fr="dès 750 $" data-en="from $750">dès 750 $</span></li>
-      <li><span data-fr="Site" data-en="Website">Site</span> <span data-fr="dès 1 500 $" data-en="from $1,500">dès 1 500 $</span></li>
-      <li><span data-fr="Automatisation Pro" data-en="Automation Pro">Automatisation Pro</span> <span data-fr="dès 2 800 $" data-en="from $2,800">dès 2 800 $</span></li>
-      <li><span data-fr="Suite IA Complète" data-en="Complete AI Suite">Suite IA Complète</span> <span data-fr="dès 5 500 $" data-en="from $5,500">dès 5 500 $</span></li>
-    </ul>
-    <span class="way-l" data-fr="Voir les forfaits" data-en="See pricing">Voir les forfaits</span>
-  </a>
+<!-- ============ COMMANDER ============ -->
+<section class="how">
+  <h2 class="small-t" data-fr="Même prix et même contenu pour tout le monde." data-en="Same price and same scope for everyone.">Même prix et même contenu pour tout le monde.</h2>
+  <ol class="how-l"><li><h3 data-fr="Vous commandez" data-en="You order">Vous commandez</h3><p data-fr="Avec un court formulaire. Aucun paiement à cette étape." data-en="With a short form. No payment at this step.">Avec un court formulaire. Aucun paiement à cette étape.</p></li><li><h3 data-fr="On vérifie vos outils" data-en="We check your tools">On vérifie vos outils</h3><p data-fr="Réponse en 2 jours ouvrables. Si ça ne convient pas, on vous le dit, sans frais." data-en="Reply within 2 business days. If it is not a fit, we tell you, at no cost.">Réponse en 2 jours ouvrables. Si ça ne convient pas, on vous le dit, sans frais.</p></li><li><h3 data-fr="On livre" data-en="We deliver">On livre</h3><p data-fr="Votre machine est installée en 7 jours, dès vos accès et le premier versement reçus." data-en="Your machine is installed within 7 days of receiving your access and first payment.">Votre machine est installée en 7 jours, dès vos accès et le premier versement reçus.</p></li></ol>
+  <p class="how-c" data-fr-html='Besoin d&#39;autre chose? Un <a href="/forfaits">projet sur mesure</a> commence à 750 $.' data-en-html='Need something else? A <a href="/forfaits">custom project</a> starts at $750.'>Besoin d'autre chose? Un <a href="/forfaits">projet sur mesure</a> commence à 750 $.</p>
 </section>
 
 <!-- ============ OUTILS COMPATIBLES ============ -->
@@ -182,11 +192,18 @@
   <div class="hf-cols">
     <div class="hf-brand">
       <a class="brand" href="/"><span class="wordmark">rouages ia</span></a>
-      <p data-fr="Automatisation et IA pour les PME du Québec, tous secteurs." data-en="Automation and AI for Quebec small businesses, in any industry.">Automatisation et IA pour les PME du Québec, tous secteurs.</p>
+      <p data-fr="Quatre machines à prix fixe pour les PME du Québec." data-en="Four fixed-price machines for Quebec small businesses.">Quatre machines à prix fixe pour les PME du Québec.</p>
       <p><a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a></p>
       <p><a href="https://www.linkedin.com/company/rouagesia/" rel="me noopener" target="_blank">LinkedIn</a> <a href="https://www.instagram.com/rouages.ia/" rel="me noopener" target="_blank">Instagram</a></p>
     </div>
-    <div><h4 data-fr="Services" data-en="Services">Services</h4><ul>
+    <div><h4 data-fr="Machines" data-en="Machines">Machines</h4><ul>
+      <li><a href="/machines/bilan-ia" data-fr="Bilan IA" data-en="AI Review">Bilan IA</a></li>
+      <li><a href="/machines/je-vous-reviens" data-fr="Je vous reviens" data-en="I’ll get back to you">Je vous reviens</a></li>
+      <li><a href="/machines/aucune-demande-oubliee" data-fr="Aucune demande oubliée" data-en="No request forgotten">Aucune demande oubliée</a></li>
+      <li><a href="/machines/entretien-mensuel" data-fr="Entretien mensuel" data-en="Monthly maintenance">Entretien mensuel</a></li>
+      <li><a href="/test-gratuit" data-fr="Test gratuit" data-en="Free check">Test gratuit</a></li>
+    </ul></div>
+    <div><h4 data-fr="Sur mesure" data-en="Custom work">Sur mesure</h4><ul>
       <li><a href="/automatisation-pme" data-fr="Automatisation PME" data-en="Business automation">Automatisation PME</a></li>
       <li><a href="/cas-usage" data-fr="Cas d'usage" data-en="Use cases">Cas d'usage</a></li>
       <li><a href="/forfaits" data-fr="Forfaits et prix" data-en="Pricing">Forfaits et prix</a></li>
