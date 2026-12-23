@@ -89,3 +89,5 @@ body::before{display:none;}
   .ag-same,.ag-form{padding-top:64px;padding-bottom:72px;}
 }
 @media (prefers-reduced-motion:reduce){.ag-slats li{transition:none;}}
+/* Entre 900 et 1099 px, le menu passe sur deux lignes */
+@media (min-width:900px) and (max-width:1099px){.ag-hero{padding-top:148px;}.ag-page .ag,.ag-form{scroll-margin-top:106px;}}
