@@ -1,14 +1,14 @@
 """Page « Agents IA » (/agents-ia, /en/ai-agents) : quatre agents, séparés des quatre machines.
 
-Leur propre univers : photos aux couleurs de film (assets/agents/), gros grain, noms en
-Funnel Sans. Styles et script : assets/agents.css et assets/agents.js.
+Leur propre univers : photos aux couleurs de film (assets/agents/), gros grain, logo
+au centre et nom dessous (direction-artistique/photos-effets/pro/grain/). Styles et script : assets/agents.css et assets/agents.js.
 PRIX ET NOMS PROVISOIRES (23 décembre 2026) : à confirmer avant la mise en ligne.
 Les agents ne sont pas encore bâtis : pas de paiement, pas de date promise.
 """
 import html
 import re
 
-CSS_V = "20261223g"
+CSS_V = "20261223i"
 MONTHLY = {"fr": "150 $", "en": "$150"}
 
 AGENTS = [
@@ -97,12 +97,16 @@ def demo(a, lang):
     </div>"""
 
 
-def card(a, lang, first=False):
+def poster(a, lang, tag, attrs="", lazy=False):
+    """L'image de l'agent telle que livrée : photo, logo Rouages au centre, nom dessous."""
+    return (f'<span class="ag-p"><img src="/assets/agents/{a["id"]}-p.webp" width="1080" height="1350" alt="" draggable="false"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+            f'<span class="ag-lock"><img src="/assets/logo-rouages-ia-craie.svg?v=1" width="1600" height="356" alt="" draggable="false"><{tag}{attrs}>{e(a["name"][lang])}</{tag}></span></span>')
+
+
+def card(a, lang):
     more = "Voir les détails" if lang == "fr" else "See the details"
-    return (f'<li data-a="{a["id"]}"><a href="#{a["id"]}" data-open draggable="false">'
-            f'<img src="/assets/agents/{a["id"]}-p.webp" width="1080" height="1350" alt="" draggable="false" decoding="async">'
-            f'<span class="ag-c"><strong>{e(a["name"][lang])}</strong><span>{e(a["line"][lang])}</span>'
-            f'<span class="ag-more"><b>{e(a["price"][lang])} + {e(MONTHLY[lang])}{"/mois" if lang == "fr" else "/month"}</b> <u>{more}</u></span></span></a></li>')
+    return (f'<li data-a="{a["id"]}"><a href="#{a["id"]}" data-open draggable="false">{poster(a, lang, "strong")}'
+            f'<span class="ag-more"><b>{e(a["price"][lang])} + {e(MONTHLY[lang])}{"/mois" if lang == "fr" else "/month"}</b> <u>{more}</u></span></a></li>')
 
 
 def close_btn(lang):
@@ -116,7 +120,7 @@ def detail(k, lang, machines_url):
     L = lambda f, n: f if fr else n
     return f"""<dialog class="ag-d" id="{a['id']}" data-a="{a['id']}" aria-labelledby="t-{a['id']}">
   {close_btn(lang)}
-  <div class="ag-photo"><img src="/assets/agents/{a['id']}-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"><h2 id="t-{a['id']}" tabindex="-1">{e(a['name'][lang])}</h2></div>
+  <div class="ag-photo">{poster(a, lang, "h2", f' id="t-{a["id"]}" tabindex="-1"', True)}</div>
   <div class="ag-body">
     <p class="ag-line">{e(a['line'][lang])}</p>
     <div class="ag-buy"><p class="ag-price">{e(a['price'][lang])} <small>{L('installation', 'setup')}</small></p><p class="ag-month">{L('puis', 'then')} {e(MONTHLY[lang])} {L('par mois, taxes en sus si applicables', 'per month, plus applicable taxes')}</p>
@@ -182,4 +186,4 @@ def main_html(lang, machines_url):
 {"".join(detail(k, lang, machines_url) for k in range(len(AGENTS)))}
 {form(lang)}
 </main>
-<script src="/assets/agents.js?v=2" defer></script>"""
+<script src="/assets/agents.js?v=3" defer></script>"""
