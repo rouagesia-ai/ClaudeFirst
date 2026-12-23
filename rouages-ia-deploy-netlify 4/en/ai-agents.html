@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/assets/theme.css?v=20261223g">
 <script>(function(C,A,L){let p=function(a,ar){a.q.push(ar);};let d=C.document;C.Cal=C.Cal||function(){let cal=C.Cal;let ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}if(ar[0]===L){const api=function(){p(api,arguments);};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}else p(cal,ar);return;}p(cal,ar);};})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#F3F1EC"}},hideEventTypeDetails:false,layout:"month_view"});</script>
-<link rel="stylesheet" href="/assets/agents.css?v=20261223c">
+<link rel="stylesheet" href="/assets/agents.css?v=20261223f">
 <!-- seo:start (généré par tools/seo/build.py) -->
 <title>Fixed-Price AI Agents for Small Businesses in Quebec | Rouages IA</title>
 <meta name="description" content="Four AI agents for Quebec small businesses: supplier invoices, accounts receivable, Google reviews and appointments. Fixed price, and nothing important goes out without your OK.">
@@ -54,14 +54,18 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
   <button class="site-menu" type="button" aria-expanded="false" aria-label="Open menu"><i></i><i></i></button>
 </header>
 <main id="contenu" class="ag-page">
-<div class="ag-hero">
-  <h1><span>Four agents.</span> <span>You keep the final say.</span></h1>
-  <p>You give them a goal, they work out the steps. Nothing important goes out without your OK. Fixed price, from $750.</p>
-  <ul class="ag-slats"><li data-a="factures"><a href="#factures"><img src="/assets/agents/factures-p.webp" width="1080" height="1350" alt="" decoding="async"><span>Supplier invoices</span></a></li><li data-a="comptes"><a href="#comptes"><img src="/assets/agents/comptes-p.webp" width="1080" height="1350" alt="" decoding="async"><span>Accounts receivable</span></a></li><li data-a="avis"><a href="#avis"><img src="/assets/agents/avis-p.webp" width="1080" height="1350" alt="" decoding="async"><span>Google reviews</span></a></li><li data-a="rendez-vous"><a href="#rendez-vous"><img src="/assets/agents/rendez-vous-p.webp" width="1080" height="1350" alt="" decoding="async"><span>Appointments</span></a></li></ul>
+<div class="ag-top">
+  <h1>Four agents. You keep the final say.</h1>
+  <div class="ag-nav"><button type="button" data-dir="-1" aria-label="Previous agent"><i></i></button><button type="button" data-dir="1" aria-label="Next agent"><i></i></button></div>
 </div>
-<section class="ag" id="factures" data-a="factures" aria-labelledby="t-factures">
-  <div class="ag-photo"><picture><source media="(min-width:900px)" srcset="/assets/agents/factures-l.webp" width="2000" height="1125"><img src="/assets/agents/factures-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture><div class="ag-in">
-    <div class="ag-title"><h2 id="t-factures">Supplier invoices</h2><p>It reads the invoices you get by email and prepares the bookkeeping entry.</p></div>
+<ul class="ag-rail" tabindex="0" aria-label="The four agents, swipe to browse"><li data-a="factures"><a href="#factures" data-open draggable="false"><img src="/assets/agents/factures-p.webp" width="1080" height="1350" alt="" draggable="false" decoding="async"><span class="ag-c"><strong>Supplier invoices</strong><span>It reads the invoices you get by email and prepares the bookkeeping entry.</span><span class="ag-more"><b>$1,200</b> <u>See the details</u></span></span></a></li><li data-a="comptes"><a href="#comptes" data-open draggable="false"><img src="/assets/agents/comptes-p.webp" width="1080" height="1350" alt="" draggable="false" decoding="async"><span class="ag-c"><strong>Accounts receivable</strong><span>It watches your unpaid invoices and writes the right reminder at the right time.</span><span class="ag-more"><b>$950</b> <u>See the details</u></span></span></a></li><li data-a="avis"><a href="#avis" data-open draggable="false"><img src="/assets/agents/avis-p.webp" width="1080" height="1350" alt="" draggable="false" decoding="async"><span class="ag-c"><strong>Google reviews</strong><span>It asks for a review after every job and drafts a reply to each one.</span><span class="ag-more"><b>$750</b> <u>See the details</u></span></span></a></li><li data-a="rendez-vous"><a href="#rendez-vous" data-open draggable="false"><img src="/assets/agents/rendez-vous-p.webp" width="1080" height="1350" alt="" draggable="false" decoding="async"><span class="ag-c"><strong>Appointments</strong><span>It offers open slots, confirms and rebooks cancellations.</span><span class="ag-more"><b>$1,200</b> <u>See the details</u></span></span></a></li></ul>
+<dialog class="ag-d" id="factures" data-a="factures" aria-labelledby="t-factures">
+  <button type="button" class="ag-x" data-close>Close</button>
+  <div class="ag-photo"><img src="/assets/agents/factures-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"><h2 id="t-factures" tabindex="-1">Supplier invoices</h2></div>
+  <div class="ag-body">
+    <p class="ag-line">It reads the invoices you get by email and prepares the bookkeeping entry.</p>
+    <div class="ag-buy"><p class="ag-price">$1,200 <small>setup</small></p><p class="ag-month">then $150 per month, plus applicable taxes</p>
+      <a class="btn-primary" href="#reserver" data-open data-agent="Agent Factures fournisseurs">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
     <div class="ag-demo" data-demo data-yes="Invoice entered. Nothing is paid: that stays with you." data-no="Nothing is entered. The agent asks what to fix.">
       <p class="ag-tag">DÉMO / CONCEPT</p>
       <h3>Should I enter this invoice?</h3>
@@ -70,16 +74,22 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       <div class="ag-act"><button type="button" data-v="yes">Approve</button><button type="button" data-v="no">Refuse</button></div>
       <p class="ag-res" role="status"></p>
     </div>
-  </div></div>
-  <div class="ag-facts">
-    <div><h3>It decides alone</h3><p>It spots invoices, reads the amount, taxes and due date, files them and flags duplicates.</p></div>
-    <div><h3>It waits for your OK</h3><p>Every entry in your books. It never pays anything.</p></div>
-    <div class="ag-buy"><p class="ag-price">$1,200 <small>setup</small></p><p class="ag-month">then $150 per month</p>
-      <a class="btn-primary" href="#reserver" data-agent="Agent Factures fournisseurs">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
+    <div class="ag-facts">
+      <div><h3>It decides alone</h3><p>It spots invoices, reads the amount, taxes and due date, files them and flags duplicates.</p></div>
+      <div><h3>It waits for your OK</h3><p>Every entry in your books. It never pays anything.</p></div>
+      <div><h3>Setup includes</h3><p>Connecting your tools, your rules, and testing with you on real cases.</p></div>
+      <div><h3>The monthly price includes</h3><p>The server, the AI, monitoring and repairs.</p></div>
+    </div>
+    <p class="ag-tax">The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start. Always the same task? A <a href="/en/machines/">fixed-price machine</a> often costs less.</p>
+    <a class="ag-next" href="#comptes" data-open><span>Next agent</span> Accounts receivable</a>
   </div>
-</section><section class="ag" id="comptes" data-a="comptes" aria-labelledby="t-comptes">
-  <div class="ag-photo"><picture><source media="(min-width:900px)" srcset="/assets/agents/comptes-l.webp" width="2000" height="1125"><img src="/assets/agents/comptes-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture><div class="ag-in">
-    <div class="ag-title"><h2 id="t-comptes">Accounts receivable</h2><p>It watches your unpaid invoices and writes the right reminder at the right time.</p></div>
+</dialog><dialog class="ag-d" id="comptes" data-a="comptes" aria-labelledby="t-comptes">
+  <button type="button" class="ag-x" data-close>Close</button>
+  <div class="ag-photo"><img src="/assets/agents/comptes-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"><h2 id="t-comptes" tabindex="-1">Accounts receivable</h2></div>
+  <div class="ag-body">
+    <p class="ag-line">It watches your unpaid invoices and writes the right reminder at the right time.</p>
+    <div class="ag-buy"><p class="ag-price">$950 <small>setup</small></p><p class="ag-month">then $150 per month, plus applicable taxes</p>
+      <a class="btn-primary" href="#reserver" data-open data-agent="Agent Comptes à recevoir">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
     <div class="ag-demo" data-demo data-yes="Reminder sent in your name. The agent watches for the payment." data-no="Nothing is sent. The agent keeps an eye on the invoice.">
       <p class="ag-tag">DÉMO / CONCEPT</p>
       <h3>Should I send this reminder?</h3>
@@ -88,16 +98,22 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       <div class="ag-act"><button type="button" data-v="yes">Approve</button><button type="button" data-v="no">Refuse</button></div>
       <p class="ag-res" role="status"></p>
     </div>
-  </div></div>
-  <div class="ag-facts">
-    <div><h3>It decides alone</h3><p>It sees who is late, checks whether the payment came in and picks the tone from the customer's history.</p></div>
-    <div><h3>It waits for your OK</h3><p>Every reminder before it goes out, and any payment arrangement.</p></div>
-    <div class="ag-buy"><p class="ag-price">$950 <small>setup</small></p><p class="ag-month">then $150 per month</p>
-      <a class="btn-primary" href="#reserver" data-agent="Agent Comptes à recevoir">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
+    <div class="ag-facts">
+      <div><h3>It decides alone</h3><p>It sees who is late, checks whether the payment came in and picks the tone from the customer's history.</p></div>
+      <div><h3>It waits for your OK</h3><p>Every reminder before it goes out, and any payment arrangement.</p></div>
+      <div><h3>Setup includes</h3><p>Connecting your tools, your rules, and testing with you on real cases.</p></div>
+      <div><h3>The monthly price includes</h3><p>The server, the AI, monitoring and repairs.</p></div>
+    </div>
+    <p class="ag-tax">The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start. Always the same task? A <a href="/en/machines/">fixed-price machine</a> often costs less.</p>
+    <a class="ag-next" href="#avis" data-open><span>Next agent</span> Google reviews</a>
   </div>
-</section><section class="ag" id="avis" data-a="avis" aria-labelledby="t-avis">
-  <div class="ag-photo"><picture><source media="(min-width:900px)" srcset="/assets/agents/avis-l.webp" width="2000" height="1125"><img src="/assets/agents/avis-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture><div class="ag-in">
-    <div class="ag-title"><h2 id="t-avis">Google reviews</h2><p>It asks for a review after every job and drafts a reply to each one.</p></div>
+</dialog><dialog class="ag-d" id="avis" data-a="avis" aria-labelledby="t-avis">
+  <button type="button" class="ag-x" data-close>Close</button>
+  <div class="ag-photo"><img src="/assets/agents/avis-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"><h2 id="t-avis" tabindex="-1">Google reviews</h2></div>
+  <div class="ag-body">
+    <p class="ag-line">It asks for a review after every job and drafts a reply to each one.</p>
+    <div class="ag-buy"><p class="ag-price">$750 <small>setup</small></p><p class="ag-month">then $150 per month, plus applicable taxes</p>
+      <a class="btn-primary" href="#reserver" data-open data-agent="Agent Avis Google">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
     <div class="ag-demo" data-demo data-yes="Reply published. The agent notes that you need to call this customer." data-no="Nothing is published. You can word it differently.">
       <p class="ag-tag">DÉMO / CONCEPT</p>
       <h3>Should I publish this reply?</h3>
@@ -106,16 +122,22 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       <div class="ag-act"><button type="button" data-v="yes">Approve</button><button type="button" data-v="no">Refuse</button></div>
       <p class="ag-res" role="status"></p>
     </div>
-  </div></div>
-  <div class="ag-facts">
-    <div><h3>It decides alone</h3><p>It picks when to ask, the same way for every customer, and writes a personal reply.</p></div>
-    <div><h3>It waits for your OK</h3><p>Every published reply. A tough review is shown to you right away.</p></div>
-    <div class="ag-buy"><p class="ag-price">$750 <small>setup</small></p><p class="ag-month">then $150 per month</p>
-      <a class="btn-primary" href="#reserver" data-agent="Agent Avis Google">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
+    <div class="ag-facts">
+      <div><h3>It decides alone</h3><p>It picks when to ask, the same way for every customer, and writes a personal reply.</p></div>
+      <div><h3>It waits for your OK</h3><p>Every published reply. A tough review is shown to you right away.</p></div>
+      <div><h3>Setup includes</h3><p>Connecting your tools, your rules, and testing with you on real cases.</p></div>
+      <div><h3>The monthly price includes</h3><p>The server, the AI, monitoring and repairs.</p></div>
+    </div>
+    <p class="ag-tax">The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start. Always the same task? A <a href="/en/machines/">fixed-price machine</a> often costs less.</p>
+    <a class="ag-next" href="#rendez-vous" data-open><span>Next agent</span> Appointments</a>
   </div>
-</section><section class="ag" id="rendez-vous" data-a="rendez-vous" aria-labelledby="t-rendez-vous">
-  <div class="ag-photo"><picture><source media="(min-width:900px)" srcset="/assets/agents/rendez-vous-l.webp" width="2000" height="1125"><img src="/assets/agents/rendez-vous-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"></picture><div class="ag-in">
-    <div class="ag-title"><h2 id="t-rendez-vous">Appointments</h2><p>It offers open slots, confirms and rebooks cancellations.</p></div>
+</dialog><dialog class="ag-d" id="rendez-vous" data-a="rendez-vous" aria-labelledby="t-rendez-vous">
+  <button type="button" class="ag-x" data-close>Close</button>
+  <div class="ag-photo"><img src="/assets/agents/rendez-vous-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"><h2 id="t-rendez-vous" tabindex="-1">Appointments</h2></div>
+  <div class="ag-body">
+    <p class="ag-line">It offers open slots, confirms and rebooks cancellations.</p>
+    <div class="ag-buy"><p class="ag-price">$1,200 <small>setup</small></p><p class="ag-month">then $150 per month, plus applicable taxes</p>
+      <a class="btn-primary" href="#reserver" data-open data-agent="Agent Rendez-vous">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
     <div class="ag-demo" data-demo data-yes="Both slots are sent to the customer." data-no="Nothing is sent. You can accept Saturday yourself.">
       <p class="ag-tag">DÉMO / CONCEPT</p>
       <h3>Should I offer Monday instead?</h3>
@@ -124,27 +146,21 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       <div class="ag-act"><button type="button" data-v="yes">Approve</button><button type="button" data-v="no">Refuse</button></div>
       <p class="ag-res" role="status"></p>
     </div>
-  </div></div>
-  <div class="ag-facts">
-    <div><h3>It decides alone</h3><p>Within your hours and rules: offer two or three slots, confirm, send the reminder the day before.</p></div>
-    <div><h3>It waits for your OK</h3><p>Exceptions: emergencies, evenings, weekends, customers outside your area. And any question about price.</p></div>
-    <div class="ag-buy"><p class="ag-price">$1,200 <small>setup</small></p><p class="ag-month">then $150 per month</p>
-      <a class="btn-primary" href="#reserver" data-agent="Agent Rendez-vous">Save my spot</a><p class="ag-soon">Being built. No payment now.</p></div>
+    <div class="ag-facts">
+      <div><h3>It decides alone</h3><p>Within your hours and rules: offer two or three slots, confirm, send the reminder the day before.</p></div>
+      <div><h3>It waits for your OK</h3><p>Exceptions: emergencies, evenings, weekends, customers outside your area. And any question about price.</p></div>
+      <div><h3>Setup includes</h3><p>Connecting your tools, your rules, and testing with you on real cases.</p></div>
+      <div><h3>The monthly price includes</h3><p>The server, the AI, monitoring and repairs.</p></div>
+    </div>
+    <p class="ag-tax">The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start. Always the same task? A <a href="/en/machines/">fixed-price machine</a> often costs less.</p>
+    <a class="ag-next" href="#factures" data-open><span>Next agent</span> Supplier invoices</a>
   </div>
-</section>
-<section class="ag-same">
-  <h2>The same price for everyone</h2>
-  <div class="ag-same-g">
-    <div><h3>Setup includes</h3><p>Connecting your tools, your rules, and testing with you on real cases before launch.</p></div>
-    <div><h3>The $150 per month includes</h3><p>The server, the AI, monitoring and repairs, for one agent.</p></div>
-    <div><h3>Your data</h3><p>The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start.</p></div>
-  </div>
-  <p class="ag-tax">Plus applicable taxes. Always the same task? A <a href="/en/machines/">fixed-price machine</a> costs less and is often enough.</p>
-</section>
-<section class="ag-form" id="reserver">
-  <div><h2>Save my spot</h2>
+</dialog>
+<dialog class="ag-d ag-form" id="reserver" aria-labelledby="t-reserver">
+  <button type="button" class="ag-x" data-close>Close</button>
+  <div><h2 id="t-reserver" tabindex="-1">Save my spot</h2>
     <p>All four agents are being built. Leave your details and we'll write when yours is ready to install. No payment, no commitment.</p>
-    <p>Rather talk about it? <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{"layout":"month_view"}'>Book a 20-min call</a></p></div>
+    <p>Rather talk about it? <a href="https://cal.com/rouagesia/appel-decouverte" target="_blank" rel="noopener">Book a 20-min call</a></p></div>
   <form class="wl-form" name="liste-attente" method="POST" action="/en/waitlist-thanks" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="liste-attente">
     <input type="hidden" name="langue" value="en">
@@ -159,9 +175,9 @@ Cal("init",{origin:"https://cal.com"});Cal("ui",{styles:{branding:{brandColor:"#
       <span>I agree that Rouages IA keeps this information to contact me about the waitlist. I can opt out at any time. <a href="/en/privacy">Privacy policy</a></span></label>
     <button type="submit" class="btn-primary">Save my spot</button>
   </form>
-</section>
+</dialog>
 </main>
-<script src="/assets/agents.js?v=1" defer></script>
+<script src="/assets/agents.js?v=2" defer></script>
 <footer class="site-footer">
   <div class="footer-cols">
     <div><a class="brand" href="/en/"><span class="wordmark">rouages ia</span></a><p style="margin-top:12px;">Automation and AI for Quebec small businesses, in any industry.</p><p style="margin-top:8px;"><a href="mailto:contact@rouagesia.com">contact@rouagesia.com</a></p><p style="margin-top:8px;"><a href="https://www.linkedin.com/company/rouagesia/" rel="me noopener" target="_blank">LinkedIn</a> <a style="margin-left:14px;" href="https://www.instagram.com/rouages.ia/" rel="me noopener" target="_blank">Instagram</a></p></div>

@@ -8,7 +8,7 @@ Les agents ne sont pas encore bâtis : pas de paiement, pas de date promise.
 import html
 import re
 
-CSS_V = "20261223c"
+CSS_V = "20261223f"
 MONTHLY = {"fr": "150 $", "en": "$150"}
 
 AGENTS = [
@@ -77,12 +77,6 @@ def e(s):
     return re.sub(r"(?<=\d) (?=\d{3}|\$|h\b)|(?<=\dh) |(?<=\d h) (?=\d)", "\u00a0", html.escape(s, quote=False))
 
 
-def picture(a, lazy=True):
-    p = f"/assets/agents/{a['id']}"
-    return (f'<picture><source media="(min-width:900px)" srcset="{p}-l.webp" width="2000" height="1125">'
-            f'<img src="{p}-p.webp" width="1080" height="1350" alt=""{" loading=\"lazy\"" if lazy else ""} decoding="async"></picture>')
-
-
 def demo(a, lang):
     fr = lang == "fr"
     body = ""
@@ -103,20 +97,41 @@ def demo(a, lang):
     </div>"""
 
 
-def section(a, lang):
+def card(a, lang, first=False):
+    more = "Voir les détails" if lang == "fr" else "See the details"
+    return (f'<li data-a="{a["id"]}"><a href="#{a["id"]}" data-open draggable="false">'
+            f'<img src="/assets/agents/{a["id"]}-p.webp" width="1080" height="1350" alt="" draggable="false" decoding="async">'
+            f'<span class="ag-c"><strong>{e(a["name"][lang])}</strong><span>{e(a["line"][lang])}</span>'
+            f'<span class="ag-more"><b>{e(a["price"][lang])}</b> <u>{more}</u></span></span></a></li>')
+
+
+def close_btn(lang):
+    return f'<button type="button" class="ag-x" data-close>{"Fermer" if lang == "fr" else "Close"}</button>'
+
+
+def detail(k, lang, machines_url):
+    """Fiche d'un agent : plein écran, ouverte au clic sur sa photo."""
+    a, nxt = AGENTS[k], AGENTS[(k + 1) % len(AGENTS)]
     fr = lang == "fr"
-    return f"""<section class="ag" id="{a['id']}" data-a="{a['id']}" aria-labelledby="t-{a['id']}">
-  <div class="ag-photo">{picture(a)}<div class="ag-in">
-    <div class="ag-title"><h2 id="t-{a['id']}">{e(a['name'][lang])}</h2><p>{e(a['line'][lang])}</p></div>
+    L = lambda f, n: f if fr else n
+    return f"""<dialog class="ag-d" id="{a['id']}" data-a="{a['id']}" aria-labelledby="t-{a['id']}">
+  {close_btn(lang)}
+  <div class="ag-photo"><img src="/assets/agents/{a['id']}-p.webp" width="1080" height="1350" alt="" loading="lazy" decoding="async"><h2 id="t-{a['id']}" tabindex="-1">{e(a['name'][lang])}</h2></div>
+  <div class="ag-body">
+    <p class="ag-line">{e(a['line'][lang])}</p>
+    <div class="ag-buy"><p class="ag-price">{e(a['price'][lang])} <small>{L('installation', 'setup')}</small></p><p class="ag-month">{L('puis', 'then')} {e(MONTHLY[lang])} {L('par mois, taxes en sus si applicables', 'per month, plus applicable taxes')}</p>
+      <a class="btn-primary" href="#reserver" data-open data-agent="{html.escape(a['order'])}">{L('Réserver ma place', 'Save my spot')}</a><p class="ag-soon">{L('En construction. Aucun paiement maintenant.', 'Being built. No payment now.')}</p></div>
     {demo(a, lang)}
-  </div></div>
-  <div class="ag-facts">
-    <div><h3>{'Il décide seul' if fr else 'It decides alone'}</h3><p>{e(a['alone'][lang])}</p></div>
-    <div><h3>{'Il attend votre OK' if fr else 'It waits for your OK'}</h3><p>{e(a['you'][lang])}</p></div>
-    <div class="ag-buy"><p class="ag-price">{a['price'][lang]} <small>{'installation' if fr else 'setup'}</small></p><p class="ag-month">{'puis' if fr else 'then'} {MONTHLY[lang]} {'par mois' if fr else 'per month'}</p>
-      <a class="btn-primary" href="#reserver" data-agent="{html.escape(a['order'])}">{'Réserver ma place' if fr else 'Save my spot'}</a><p class="ag-soon">{'En construction. Aucun paiement maintenant.' if fr else 'Being built. No payment now.'}</p></div>
+    <div class="ag-facts">
+      <div><h3>{L('Il décide seul', 'It decides alone')}</h3><p>{e(a['alone'][lang])}</p></div>
+      <div><h3>{L('Il attend votre OK', 'It waits for your OK')}</h3><p>{e(a['you'][lang])}</p></div>
+      <div><h3>{L("L'installation comprend", "Setup includes")}</h3><p>{L("Le branchement à vos outils, vos règles, et les tests avec vous sur de vrais cas.", "Connecting your tools, your rules, and testing with you on real cases.")}</p></div>
+      <div><h3>{L("Le prix par mois comprend", "The monthly price includes")}</h3><p>{L("Le serveur, l'IA, la surveillance et les réparations.", "The server, the AI, monitoring and repairs.")}</p></div>
+    </div>
+    <p class="ag-tax">{L("L'IA utilisée peut traiter des données hors du Québec. On vous dit lesquelles et on règle l'entente Loi 25 avant de commencer.", "The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start.")} {L("Une tâche toujours pareille? Une", "Always the same task? A")} <a href="{machines_url}">{L("machine à prix fixe", "fixed-price machine")}</a> {L("coûte souvent moins cher.", "often costs less.")}</p>
+    <a class="ag-next" href="#{nxt['id']}" data-open><span>{L('Agent suivant', 'Next agent')}</span> {e(nxt['name'][lang])}</a>
   </div>
-</section>"""
+</dialog>"""
 
 
 def form(lang):
@@ -124,11 +139,12 @@ def form(lang):
     L = lambda f, n: f if fr else n
     opts = "".join(f'<option value="{html.escape(a["order"])}">{e(a["name"][lang])} ({a["price"][lang]})</option>' for a in AGENTS)
     # Même formulaire Netlify que la liste d'attente : mêmes champs, même avis par courriel.
-    return f"""<section class="ag-form" id="reserver">
-  <div><h2>{L("Réserver ma place", "Save my spot")}</h2>
+    return f"""<dialog class="ag-d ag-form" id="reserver" aria-labelledby="t-reserver">
+  {close_btn(lang)}
+  <div><h2 id="t-reserver" tabindex="-1">{L("Réserver ma place", "Save my spot")}</h2>
     <p>{L("Les quatre agents sont en construction. Laissez vos coordonnées : on vous écrit quand le vôtre est prêt à installer. Aucun paiement, aucun engagement.",
           "All four agents are being built. Leave your details and we'll write when yours is ready to install. No payment, no commitment.")}</p>
-    <p>{L("Vous préférez en parler?", "Rather talk about it?")} <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>{L("Réserver un appel de 20 min", "Book a 20-min call")}</a></p></div>
+    <p>{L("Vous préférez en parler?", "Rather talk about it?")} <a href="https://cal.com/rouagesia/appel-decouverte" target="_blank" rel="noopener">{L("Réserver un appel de 20 min", "Book a 20-min call")}</a></p></div>
   <form class="wl-form" name="liste-attente" method="POST" action="{L("/liste-attente-merci", "/en/waitlist-thanks")}" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="liste-attente">
     <input type="hidden" name="langue" value="{lang}">
@@ -143,7 +159,7 @@ def form(lang):
       <span>{L("J'accepte que Rouages IA conserve ces renseignements pour me contacter au sujet de la liste d'attente. Je peux me retirer en tout temps.", "I agree that Rouages IA keeps this information to contact me about the waitlist. I can opt out at any time.")} <a href="{L("/confidentialite", "/en/privacy")}">{L("Politique de confidentialité", "Privacy policy")}</a></span></label>
     <button type="submit" class="btn-primary">{L("Réserver ma place", "Save my spot")}</button>
   </form>
-</section>"""
+</dialog>"""
 
 
 META = {
@@ -157,24 +173,13 @@ META = {
 def main_html(lang, machines_url):
     fr = lang == "fr"
     L = lambda f, n: f if fr else n
-    slats = "".join(f'<li data-a="{a["id"]}"><a href="#{a["id"]}"><img src="/assets/agents/{a["id"]}-p.webp" width="1080" height="1350" alt="" decoding="async"><span>{e(a["name"][lang])}</span></a></li>' for a in AGENTS)
     return f"""<main id="contenu" class="ag-page">
-<div class="ag-hero">
-  <h1>{L("<span>Quatre agents.</span> <span>Vous gardez le dernier mot.</span>", "<span>Four agents.</span> <span>You keep the final say.</span>")}</h1>
-  <p>{L("Vous leur donnez un but, ils trouvent les étapes. Rien d'important ne part sans votre accord. Prix fixe, dès 750 $.",
-        "You give them a goal, they work out the steps. Nothing important goes out without your OK. Fixed price, from $750.")}</p>
-  <ul class="ag-slats">{slats}</ul>
+<div class="ag-top">
+  <h1>{L("Quatre agents. Vous gardez le dernier mot.", "Four agents. You keep the final say.")}</h1>
+  <div class="ag-nav"><button type="button" data-dir="-1" aria-label="{L("Agent précédent", "Previous agent")}"><i></i></button><button type="button" data-dir="1" aria-label="{L("Agent suivant", "Next agent")}"><i></i></button></div>
 </div>
-{"".join(section(a, lang) for a in AGENTS)}
-<section class="ag-same">
-  <h2>{L("Le même prix pour tout le monde", "The same price for everyone")}</h2>
-  <div class="ag-same-g">
-    <div><h3>{L("L'installation comprend", "Setup includes")}</h3><p>{L("Le branchement à vos outils, vos règles, et les tests avec vous sur de vrais cas avant le départ.", "Connecting your tools, your rules, and testing with you on real cases before launch.")}</p></div>
-    <div><h3>{L(f"Les {MONTHLY['fr']} par mois comprennent", f"The {MONTHLY['en']} per month includes")}</h3><p>{L("Le serveur, l'IA, la surveillance et les réparations, pour un agent.", "The server, the AI, monitoring and repairs, for one agent.")}</p></div>
-    <div><h3>{L("Vos données", "Your data")}</h3><p>{L("L'IA utilisée peut traiter des données hors du Québec. On vous dit lesquelles et on règle l'entente Loi 25 avant de commencer.", "The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start.")}</p></div>
-  </div>
-  <p class="ag-tax">{L("Taxes en sus si applicables.", "Plus applicable taxes.")} {L("Une tâche toujours pareille? Une", "Always the same task? A")} <a href="{machines_url}">{L("machine à prix fixe", "fixed-price machine")}</a> {L("coûte moins cher et suffit souvent.", "costs less and is often enough.")}</p>
-</section>
+<ul class="ag-rail" tabindex="0" aria-label="{L("Les quatre agents, à faire glisser", "The four agents, swipe to browse")}">{"".join(card(a, lang) for a in AGENTS)}</ul>
+{"".join(detail(k, lang, machines_url) for k in range(len(AGENTS)))}
 {form(lang)}
 </main>
-<script src="/assets/agents.js?v=1" defer></script>"""
+<script src="/assets/agents.js?v=2" defer></script>"""
