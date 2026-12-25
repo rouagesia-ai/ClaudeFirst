@@ -352,7 +352,8 @@ def post_glyph(slug):
 
 
 def hero(name):
-    return f'\n  <div class="ph-art">{glyph(name)}</div>'
+    """Le symbole en personnage de craie (série « Le quotidIAn »), rendu d'avance en 3D."""
+    return f'\n  <div class="ph-art"><img src="/assets/theme/quotidian/g-{name}.webp?v=1" alt="" width="640" height="640"></div>'
 
 
 def facts(key, lang):

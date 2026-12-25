@@ -81,10 +81,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* ===== Accueil : très peu de texte, de la place, le tissage ===== */
 main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 
-/* Affiche : l'objet, une phrase, deux boutons */
-.hero{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:120px var(--pad) clamp(28px,5vh,60px)!important;overflow:hidden;background:radial-gradient(ellipse 52% 66% at 72% 52%,rgba(11,11,12,.8) 0,rgba(11,11,12,.66) 50%,rgba(11,11,12,0) 100%),linear-gradient(to bottom,rgba(11,11,12,.5) 0,rgba(11,11,12,.56) 60%,#0B0B0C 100%),var(--tissage) center/cover no-repeat;}
-.objet{position:absolute;inset:0;}
-.objet canvas{display:block;width:100%;height:100%;}
+/* Affiche : la scène du quotidIAn devant le tissage, une phrase, deux boutons */
+.hero{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:120px var(--pad) clamp(28px,5vh,60px)!important;overflow:hidden;background:linear-gradient(90deg,rgba(11,11,12,.66) 0,rgba(11,11,12,.3) 60%,rgba(11,11,12,.3) 100%),var(--tissage) center/cover no-repeat;}
+.scene{position:absolute;inset:0;overflow:hidden;}
+/* L'image couvre l'affiche, calée en bas à droite : la scène reste entière, la table file à gauche.
+   --ix/--iy et --ax/--ay : où le point se pose, au-dessus du I puis du A (en %). --saut : hauteur du bond. */
+.scene-in{position:absolute;right:0;bottom:0;width:max(100%,177.78vh);aspect-ratio:16/9;--ix:49.9;--iy:62.6;--ax:90.8;--ay:62.6;--saut:13;--tx:60%;--ty:37.5%;--tw:22.5%;--pt:4.5%;}
+.scene::after{content:'';position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(to bottom,rgba(11,11,12,.88) 0,rgba(11,11,12,.6) 45%,rgba(11,11,12,0) 100%);pointer-events:none;}
+.scene-in img{position:absolute;display:block;}
+.scene-base,.scene-etat{inset:0;width:100%;height:100%;}
+.scene-etat,.scene-tete{visibility:hidden;}
+.scene-etat.on,.scene-tete.on{visibility:visible;}
+.chez-a .scene-base{visibility:hidden;}
+.scene-tete{left:var(--tx);top:var(--ty);width:var(--tw);height:auto;}
+.scene-point{left:calc(var(--ix)*1%);top:calc(var(--iy)*1%);width:var(--pt);height:auto;transform:translate(-50%,-50%);}
 .hero-foot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap;}
 .hero-title{font-size:clamp(33px,4.4vw,80px);line-height:1;letter-spacing:-.05em;}
 .hero-actions{margin:0;gap:12px;}
@@ -94,6 +104,15 @@ main > section{padding:clamp(96px,12vw,208px) var(--pad);}
 .page-home #siteHeader:not(.scrolled) #siteNav a,.page-home #siteHeader:not(.scrolled) .lang-switch a,.page-home #siteHeader:not(.scrolled) .lang-sep{color:var(--ink);}
 /* Sur ordi, la phrase et la forme partagent le même axe */
 @media (min-width:761px){.hero{justify-content:center;padding-top:76px!important;padding-bottom:0!important;}.hero-foot{flex-direction:column;align-items:flex-start;gap:36px;max-width:50%;}.hero-title{font-size:clamp(37px,4.4vw,80px);}}
+/* Téléphone et tablette debout : la scène en haut, la phrase dessous */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .hero{justify-content:flex-start;padding:0 0 28px!important;background:linear-gradient(to bottom,rgba(11,11,12,.2) 0,rgba(11,11,12,.3) 45%,#0B0B0C 88%),var(--tissage) center/cover no-repeat;}
+  .scene{position:relative;inset:auto;flex:none;}
+  .scene-in{position:relative;width:100%;aspect-ratio:12/13;--ix:16.6;--iy:58.6;--ax:83.4;--ay:58.6;--saut:11;--tx:27.5%;--ty:35%;--tw:45%;--pt:7.4%;}
+  .hero-foot{max-width:none;padding:0 var(--pad);margin-top:auto;}
+}
+/* Écran court et presque carré : la phrase monte au-dessus du I */
+@media (min-width:761px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){.hero{justify-content:flex-start;padding-top:14vh!important;}}
 @media (max-width:760px){.hero-foot{flex-direction:column;align-items:stretch;}.hero-title{font-size:clamp(33px,10.4vw,60px);}}
 @media (max-width:480px){.hero-actions .btn{width:100%;justify-content:center;}}
 
@@ -344,7 +363,7 @@ html::after{content:'';position:fixed;inset:0;z-index:45;pointer-events:none;bac
 
 /* Le symbole de la page, à droite du titre */
 .page-hero.ph{position:relative;}
-.ph-art .gl{width:clamp(210px,21vw,340px);height:auto;aspect-ratio:1;}
+.ph-art img{display:block;width:clamp(240px,25vw,420px);height:auto;}
 @media (min-width:1000px){
   .page-hero.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(40px,7vw,120px);}
   .page-hero.ph > *{grid-column:1;}
@@ -352,14 +371,12 @@ html::after{content:'';position:fixed;inset:0;z-index:45;pointer-events:none;bac
   .page-hero.ph > .ph-art{grid-column:2;grid-row:2/span 6;align-self:center;padding-right:clamp(0px,3vw,56px);}
   .detail-hero{position:relative;}
   .detail-hero > .ph-art{position:absolute;right:var(--pad);bottom:clamp(30px,4vw,60px);}
-  .detail-hero > .ph-art .gl{width:clamp(180px,16vw,250px);}
+  .detail-hero > .ph-art img{width:clamp(200px,19vw,300px);}
 }
-@media (max-width:999px){.ph-art{margin-top:34px;}.ph-art .gl{width:112px;}.page-hero.ph .crumbs{margin-bottom:34px;}.detail-hero > .ph-art{margin:0 0 30px;}}
+@media (max-width:999px){.ph-art{margin-top:34px;}.ph-art img{width:172px;margin-left:-8px;}.page-hero.ph .crumbs{margin-bottom:34px;}.detail-hero > .ph-art{margin:0 0 30px;}}
 @media (prefers-reduced-motion:no-preference){
-  .ph-art .gl-f{animation:gl-in .9s var(--ease) both;}
-  .ph-art .gl-o{animation:gl-o 1s .25s var(--ease) both;}
-  @keyframes gl-in{from{clip-path:inset(100% 0 0 0);}to{clip-path:inset(0 0 0 0);}}
-  @keyframes gl-o{from{transform:translateY(-7px);opacity:0;}}
+  .ph-art img{animation:ph-in .7s var(--ease) both;}
+  @keyframes ph-in{from{transform:translateY(22px) rotate(-3deg);opacity:0;}}
 }
 
 /* Faits clés */
