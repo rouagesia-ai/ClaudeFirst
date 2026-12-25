@@ -72,10 +72,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .mtile b{font-family:'Funnel Display',sans-serif;font-weight:500;letter-spacing:-.03em;font-size:clamp(20px,1.65vw,27px);line-height:1.12;}
 .mtile-price{font-size:17px;white-space:nowrap;grid-column:2;grid-row:1;}
 .mtile-tag{grid-column:1/-1;color:var(--muted);font-size:16px;line-height:1.4;}
-.mt-bilan-ia img{object-position:46% 50%;}
-.mt-je-vous-reviens img{object-position:42% 50%;}
-.mt-aucune-demande-oubliee img{object-position:46% 50%;}
-.mt-entretien-mensuel img{object-position:40% 50%;}
+.mt-bilan-ia img{object-position:51% 50%;}
+.mt-je-vous-reviens img{object-position:52% 50%;}
+.mt-aucune-demande-oubliee img{object-position:50% 50%;}
+.mt-entretien-mensuel img{object-position:53% 50%;}
 @media (max-width:760px){.mtile{gap:12px;}.mtile-txt{grid-template-columns:1fr;}.mtile-price{grid-column:1;grid-row:auto;}.mtile b{font-size:18px;}.mtile-tag{font-size:15px;}}
 
 /* ===== Accueil : très peu de texte, de la place, le tissage ===== */
