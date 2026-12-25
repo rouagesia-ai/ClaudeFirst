@@ -1,6 +1,6 @@
 """Machines à prix fixe : boutique (/machines/) et une page par machine.
 
-Une image par machine dans assets/theme/ (direction « touches », décembre 2026),
+Une image par machine dans assets/theme/ (scènes 3D du quotidIAn, 24 décembre 2026),
 en 800 et 1600 px. Styles : fin de assets/theme.css.
 """
 import html

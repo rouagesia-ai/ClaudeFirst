@@ -1,14 +1,14 @@
 """Page « Agents IA » (/agents-ia, /en/ai-agents) : quatre agents, séparés des quatre machines.
 
-Leur propre univers : photos aux couleurs de film (assets/agents/), gros grain, logo
-au centre et nom dessous (direction-artistique/photos-effets/pro/grain/). Styles et script : assets/agents.css et assets/agents.js.
+Une scène 3D par agent (assets/agents/), dans le style du quotidIAn : logo et nom en bas
+de l'image pour ne pas cacher le personnage. Styles et script : assets/agents.css et assets/agents.js.
 PRIX ET NOMS PROVISOIRES (23 décembre 2026) : à confirmer avant la mise en ligne.
 Les agents ne sont pas encore bâtis : pas de paiement, pas de date promise.
 """
 import html
 import re
 
-CSS_V = "20261223i"
+CSS_V = "20261225b"
 MONTHLY = {"fr": "150 $", "en": "$150"}
 
 AGENTS = [
