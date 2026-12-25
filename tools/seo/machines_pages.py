@@ -1,6 +1,6 @@
 """Machines à prix fixe : boutique (/machines/) et une page par machine.
 
-Une image par machine dans assets/theme/ (scènes 3D du quotidIAn, 24 décembre 2026),
+Une image par machine dans assets/theme/ (boîtes ouvertes vues d'en haut, 24 décembre 2026),
 en 800 et 1600 px. Styles : fin de assets/theme.css.
 """
 import html
@@ -239,7 +239,7 @@ def machine(mid, lang):
     cmd = L("Commander l'entretien", "Order maintenance") if mid == "entretien" else L("Commander cette machine", "Order this machine")
     hero_extra = f'''
   <div class="mhero-fond" aria-hidden="true" style="background-image:url(/assets/theme/{FILE[mid]}-flou.webp)"></div>
-  <div class="mhero-art mt-{FILE[mid]}">{img(mid, "(max-width:760px) 160vw, 1100px", True)}<span class="mhero-logo" aria-hidden="true"></span></div>
+  <div class="mhero-art mt-{FILE[mid]}">{img(mid, "(max-width:760px) 160vw, 1100px", True)}</div>
   <div class="mhero-buy">
     <img class="mhero-icone" src="/assets/theme/{FILE[mid]}-icone.webp" alt="" width="192" height="192">
     <p class="mhero-price">{m["price"][lang]}<small>{L("prix fixe", "fixed price")}</small></p>
