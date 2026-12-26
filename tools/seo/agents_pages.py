@@ -1,17 +1,42 @@
-"""Page « Agents IA » (/agents-ia, /en/ai-agents) : quatre agents, séparés des quatre machines.
+"""Page « Agents IA » (/agents-ia, /en/ai-agents) : cinq agents, séparés des quatre machines.
 
 Une scène 3D par agent (assets/agents/), dans le style du quotidIAn : logo et nom en bas
 de l'image pour ne pas cacher le personnage. Styles et script : assets/agents.css et assets/agents.js.
-PRIX ET NOMS PROVISOIRES (23 décembre 2026) : à confirmer avant la mise en ligne.
+PRIX ET NOMS PROVISOIRES (23 décembre 2026; réceptionniste vocale : 25 décembre 2026).
+La réceptionniste a un plafond de minutes : la voix et le téléphone se paient à l'usage.
 Les agents ne sont pas encore bâtis : pas de paiement, pas de date promise.
 """
 import html
 import re
 
-CSS_V = "20261225b"
+CSS_V = "20261226a"
 MONTHLY = {"fr": "150 $", "en": "$150"}
 
 AGENTS = [
+    dict(id="receptionniste", price={"fr": "750 $", "en": "$750"}, order="Agent Réceptionniste vocale",
+         name={"fr": "Réceptionniste vocale", "en": "Voice receptionist"},
+         line={"fr": "Elle répond au téléphone quand vous ne pouvez pas et prend la demande au complet.",
+               "en": "It answers the phone when you can't and takes down the whole request."},
+         limit={"fr": "jusqu'à 300 minutes d'appels", "en": "up to 300 minutes of calls"},
+         t_alone={"fr": "Elle s'occupe de l'appel", "en": "It handles the call"},
+         alone={"fr": "Elle dit tout de suite qu'elle est une IA. Elle note le besoin, la ville, le moment, le nom et le numéro, puis répète le tout pour confirmer.",
+                "en": "It says right away that it is an AI. It notes the need, the city, the timing, the name and the number, then reads it all back to confirm."},
+         t_you={"fr": "Elle vous laisse le reste", "en": "It leaves the rest to you"},
+         you={"fr": "Les prix, les dates et les promesses. Elle ne donne jamais de montant et ne fixe rien à votre place.",
+              "en": "Prices, dates and promises. It never quotes an amount or commits to anything for you."},
+         setup={"fr": "Vos services, vos villes, vos heures et vos urgences, le transfert de votre numéro actuel, et des appels de test avec vous.",
+                "en": "Your services, cities, hours and emergencies, forwarding from your current number, and test calls with you."},
+         monthly={"fr": "La ligne, la voix, l'IA, la surveillance et les réparations, jusqu'à 300 minutes d'appels.",
+                  "en": "The phone line, the voice, the AI, monitoring and repairs, up to 300 minutes of calls."},
+         ask={"fr": "Un client a appelé. Vous le rappelez?", "en": "A customer called. Will you call back?"},
+         buttons={"fr": ("Je rappelle", "Plus tard"), "en": ("I'll call back", "Later")},
+         msg={"fr": "Bonjour! Je suis l'assistante virtuelle de Rénovations Exemple, une intelligence artificielle. C'est pour quel genre de travaux?",
+              "en": "Hello! I'm the virtual assistant for Example Renovations, an artificial intelligence. What kind of work is it for?"},
+         rows={"fr": [("Besoin", "Refaire la salle de bain"), ("Ville", "Beauport"), ("Moment", "En mars"), ("Nom", "Mme Exemple"), ("Téléphone", "418 555-0142")],
+               "en": [("Need", "Bathroom renovation"), ("City", "Beauport"), ("Timing", "In March"), ("Name", "Ms. Example"), ("Phone", "418 555-0142")]},
+         why={"fr": "Elle a demandé un prix. J'ai répondu que ça viendrait de vous.", "en": "She asked for a price. I said that would come from you."},
+         yes={"fr": "C'est noté. Le prix et la date, c'est vous qui les donnez.", "en": "Noted. The price and the date come from you."},
+         no={"fr": "La fiche reste là. Aucune heure de rappel n'a été promise.", "en": "The request stays there. No callback time was promised."}),
     dict(id="factures", price={"fr": "1 200 $", "en": "$1,200"}, order="Agent Factures fournisseurs",
          name={"fr": "Factures fournisseurs", "en": "Supplier invoices"},
          line={"fr": "Il lit vos factures reçues par courriel et prépare la saisie comptable.",
@@ -83,16 +108,19 @@ def demo(a, lang):
     if "quote" in a:
         stars, text = a["quote"][lang]
         body += f'<p class="ag-q"><b>{e(stars)}</b> {e(text)}</p>'
+    if a["id"] == "receptionniste":  # l'appel d'abord, la fiche ensuite
+        body += f'<p class="ag-msg">{e(a["msg"][lang])}</p>'
     if "rows" in a:
         body += "<dl>" + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in a["rows"][lang]) + "</dl>"
-    if "msg" in a:
+    if "msg" in a and a["id"] != "receptionniste":
         body += f'<p class="ag-msg">{e(a["msg"][lang])}</p>'
+    yes, no = a["buttons"][lang] if "buttons" in a else (("Approuver", "Refuser") if fr else ("Approve", "Refuse"))
     return f"""<div class="ag-demo" data-demo data-yes="{html.escape(a['yes'][lang])}" data-no="{html.escape(a['no'][lang])}">
       <p class="ag-tag">DÉMO / CONCEPT</p>
       <h3>{e(a['ask'][lang])}</h3>
       {body}
       <p class="ag-why">{e(a['why'][lang])}</p>
-      <div class="ag-act"><button type="button" data-v="yes">{'Approuver' if fr else 'Approve'}</button><button type="button" data-v="no">{'Refuser' if fr else 'Refuse'}</button></div>
+      <div class="ag-act"><button type="button" data-v="yes">{e(yes)}</button><button type="button" data-v="no">{e(no)}</button></div>
       <p class="ag-res" role="status"></p>
     </div>"""
 
@@ -123,14 +151,14 @@ def detail(k, lang, machines_url):
   <div class="ag-photo">{poster(a, lang, "h2", f' id="t-{a["id"]}" tabindex="-1"', True)}</div>
   <div class="ag-body">
     <p class="ag-line">{e(a['line'][lang])}</p>
-    <div class="ag-buy"><p class="ag-price">{e(a['price'][lang])} <small>{L('installation', 'setup')}</small></p><p class="ag-month">{L('puis', 'then')} {e(MONTHLY[lang])} {L('par mois, taxes en sus si applicables', 'per month, plus applicable taxes')}</p>
+    <div class="ag-buy"><p class="ag-price">{e(a['price'][lang])} <small>{L('installation', 'setup')}</small></p><p class="ag-month">{L('puis', 'then')} {e(MONTHLY[lang])} {L('par mois', 'per month')}{", " + e(a["limit"][lang]) if "limit" in a else ""}{L(', taxes en sus si applicables', ', plus applicable taxes')}</p>
       <a class="btn-primary" href="#reserver" data-open data-agent="{html.escape(a['order'])}">{L('Réserver ma place', 'Save my spot')}</a><p class="ag-soon">{L('En construction. Aucun paiement maintenant.', 'Being built. No payment now.')}</p></div>
     {demo(a, lang)}
     <div class="ag-facts">
-      <div><h3>{L('Il décide seul', 'It decides alone')}</h3><p>{e(a['alone'][lang])}</p></div>
-      <div><h3>{L('Il attend votre OK', 'It waits for your OK')}</h3><p>{e(a['you'][lang])}</p></div>
-      <div><h3>{L("L'installation comprend", "Setup includes")}</h3><p>{L("Le branchement à vos outils, vos règles, et les tests avec vous sur de vrais cas.", "Connecting your tools, your rules, and testing with you on real cases.")}</p></div>
-      <div><h3>{L("Le prix par mois comprend", "The monthly price includes")}</h3><p>{L("Le serveur, l'IA, la surveillance et les réparations.", "The server, the AI, monitoring and repairs.")}</p></div>
+      <div><h3>{e(a["t_alone"][lang]) if "t_alone" in a else L('Il décide seul', 'It decides alone')}</h3><p>{e(a['alone'][lang])}</p></div>
+      <div><h3>{e(a["t_you"][lang]) if "t_you" in a else L('Il attend votre OK', 'It waits for your OK')}</h3><p>{e(a['you'][lang])}</p></div>
+      <div><h3>{L("L'installation comprend", "Setup includes")}</h3><p>{e(a["setup"][lang]) if "setup" in a else L("Le branchement à vos outils, vos règles, et les tests avec vous sur de vrais cas.", "Connecting your tools, your rules, and testing with you on real cases.")}</p></div>
+      <div><h3>{L("Le prix par mois comprend", "The monthly price includes")}</h3><p>{e(a["monthly"][lang]) if "monthly" in a else L("Le serveur, l'IA, la surveillance et les réparations.", "The server, the AI, monitoring and repairs.")}</p></div>
     </div>
     <p class="ag-tax">{L("L'IA utilisée peut traiter des données hors du Québec. On vous dit lesquelles et on règle l'entente Loi 25 avant de commencer.", "The AI may process data outside Quebec. We tell you which data and settle the Law 25 agreement before we start.")} {L("Une tâche toujours pareille? Une", "Always the same task? A")} <a href="{machines_url}">{L("machine à prix fixe", "fixed-price machine")}</a> {L("coûte souvent moins cher.", "often costs less.")}</p>
     <a class="ag-next" href="#{nxt['id']}" data-open><span>{L('Agent suivant', 'Next agent')}</span> {e(nxt['name'][lang])}</a>
@@ -146,8 +174,8 @@ def form(lang):
     return f"""<dialog class="ag-d ag-form" id="reserver" aria-labelledby="t-reserver">
   {close_btn(lang)}
   <div><h2 id="t-reserver" tabindex="-1">{L("Réserver ma place", "Save my spot")}</h2>
-    <p>{L("Les quatre agents sont en construction. Laissez vos coordonnées : on vous écrit quand le vôtre est prêt à installer. Aucun paiement, aucun engagement.",
-          "All four agents are being built. Leave your details and we'll write when yours is ready to install. No payment, no commitment.")}</p>
+    <p>{L("Les cinq agents sont en construction. Laissez vos coordonnées : on vous écrit quand le vôtre est prêt à installer. Aucun paiement, aucun engagement.",
+          "All five agents are being built. Leave your details and we'll write when yours is ready to install. No payment, no commitment.")}</p>
     <p>{L("Vous préférez en parler?", "Rather talk about it?")} <a href="https://cal.com/rouagesia/appel-decouverte" target="_blank" rel="noopener">{L("Réserver un appel de 20 min", "Book a 20-min call")}</a></p></div>
   <form class="wl-form" name="liste-attente" method="POST" action="{L("/liste-attente-merci", "/en/waitlist-thanks")}" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="liste-attente">
@@ -167,10 +195,10 @@ def form(lang):
 
 
 META = {
-    "fr": ("Agents IA pour PME à prix fixe : factures, relances, avis | Rouages IA",
-           "Quatre agents IA pour les PME du Québec : factures fournisseurs, comptes à recevoir, avis Google et rendez-vous. Prix fixe, et rien d'important ne part sans votre accord."),
+    "fr": ("Agents IA pour PME : réceptionniste vocale, factures, avis | Rouages IA",
+           "Cinq agents IA pour les PME du Québec : réceptionniste vocale, factures, comptes à recevoir, avis Google et rendez-vous. Prix fixe, et vous gardez le dernier mot."),
     "en": ("Fixed-Price AI Agents for Small Businesses in Quebec | Rouages IA",
-           "Four AI agents for Quebec small businesses: supplier invoices, accounts receivable, Google reviews and appointments. Fixed price, and nothing important goes out without your OK."),
+           "Five AI agents for Quebec small businesses: voice receptionist, invoices, accounts receivable, Google reviews and appointments. Fixed price, and you keep the final say."),
 }
 
 
@@ -179,10 +207,10 @@ def main_html(lang, machines_url):
     L = lambda f, n: f if fr else n
     return f"""<main id="contenu" class="ag-page">
 <div class="ag-top">
-  <h1>{L("Quatre agents. Vous gardez le dernier mot.", "Four agents. You keep the final say.")}</h1>
+  <h1>{L("Cinq agents. Vous gardez le dernier mot.", "Five agents. You keep the final say.")}</h1>
   <div class="ag-nav"><button type="button" data-dir="-1" aria-label="{L("Agent précédent", "Previous agent")}"><i></i></button><button type="button" data-dir="1" aria-label="{L("Agent suivant", "Next agent")}"><i></i></button></div>
 </div>
-<ul class="ag-rail" tabindex="0" aria-label="{L("Les quatre agents, à faire glisser", "The four agents, swipe to browse")}">{"".join(card(a, lang) for a in AGENTS)}</ul>
+<ul class="ag-rail" tabindex="0" aria-label="{L("Les cinq agents, à faire glisser", "The five agents, swipe to browse")}">{"".join(card(a, lang) for a in AGENTS)}</ul>
 {"".join(detail(k, lang, machines_url) for k in range(len(AGENTS)))}
 {form(lang)}
 </main>
