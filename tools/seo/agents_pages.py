@@ -9,7 +9,7 @@ Les agents ne sont pas encore bâtis : pas de paiement, pas de date promise.
 import html
 import re
 
-CSS_V = "20261226a"
+CSS_V = "20261226b"
 MONTHLY = {"fr": "150 $", "en": "$150"}
 
 AGENTS = [
@@ -127,7 +127,7 @@ def demo(a, lang):
 
 def poster(a, lang, tag, attrs="", lazy=False):
     """L'image de l'agent telle que livrée : photo, logo Rouages au centre, nom dessous."""
-    return (f'<span class="ag-p"><img src="/assets/agents/{a["id"]}-p.webp" width="1080" height="1350" alt="" draggable="false"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+    return (f'<span class="ag-p"><img src="/assets/agents/{a["id"]}-p.webp?v=2" width="1080" height="1350" alt="" draggable="false"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
             f'<span class="ag-lock"><img src="/assets/logo-rouages-ia-craie.svg?v=1" width="1600" height="356" alt="" draggable="false"><{tag}{attrs}>{e(a["name"][lang])}</{tag}></span></span>')
 
 
