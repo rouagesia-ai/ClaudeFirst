@@ -349,6 +349,16 @@ PAGES["cabinets-comptables"] = dict(
 </section>
 
 <section class="block prose">
+  <h2>Automatisation comptable : trois niveaux</h2>
+  <p>L'expression « automatisation comptable » couvre des choses assez différentes. Les séparer aide à savoir quoi demander, et à qui.</p>
+  <ul>
+    <li><strong>La saisie.</strong> Lire une facture ou un reçu, proposer un compte, rapprocher la banque. Votre logiciel comptable le fait peut-être déjà : on regarde là en premier, avant d'ajouter un outil.</li>
+    <li><strong>Les processus autour du dossier.</strong> Demander les pièces, rappeler ce qui manque, faire signer, avertir le client, créer la tâche du mois. C'est là que nous travaillons.</li>
+    <li><strong>Le jugement.</strong> Choisir un traitement, vérifier un écart, signer une déclaration. Ça reste à votre équipe.</li>
+  </ul>
+</section>
+
+<section class="block prose">
   <h2>Données financières : ce que nous surveillons</h2>
   <ul>
     <li>Pas de documents fiscaux qui circulent en pièces jointes non protégées : on privilégie un portail ou un partage sécurisé.</li>

@@ -49,7 +49,7 @@ for _p in blog.POSTS:
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
 BASE = "https://rouagesia.com"
-OG_IMAGE = BASE + "/og-image.png"
+OG_IMAGE = BASE + "/og-image-2.jpg"
 EMAIL = "contact@rouagesia.com"
 CAL_SLUG = "rouagesia/appel-decouverte"
 GA_ID = "G-9M5EVNJFSD"
