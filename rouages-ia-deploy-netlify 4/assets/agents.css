@@ -1,7 +1,7 @@
-/* Page Agents IA : quatre photos à faire glisser, une fiche plein écran par agent.
+/* Page Agents IA : cinq photos à faire glisser, une fiche plein écran par agent.
    Photos aux couleurs de film, gros grain, logo au centre et nom en Funnel Sans.
    Chargée après theme.css, seulement sur /agents-ia et /en/ai-agents. */
-[data-a=factures]{--c:#D8BC84;}[data-a=comptes]{--c:#9FD3CC;}[data-a=avis]{--c:#EDB3AB;}[data-a=rendez-vous]{--c:#A9C0E8;}
+[data-a=receptionniste]{--c:#D3D0C8;}[data-a=factures]{--c:#D8BC84;}[data-a=comptes]{--c:#9FD3CC;}[data-a=avis]{--c:#EDB3AB;}[data-a=rendez-vous]{--c:#A9C0E8;}
 body::before{display:none;}
 .ag-page h1,.ag-page h2,.ag-next{font-family:'Funnel Sans',sans-serif;font-weight:500;letter-spacing:-.045em;line-height:1;text-wrap:balance;}
 
