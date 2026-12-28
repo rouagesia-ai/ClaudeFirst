@@ -21,6 +21,7 @@ POSTS_PLUS = []
 POSTS_PLUS.append(dict(
     key="post-site-loi25",
     date="2026-12-12",
+    updated="2026-12-28",
     fr=dict(
         slug="loi-25-site-web-pme",
         title="Loi 25 et votre site web : ce que toute PME québécoise doit y afficher | Rouages IA",
@@ -55,6 +56,16 @@ POSTS_PLUS.append(dict(
   <h2>7. Un registre des incidents, même vide</h2>
   <p>Ça ne s'affiche pas sur le site, mais ça va avec : toute entreprise doit tenir un registre des incidents de confidentialité (art. 3.8). Si un incident présente un risque de préjudice sérieux, il faut aviser la Commission d'accès à l'information et les personnes concernées (art. 3.5). Un simple document tenu à jour suffit pour commencer.</p>
 
+  <h2>Le test à faire vous-même</h2>
+  <p>Avoir un bandeau ne veut pas dire qu'il bloque quelque chose. Pour le vérifier, sur un ordinateur, avec Chrome :</p>
+  <ol>
+    <li>Ouvrez une fenêtre de navigation privée, puis les outils de développement (touche F12, ou Cmd + Option + I sur Mac), onglet Réseau.</li>
+    <li>Chargez votre site sans toucher au bandeau. Dans le filtre, tapez « google-analytics », puis « facebook ».</li>
+    <li>Si des lignes apparaissent, un outil de suivi part avant l'accord du visiteur.</li>
+    <li>Refusez, changez de page et regardez encore : il ne devrait toujours rien y avoir.</li>
+  </ol>
+  <p>Ce test ne couvre que ces deux outils. Si vous en utilisez d'autres, cherchez aussi leur nom.</p>
+
   <h2>Votre site est sur WordPress?</h2>
   <p>Les mêmes règles s'appliquent, mais quelques endroits méritent un coup d'œil :</p>
   <ul>
@@ -62,6 +73,7 @@ POSTS_PLUS.append(dict(
     <li><strong>Les extensions d'analyse et les pixels publicitaires.</strong> Ils se chargent souvent sur toutes les pages dès l'arrivée du visiteur. Avec la Loi 25, ils doivent attendre son accord (art. 8.1) : vérifiez que votre extension de consentement les bloque vraiment avant le clic sur « Accepter ».</li>
     <li><strong>L'hébergeur.</strong> Si votre site ou ses sauvegardes sont hébergés hors du Québec et contiennent des renseignements personnels, l'évaluation de l'article 17 s'applique. Notre guide <a href="/blog/efvp-loi-25-pme">EFVP et Loi 25</a> explique comment la faire simplement.</li>
     <li><strong>Les comptes administrateurs.</strong> Moins d'accès, mots de passe uniques et double authentification : ce sont des mesures de sécurité raisonnables au sens de la loi (art. 10).</li>
+    <li><strong>Les réglages déjà inclus.</strong> Dans Réglages, Confidentialité, WordPress permet de choisir la page de votre politique. Dans Outils, il permet aussi d'exporter ou d'effacer les données d'une personne qui en fait la demande. Une extension qui garde ses propres données n'est pas toujours couverte : vérifiez.</li>
   </ul>
 
   <h2>La liste courte</h2>
@@ -85,7 +97,7 @@ POSTS_PLUS.append(dict(
         slug="law-25-small-business-website",
         title="Law 25 and your website: what every Quebec small business must display | Rouages IA",
         desc="Person in charge of personal information, privacy policy, forms, cookies and tools hosted outside Quebec: the list of what Law 25 requires on a small business website.",
-        h1="Law 25 and your website: what every Quebec small business must display",
+        h1="Law 25 website compliance: what every Quebec small business must display",
         lead="A contact form, Google Analytics, a booking tool: as soon as your website collects personal information, Law 25 applies. Here is what needs to be there, section by section, without the jargon.",
         card="Person in charge, privacy policy, forms, cookies, hosting outside Quebec: the list of what the law requires on your website.",
         sources=[("Act respecting the protection of personal information in the private sector (CQLR, c. P-39.1)", LOI_EN)],
@@ -115,6 +127,16 @@ POSTS_PLUS.append(dict(
   <h2>7. An incident register, even an empty one</h2>
   <p>It doesn't appear on the website, but it goes with it: every business must keep a register of confidentiality incidents (s. 3.8). If an incident presents a risk of serious injury, you must notify the Commission d'accès à l'information and the people concerned (s. 3.5). A simple, up-to-date document is enough to start.</p>
 
+  <h2>A test you can run yourself</h2>
+  <p>Having a banner doesn't mean it blocks anything. To check, on a computer, with Chrome:</p>
+  <ol>
+    <li>Open an incognito window, then the developer tools (F12, or Cmd + Option + I on a Mac), Network tab.</li>
+    <li>Load your site without touching the banner. In the filter, type "google-analytics", then "facebook".</li>
+    <li>If lines appear, a tracking tool is running before the visitor agrees.</li>
+    <li>Decline, change pages and look again: there should still be nothing.</li>
+  </ol>
+  <p>This test only covers those two tools. If you use others, search for their names too.</p>
+
   <h2>Is your site on WordPress?</h2>
   <p>The same rules apply, but a few places deserve a look:</p>
   <ul>
@@ -122,6 +144,7 @@ POSTS_PLUS.append(dict(
     <li><strong>Analytics plugins and ad pixels.</strong> They often load on every page as soon as the visitor arrives. Under Law 25, they must wait for consent (s. 8.1): check that your consent plugin actually blocks them before the click on "Accept".</li>
     <li><strong>Your host.</strong> If your site or its backups are hosted outside Quebec and contain personal information, the section 17 assessment applies. Our guide <a href="/en/blog/privacy-impact-assessment-law-25">PIAs and Law 25</a> explains how to do it simply.</li>
     <li><strong>Admin accounts.</strong> Fewer accounts, unique passwords and two-factor authentication: these are reasonable security measures under the law (s. 10).</li>
+    <li><strong>The settings already included.</strong> Under Settings, Privacy, WordPress lets you choose your privacy policy page. Under Tools, it also lets you export or erase the data of a person who asks. A plugin that keeps its own data is not always covered: check.</li>
   </ul>
 
   <h2>The short list</h2>
