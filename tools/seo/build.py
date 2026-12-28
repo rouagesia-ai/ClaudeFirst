@@ -44,12 +44,12 @@ for _p in blog.POSTS:
     if _p["key"] in aeo_leads.LEADS:
         for _l in ("fr", "en"):
             _p[_l]["lead"] = aeo_leads.LEADS[_p["key"]][_l]
-        _p["updated"] = max(aeo_leads.UPDATED, _p["date"])
+        _p["updated"] = max(aeo_leads.UPDATED, _p["date"], _p.get("updated", ""))
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SITE = os.path.join(ROOT, "rouages-ia-deploy-netlify 4")
 BASE = "https://rouagesia.com"
-OG_IMAGE = BASE + "/og-image.png"
+OG_IMAGE = BASE + "/og-image-2.jpg"
 EMAIL = "contact@rouagesia.com"
 CAL_SLUG = "rouagesia/appel-decouverte"
 GA_ID = "G-9M5EVNJFSD"

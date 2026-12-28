@@ -347,6 +347,16 @@ PAGES["accounting-firms"] = dict(
 </section>
 
 <section class="block prose">
+  <h2>Accounting automation: three levels</h2>
+  <p>"Accounting automation" covers fairly different things. Separating them helps you know what to ask for, and from whom.</p>
+  <ul>
+    <li><strong>Data entry.</strong> Reading an invoice or a receipt, suggesting an account, reconciling the bank. Your accounting software may already do it: we look there first, before adding a tool.</li>
+    <li><strong>The processes around the file.</strong> Requesting documents, reminding clients of what's missing, getting signatures, updating the client, creating the monthly task. This is where we work.</li>
+    <li><strong>Judgment.</strong> Choosing a treatment, checking a discrepancy, signing a return. That stays with your team.</li>
+  </ul>
+</section>
+
+<section class="block prose">
   <h2>Financial data: what we watch for</h2>
   <ul>
     <li>No tax documents travelling as unprotected attachments: we favour a portal or secure sharing.</li>

@@ -589,7 +589,7 @@ PAGES["automatisation-pme"] = dict(
   <h2>Des exemples par secteur</h2>
   <div class="grid">
     <div class="card"><h3><a href="/secteurs/cliniques">Cliniques</a></h3><p>Rendez-vous, rappels, formulaires d'accueil et listes d'attente.</p></div>
-    <div class="card"><h3><a href="/secteurs/cabinets-comptables">Cabinets comptables</a></h3><p>Collecte des documents d'impôt et rappels de pièces manquantes.</p></div>
+    <div class="card"><h3><a href="/secteurs/cabinets-comptables">Cabinets comptables</a></h3><p>Automatisation comptable : collecte des documents d'impôt et rappels de pièces manquantes.</p></div>
     <div class="card"><h3><a href="/secteurs/entrepreneurs-construction">Construction et rénovation</a></h3><p>Demandes de soumission complètes, visites et relances de soumissions.</p></div>
     <div class="card"><h3><a href="/secteurs/courtiers-immobiliers">Courtiers immobiliers</a></h3><p>Réponse rapide aux demandes, visites et suivi des acheteurs.</p></div>
     <div class="card"><h3><a href="/secteurs/commerces">Commerces</a></h3><p>Questions des clients, commandes et infolettre conforme.</p></div>
