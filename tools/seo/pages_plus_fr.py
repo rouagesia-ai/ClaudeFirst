@@ -542,7 +542,7 @@ PAGES["commerces"] = dict(
 # ---------------------------------------------------------------------------
 _IMG = '<figure class="n8n-fig"><img src="/assets/demo-n8n/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
 PAGES["demo-n8n"] = dict(
-    title="Démo n8n : qualifier les prospects avec l'IA, un humain approuve | Rouages IA",
+    title="Démo n8n : qualifier les prospects avec l'IA | Rouages IA",
     desc="Le côté technique : un vrai workflow n8n qui reçoit un prospect, le nettoie, le fait noter par l'IA, met HubSpot à jour et attend l'accord d'un humain avant d'envoyer.",
     crumb="Démo n8n",
     eyebrow="Côté technique · n8n",
@@ -591,7 +591,7 @@ PAGES["demo-n8n"] = dict(
 )
 
 PAGES["test-gratuit"] = dict(
-    title="Test gratuit : qu'est-ce qui tombe entre deux chaises chez vous? | Rouages IA",
+    title="Test gratuit : quoi automatiser dans votre PME | Rouages IA",
     desc="7 questions, 2 minutes, sans courriel : un score de solidité et vos 3 priorités pour que plus rien ne tombe entre deux chaises dans votre PME.",
     crumb="Test gratuit",
     eyebrow="Test gratuit, 2 minutes",

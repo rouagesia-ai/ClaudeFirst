@@ -540,7 +540,7 @@ PAGES["retail-shops"] = dict(
 # ---------------------------------------------------------------------------
 _IMG = '<figure class="n8n-fig"><img src="/assets/demo-n8n/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
 PAGES["n8n-demo"] = dict(
-    title="n8n demo: AI lead qualification with a human in the loop | Rouages IA",
+    title="n8n Demo: AI Lead Qualification | Rouages IA",
     desc="The technical side: a real n8n workflow that receives a lead, cleans it up, has AI score it, updates HubSpot and waits for a human before sending anything.",
     crumb="n8n demo",
     eyebrow="Technical side · n8n",
@@ -589,7 +589,7 @@ PAGES["n8n-demo"] = dict(
 )
 
 PAGES["free-check"] = dict(
-    title="Free check: what is slipping through the cracks in your business? | Rouages IA",
+    title="Free Check: What to Automate in Your Business | Rouages IA",
     desc="7 questions, 2 minutes, no email: a solidity score and your 3 priorities so nothing slips through the cracks in your small business.",
     crumb="Free check",
     eyebrow="Free check, 2 minutes",

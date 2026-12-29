@@ -447,3 +447,14 @@ html::after{content:'';position:fixed;inset:0;z-index:45;pointer-events:none;bac
 .toc a{display:block;padding:8px 0;color:#BDBAB3;text-decoration:none;font-size:16px;line-height:1.4;}
 .toc a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--fil);text-underline-offset:4px;}
 .post-body h2[id]{scroll-margin-top:110px;}
+
+/* Tableau dans un article : sur téléphone, chaque ligne devient une fiche */
+.prose .tw-pile{margin-bottom:24px;}
+@media (max-width:640px){
+  .tw-pile thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .tw-pile table,.tw-pile tbody,.tw-pile tr,.tw-pile th,.tw-pile td{display:block;min-width:0;}
+  .tw-pile tr{padding:14px 0;border-top:1px solid var(--rule);}
+  .tw-pile tbody th,.tw-pile td{padding:3px 0;border:0;}
+  .tw-pile td{display:grid;grid-template-columns:96px 1fr;gap:12px;}
+  .tw-pile td::before{content:attr(data-l);color:var(--ink);}
+}
