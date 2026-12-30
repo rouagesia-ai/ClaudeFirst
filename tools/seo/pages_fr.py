@@ -482,11 +482,11 @@ PAGES["demo-tri-cv"] = dict(
 # doivent rester identiques en FR et en EN (une seule liste dans Netlify).
 PAGES["liste-attente"] = dict(
     title="Liste d'attente | Rouages IA",
-    desc="Inscrivez votre entreprise sur la liste d'attente de Rouages IA. Nouveaux mandats dès janvier : on vous écrit pour la suite. Sans paiement ni engagement.",
+    desc="Inscrivez votre entreprise sur la liste d'attente de Rouages IA. Nouveaux mandats dès janvier 2027 : on vous écrit pour la suite. Sans paiement ni engagement.",
     crumb="Liste d'attente",
     eyebrow="Liste d'attente",
     h1="Rejoindre la liste d'attente",
-    lead="Nouveaux mandats à partir de janvier. Le plus simple est de réserver un appel de 20 minutes avec le bouton en haut de la page. Vous préférez qu'on vous écrive? Laissez vos coordonnées. Aucun paiement, aucun engagement, et vous pouvez vous retirer quand vous voulez.",
+    lead="Nouveaux mandats à partir de janvier 2027. Le plus simple est de réserver un appel de 20 minutes avec le bouton en haut de la page. Vous préférez qu'on vous écrive? Laissez vos coordonnées. Aucun paiement, aucun engagement, et vous pouvez vous retirer quand vous voulez.",
     body="""
 <section class="block">
   <form class="wl-form" name="liste-attente" method="POST" action="/liste-attente-merci" data-netlify="true" netlify-honeypot="bot-field">
@@ -614,7 +614,7 @@ PAGES["automatisation-pme"] = dict(
   <h2>Prix</h2>
   <p>Nos <a href="/forfaits">forfaits</a> ont des prix de départ affichés, en paiement unique : <a href="/forfait-site">Site</a> dès 1 500 $, <a href="/forfait-site-automatisation">Site + Automatisation</a> dès 3 200 $, <a href="/forfait-automatisation-pro">Automatisation Pro</a> dès 2 800 $ et <a href="/forfait-suite-ia">Suite IA Complète</a> dès 5 500 $. Le prix exact est fixé après un appel de 20 minutes. Pour commencer petit : une <a href="/forfaits">Première automatisation</a> à partir de 750 $, une seule tâche, livrée en environ une semaine. Les outils tiers (abonnement n8n, Zapier ou Make, frais d'un modèle d'IA) sont listés avec vous avant de commencer.</p>
   <p>Votre besoin est courant? Nos <a href="/machines/">machines</a> ont un prix fixe, affiché d'avance : <a href="/machines/aucune-demande-oubliee">répondre tout de suite à chaque demande</a> (750&nbsp;$), <a href="/machines/je-vous-reviens">relancer les soumissions sans réponse</a> (750&nbsp;$) ou <a href="/machines/bilan-ia">savoir quoi automatiser en premier</a> (Bilan IA, 195&nbsp;$).</p>
-  <p><strong>Nouveaux mandats à partir de janvier.</strong> <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Réservez un appel de 20 minutes</a> pour en parler, sans engagement.</p>
+  <p><strong>Nouveaux mandats à partir de janvier 2027.</strong> <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Réservez un appel de 20 minutes</a> pour en parler, sans engagement.</p>
 </section>
 """,
     cta_h="Quelle tâche vous fait perdre le plus de temps?",
