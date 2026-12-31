@@ -280,6 +280,7 @@ POSTS_PLUS.append(dict(
 POSTS_PLUS.append(dict(
     key="post-quoi-automatiser",
     date="2026-12-12",
+    updated="2026-12-31",
     fr=dict(
         slug="quoi-automatiser-en-premier-pme",
         title="Quoi automatiser en premier dans une PME : une méthode simple en 5 questions | Rouages IA",
@@ -316,6 +317,16 @@ POSTS_PLUS.append(dict(
 
   <h2>Un exercice pour cette semaine</h2>
   <p>Faites un tableau à cinq colonnes, une par question. Listez les dix tâches répétitives de votre équipe et donnez une note simple à chacune. Celle qui revient souvent, suit toujours les mêmes étapes, coûte cher quand on l'oublie, a déjà ses données quelque part et pardonne les erreurs : c'est votre première automatisation.</p>
+  <p>Voici un exemple fictif, noté de 1 à 3 (3 = très bon point pour automatiser) :</p>
+  <div class="table-wrap tw-pile" tabindex="0" role="region" aria-label="Exemple de grille notée"><table>
+    <thead><tr><th scope="col">Tâche</th><th scope="col">Fréquence</th><th scope="col">Mêmes étapes</th><th scope="col">Coût de l'oubli</th><th scope="col">Données prêtes</th><th scope="col">Erreur rattrapable</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rappeler les rendez-vous</th><td data-l="Fréquence">3</td><td data-l="Étapes">3</td><td data-l="Oubli">3</td><td data-l="Données">2</td><td data-l="Erreur">3</td><td data-l="Total">14 sur 15</td></tr>
+      <tr><th scope="row">Relancer les soumissions</th><td data-l="Fréquence">2</td><td data-l="Étapes">3</td><td data-l="Oubli">3</td><td data-l="Données">2</td><td data-l="Erreur">3</td><td data-l="Total">13 sur 15</td></tr>
+      <tr><th scope="row">Préparer le bilan annuel</th><td data-l="Fréquence">1</td><td data-l="Étapes">2</td><td data-l="Oubli">2</td><td data-l="Données">2</td><td data-l="Erreur">1</td><td data-l="Total">8 sur 15</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ici, les rappels de rendez-vous passent en premier. Pour voir ce que ça donne une fois en place, lisez notre page <a href="/automatisation-pme">Automatisation IA pour PME au Québec</a>.</p>
   <p>Vous voulez un deuxième avis? C'est exactement ce qu'on fait pendant l'appel de 20 minutes. Pour aller plus loin, le <a href="/machines/bilan-ia">Bilan IA</a> (195&nbsp;$) passe votre semaine en revue avec vous et vous laisse un rapport écrit des tâches à automatiser, classées. Selon votre secteur, voyez aussi nos pages pour les <a href="/automatisation-recrutement">cabinets de recrutement</a> et pour les <a href="/secteurs/">autres secteurs</a>.</p>
 </section>
 """),
@@ -355,6 +366,16 @@ POSTS_PLUS.append(dict(
 
   <h2>An exercise for this week</h2>
   <p>Make a five-column table, one per question. List your team's ten repetitive tasks and give each a simple score. The one that comes up often, always follows the same steps, is costly when forgotten, already has its data somewhere and forgives mistakes: that's your first automation.</p>
+  <p>Here is a fictional example, scored from 1 to 3 (3 = a strong case for automation):</p>
+  <div class="table-wrap tw-pile" tabindex="0" role="region" aria-label="Example of a scored grid"><table>
+    <thead><tr><th scope="col">Task</th><th scope="col">Frequency</th><th scope="col">Same steps</th><th scope="col">Cost of forgetting</th><th scope="col">Data ready</th><th scope="col">Error easy to fix</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Remind people of appointments</th><td data-l="Frequency">3</td><td data-l="Steps">3</td><td data-l="Forgetting">3</td><td data-l="Data">2</td><td data-l="Error">3</td><td data-l="Total">14 out of 15</td></tr>
+      <tr><th scope="row">Follow up on quotes</th><td data-l="Frequency">2</td><td data-l="Steps">3</td><td data-l="Forgetting">3</td><td data-l="Data">2</td><td data-l="Error">3</td><td data-l="Total">13 out of 15</td></tr>
+      <tr><th scope="row">Prepare the year-end review</th><td data-l="Frequency">1</td><td data-l="Steps">2</td><td data-l="Forgetting">2</td><td data-l="Data">2</td><td data-l="Error">1</td><td data-l="Total">8 out of 15</td></tr>
+    </tbody>
+  </table></div>
+  <p>Here, appointment reminders come first. To see what this looks like once in place, read our page on <a href="/en/business-automation">AI automation for Quebec small businesses</a>.</p>
   <p>Want a second opinion? That's exactly what we do in the 20-minute call. To go further, the <a href="/en/machines/ai-review">AI Review</a> ($195) goes through your week with you and leaves you a written, ranked report of the tasks to automate. Depending on your industry, also see our pages for <a href="/en/recruitment-automation">recruitment agencies</a> and for <a href="/en/industries/">other industries</a>.</p>
 </section>
 """),
