@@ -374,7 +374,7 @@ def patch_fr_existing(key):
         if FOOTER_LINKS_MARK in src:
             src = re.sub(re.escape(FOOTER_LINKS_MARK) + r"\n\s*<p class=\"footer-links\".*?</p>\n\s*", lambda m: footer_links_html(), src, count=1, flags=re.S)
         else:
-            src = src.replace("<p>© 2026 Rouages IA", footer_links_html() + "<p>© 2026 Rouages IA", 1)
+            src = src.replace("<p>© 2027 Rouages IA", footer_links_html() + "<p>© 2027 Rouages IA", 1)
     if key in PACKAGE_PRICES:
         # Symbole et journal, entre repères pour rester idempotent
         src = re.sub(r"\n?<!-- det:\w+ -->.*?<!-- /det -->", "", src, flags=re.S)
@@ -567,7 +567,7 @@ def footer(lang):
     <div><h2 class="ft-h">{u['company']}</h2><ul>{comp}</ul></div>
     <div><h2 class="ft-h">{u['legal']}</h2><ul>{legal}</ul></div>
   </div>
-  <div class="footer-bottom">© 2026 Rouages IA</div>
+  <div class="footer-bottom">© 2027 Rouages IA</div>
 </footer>
 <script>(function(){{var h=document.querySelector('.site-header'),b=h&&h.querySelector('.site-menu');if(!b)return;function o(v){{h.classList.toggle('menu-open',v);b.setAttribute('aria-expanded',v?'true':'false');}}b.addEventListener('click',function(){{o(!h.classList.contains('menu-open'));}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')o(false);}});}})();</script>"""
 
@@ -586,7 +586,7 @@ def head_common(lang):
 <link rel="preload" href="/assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css?v=2">
 <link rel="stylesheet" href="/assets/site.css?v=20261222w">
-<link rel="stylesheet" href="/assets/theme.css?v=20261225c">
+<link rel="stylesheet" href="/assets/theme.css?v=20261229a">
 <script>(function(C,A,L){{let p=function(a,ar){{a.q.push(ar);}};let d=C.document;C.Cal=C.Cal||function(){{let cal=C.Cal;let ar=arguments;if(!cal.loaded){{cal.ns={{}};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true;}}if(ar[0]===L){{const api=function(){{p(api,arguments);}};const namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){{cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace]);}}else p(cal,ar);return;}}p(cal,ar);}};}})(window,"https://app.cal.com/embed/embed.js","init");
 Cal("init",{{origin:"https://cal.com"}});Cal("ui",{{styles:{{branding:{{brandColor:"#F3F1EC"}}}},hideEventTypeDetails:false,layout:"month_view"}});</script>"""
 

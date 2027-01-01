@@ -280,6 +280,7 @@ POSTS_PLUS.append(dict(
 POSTS_PLUS.append(dict(
     key="post-quoi-automatiser",
     date="2026-12-12",
+    updated="2026-12-31",
     fr=dict(
         slug="quoi-automatiser-en-premier-pme",
         title="Quoi automatiser en premier dans une PME : une méthode simple en 5 questions | Rouages IA",
@@ -316,6 +317,16 @@ POSTS_PLUS.append(dict(
 
   <h2>Un exercice pour cette semaine</h2>
   <p>Faites un tableau à cinq colonnes, une par question. Listez les dix tâches répétitives de votre équipe et donnez une note simple à chacune. Celle qui revient souvent, suit toujours les mêmes étapes, coûte cher quand on l'oublie, a déjà ses données quelque part et pardonne les erreurs : c'est votre première automatisation.</p>
+  <p>Voici un exemple fictif, noté de 1 à 3 (3 = très bon point pour automatiser) :</p>
+  <div class="table-wrap tw-pile" tabindex="0" role="region" aria-label="Exemple de grille notée"><table>
+    <thead><tr><th scope="col">Tâche</th><th scope="col">Fréquence</th><th scope="col">Mêmes étapes</th><th scope="col">Coût de l'oubli</th><th scope="col">Données prêtes</th><th scope="col">Erreur rattrapable</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rappeler les rendez-vous</th><td data-l="Fréquence">3</td><td data-l="Étapes">3</td><td data-l="Oubli">3</td><td data-l="Données">2</td><td data-l="Erreur">3</td><td data-l="Total">14 sur 15</td></tr>
+      <tr><th scope="row">Relancer les soumissions</th><td data-l="Fréquence">2</td><td data-l="Étapes">3</td><td data-l="Oubli">3</td><td data-l="Données">2</td><td data-l="Erreur">3</td><td data-l="Total">13 sur 15</td></tr>
+      <tr><th scope="row">Préparer le bilan annuel</th><td data-l="Fréquence">1</td><td data-l="Étapes">2</td><td data-l="Oubli">2</td><td data-l="Données">2</td><td data-l="Erreur">1</td><td data-l="Total">8 sur 15</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ici, les rappels de rendez-vous passent en premier. Pour voir ce que ça donne une fois en place, lisez notre page <a href="/automatisation-pme">Automatisation IA pour PME au Québec</a>.</p>
   <p>Vous voulez un deuxième avis? C'est exactement ce qu'on fait pendant l'appel de 20 minutes. Pour aller plus loin, le <a href="/machines/bilan-ia">Bilan IA</a> (195&nbsp;$) passe votre semaine en revue avec vous et vous laisse un rapport écrit des tâches à automatiser, classées. Selon votre secteur, voyez aussi nos pages pour les <a href="/automatisation-recrutement">cabinets de recrutement</a> et pour les <a href="/secteurs/">autres secteurs</a>.</p>
 </section>
 """),
@@ -355,6 +366,16 @@ POSTS_PLUS.append(dict(
 
   <h2>An exercise for this week</h2>
   <p>Make a five-column table, one per question. List your team's ten repetitive tasks and give each a simple score. The one that comes up often, always follows the same steps, is costly when forgotten, already has its data somewhere and forgives mistakes: that's your first automation.</p>
+  <p>Here is a fictional example, scored from 1 to 3 (3 = a strong case for automation):</p>
+  <div class="table-wrap tw-pile" tabindex="0" role="region" aria-label="Example of a scored grid"><table>
+    <thead><tr><th scope="col">Task</th><th scope="col">Frequency</th><th scope="col">Same steps</th><th scope="col">Cost of forgetting</th><th scope="col">Data ready</th><th scope="col">Error easy to fix</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Remind people of appointments</th><td data-l="Frequency">3</td><td data-l="Steps">3</td><td data-l="Forgetting">3</td><td data-l="Data">2</td><td data-l="Error">3</td><td data-l="Total">14 out of 15</td></tr>
+      <tr><th scope="row">Follow up on quotes</th><td data-l="Frequency">2</td><td data-l="Steps">3</td><td data-l="Forgetting">3</td><td data-l="Data">2</td><td data-l="Error">3</td><td data-l="Total">13 out of 15</td></tr>
+      <tr><th scope="row">Prepare the year-end review</th><td data-l="Frequency">1</td><td data-l="Steps">2</td><td data-l="Forgetting">2</td><td data-l="Data">2</td><td data-l="Error">1</td><td data-l="Total">8 out of 15</td></tr>
+    </tbody>
+  </table></div>
+  <p>Here, appointment reminders come first. To see what this looks like once in place, read our page on <a href="/en/business-automation">AI automation for Quebec small businesses</a>.</p>
   <p>Want a second opinion? That's exactly what we do in the 20-minute call. To go further, the <a href="/en/machines/ai-review">AI Review</a> ($195) goes through your week with you and leaves you a written, ranked report of the tasks to automate. Depending on your industry, also see our pages for <a href="/en/recruitment-automation">recruitment agencies</a> and for <a href="/en/industries/">other industries</a>.</p>
 </section>
 """),
@@ -365,7 +386,7 @@ POSTS_PLUS.append(dict(
     date="2026-12-18",
     fr=dict(
         slug="integrer-ia-pme-quebec",
-        title="Intégrer l'IA dans une PME au Québec : par où commencer | Rouages IA",
+        title="Intégrer l'IA dans une PME au Québec | Rouages IA",
         desc="Ce que l'IA fait bien, ce qu'elle fait mal, quand une simple règle suffit, où garder un humain et ce que la Loi 25 demande : un guide clair pour les PME.",
         h1="Intégrer l'IA dans une PME au Québec : par où commencer",
         lead="L'IA peut faire gagner du temps à une petite équipe, à condition de lui confier les bonnes tâches. Voici ce qu'elle fait bien, ce qu'elle fait mal, où garder un humain et ce que la Loi 25 demande avant d'y envoyer des renseignements personnels.",
@@ -422,7 +443,7 @@ POSTS_PLUS.append(dict(
 """),
     en=dict(
         slug="ai-small-business-quebec",
-        title="Bringing AI into a Quebec small business: where to start | Rouages IA",
+        title="AI for Quebec Small Businesses: Where to Start | Rouages IA",
         desc="What AI does well, what it does badly, when a simple rule is enough, where to keep a human and what Law 25 requires: a clear guide for small businesses.",
         h1="Bringing AI into a Quebec small business: where to start",
         lead="AI can save a small team time, as long as you give it the right tasks. Here is what it does well, what it does badly, where to keep a human, and what Law 25 requires before you send it personal information.",
@@ -483,11 +504,13 @@ CAI_CONS = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/info
 CAI_CONS_LD = "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_Criteres_Validite_Consentement.pdf"
 CAI_SANCT = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/sanctions-entreprises-poursuites"
 CAI_RESP = "https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/responsable-protection-renseignements-personnels-entreprise"
+CAI_REFUS = "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_ANN_Rev_Examen_Mesentente_Entrep.pdf"
 CAI_EFVP = "https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_GU_EFVP.pdf"
 
 POSTS_PLUS.append(dict(
     key="post-loi25-resume",
     date="2026-12-20",
+    updated="2026-12-29",
     fr=dict(
         slug="loi-25-resume-pme",
         title="Loi 25 : résumé pour une PME, avec un exemple de formulaire de consentement | Rouages IA",
@@ -517,6 +540,19 @@ POSTS_PLUS.append(dict(
     <li><strong>L'évaluation des facteurs relatifs à la vie privée (EFVP).</strong> Elle est obligatoire avant certains projets, notamment un nouveau système qui traite des renseignements personnels (art. 3.3) ou une communication de renseignements à l'extérieur du Québec (art. 17). Voir notre guide <a href="/blog/efvp-loi-25-pme">EFVP et Loi 25</a>.</li>
     <li><strong>Les droits des personnes.</strong> Accès, rectification, retrait du consentement, et depuis 2024, le droit d'obtenir ses renseignements informatisés dans un format technologique structuré et couramment utilisé (art. 27). Quand la fin est accomplie, vous détruisez ou anonymisez les renseignements (art. 23).</li>
   </ol>
+
+  <h2>Protection des renseignements personnels : le tableau de départ d'une PME</h2>
+  <p>Avant les politiques, faites la liste de ce que vous avez. Une ligne par type de renseignement suffit. Voici un exemple fictif, à remplacer par vos vraies réponses.</p>
+  <div class="table-wrap tw-pile" tabindex="0" role="region" aria-label="Exemple de tableau des renseignements personnels"><table>
+    <thead><tr><th scope="col">Renseignement</th><th scope="col">Pourquoi</th><th scope="col">Où</th><th scope="col">Qui y a accès</th><th scope="col">À détruire</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Demandes du formulaire web</th><td data-l="Pourquoi">Préparer une soumission</td><td data-l="Où">Boîte courriel</td><td data-l="Accès">Propriétaire, adjointe</td><td data-l="À détruire">12 mois après la dernière réponse</td></tr>
+      <tr><th scope="row">Dossiers clients</th><td data-l="Pourquoi">Faire le travail et facturer</td><td data-l="Où">Logiciel comptable</td><td data-l="Accès">Propriétaire, comptable</td><td data-l="À détruire">À la fin du délai fiscal</td></tr>
+      <tr><th scope="row">CV reçus</th><td data-l="Pourquoi">Pourvoir un poste</td><td data-l="Où">Dossier partagé</td><td data-l="Accès">Propriétaire</td><td data-l="À détruire">6 mois après l'embauche</td></tr>
+      <tr><th scope="row">Liste d'infolettre</th><td data-l="Pourquoi">Envoyer les nouvelles</td><td data-l="Où">Outil d'infolettre</td><td data-l="Accès">Adjointe</td><td data-l="À détruire">Au désabonnement</td></tr>
+    </tbody>
+  </table></div>
+  <p>Les durées sont des exemples : la règle est de détruire ou d'anonymiser quand la fin est accomplie, sauf si une autre loi vous oblige à garder le document (art. 23). Ce tableau vous sert aussi le jour où un client demande ce que vous avez sur lui : vous avez 30 jours pour répondre, et un silence compte comme un refus (<a href="{CAI_REFUS}" rel="noopener">source : CAI</a>).</p>
 
   <h2>Les sanctions</h2>
   <p>La Commission peut imposer des sanctions administratives pécuniaires qui vont jusqu'à 10 millions de dollars ou 2 % du chiffre d'affaires mondial. Les amendes pénales, elles, vont de 15 000 $ jusqu'au plus élevé de 25 millions de dollars ou 4 % du chiffre d'affaires mondial (<a href="{CAI_SANCT}" rel="noopener">source : CAI</a>). Ce sont des plafonds : le but, pour une PME, n'est pas d'avoir peur, mais d'avoir fait le minimum et de pouvoir le montrer.</p>
@@ -589,6 +625,19 @@ POSTS_PLUS.append(dict(
     <li><strong>Privacy impact assessment (PIA).</strong> It is mandatory before certain projects, including a new system that processes personal information (s. 3.3) or communicating information outside Quebec (s. 17). See our guide <a href="/en/blog/privacy-impact-assessment-law-25">PIAs and Law 25</a>.</li>
     <li><strong>People's rights.</strong> Access, correction, withdrawing consent, and since 2024, the right to receive computerized information in a structured, commonly used technological format (s. 27). Once the purpose is achieved, you destroy or anonymize the information (s. 23).</li>
   </ol>
+
+  <h2>Protecting personal information: a small business starter table</h2>
+  <p>Before writing policies, list what you have. One line per type of information is enough. Here is a fictional example, to replace with your real answers.</p>
+  <div class="table-wrap tw-pile" tabindex="0" role="region" aria-label="Example of a personal information table"><table>
+    <thead><tr><th scope="col">Information</th><th scope="col">Why</th><th scope="col">Where</th><th scope="col">Who has access</th><th scope="col">Destroy</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Web form requests</th><td data-l="Why">Prepare a quote</td><td data-l="Where">Email inbox</td><td data-l="Access">Owner, assistant</td><td data-l="Destroy">12 months after the last reply</td></tr>
+      <tr><th scope="row">Customer files</th><td data-l="Why">Do the work and invoice</td><td data-l="Where">Accounting software</td><td data-l="Access">Owner, accountant</td><td data-l="Destroy">When the tax retention period ends</td></tr>
+      <tr><th scope="row">Resumes received</th><td data-l="Why">Fill a position</td><td data-l="Where">Shared folder</td><td data-l="Access">Owner</td><td data-l="Destroy">6 months after hiring</td></tr>
+      <tr><th scope="row">Newsletter list</th><td data-l="Why">Send news</td><td data-l="Where">Newsletter tool</td><td data-l="Access">Assistant</td><td data-l="Destroy">On unsubscribe</td></tr>
+    </tbody>
+  </table></div>
+  <p>The periods are examples: the rule is to destroy or anonymize once the purpose is achieved, unless another law requires you to keep the document (s. 23). This table also helps the day a customer asks what you hold about them: you have 30 days to reply, and silence counts as a refusal (<a href="{CAI_REFUS}" rel="noopener">source: CAI, in French</a>).</p>
 
   <h2>Penalties</h2>
   <p>The Commission can impose administrative monetary penalties of up to $10 million or 2% of worldwide turnover. Penal fines range from $15,000 up to the greater of $25 million or 4% of worldwide turnover (<a href="{CAI_SANCT}" rel="noopener">source: CAI</a>). These are ceilings: for a small business, the goal is not fear, but having done the minimum and being able to show it.</p>

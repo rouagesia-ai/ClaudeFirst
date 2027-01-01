@@ -9,9 +9,9 @@ au H1 ni au texte des pages. Clé : (clé de route, langue).
 META = {
     # Accueil : la marque et la promesse générale. La page Services vise le concret.
     ("home", "fr"): ("Rouages IA : automatisation et IA pour PME du Québec",
-                     "Automatisations, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes, documents. Prix à partir de 750 $."),
+                     "Automatisations, agents IA et sites web pour les PME du Québec, tous secteurs : relances, rendez-vous, demandes, documents. Prix fixes dès 195 $."),
     ("home", "en"): ("Rouages IA: Automation and AI for Quebec Small Businesses",
-                     "Automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests, documents. Pricing from $750."),
+                     "Automations, AI agents and websites for Quebec small businesses in any industry: follow-ups, appointments, requests, documents. Fixed prices from $195."),
     ("services", "fr"): ("Automatisation IA pour PME au Québec | Rouages IA",
                          "Relances, prise de rendez-vous, demandes entrantes, documents, factures et rapports : nous automatisons les tâches répétitives des PME québécoises."),
     ("services", "en"): ("AI Automation for Quebec Small Businesses | Rouages IA",
@@ -96,8 +96,8 @@ META = {
                               "Relances de candidats : ce qu'un cabinet peut automatiser sans paraître robotique, ce qui doit rester humain, et les pièges à éviter."),
     ("post-relances", "en"): ("Candidate Follow-ups: What to Automate",
                               "Candidate follow-ups in recruiting: what an agency can automate without sounding robotic, what should stay human, and the pitfalls to avoid."),
-    ("post-loi25-resume", "fr"): ("Loi 25 : résumé pour PME + exemple de consentement",
-                                  "La Loi 25 résumée pour une PME : responsable, consentement, témoins, incidents, EFVP, sanctions, et un exemple de texte de consentement."),
+    ("post-loi25-resume", "fr"): ("Loi 25 : résumé et protection des renseignements en PME",
+                                  "Résumé de la Loi 25 pour une PME, en 8 points, avec un tableau de départ, un exemple de formulaire de consentement et quoi faire cette semaine."),
     ("post-loi25-resume", "en"): ("Quebec Law 25 Summary for Small Businesses",
                                   "Law 25 for small businesses: privacy officer, consent, cookies, incidents, PIAs, penalties, and a sample consent text to adapt."),
     ("post-efvp", "fr"): ("EFVP Loi 25 : quand et comment en faire une (PME)",

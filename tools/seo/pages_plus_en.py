@@ -9,7 +9,7 @@ DEMO = '<span class="tag-demo">DEMO / CONCEPT</span>'
 HONEST = ('<div class="notice"><strong>To be transparent:</strong> Rouages IA is a young agency and '
           'we do not have a client in this industry yet. The examples on these pages are concepts, not results. '
           'The mechanics (follow-ups, appointments, forms, documents) are the same from one industry to the next.</div>')
-WAITLIST = ('<p class="prose" style="margin-top:22px;"><strong>Taking on new projects starting in January.</strong> '
+WAITLIST = ('<p class="prose" style="margin-top:22px;"><strong>Taking on new projects starting in January 2027.</strong> '
             '<a class="inline-link" href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config=\'{"layout":"month_view"}\'>Book a 20-minute call</a> '
             'to talk it over, with no commitment.</p>')
 
@@ -540,7 +540,7 @@ PAGES["retail-shops"] = dict(
 # ---------------------------------------------------------------------------
 _IMG = '<figure class="n8n-fig"><img src="/assets/demo-n8n/{f}.webp" width="{w}" height="{h}" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
 PAGES["n8n-demo"] = dict(
-    title="n8n demo: AI lead qualification with a human in the loop | Rouages IA",
+    title="n8n Demo: AI Lead Qualification | Rouages IA",
     desc="The technical side: a real n8n workflow that receives a lead, cleans it up, has AI score it, updates HubSpot and waits for a human before sending anything.",
     crumb="n8n demo",
     eyebrow="Technical side · n8n",
@@ -589,7 +589,7 @@ PAGES["n8n-demo"] = dict(
 )
 
 PAGES["free-check"] = dict(
-    title="Free check: what is slipping through the cracks in your business? | Rouages IA",
+    title="Free Check: What to Automate in Your Business | Rouages IA",
     desc="7 questions, 2 minutes, no email: a solidity score and your 3 priorities so nothing slips through the cracks in your small business.",
     crumb="Free check",
     eyebrow="Free check, 2 minutes",

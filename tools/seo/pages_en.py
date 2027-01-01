@@ -588,11 +588,11 @@ PAGES["demo-resume-screening"] = dict(
 # (one single list in Netlify).
 PAGES["waitlist"] = dict(
     title="Waitlist | Rouages IA",
-    desc="Put your business on the Rouages IA waitlist. We take on new projects starting in January: we'll email you to plan next steps. No payment, no commitment.",
+    desc="Put your business on the Rouages IA waitlist. We take on new projects starting in January 2027: we'll email you to plan next steps. No payment, no commitment.",
     crumb="Waitlist",
     eyebrow="Waitlist",
     h1="Join the waitlist",
-    lead="Taking on new projects starting in January. The simplest way is to book a 20-minute call with the button at the top of the page. Prefer that we email you? Leave your details. No payment, no commitment, and you can opt out anytime.",
+    lead="Taking on new projects starting in January 2027. The simplest way is to book a 20-minute call with the button at the top of the page. Prefer that we email you? Leave your details. No payment, no commitment, and you can opt out anytime.",
     body="""
 <section class="block">
   <form class="wl-form" name="liste-attente" method="POST" action="/en/waitlist-thanks" data-netlify="true" netlify-honeypot="bot-field">
@@ -720,7 +720,7 @@ PAGES["business-automation"] = dict(
   <h2>Pricing</h2>
   <p>Our <a href="/en/pricing">packages</a> have published starting prices, as one-time payments: <a href="/en/website-package">Website</a> from $1,500, <a href="/en/website-automation-package">Website + Automation</a> from $3,200, <a href="/en/automation-pro-package">Automation Pro</a> from $2,800 and <a href="/en/ai-suite-package">Complete AI Suite</a> from $5,500. The exact price is set after a 20-minute call. To start small: a <a href="/en/pricing">First Automation</a> from $750, a single task, delivered in about one week. Third-party tools (n8n, Zapier or Make subscription, AI model usage fees) are listed with you before we start.</p>
   <p>Is your need a common one? Our <a href="/en/machines/">machines</a> have a fixed price, posted up front: <a href="/en/machines/no-request-forgotten">reply to every request right away</a> ($750), <a href="/en/machines/ill-get-back-to-you">follow up on unanswered quotes</a> ($750) or <a href="/en/machines/ai-review">find out what to automate first</a> (AI Review, $195).</p>
-  <p><strong>Taking on new projects starting in January.</strong> <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Book a 20-minute call</a> to talk it over, with no commitment.</p>
+  <p><strong>Taking on new projects starting in January 2027.</strong> <a href="#" data-cal-link="rouagesia/appel-decouverte" data-cal-config='{{"layout":"month_view"}}'>Book a 20-minute call</a> to talk it over, with no commitment.</p>
 </section>
 """,
     cta_h="Which task costs you the most time?",

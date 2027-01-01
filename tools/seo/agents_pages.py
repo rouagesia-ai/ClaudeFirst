@@ -195,10 +195,10 @@ def form(lang):
 
 
 META = {
-    "fr": ("Agents IA pour PME : réceptionniste vocale, factures, avis | Rouages IA",
+    "fr": ("Agents IA pour PME à prix fixe au Québec | Rouages IA",
            "Cinq agents IA pour les PME du Québec : réceptionniste vocale, factures, comptes à recevoir, avis Google et rendez-vous. Prix fixe, et vous gardez le dernier mot."),
-    "en": ("Fixed-Price AI Agents for Small Businesses in Quebec | Rouages IA",
-           "Five AI agents for Quebec small businesses: voice receptionist, invoices, accounts receivable, Google reviews and appointments. Fixed price, and you keep the final say."),
+    "en": ("Fixed-Price AI Agents for Quebec SMBs | Rouages IA",
+           "Five AI agents for Quebec small businesses: voice receptionist, invoices, accounts receivable, reviews, appointments. Fixed price, you keep the final say."),
 }
 
 
