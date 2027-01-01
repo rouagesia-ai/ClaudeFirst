@@ -374,7 +374,7 @@ def patch_fr_existing(key):
         if FOOTER_LINKS_MARK in src:
             src = re.sub(re.escape(FOOTER_LINKS_MARK) + r"\n\s*<p class=\"footer-links\".*?</p>\n\s*", lambda m: footer_links_html(), src, count=1, flags=re.S)
         else:
-            src = src.replace("<p>© 2026 Rouages IA", footer_links_html() + "<p>© 2026 Rouages IA", 1)
+            src = src.replace("<p>© 2027 Rouages IA", footer_links_html() + "<p>© 2027 Rouages IA", 1)
     if key in PACKAGE_PRICES:
         # Symbole et journal, entre repères pour rester idempotent
         src = re.sub(r"\n?<!-- det:\w+ -->.*?<!-- /det -->", "", src, flags=re.S)
@@ -567,7 +567,7 @@ def footer(lang):
     <div><h2 class="ft-h">{u['company']}</h2><ul>{comp}</ul></div>
     <div><h2 class="ft-h">{u['legal']}</h2><ul>{legal}</ul></div>
   </div>
-  <div class="footer-bottom">© 2026 Rouages IA</div>
+  <div class="footer-bottom">© 2027 Rouages IA</div>
 </footer>
 <script>(function(){{var h=document.querySelector('.site-header'),b=h&&h.querySelector('.site-menu');if(!b)return;function o(v){{h.classList.toggle('menu-open',v);b.setAttribute('aria-expanded',v?'true':'false');}}b.addEventListener('click',function(){{o(!h.classList.contains('menu-open'));}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')o(false);}});}})();</script>"""
 
